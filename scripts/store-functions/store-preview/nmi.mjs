@@ -2,6 +2,7 @@ import { parseCart, priceCart } from './store.mjs';
 import { readShippingConfig } from './shipping.mjs';
 
 const productionEndpoint = 'https://secure.nmi.com/api/v5';
+const sandboxEndpoint = 'https://sandbox.nmi.com/api/v5';
 const fixtureEndpoint = 'https://nmi-checkout.test/api/v5';
 const unavailable = Object.freeze({ live: false });
 
@@ -22,11 +23,26 @@ export function readNmiActivation(context, env) {
   return { live: true, merchantId, privateKey, tokenizationKey };
 }
 
-export function previewPaymentGate(context, env) {
-  const activation = readNmiActivation(context, env);
-  if (context !== 'deploy-preview' && context !== 'dev') return { live: activation.live, mode: 'closed' };
+export function previewPaymentGate(context, env, hostname) {
+  if (context !== 'deploy-preview' && context !== 'dev') return { live: false, mode: 'closed' };
 
-  return { live: activation.live, mode: 'synthetic', testTokens };
+  if (context === 'dev' && ['localhost', '127.0.0.1', '[::1]'].includes(hostname)
+    && env('DC_NMI_SANDBOX_ENABLED') === 'true') {
+    const merchantId = env('DC_NMI_SANDBOX_MERCHANT_ID')?.trim();
+    const privateKey = env('DC_NMI_SANDBOX_PRIVATE_API_KEY')?.trim();
+    const tokenizationKey = env('DC_NMI_SANDBOX_PUBLIC_TOKENIZATION_KEY')?.trim();
+    if (!merchantId || !privateKey || !tokenizationKey) return { live: false, mode: 'sandbox_unavailable' };
+    return {
+      live: false, mode: 'sandbox', tokenizationKey,
+      gateway: createAccountNmiGateway(sandboxEndpoint, privateKey, fetch),
+    };
+  }
+
+  return { live: false, mode: 'synthetic', testTokens };
+}
+
+export function isNmiToken(token) {
+  return typeof token === 'string' && /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(token);
 }
 
 function dollars(cents) {
@@ -106,10 +122,11 @@ export function createLiveNmiGateway({ context, env, send = fetch }) {
   const activation = readNmiActivation(context, env);
   if (!activation.live) return null;
 
+  const gateway = createAccountNmiGateway(productionEndpoint, activation.privateKey, send);
   return {
     tokenizationKey: activation.tokenizationKey,
     async process({ orderId, token, cart }) {
-      if (/^TEST-/i.test(orderId) || Object.values(testTokens).includes(token)) {
+      if (/^(TEST|SANDBOX)-/i.test(orderId) || Object.values(testTokens).includes(token)) {
         throw new Error('Synthetic checkout cannot use the payment gateway.');
       }
       if (typeof orderId !== 'string' || !validReference(orderId)) {
@@ -121,12 +138,20 @@ export function createLiveNmiGateway({ context, env, send = fetch }) {
       if (shipping.status === 'pending_approval') {
         throw new Error('Shipping and handling must be configured before payment.');
       }
-      const { path, body } = makeNmiPaymentRequest({
+      return gateway.process(makeNmiPaymentRequest({
         orderId, token, initialCents: merchandiseCents + monthlyCents + knownShippingCents, monthlyCents,
+      }));
+    },
+  };
+}
+
+function createAccountNmiGateway(endpoint, privateKey, send) {
+  return {
+    async process(request) {
+      const result = await dispatchNmiRequest({
+        request, endpoint, send, headers: { authorization: privateKey },
       });
-      const result = await dispatchNmiRequest({ request: { path, body }, endpoint: productionEndpoint, send,
-        headers: { authorization: activation.privateKey } });
-      // A general provider error can be ambiguous. Keep the attempt reserved for reconciliation.
+      // An ambiguous provider error must retain the checkout claim for reconciliation.
       return result.status === 'failed' ? { status: 'unknown' } : result;
     },
   };

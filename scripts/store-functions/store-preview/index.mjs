@@ -1,7 +1,7 @@
 import { getDeployStore } from '@netlify/blobs';
-import { createPreviewNmiGateway, previewPaymentGate } from './nmi.mjs';
+import { createPreviewNmiGateway, isNmiToken, previewPaymentGate } from './nmi.mjs';
 import { catalog, makeOrder, merchant, parseCart, readPolicy } from './store.mjs';
-import { recordGatedCheckout, recordSyntheticPayment } from './synthetic-payment.mjs';
+import { recordGatedCheckout, recordTestPayment } from './synthetic-payment.mjs';
 
 const responseHeaders = { 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow' };
 const json = (body, status = 200) => Response.json(body, { status, headers: responseHeaders });
@@ -12,7 +12,13 @@ export async function handleStorePreview(request, { deployContext, openStore, po
     return json({ error: 'Store preview unavailable.' }, 404);
   }
 
-  const payment = previewPaymentGate(deployContext, env);
+  const { gateway, ...payment } = previewPaymentGate(deployContext, env, new URL(request.url).hostname);
+  if (payment.mode === 'sandbox_unavailable') {
+    return json({
+      code: 'sandbox_configuration_missing',
+      error: 'NMI sandbox checkout requires its merchant ID and private and public test keys.',
+    }, 503);
+  }
   if (request.method === 'GET') return json({ catalog, merchant, policy, payment });
   if (request.method !== 'POST') {
     return new Response(null, { status: 405, headers: { ...responseHeaders, allow: 'GET, POST' } });
@@ -32,8 +38,14 @@ export async function handleStorePreview(request, { deployContext, openStore, po
   try {
     const { paymentToken: token, ...cartPayload } = JSON.parse(payload);
     cart = parseCart(cartPayload);
-    if (token !== undefined && !Object.values(payment.testTokens).includes(token)) {
-      return json({ error: 'Choose a synthetic payment token from the preview.' }, 400);
+    if (token !== undefined) {
+      const validToken = gateway ? isNmiToken(token) : Object.values(payment.testTokens).includes(token);
+      if (!validToken) {
+        return json({
+          error: gateway ? 'Use a token issued by NMI sandbox hosted fields.'
+            : 'Choose a synthetic payment token from the preview.',
+        }, 400);
+      }
     }
     paymentToken = token;
   } catch (error) {
@@ -42,17 +54,24 @@ export async function handleStorePreview(request, { deployContext, openStore, po
   }
 
   try {
-    const store = openStore();
     const draft = makeOrder(cart, policy);
+    if (gateway) {
+      draft.id = draft.id.replace(/^TEST-/, 'SANDBOX-');
+      if (paymentToken === undefined) return json({ order: draft });
+      if (draft.shipping.status === 'pending_approval') {
+        return json({ code: 'sandbox_shipping_unset', error: 'Configure test shipping and handling before submitting this sandbox checkout.' }, 422);
+      }
+    }
+    const store = openStore();
     const result = paymentToken === undefined
       ? await recordGatedCheckout(store, draft)
-      : await recordSyntheticPayment(store, draft, paymentToken, createPreviewNmiGateway({
+      : await recordTestPayment(store, draft, paymentToken, gateway ?? createPreviewNmiGateway({
         payment, simulate, send: deployContext === 'dev' ? sendFixture : undefined,
-      }));
+      }), payment.mode);
     const { status, ...body } = result;
     return json(body, status);
   } catch {
-    console.error('Synthetic store checkout result could not be recorded.');
+    console.error('Store test checkout result could not be recorded.');
     return json({ error: 'The test order could not be confirmed. Retry from this checkout.' }, 503);
   }
 }
