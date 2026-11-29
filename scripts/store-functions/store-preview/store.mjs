@@ -92,8 +92,19 @@ export function parseCart(payload) {
   return { requestId: payload.requestId.toLowerCase(), items, shippingMethod };
 }
 
+export function priceCart(cart, shippingConfig) {
+  const shipping = quoteShipping(cart.items, shippingConfig, cart.shippingMethod);
+  const merchandiseCents = cart.items.filter(item => !item.interval)
+    .reduce((total, item) => total + item.unitCents * item.quantity, 0);
+  const monthlyCents = cart.items.filter(item => item.interval)
+    .reduce((total, item) => total + item.unitCents, 0);
+  const knownShippingCents = shipping.components.reduce((total, item) => total + (item.cents ?? 0), 0);
+  return { shipping, merchandiseCents, monthlyCents, knownShippingCents };
+}
+
 export function makeOrder(cart, policy) {
   const requiresShipping = cart.items.some(item => item.shippable);
+  const { shipping, merchandiseCents, monthlyCents } = priceCart(cart, policy.shipping);
   return {
     id: `TEST-${cart.requestId}`,
     createdAt: new Date().toISOString(),
@@ -105,15 +116,12 @@ export function makeOrder(cart, policy) {
     fulfillment: 'disabled',
     contact: syntheticContact,
     shipping: {
-      ...quoteShipping(cart.items, policy.shipping, cart.shippingMethod),
+      ...shipping,
       selection: cart.shippingMethod,
       address: requiresShipping ? syntheticAddress : null,
     },
     returnsPolicy: policy.returns,
-    totals: {
-      merchandiseCents: cart.items.filter(item => !item.interval).reduce((total, item) => total + item.unitCents * item.quantity, 0),
-      monthlyCents: cart.items.filter(item => item.interval).reduce((total, item) => total + item.unitCents, 0),
-    },
+    totals: { merchandiseCents, monthlyCents },
     items: cart.items,
   };
 }

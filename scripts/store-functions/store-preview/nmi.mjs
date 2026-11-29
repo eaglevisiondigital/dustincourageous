@@ -1,3 +1,6 @@
+import { parseCart, priceCart } from './store.mjs';
+import { readShippingConfig } from './shipping.mjs';
+
 const productionEndpoint = 'https://secure.nmi.com/api/v5';
 const unavailable = Object.freeze({ live: false });
 
@@ -104,12 +107,22 @@ export function createLiveNmiGateway({ context, env, send = fetch }) {
 
   return {
     tokenizationKey: activation.tokenizationKey,
-    async process(intent) {
-      if (/^TEST-/i.test(intent.orderId) || Object.values(testTokens).includes(intent.token)) {
+    async process({ orderId, token, cart }) {
+      if (/^TEST-/i.test(orderId) || Object.values(testTokens).includes(token)) {
         throw new Error('Synthetic checkout cannot use the payment gateway.');
       }
+      if (typeof orderId !== 'string' || !validReference(orderId)) {
+        throw new Error('Invalid checkout order reference.');
+      }
 
-      const { path, body } = makeNmiPaymentRequest(intent);
+      const { shipping, merchandiseCents, monthlyCents, knownShippingCents } =
+        priceCart(parseCart(cart), readShippingConfig(env));
+      if (shipping.status === 'pending_approval') {
+        throw new Error('Shipping and handling must be configured before payment.');
+      }
+      const { path, body } = makeNmiPaymentRequest({
+        orderId, token, initialCents: merchandiseCents + monthlyCents + knownShippingCents, monthlyCents,
+      });
       try {
         const response = await send(`${productionEndpoint}${path}`, {
           method: 'POST',
