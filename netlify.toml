@@ -27,3 +27,6 @@
 [context.deploy-preview]
   command = "node scripts/social-preview.cjs && node scripts/build-store-preview.cjs"
   publish = "store-preview-dist"
+
+[context.deploy-preview.functions]
+  directory = "scripts/store-functions"
