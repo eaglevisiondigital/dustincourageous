@@ -12,6 +12,7 @@
     ],
     "puzzle_workbench_horizontal_scroll_verified": false,
     "puzzle_panel_width": 1147.9375,
+    "scramble_shield_clip_path": "polygon(50% 1%, 68% 9%, 92% 16%, 93% 34%, 90% 53%, 82% 70%, 69% 85%, 50% 99%, 31% 85%, 18% 70%, 10% 53%, 7% 34%, 8% 16%, 32% 9%)",
     "puzzle_pieces": 20,
     "scramble_select": [
       "none",
@@ -35,6 +36,7 @@
     ],
     "puzzle_workbench_horizontal_scroll_verified": true,
     "puzzle_panel_width": 366,
+    "scramble_shield_clip_path": "polygon(50% 1%, 68% 9%, 92% 16%, 93% 34%, 90% 53%, 82% 70%, 69% 85%, 50% 99%, 31% 85%, 18% 70%, 10% 53%, 7% 34%, 8% 16%, 32% 9%)",
     "puzzle_pieces": 40,
     "scramble_select": [
       "none",
