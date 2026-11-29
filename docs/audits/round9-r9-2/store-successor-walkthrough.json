@@ -1,7 +1,7 @@
 {
   "environment": "Local Deploy Preview build with a test order store",
-  "url": "http://127.0.0.1:5416",
-  "commit": "64471d26efdd451049b62e4491beeaf4dddbd7c3",
+  "url": "http://127.0.0.1:5417",
+  "commit": "b8888590c7afe8e25ceff4141a4cda5a8685147e",
   "merchant": {
     "legalName": "Dustin Courageous LLC",
     "tradeName": "Dustin Courageous"
@@ -15,7 +15,7 @@
   "cases": [
     {
       "sku": "BOOK1-PB",
-      "id": "TEST-6c852ff6-1f23-406f-ac67-6c204ef1a117",
+      "id": "TEST-08765464-1130-4677-ac71-1aee1bee4c19",
       "status": 201,
       "retryStatus": 200,
       "payment": {
@@ -36,7 +36,7 @@
     },
     {
       "sku": "BOOK1-HC",
-      "id": "TEST-56967ae6-3dec-4659-82b4-265d59bb624d",
+      "id": "TEST-d1fc63aa-7da2-4c42-af4b-fc76ccf857a4",
       "status": 201,
       "retryStatus": 200,
       "payment": {
@@ -57,7 +57,7 @@
     },
     {
       "sku": "GIFT-BOX",
-      "id": "TEST-a6714ef2-6d4c-49c8-9278-e947476b0f5d",
+      "id": "TEST-c1535b3f-5254-4b99-933c-3d3c36f1dd8e",
       "status": 201,
       "retryStatus": 200,
       "payment": {
@@ -78,7 +78,7 @@
     },
     {
       "sku": "CLUB-CHILD",
-      "id": "TEST-68542c19-add9-49fd-a142-711da30c541b",
+      "id": "TEST-0ac1223c-7347-4ec7-843c-daade190a04b",
       "status": 201,
       "retryStatus": 200,
       "payment": {
@@ -94,7 +94,7 @@
     },
     {
       "sku": "CLUB-FAMILY",
-      "id": "TEST-05717dc3-0116-45f3-9c62-0c6ce345b8d2",
+      "id": "TEST-9669a8a8-7dd8-4650-8ede-484553154d8b",
       "status": 201,
       "retryStatus": 200,
       "payment": {
@@ -110,7 +110,7 @@
     },
     {
       "sku": "CLUB-MINISTRY",
-      "id": "TEST-6691814e-9824-4888-bf07-3a61a72d9d52",
+      "id": "TEST-fff17eb4-dc80-4399-a7ab-91fb5752ee7c",
       "status": 201,
       "retryStatus": 200,
       "payment": {
@@ -126,7 +126,7 @@
     },
     {
       "sku": "SHIRT-KIDS",
-      "id": "TEST-d1218b51-5ef1-4157-9e19-55f96873cf70",
+      "id": "TEST-f7a578a4-7717-4d2e-a66c-0a22c4544e19",
       "status": 201,
       "retryStatus": 200,
       "payment": {
@@ -147,7 +147,7 @@
     },
     {
       "sku": "SHIRT-ADULT",
-      "id": "TEST-e289934d-7e32-48b7-9de3-8a0f9ec24dcf",
+      "id": "TEST-5c17fc3e-08f8-4312-81e2-4a5af21053e4",
       "status": 201,
       "retryStatus": 200,
       "payment": {
