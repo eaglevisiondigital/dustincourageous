@@ -1,0 +1,8 @@
+BOOK1-HC mode=synthetic actualChargeCents=0 simulatedFirstChargeCents=3498 monthlyCents=0 fulfillment=disabled clubAccess=none
+BOOK1-PB mode=synthetic actualChargeCents=0 simulatedFirstChargeCents=2298 monthlyCents=0 fulfillment=disabled clubAccess=none
+CLUB-CHILD mode=synthetic actualChargeCents=0 simulatedFirstChargeCents=999 monthlyCents=999 fulfillment=disabled clubAccess=disabled
+CLUB-FAMILY mode=synthetic actualChargeCents=0 simulatedFirstChargeCents=1999 monthlyCents=1999 fulfillment=disabled clubAccess=disabled
+CLUB-MINISTRY mode=synthetic actualChargeCents=0 simulatedFirstChargeCents=4900 monthlyCents=4900 fulfillment=disabled clubAccess=disabled
+GIFT-BOX mode=synthetic actualChargeCents=0 simulatedFirstChargeCents=6999 monthlyCents=0 fulfillment=disabled clubAccess=none
+SHIRT-ADULT mode=synthetic actualChargeCents=0 simulatedFirstChargeCents=2500 monthlyCents=0 fulfillment=disabled clubAccess=none
+SHIRT-KIDS mode=synthetic actualChargeCents=0 simulatedFirstChargeCents=1999 monthlyCents=0 fulfillment=disabled clubAccess=none

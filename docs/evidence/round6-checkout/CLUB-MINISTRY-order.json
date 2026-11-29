@@ -1,0 +1,56 @@
+{
+  "id": "TEST-ed167954-2a5b-43be-b28c-d82ed22f78e1",
+  "createdAt": "2026-11-29T18:46:02.779Z",
+  "synthetic": true,
+  "merchant": {
+    "legalName": "Dustin Courageous LLC",
+    "tradeName": "Dustin Courageous"
+  },
+  "currency": "USD",
+  "status": "synthetic_confirmed",
+  "payment": {
+    "mode": "synthetic",
+    "status": "test_approved",
+    "chargeCents": 0,
+    "simulatedAmountCents": 4900,
+    "quoteComplete": true,
+    "reference": "synthetic-txn-TEST-ed167954-2a5b-43be-b28c-d82ed22f78e1"
+  },
+  "fulfillment": "disabled",
+  "contact": {
+    "name": "Preview Tester",
+    "email": "store-preview@example.com"
+  },
+  "shipping": {
+    "status": "not_applicable",
+    "method": null,
+    "handlingAndShippingCents": null,
+    "components": [],
+    "selection": "standard",
+    "address": null
+  },
+  "returnsPolicy": "All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.",
+  "totals": {
+    "merchandiseCents": 0,
+    "monthlyCents": 4900
+  },
+  "items": [
+    {
+      "sku": "CLUB-MINISTRY",
+      "name": "Adventure Club",
+      "option": "Ministry or homeschool",
+      "quantity": 1,
+      "unitCents": 4900,
+      "interval": "month",
+      "shippable": false
+    }
+  ],
+  "subscription": {
+    "id": "synthetic-sub-TEST-ed167954-2a5b-43be-b28c-d82ed22f78e1",
+    "status": "synthetic_active",
+    "monthlyCents": 4900,
+    "interval": "month",
+    "nextBillingDate": "2026-12-29",
+    "clubAccess": "disabled"
+  }
+}

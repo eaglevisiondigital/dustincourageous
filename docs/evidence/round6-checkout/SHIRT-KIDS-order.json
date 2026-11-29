@@ -1,0 +1,60 @@
+{
+  "id": "TEST-7d61db72-2c2f-4ff8-b563-7f1d0f3d0a9a",
+  "createdAt": "2026-11-29T18:45:56.235Z",
+  "synthetic": true,
+  "merchant": {
+    "legalName": "Dustin Courageous LLC",
+    "tradeName": "Dustin Courageous"
+  },
+  "currency": "USD",
+  "status": "synthetic_confirmed",
+  "payment": {
+    "mode": "synthetic",
+    "status": "test_approved",
+    "chargeCents": 0,
+    "simulatedAmountCents": 1999,
+    "quoteComplete": false,
+    "reference": "synthetic-txn-TEST-7d61db72-2c2f-4ff8-b563-7f1d0f3d0a9a"
+  },
+  "fulfillment": "disabled",
+  "contact": {
+    "name": "Preview Tester",
+    "email": "store-preview@example.com"
+  },
+  "shipping": {
+    "status": "pending_approval",
+    "method": "T-shirt shipping and handling",
+    "handlingAndShippingCents": null,
+    "components": [
+      {
+        "method": "T-shirt shipping and handling",
+        "cents": null
+      }
+    ],
+    "selection": "standard",
+    "address": {
+      "line1": "123 Example Street",
+      "city": "Example City",
+      "region": "TX",
+      "postalCode": "00000",
+      "country": "US"
+    }
+  },
+  "returnsPolicy": "All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.",
+  "totals": {
+    "merchandiseCents": 1999,
+    "monthlyCents": 0
+  },
+  "items": [
+    {
+      "sku": "SHIRT-KIDS",
+      "name": "No Fear Here! T-shirt",
+      "option": "Kids",
+      "quantity": 1,
+      "unitCents": 1999,
+      "interval": null,
+      "shippable": true
+    }
+  ],
+  "subscription": null
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "tampering": "aggregate initialCents",
+    "status": 400,
+    "error": "Send a preview request ID and a nonempty cart.",
+    "returnedOrder": false
+  },
+  {
+    "tampering": "line unitCents",
+    "status": 400,
+    "error": "Choose a valid item and quantity for each cart line.",
+    "returnedOrder": false
+  },
+  {
+    "sameIdWithValidCart": {
+      "status": 201,
+      "serverUnitCents": 1499,
+      "simulatedTotalCents": 2298,
+      "actualChargeCents": 0
+    }
+  }
+]
