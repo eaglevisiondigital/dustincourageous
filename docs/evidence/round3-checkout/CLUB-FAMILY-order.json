@@ -1,0 +1,56 @@
+{
+  "id": "TEST-a3511e1a-31fe-451b-9cb9-db8dd62b3a41",
+  "createdAt": "2026-11-29T16:38:17.809Z",
+  "synthetic": true,
+  "merchant": {
+    "legalName": "Dustin Courageous LLC",
+    "tradeName": "Dustin Courageous"
+  },
+  "currency": "USD",
+  "status": "synthetic_confirmed",
+  "payment": {
+    "mode": "synthetic",
+    "status": "test_approved",
+    "chargeCents": 0,
+    "simulatedAmountCents": 1999,
+    "quoteComplete": true,
+    "reference": "synthetic-txn-TEST-a3511e1a-31fe-451b-9cb9-db8dd62b3a41"
+  },
+  "fulfillment": "disabled",
+  "contact": {
+    "name": "Preview Tester",
+    "email": "store-preview@example.com"
+  },
+  "shipping": {
+    "status": "not_applicable",
+    "method": null,
+    "handlingAndShippingCents": null,
+    "components": [],
+    "selection": "standard",
+    "address": null
+  },
+  "returnsPolicy": "[RETURNS_POLICY_TEXT]",
+  "totals": {
+    "merchandiseCents": 0,
+    "monthlyCents": 1999
+  },
+  "items": [
+    {
+      "sku": "CLUB-FAMILY",
+      "name": "Adventure Club",
+      "option": "Family",
+      "quantity": 1,
+      "unitCents": 1999,
+      "interval": "month",
+      "shippable": false
+    }
+  ],
+  "subscription": {
+    "id": "synthetic-sub-TEST-a3511e1a-31fe-451b-9cb9-db8dd62b3a41",
+    "status": "synthetic_active",
+    "monthlyCents": 1999,
+    "interval": "month",
+    "nextBillingDate": "2026-12-29",
+    "clubAccess": "disabled"
+  }
+}
