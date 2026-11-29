@@ -59,7 +59,7 @@ test('every product or variant persists as a synthetic USD order at the payment 
     const book = sku.startsWith('BOOK1-');
     assert.equal(order.shipping.status, book ? 'configured' : merchandiseCents ? 'pending_approval' : 'not_applicable');
     assert.equal(order.shipping.handlingAndShippingCents, book ? 799 : null);
-    assert.equal(order.returnsPolicy, null);
+    assert.equal(order.returnsPolicy, pendingPolicy.returns);
   }
   assert.equal(records.size, 8);
 });
@@ -111,10 +111,9 @@ test('shipping fields follow the book ruling and leave the gift box rate unset',
     STORE_SHIPPING_METHOD: 'Fixture',
     STORE_SHIPPING_HANDLING_CENTS: '123',
     STORE_GIFT_BOX_SHIPPING_PER_BOX_CENTS: '456',
-    STORE_RETURNS_POLICY: 'Synthetic fixture text',
   })[key]), {
     shipping: { ...pendingPolicy.shipping, giftBoxPerBoxCents: 456, other: { method: 'Fixture', cents: 123 } },
-    returns: 'Synthetic fixture text',
+    returns: pendingPolicy.returns,
   });
 });
 

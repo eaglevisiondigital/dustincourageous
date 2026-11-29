@@ -6,12 +6,6 @@ import { recordGatedCheckout, recordSyntheticPayment } from './synthetic-payment
 const responseHeaders = { 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow' };
 const json = (body, status = 200) => Response.json(body, { status, headers: responseHeaders });
 const env = key => globalThis.Netlify?.env.get(key);
-const returnsPolicyPlaceholder = '[RETURNS_POLICY_TEXT]';
-
-export function readPreviewPolicy(readEnv) {
-  const policy = readPolicy(readEnv);
-  return { ...policy, returns: policy.returns ?? returnsPolicyPlaceholder };
-}
 
 export async function handleStorePreview(request, { deployContext, openStore, policy, simulate }) {
   if (deployContext !== 'deploy-preview' && deployContext !== 'dev') {
@@ -65,7 +59,7 @@ export default function storePreview(request, context) {
   return handleStorePreview(request, {
     deployContext: context.deploy.context,
     openStore: () => getDeployStore('synthetic-store-orders'),
-    policy: readPreviewPolicy(env),
+    policy: readPolicy(env),
   });
 }
 

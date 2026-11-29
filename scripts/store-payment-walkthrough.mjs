@@ -19,6 +19,8 @@ const page = await context.newPage();
 const errors = [];
 page.on('pageerror', error => errors.push(error.message));
 
+const expectedReturnsPolicy = 'All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.';
+
 const cases = [
   ['BOOK1-PB', 2298, 799, 0],
   ['BOOK1-HC', 3498, 1499, 0],
@@ -43,7 +45,7 @@ async function review(sku) {
   await page.getByRole('button', { name: 'Review test order' }).click();
   await page.locator('#synthetic-payment').waitFor();
   assert.match(await page.locator('#cart').innerText(), /Live payment step is gated/);
-  assert.equal(await page.locator('#checkout-policy').getByText('[RETURNS_POLICY_TEXT]', { exact: true }).isVisible(), true);
+  assert.equal(await page.locator('#checkout-policy').getByText(expectedReturnsPolicy, { exact: true }).isVisible(), true);
 }
 
 async function submit() {
@@ -72,6 +74,7 @@ try {
     const { order } = await response.json();
     assert.equal(order.items[0].sku, sku);
     assert.equal(order.status, 'synthetic_confirmed');
+    assert.equal(order.returnsPolicy, expectedReturnsPolicy);
     assert.equal(order.payment.mode, 'synthetic');
     assert.equal(order.payment.chargeCents, 0);
     assert.equal(order.payment.simulatedAmountCents, simulatedCents);
@@ -81,7 +84,7 @@ try {
     await page.getByRole('heading', { name: 'Synthetic payment test complete' }).waitFor();
     assert.equal(await page.getByRole('button', { name: 'Pay', exact: true }).isDisabled(), true);
     assert.match(await page.locator('#receipt-record').innerText(), /Actual amount charged \$0\.00/);
-    assert.equal(await page.locator('#receipt-policy').innerText(), '[RETURNS_POLICY_TEXT]');
+    assert.equal(await page.locator('#receipt-policy').innerText(), expectedReturnsPolicy);
     if (!order.payment.quoteComplete) assert.match(await page.locator('#receipt-payment').innerText(), /Shipping and handling pending/);
     if (monthlyCents) assert.match(await page.locator('#receipt-subscription').innerText(), /Club access disabled/);
     const confirmationImage = await screenshot(`${sku}-confirmation`);
@@ -118,7 +121,15 @@ try {
 
   await page.getByRole('link', { name: 'Store policies' }).click();
   await page.waitForURL('**/store-preview/policy.html');
-  assert.equal(await page.locator('#returns-policy').innerText(), '[RETURNS_POLICY_TEXT]');
+  assert.equal(await page.locator('#returns-policy').innerText(), expectedReturnsPolicy);
+  const staticPolicyContext = await browser.newContext({ javaScriptEnabled: false });
+  try {
+    const staticPolicyPage = await staticPolicyContext.newPage();
+    await staticPolicyPage.goto(`${origin}/store-preview/policy.html`);
+    assert.equal(await staticPolicyPage.locator('#returns-policy').innerText(), expectedReturnsPolicy);
+  } finally {
+    await staticPolicyContext.close();
+  }
   await page.screenshot({ path: path.join(output, 'returns-policy-page.png'), animations: 'disabled' });
   assert.deepEqual(errors, []);
   await writeFile(path.join(output, 'payment-walkthrough.json'), `${JSON.stringify({

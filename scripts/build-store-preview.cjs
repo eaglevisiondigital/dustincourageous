@@ -1,6 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
+const returnsPolicy = require('./store-functions/store-preview/returns-policy.cjs');
 
 const root = path.resolve(__dirname, '..');
 const output = path.join(root, 'store-preview-dist');
@@ -19,6 +20,10 @@ for (const directory of ['assets', 'book-1-coloring-sheets', 'resources']) {
 }
 
 fs.cpSync(path.join(__dirname, 'store-preview'), path.join(output, 'store-preview'), { recursive: true });
+const policyPage = path.join(output, 'store-preview', 'policy.html');
+const policyText = returnsPolicy.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+const policyTemplate = fs.readFileSync(policyPage, 'utf8');
+fs.writeFileSync(policyPage, policyTemplate.replace('<!-- Returns policy is inserted by the preview build. -->', () => policyText));
 fs.copyFileSync(path.join(__dirname, 'store-functions', 'store-preview', 'shipping.mjs'),
   path.join(output, 'store-preview', 'shipping.mjs'));
 
