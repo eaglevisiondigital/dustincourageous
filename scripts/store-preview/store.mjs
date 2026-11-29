@@ -1,3 +1,5 @@
+import { bookShippingMethods, quoteShipping } from './shipping.mjs';
+
 const select = id => document.getElementById(id);
 const endpoint = '/api/store-preview';
 const key = 'dc-store-preview-cart';
@@ -8,6 +10,7 @@ let products;
 let policy;
 let cart = new Map();
 let currentRequestId;
+let shippingMethod = 'standard';
 let reviewing = false;
 let saving = false;
 let receipt = null;
@@ -87,12 +90,15 @@ function addProduct(product) {
 }
 
 function saveCart() {
-  try { sessionStorage.setItem(key, JSON.stringify({ items: [...cart], requestId: currentRequestId })); }
+  try { sessionStorage.setItem(key, JSON.stringify({
+    items: [...cart], requestId: currentRequestId, shippingMethod, paymentToken: select('payment-token').value,
+  })); }
   catch { /* Cart remains available during this page visit. */ }
 }
 
 function updateCart(message) {
   currentRequestId = undefined;
+  if (![...cart.keys()].some(sku => sku.startsWith('BOOK1-'))) shippingMethod = 'standard';
   reviewing = false;
   receipt = null;
   saveCart();
@@ -119,7 +125,7 @@ function renderCart(message = '') {
   const lines = element('ul', null, { class: 'store-cart-lines' });
   let merchandise = 0;
   let monthly = 0;
-  let shippable = false;
+
 
   for (const [sku, quantity] of cart) {
     const product = products.get(sku);
@@ -151,25 +157,36 @@ function renderCart(message = '') {
     lines.append(line);
     if (product.interval) monthly += product.cents;
     else merchandise += product.cents * quantity;
-    if (product.shippable) shippable = true;
+
   }
   items.append(lines);
 
   const breakdown = element('ul', null, { class: 'store-totals' });
   if (merchandise) addTotal('Merchandise', money(merchandise));
   if (monthly) addTotal('Monthly membership', `${money(monthly)} / month`);
-  if (shippable) {
-    addTotal('Shipping and handling', policy.shipping ? money(policy.shipping.cents) : 'Pending approval');
-    if (policy.shipping) addTotal('One-time subtotal', money(merchandise + policy.shipping.cents));
+  const linesToQuote = [...cart].map(([sku, quantity]) => ({ sku, quantity }));
+  const shipping = receipt?.shipping ?? quoteShipping(linesToQuote, policy.shipping, shippingMethod);
+  select('shipping-options').hidden = ![...cart.keys()].some(sku => sku.startsWith('BOOK1-'));
+  select('book-shipping').value = shippingMethod;
+  if (shipping.status !== 'not_applicable') {
+    addTotal('Shipping and handling', shipping.handlingAndShippingCents === null
+      ? 'Pending approval'
+      : money(shipping.handlingAndShippingCents));
+    if (shipping.handlingAndShippingCents !== null) {
+      addTotal('One-time subtotal', money(merchandise + shipping.handlingAndShippingCents));
+    }
   }
   totals.append(breakdown);
 
   const policySummary = select('checkout-policy');
   policySummary.replaceChildren();
-  if (shippable) {
-    policySummary.append(element('p', policy.shipping ? `Shipping method: ${policy.shipping.method}` : 'Shipping method and rates are pending approval.'));
+  for (const component of shipping.components ?? []) {
+    policySummary.append(element('p', `${component.method} · ${component.cents === null ? 'Pending approval' : money(component.cents)}`));
   }
   policySummary.append(element('p', policy.returns ?? 'Returns policy is pending approval.'));
+  if (!select('synthetic-payment').hidden) {
+    policySummary.append(element('a', 'Store policies', { href: './policy.html' }));
+  }
 
   function addTotal(label, value) {
     const line = element('li', null);
@@ -177,6 +194,13 @@ function renderCart(message = '') {
     breakdown.append(line);
   }
 }
+
+select('book-shipping').addEventListener('change', event => {
+  shippingMethod = event.target.value;
+  currentRequestId = undefined;
+  saveCart();
+  renderCart('Book shipping updated.');
+});
 
 select('review').addEventListener('click', () => {
   reviewing = true;
@@ -203,23 +227,36 @@ select('checkout').addEventListener('submit', async event => {
   saving = true;
   currentRequestId ??= crypto.randomUUID();
   saveCart();
-  const controls = document.querySelectorAll('#checkout button, .store-option button');
+  const controls = document.querySelectorAll('#checkout button, #checkout select, .store-option button');
   for (const control of controls) control.disabled = true;
   select('cart-status').textContent = 'Saving synthetic order…';
   try {
+    const paymentToken = select('payment-token').value;
     const response = await fetch(endpoint, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({
         requestId: currentRequestId,
         items: [...cart].map(([sku, quantity]) => ({ sku, quantity })),
+        shippingMethod,
+        ...(paymentToken ? { paymentToken } : {}),
       }),
     });
     const result = await response.json();
-    if (!response.ok) throw new Error(result.error);
+    if (!response.ok) {
+      if (['test_payment_declined', 'test_payment_failed'].includes(result.code)) {
+        currentRequestId = undefined;
+        saveCart();
+      }
+      throw new Error(result.error);
+    }
     receipt = result.order;
     reviewing = false;
-    select('receipt-record').textContent = `Synthetic order ${receipt.id} recorded. Amount charged: ${money(receipt.payment.chargeCents)}.`;
+    const simulated = receipt.status !== 'payment_gated';
+    select('receipt-title').textContent = simulated ? 'Synthetic payment test complete' : 'Payment is disabled';
+    select('receipt-record').textContent = `Synthetic order ${receipt.id} recorded. Actual amount charged: ${money(0)}.`;
+    select('receipt-policy').textContent = receipt.returnsPolicy ?? '';
+    select('receipt-policy').hidden = !receipt.returnsPolicy;
     try { sessionStorage.removeItem(key); }
     catch { /* The receipt still reflects the recorded order. */ }
     renderCart();
@@ -238,6 +275,19 @@ try {
   const data = await response.json();
   products = new Map(data.catalog.map(product => [product.sku, product]));
   policy = data.policy;
+  for (const [method, label] of Object.entries(bookShippingMethods)) {
+    const cents = method === 'standard' ? policy.shipping.bookStandardPerBookCents : policy.shipping.bookPriorityPerBookCents;
+    select('book-shipping').append(element('option', `${label} · ${money(cents)} per book`, { value: method }));
+  }
+  if (data.payment?.mode === 'synthetic' && data.payment.live === false && data.payment.testTokens) {
+    const outcomeLabels = { approved: 'Simulate approval', declined: 'Simulate decline', failed: 'Simulate a gateway failure' };
+    for (const [outcome, token] of Object.entries(data.payment.testTokens)) {
+      if (Object.hasOwn(outcomeLabels, outcome)) {
+        select('payment-token').append(element('option', outcomeLabels[outcome], { value: token }));
+      }
+    }
+    select('synthetic-payment').hidden = false;
+  }
   try {
     const stored = JSON.parse(sessionStorage.getItem(key) ?? '{}');
     const valid = (stored.items ?? []).filter(([sku, quantity]) => {
@@ -246,6 +296,12 @@ try {
     });
     cart = new Map(valid);
     currentRequestId = stored.requestId;
+    if ([...select('payment-token').options].some(option => option.value === stored.paymentToken)) {
+      select('payment-token').value = stored.paymentToken;
+    }
+    if (stored.shippingMethod === 'priority' && [...cart.keys()].some(sku => sku.startsWith('BOOK1-'))) {
+      shippingMethod = 'priority';
+    }
   } catch { /* Ignore unavailable or invalid saved cart data. */ }
   renderCatalog();
   renderCart();

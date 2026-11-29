@@ -19,6 +19,8 @@ for (const directory of ['assets', 'book-1-coloring-sheets', 'resources']) {
 }
 
 fs.cpSync(path.join(__dirname, 'store-preview'), path.join(output, 'store-preview'), { recursive: true });
+fs.copyFileSync(path.join(__dirname, 'store-functions', 'store-preview', 'shipping.mjs'),
+  path.join(output, 'store-preview', 'shipping.mjs'));
 
 const commit = process.env.COMMIT_REF ?? execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim();
 fs.writeFileSync(path.join(output, 'store-preview', 'revision.json'), JSON.stringify({ commit }));

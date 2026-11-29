@@ -36,7 +36,8 @@ export async function handleStorePreview(request, { deployContext, openStore, po
     const { modified } = await store.setJSON(order.id, order, { onlyIfNew: true });
     const recorded = await store.get(order.id, { type: 'json', consistency: 'strong' });
     if (!recorded) throw new Error('Preview order could not be read after creation.');
-    if (JSON.stringify(recorded.items) !== JSON.stringify(cart.items)) {
+    if (JSON.stringify(recorded.items) !== JSON.stringify(cart.items) ||
+        (recorded.shipping.selection ?? 'standard') !== cart.shippingMethod) {
       return json({ error: 'That preview request ID already belongs to a different cart.' }, 409);
     }
     return json({ order: recorded }, modified ? 201 : 200);

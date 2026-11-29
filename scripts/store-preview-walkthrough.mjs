@@ -4,8 +4,13 @@ import path from 'node:path';
 import { chromium } from 'playwright';
 import { setTimeout as wait } from 'node:timers/promises';
 
-const { STORE_PREVIEW_URL: origin, STORE_PREVIEW_COMMIT: commit } = process.env;
-assert.match(origin ?? '', /^https:\/\/deploy-preview-\d+--dustincourageous\.netlify\.app$/);
+const {
+  STORE_PREVIEW_URL: origin,
+  STORE_PREVIEW_COMMIT: commit,
+  STORE_PREVIEW_CHROMIUM: executablePath,
+} = process.env;
+const local = /^http:\/\/127\.0\.0\.1:\d+$/.test(origin ?? '');
+if (!local) assert.match(origin ?? '', /^https:\/\/deploy-preview-\d+--dustincourageous\.netlify\.app$/);
 assert.match(commit ?? '', /^[a-f0-9]{40}$/);
 const output = path.resolve('store-preview-evidence');
 await mkdir(output, { recursive: true });
@@ -25,7 +30,7 @@ async function waitForExactDeploy() {
   throw new Error(`Netlify did not serve Deploy Preview revision ${commit}`);
 }
 await waitForExactDeploy();
-const browser = await chromium.launch();
+const browser = await chromium.launch({ executablePath });
 const context = await browser.newContext({ viewport: { width: 1440, height: 1040 } });
 await context.tracing.start({ screenshots: true, snapshots: true });
 const page = await context.newPage();
@@ -56,8 +61,11 @@ for (const [sku, [merchandiseCents, monthlyCents]] of Object.entries(expected)) 
 
   await page.getByRole('button', { name: 'Review test order' }).click();
   await page.locator('#checkout').waitFor();
+  if (sku === 'BOOK1-HC') await page.getByLabel('Book shipping').selectOption('priority');
   const checkout = await page.locator('#cart').innerText();
-  assert.match(checkout, /Returns policy is pending approval/);
+  assert.match(checkout, /Live payment step is gated/);
+  assert.match(checkout, /Returns policy is pending approval|\[RETURNS_POLICY_TEXT\]/);
+  assert.match(await page.locator('footer').innerText(), /Dustin Courageous LLC, DBA Dustin Courageous/);
   assert.equal(checkout.includes('Shipping and handling'), Boolean(merchandiseCents));
   const reviewShot = `${sku}-2-review.png`;
   await page.locator('#cart').screenshot({ path: path.join(output, reviewShot), animations: 'disabled' });
@@ -72,11 +80,13 @@ for (const [sku, [merchandiseCents, monthlyCents]] of Object.entries(expected)) 
   assert.equal(order.synthetic, true);
   assert.equal(order.status, 'payment_gated');
   assert.equal(order.fulfillment, 'disabled');
-  assert.equal(order.shipping.status, merchandiseCents ? 'pending_approval' : 'not_applicable');
+  const book = sku.startsWith('BOOK1-');
+  assert.equal(order.shipping.status, book ? 'configured' : merchandiseCents ? 'pending_approval' : 'not_applicable');
   assert.deepEqual(order.payment, { status: 'disabled', chargeCents: 0 });
   assert.deepEqual(order.totals, { merchandiseCents, monthlyCents });
-  assert.equal(order.returnsPolicy, null);
-  assert.equal(order.shipping.handlingAndShippingCents, null);
+  assert.ok(order.returnsPolicy === null || order.returnsPolicy === '[RETURNS_POLICY_TEXT]');
+  const shippingCents = sku === 'BOOK1-HC' ? 1499 : sku === 'BOOK1-PB' ? 799 : null;
+  assert.equal(order.shipping.handlingAndShippingCents, shippingCents);
 
   await page.getByRole('heading', { name: 'Payment is disabled' }).waitFor();
   assert.equal(await page.getByRole('button', { name: 'Pay', exact: true }).isDisabled(), true);
@@ -105,7 +115,7 @@ await mobile.locator('#cart').screenshot({ path: path.join(output, 'GIFT-BOX-mob
 await browser.close();
 
 await writeFile(path.join(output, 'walkthrough-index.json'), `${JSON.stringify({
-  environment: 'Netlify hosted Deploy Preview',
+  environment: local ? 'Local Deploy Preview build with a test order store' : 'Netlify hosted Deploy Preview',
   url: origin,
   commit,
   cases,

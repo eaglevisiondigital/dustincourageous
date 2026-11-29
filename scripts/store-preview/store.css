@@ -95,6 +95,17 @@
   width: 3.2rem;
   padding: .35rem;
 }
+#checkout select {
+  display: block;
+  max-width: 100%;
+  padding: .45rem;
+  margin: .25rem 0 .6rem;
+  border: 1px solid var(--store-line);
+  border-radius: 6px;
+  background: #0b0e15;
+  color: var(--store-text);
+  font: inherit;
+}
 .store-totals, #checkout, #receipt { border-top: 1px solid var(--store-line); margin-top: .65rem; padding-top: .65rem; }
 .store-totals + p { margin-top: .45rem; }
 .store-cart .button { margin-top: .5rem; }
@@ -114,7 +125,7 @@
 #cart-status { margin-bottom: 0; }
 #cart-status:empty { margin: 0; }
 .store-footer { padding: 2rem 0; }
-.store-page a:focus-visible, .store-page button:focus-visible, .store-page input:focus-visible {
+.store-page a:focus-visible, .store-page button:focus-visible, .store-page input:focus-visible, .store-page select:focus-visible {
   outline: 2px solid var(--store-gold);
   outline-offset: 3px;
 }

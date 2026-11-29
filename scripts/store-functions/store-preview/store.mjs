@@ -1,3 +1,5 @@
+import { bookShippingMethods, quoteShipping, readShippingConfig } from './shipping.mjs';
+
 const book = {
   group: 'Book One',
   name: 'The No-Fear Secret™',
@@ -50,18 +52,15 @@ const syntheticAddress = { line1: '123 Example Street', city: 'Example City', re
 export const merchant = { legalName: 'Dustin Courageous LLC', tradeName: 'Dustin Courageous' };
 
 export function readPolicy(env) {
-  const method = env('STORE_SHIPPING_METHOD')?.trim();
-  const rate = env('STORE_SHIPPING_HANDLING_CENTS')?.trim();
-  const cents = Number(rate);
   return {
-    shipping: method && /^\d+$/.test(rate ?? '') && Number.isSafeInteger(cents) ? { method, cents } : null,
+    shipping: readShippingConfig(env),
     returns: env('STORE_RETURNS_POLICY')?.trim() || null,
   };
 }
 
 export function parseCart(payload) {
   if (!payload || typeof payload !== 'object' || typeof payload.requestId !== 'string' || !requestIdFormat.test(payload.requestId) ||
-    Object.keys(payload).some(key => !['requestId', 'items'].includes(key)) ||
+    Object.keys(payload).some(key => !['requestId', 'items', 'shippingMethod'].includes(key)) ||
     !Array.isArray(payload.items) || payload.items.length < 1 || payload.items.length > catalog.length) {
     throw new Error('Send a preview request ID and a nonempty cart.');
   }
@@ -84,7 +83,12 @@ export function parseCart(payload) {
   if (items.filter(item => item.interval).length > 1) {
     throw new Error('Choose one Adventure Club tier per test order.');
   }
-  return { requestId: payload.requestId.toLowerCase(), items };
+  const shippingMethod = payload.shippingMethod === undefined ? 'standard' : payload.shippingMethod;
+  if (typeof shippingMethod !== 'string' || !Object.hasOwn(bookShippingMethods, shippingMethod) ||
+      (shippingMethod === 'priority' && !items.some(item => item.sku.startsWith('BOOK1-')))) {
+    throw new Error('Choose a supported book shipping method.');
+  }
+  return { requestId: payload.requestId.toLowerCase(), items, shippingMethod };
 }
 
 export function makeOrder(cart, policy) {
@@ -100,9 +104,8 @@ export function makeOrder(cart, policy) {
     fulfillment: 'disabled',
     contact: syntheticContact,
     shipping: {
-      status: requiresShipping ? (policy.shipping ? 'configured' : 'pending_approval') : 'not_applicable',
-      method: requiresShipping ? policy.shipping?.method ?? null : null,
-      handlingAndShippingCents: requiresShipping ? policy.shipping?.cents ?? null : null,
+      ...quoteShipping(cart.items, policy.shipping, cart.shippingMethod),
+      selection: cart.shippingMethod,
       address: requiresShipping ? syntheticAddress : null,
     },
     returnsPolicy: policy.returns,
