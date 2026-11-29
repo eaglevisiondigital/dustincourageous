@@ -2,6 +2,10 @@
 command = "npm run build"
 publish = "dist"
 
+[context.production]
+  # Netlify can resolve this file from the configured club-app base directory.
+  ignore = "exit 0"
+
 [[redirects]]
 from = "/*"
 to = "/index.html"

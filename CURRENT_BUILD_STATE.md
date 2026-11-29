@@ -275,7 +275,8 @@ between those two checkpoints.
 The merge-preparation branch enables Club checks on pull requests and adds
 a production-only Netlify build hold. If merged, this hold skips every
 automatic production build from that config, including marketing changes,
-until it is replaced or removed in a separately approved release. The
+until it is replaced or removed from both `netlify.toml` files in a separately
+approved release. The
 previously published production deploy stays in use. Club Deploy Previews
 keep their existing build. The hold guards against replacing the public
 marketing site with the Club SPA during merge; the actual hosting and printed
