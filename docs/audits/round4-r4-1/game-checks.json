@@ -1,0 +1,56 @@
+[
+  {
+    "width": 1440,
+    "scrambleStyle": {
+      "background": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+      "border": "rgb(52, 119, 187)",
+      "color": "rgb(244, 248, 255)",
+      "left": 269.03125,
+      "right": 1416.96875
+    },
+    "puzzleStyle": {
+      "background": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+      "border": "rgb(52, 119, 187)",
+      "color": "rgb(244, 248, 255)",
+      "left": 269.03125,
+      "right": 1416.96875
+    },
+    "workbench": {
+      "width": 920,
+      "scrollWidth": 920
+    },
+    "checked": [
+      "tile placement",
+      "hint",
+      "verse reveal",
+      "puzzle piece swap"
+    ]
+  },
+  {
+    "width": 390,
+    "scrambleStyle": {
+      "background": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+      "border": "rgb(52, 119, 187)",
+      "color": "rgb(244, 248, 255)",
+      "left": 0,
+      "right": 366
+    },
+    "puzzleStyle": {
+      "background": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+      "border": "rgb(52, 119, 187)",
+      "color": "rgb(244, 248, 255)",
+      "left": 0,
+      "right": 366
+    },
+    "workbench": {
+      "width": 334,
+      "scrollWidth": 640
+    },
+    "checked": [
+      "tile placement",
+      "hint",
+      "verse reveal",
+      "puzzle piece swap"
+    ]
+  }
+]
