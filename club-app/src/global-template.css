@@ -22,7 +22,7 @@
 .dc-family-skin .portal-main>.kid-subnav .kid-subnav-button{min-height:45px;padding:10px 14px;border-radius:12px;background:linear-gradient(140deg,#0d3265,#081d3b);border:1px solid #326eb4;color:white;font-weight:850;font-size:.85rem;white-space:normal}
 .dc-family-skin .portal-main>.kid-subnav .kid-subnav-button.active{background:linear-gradient(#0875c8,#0a3165);border-color:#32bbff;box-shadow:0 0 14px #048df970}
 .dc-family-skin .parent-hero{position:relative;isolation:isolate;overflow:hidden;min-height:278px;display:flex;align-items:center;justify-content:space-between;padding:clamp(22px,3vw,42px);gap:22px;border-radius:27px;border:2px solid #078bf1;background:linear-gradient(110deg,#08204b,#073f78)}
-.dc-family-skin .parent-hero:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:url('/assets/approved-ui/home-hero-art.webp') right center/auto 115% no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 32%,#000 87%);mask-image:linear-gradient(90deg,transparent 32%,#000 87%);opacity:.85}
+.dc-family-skin .parent-hero:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:url('/assets/approved-ui/home-hero-art.webp') right center/auto 100% no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 32%,#000 87%);mask-image:linear-gradient(90deg,transparent 32%,#000 87%);opacity:.85}
 .dc-family-skin .parent-hero:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:linear-gradient(90deg,rgba(3,16,38,.95),rgba(3,20,49,.72) 48%,transparent 83%)}
 .dc-family-skin .parent-hero>*{position:relative;z-index:1}
 .dc-family-skin .parent-hero h1{font-size:clamp(2.2rem,4vw,4.25rem);line-height:1.08;color:#fff;text-shadow:2px 3px #a81a2d;letter-spacing:-.035em;margin:8px 0 12px}
@@ -45,8 +45,40 @@
 .dc-family-skin .parent-modules article:nth-child(4){background:linear-gradient(120deg,#3c2b6b,#131a3c);border-color:#8161ce}
 .dc-family-skin .parent-modules span{color:#ffce56}
 .dc-family-skin .parent-modules strong{color:#fff}
-.dc-family-skin .parent-progress-overview,.dc-family-skin .membership-access-card,.dc-family-skin .parent-child-progress-card{border:1px solid #3477bb;border-radius:20px;background:linear-gradient(130deg,#0e315f,#081a39);color:#fff;padding:22px}
-.dc-family-skin .parent-progress-grid article,.dc-family-skin .membership-feature-grid>div,.dc-family-skin .parent-book-progress-card{border:1px solid #306da6;background:#081a34;border-radius:13px;color:#fff}
+.dc-family-skin .parent-progress-overview,
+.dc-family-skin .membership-access-card,
+.dc-family-skin .portal-main > .parent-approvals-card,
+.dc-family-skin .parent-progress-card,
+.dc-family-skin .family-detail-grid > .family-section-card {
+  border: 1px solid #3477bb;
+  border-radius: 20px;
+  background: linear-gradient(130deg,#0e315f,#081a39);
+  color: #fff;
+  padding: 22px;
+}
+.dc-family-skin .parent-progress-grid article,
+.dc-family-skin .membership-feature-grid > div,
+.dc-family-skin .parent-book-progress-card,
+.dc-family-skin .parent-progress-card .child-reading-history li,
+.dc-family-skin .family-detail-grid .reward-row,
+.dc-family-skin .family-detail-grid .notification-row:is(:hover, .unread),
+.dc-family-skin .family-detail-grid .notification-filter select {
+  border: 1px solid #306da6;
+  background: #081a34;
+  border-radius: 13px;
+  color: #fff;
+}
+.dc-family-skin .parent-progress-card .child-reading-history {
+  border-color: #306da6;
+}
+.dc-family-skin .portal-main > .parent-approvals-card.clear p:last-child,
+.dc-family-skin .parent-progress-card .parent-level-row span,
+.dc-family-skin .parent-progress-card .child-reading-history li span,
+.dc-family-skin .family-detail-grid .muted,
+.dc-family-skin .family-detail-grid .reward-row p,
+.dc-family-skin .family-detail-grid .notification-row :is(small, time) {
+  color: #d3dfef;
+}
 .dc-family-skin .parent-progress-grid span,.dc-family-skin .membership-footnote{color:#d3dfef}
 .dc-family-skin .parent-child-tab{border:1px solid #477db8;background:#0b2b53;color:white}
 .dc-family-skin .parent-child-tab.active{border-color:#fc6071;background:linear-gradient(120deg,#b42d3e,#292d78)}

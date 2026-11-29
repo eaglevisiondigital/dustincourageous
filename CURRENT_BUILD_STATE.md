@@ -260,3 +260,7 @@ summary are implemented. Production public main remains unchanged; physical
 QR, real desktop/mobile two-family journey and full Family Hub screenshot
 acceptance BLOCKED pending external verification. Full report:
 docs/audits/2026-11-27-global-family-template-report.md.
+
+## November 29 Round 2 Family Hub consistency
+
+The Family Overview progress, approval, rewards, and notification cards share the Family Hub navy surface. Saved reading places, reward rows, and notification controls use the same inset navy cards as the Family Overview stat grid. The Family Overview hero uses the complete vertical extent of the existing artwork on desktop. The child hero is shared by KEEP AS IS references and remains under the existing visual lock. The cream Scripture Scramble and Picture Puzzle surfaces await David's decision.
