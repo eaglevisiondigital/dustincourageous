@@ -43,6 +43,10 @@
           </div>
           <div class="store-policy" id="checkout-policy"></div>
           <p>Live payment step is gated.</p>
+          <div id="sandbox-payment" hidden>
+            <p id="sandbox-payment-status" role="status"></p>
+            <div id="sandbox-fields"></div>
+          </div>
           <div id="synthetic-payment" hidden>
             <label for="payment-token">Synthetic payment outcome</label>
             <select id="payment-token">
@@ -50,7 +54,7 @@
             </select>
             <p>Test mode only. This step uses a sample token and never charges a card.</p>
           </div>
-          <button class="button" type="submit">Save synthetic order</button>
+          <button class="button" id="save-synthetic" type="submit">Save synthetic order</button>
           <button class="return-link" id="edit-cart" type="button">Edit cart</button>
         </form>
         <section id="receipt" aria-labelledby="receipt-title" hidden>

@@ -379,6 +379,9 @@ test('hosted fields honor the server activation result and forward only one toke
   };
   assert.equal(mountNmiHostedFields({ ...dependencies, payment: { live: false } }), null);
   assert.equal(mountNmiHostedFields({ ...dependencies, payment: { live: true } }), null);
+  assert.equal(mountNmiHostedFields({
+    ...dependencies, payment: { live: false, mode: 'synthetic', tokenizationKey: 'preview-key' },
+  }), null);
   assert.equal(mounted, undefined);
   const mount = () => mountNmiHostedFields({
     ...dependencies, payment: { live: true, tokenizationKey: 'fixture-public-key' },
@@ -398,6 +401,11 @@ test('hosted fields honor the server activation result and forward only one toke
   assert.match(await mounted.onPay({ token: 'unknown-fixture' }), /Check its status/);
   assert.match(await mounted.onPay({ token: 'after-uncertainty-fixture' }), /Check its status/);
   assert.deepEqual(tokens, ['decline-fixture', 'fixture-token', 'unknown-fixture']);
+  assert.equal(mountNmiHostedFields({
+    ...dependencies, payment: { live: false, mode: 'sandbox', tokenizationKey: 'sandbox-public-key' },
+  }), widget);
+  assert.equal(mounted.tokenizationKey, 'sandbox-public-key');
+  assert.equal(mounted.payButtonText, 'Run sandbox test');
 });
 
 test('the normal checkout route uses the authenticated adapter only with explicitly enabled local sandbox configuration', async t => {
@@ -430,11 +438,17 @@ test('the normal checkout route uses the authenticated adapter only with explici
   });
 
   const unavailable = await call(undefined, 'GET');
-  const blocked = await unavailable.json();
-  assert.equal(unavailable.status, 503);
+  assert.equal(unavailable.status, 200);
+  const gatedCatalog = await unavailable.json();
+  assert.equal(gatedCatalog.catalog.length, 8);
+  assert.deepEqual(gatedCatalog.payment, { live: false, mode: 'sandbox_unavailable' });
+  const unavailableSubmit = await call(cart('CLUB-FAMILY'));
+  const blocked = await unavailableSubmit.json();
+  assert.equal(unavailableSubmit.status, 503);
   assert.equal(blocked.code, 'sandbox_configuration_missing');
+  assert.equal(records.size, 0);
   assert.equal(dispatch.mock.callCount(), 0);
-  t.diagnostic(`Local gate without keys: HTTP ${unavailable.status} ${blocked.code}`);
+  t.diagnostic(`Local gate without keys: catalog HTTP ${unavailable.status} ${gatedCatalog.payment.mode}, submit HTTP ${unavailableSubmit.status} ${blocked.code}`);
 
   Object.assign(env, {
     // In-memory stubs are used only by this test, which intercepts all fetch calls.

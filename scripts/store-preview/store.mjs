@@ -1,3 +1,4 @@
+import { mountNmiHostedFields } from './nmi-hosted-fields.mjs';
 import { bookShippingMethods, quoteShipping } from './shipping.mjs';
 
 const select = id => document.getElementById(id);
@@ -8,6 +9,10 @@ const money = cents => formatMoney.format(cents / 100);
 
 let products;
 let policy;
+let payment;
+let mountPaymentComponent;
+let sandboxWidget;
+let checkoutNeedsReview = false;
 let cart = new Map();
 let currentRequestId;
 let shippingMethod = 'standard';
@@ -75,7 +80,7 @@ function renderCatalog() {
 }
 
 function addProduct(product) {
-  if (saving) return;
+  if (saving || checkoutNeedsReview) return;
   const quantity = cart.get(product.sku) ?? 0;
   if (quantity >= (product.interval ? 1 : 20)) {
     select('cart-status').textContent = `${optionName(product)} is already at its test-order limit.`;
@@ -91,9 +96,12 @@ function addProduct(product) {
 }
 
 function saveCart() {
-  try { sessionStorage.setItem(key, JSON.stringify({
-    items: [...cart], requestId: currentRequestId, shippingMethod, paymentToken: select('payment-token').value,
-  })); }
+  try {
+    sessionStorage.setItem(key, JSON.stringify({
+      items: [...cart], requestId: currentRequestId, shippingMethod,
+      paymentToken: select('payment-token').value, checkoutNeedsReview,
+    }));
+  }
   catch { /* Cart remains available during this page visit. */ }
 }
 
@@ -113,6 +121,7 @@ function renderCart(message = '') {
   totals.replaceChildren();
   select('cart-count').textContent = [...cart.values()].reduce((sum, quantity) => sum + quantity, 0);
   select('review').hidden = reviewing || Boolean(receipt);
+  select('edit-cart').disabled = checkoutNeedsReview;
   select('review').disabled = cart.size === 0;
   select('checkout').hidden = !reviewing;
   select('receipt').hidden = !receipt;
@@ -185,6 +194,7 @@ function renderCart(message = '') {
     policySummary.append(element('p', `${component.method} · ${component.cents === null ? 'Pending approval' : money(component.cents)}`));
   }
   policySummary.append(element('p', policy.returns, { class: 'store-policy-text' }));
+  updateSandboxFields(shipping);
   if (!select('synthetic-payment').hidden) {
     policySummary.append(element('a', 'Store policies', { href: './policy.html' }));
   }
@@ -193,6 +203,42 @@ function renderCart(message = '') {
     const line = element('li', null);
     line.append(element('span', label), element('strong', value));
     breakdown.append(line);
+  }
+}
+
+function updateSandboxFields(shipping) {
+  const sandbox = ['sandbox', 'sandbox_unavailable'].includes(payment?.mode);
+  select('sandbox-payment').hidden = !sandbox;
+  select('save-synthetic').hidden = sandbox;
+  if (!sandbox) return;
+
+  const ready = reviewing && !checkoutNeedsReview && shipping.status !== 'pending_approval'
+    && payment.mode === 'sandbox' && mountPaymentComponent;
+  if (!ready) {
+    sandboxWidget?.destroy();
+    sandboxWidget = undefined;
+  }
+  if (!reviewing) return;
+
+  const status = select('sandbox-payment-status');
+  if (checkoutNeedsReview) {
+    status.textContent = 'This sandbox test needs review. Keep this checkout and check its status before resubmitting.';
+  } else if (payment.mode === 'sandbox_unavailable') {
+    status.textContent = 'Sandbox checkout is unavailable until the authorized test configuration is provided.';
+  } else if (shipping.status === 'pending_approval') {
+    status.textContent = 'Shipping and handling must be configured before this sandbox test can run.';
+  } else if (!mountPaymentComponent) {
+    status.textContent = 'Sandbox hosted fields could not load. Reload the page before continuing.';
+  } else if (!sandboxWidget) {
+    status.textContent = 'Sandbox only. Enter approved test card details. No actual payment or fulfillment occurs.';
+    try {
+      sandboxWidget = mountNmiHostedFields({
+        container: select('sandbox-fields'), payment, mountPaymentComponent,
+        submitToken: token => submitCheckout(token, true),
+      });
+    } catch {
+      status.textContent = 'Sandbox hosted fields could not load. Reload the page before continuing.';
+    }
   }
 }
 
@@ -210,7 +256,7 @@ select('review').addEventListener('click', () => {
 });
 
 select('edit-cart').addEventListener('click', () => {
-  if (saving) return;
+  if (saving || checkoutNeedsReview) return;
   reviewing = false;
   renderCart();
   select('review').focus();
@@ -218,21 +264,24 @@ select('edit-cart').addEventListener('click', () => {
 
 select('start-over').addEventListener('click', () => {
   cart.clear();
-  updateCart('Ready for another synthetic checkout.');
+  updateCart('Ready for another test checkout.');
   document.querySelector('.store-option button').focus();
 });
 
-select('checkout').addEventListener('submit', async event => {
+select('checkout').addEventListener('submit', event => {
   event.preventDefault();
-  if (saving || !reviewing || cart.size === 0) return;
+  if (payment?.mode === 'synthetic') void submitCheckout(select('payment-token').value, false);
+});
+
+async function submitCheckout(paymentToken, sandbox) {
+  if (saving || checkoutNeedsReview || !reviewing || cart.size === 0) return { state: 'unknown' };
   saving = true;
   currentRequestId ??= crypto.randomUUID();
   saveCart();
-  const controls = document.querySelectorAll('#checkout button, #checkout select, .store-option button');
+  const controls = document.querySelectorAll('#edit-cart, #save-synthetic, #payment-token, #book-shipping, .store-option button');
   for (const control of controls) control.disabled = true;
-  select('cart-status').textContent = 'Saving synthetic order…';
+  select('cart-status').textContent = sandbox ? 'Submitting sandbox test…' : 'Saving synthetic order…';
   try {
-    const paymentToken = select('payment-token').value;
     const response = await fetch(endpoint, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
@@ -249,13 +298,21 @@ select('checkout').addEventListener('submit', async event => {
         currentRequestId = undefined;
         saveCart();
       }
+      if (sandbox && result.code === 'test_payment_declined') {
+        select('cart-status').textContent = result.error;
+        return { state: 'declined' };
+      }
       throw new Error(result.error);
+    }
+    if (sandbox && result.order?.status !== 'sandbox_confirmed') {
+      throw new Error('The sandbox test result could not be confirmed.');
     }
     receipt = result.order;
     reviewing = false;
-    const simulated = receipt.status === 'synthetic_confirmed';
-    select('receipt-title').textContent = simulated ? 'Synthetic payment test complete' : 'Payment is disabled';
-    select('receipt-record').textContent = `Synthetic order ${receipt.id} recorded. Actual amount charged ${money(receipt.payment.chargeCents)}.`;
+    const simulated = ['synthetic_confirmed', 'sandbox_confirmed'].includes(receipt.status);
+    const orderLabel = sandbox ? 'Sandbox test' : 'Synthetic';
+    select('receipt-title').textContent = simulated ? `${sandbox ? 'Sandbox' : 'Synthetic'} payment test complete` : 'Payment is disabled';
+    select('receipt-record').textContent = `${orderLabel} order ${receipt.id} recorded. Actual amount charged ${money(receipt.payment.chargeCents)}.`;
     select('receipt-payment').hidden = !simulated;
     if (simulated) {
       const { quoteComplete, simulatedAmountCents } = receipt.payment;
@@ -267,8 +324,9 @@ select('checkout').addEventListener('submit', async event => {
     select('receipt-subscription').hidden = !receipt.subscription;
     if (receipt.subscription) {
       const { monthlyCents, nextBillingDate } = receipt.subscription;
+      const billingLabel = sandbox ? 'Next sandbox billing date' : 'Next simulated billing date';
       select('receipt-subscription').textContent =
-        `Test subscription ${money(monthlyCents)} per month. Next simulated billing date ${nextBillingDate}. Club access disabled.`;
+        `Test subscription ${money(monthlyCents)} per month. ${billingLabel} ${nextBillingDate}. Club access disabled.`;
     }
     select('receipt-policy').textContent = receipt.returnsPolicy ?? '';
     select('receipt-policy').hidden = !receipt.returnsPolicy;
@@ -276,13 +334,19 @@ select('checkout').addEventListener('submit', async event => {
     catch { /* The receipt still reflects the recorded order. */ }
     renderCart();
     select('receipt-title').focus();
+    return { state: 'confirmed' };
   } catch (error) {
-    select('cart-status').textContent = error.message || 'The synthetic order could not be confirmed.';
+    if (sandbox) {
+      checkoutNeedsReview = true;
+      saveCart();
+    }
+    select('cart-status').textContent = error.message || 'The test order could not be confirmed.';
+    return { state: 'unknown' };
   } finally {
     saving = false;
-    for (const control of controls) control.disabled = false;
+    for (const control of controls) control.disabled = checkoutNeedsReview;
   }
-});
+}
 
 try {
   const response = await fetch(endpoint);
@@ -290,6 +354,12 @@ try {
   const data = await response.json();
   products = new Map(data.catalog.map(product => [product.sku, product]));
   policy = data.policy;
+  payment = data.payment;
+  if (payment?.mode === 'sandbox' && payment.live === false) {
+    try {
+      ({ mountNmiPayments: mountPaymentComponent } = await import('./nmi-payment-component.mjs'));
+    } catch { /* The checkout displays a hosted-fields error. */ }
+  }
   for (const [method, label] of Object.entries(bookShippingMethods)) {
     const cents = method === 'standard' ? policy.shipping.bookStandardPerBookCents : policy.shipping.bookPriorityPerBookCents;
     select('book-shipping').append(element('option', `${label} · ${money(cents)} per book`, { value: method }));
@@ -311,8 +381,13 @@ try {
     });
     cart = new Map(valid);
     currentRequestId = stored.requestId;
-    if ([...select('payment-token').options].some(option => option.value === stored.paymentToken)) {
-      select('payment-token').value = stored.paymentToken;
+    if (payment?.mode === 'sandbox' && cart.size > 0 && stored.checkoutNeedsReview === true) {
+      checkoutNeedsReview = true;
+      reviewing = true;
+    }
+    const savedSyntheticToken = stored.paymentToken;
+    if ([...select('payment-token').options].some(option => option.value === savedSyntheticToken)) {
+      select('payment-token').value = savedSyntheticToken;
     }
     if (stored.shippingMethod === 'priority' && [...cart.keys()].some(sku => sku.startsWith('BOOK1-'))) {
       shippingMethod = 'priority';

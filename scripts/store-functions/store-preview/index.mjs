@@ -13,13 +13,13 @@ export async function handleStorePreview(request, { deployContext, openStore, po
   }
 
   const { gateway, ...payment } = previewPaymentGate(deployContext, env, new URL(request.url).hostname);
+  if (request.method === 'GET') return json({ catalog, merchant, policy, payment });
   if (payment.mode === 'sandbox_unavailable') {
     return json({
       code: 'sandbox_configuration_missing',
       error: 'NMI sandbox checkout requires its merchant ID and private and public test keys.',
     }, 503);
   }
-  if (request.method === 'GET') return json({ catalog, merchant, policy, payment });
   if (request.method !== 'POST') {
     return new Response(null, { status: 405, headers: { ...responseHeaders, allow: 'GET, POST' } });
   }
