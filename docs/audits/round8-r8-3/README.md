@@ -74,7 +74,7 @@ supabase stop --workdir supabase/recovery/local --no-backup
 PASS: isolated restoration, 14 SQL suites, PIN/checkout/handoff concurrency and post-test catalog verification
 PASS: 94 Auth/PostgREST checks; synthetic data remains only in disposable container for teardown
 Catalog, security invariants and paused schedule verification passed
-Stopped supabase local development setup.
+{"project_id_filter":"dc-recovery-isolated","backup":false,"message":"Stopped supabase local development setup."}
 ```
 
 [Executed Round 8 restore assertions](restore.log) · [GitHub recovery job on PR #2](https://github.com/eaglevisiondigital/dustincourageous/actions/runs/46302513517/job/141470398391)

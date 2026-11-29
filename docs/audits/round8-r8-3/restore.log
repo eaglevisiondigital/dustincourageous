@@ -127,3 +127,4 @@ PASS: 94 Auth/PostgREST checks; synthetic data remains only in disposable contai
 PASS: full application catalog and effective ACL comparison (PostgreSQL 17.6; Supabase platform)
 PASS: RLS, guarded helpers, private tables, anonymous RPCs and isolated schedule invariants
 Catalog, security invariants and paused schedule verification passed
+{"project_id_filter":"dc-recovery-isolated","backup":false,"message":"Stopped supabase local development setup."}
