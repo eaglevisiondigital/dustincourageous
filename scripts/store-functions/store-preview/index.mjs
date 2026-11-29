@@ -1,4 +1,4 @@
-import { getDeployStore } from '@netlify/blobs';
+import { getDeployStore, getStore } from '@netlify/blobs';
 import { createPreviewNmiGateway, isNmiToken, previewPaymentGate } from './nmi.mjs';
 import { catalog, makeOrder, merchant, parseCart, readPolicy } from './store.mjs';
 import { recordGatedCheckout, recordTestPayment } from './synthetic-payment.mjs';
@@ -78,10 +78,13 @@ export async function handleStorePreview(request, { deployContext, openStore, po
 
 export default function storePreview(request, context) {
   // Netlify Dev may omit Context.deploy.context, but injects NETLIFY_DEV into the runtime.
-  const deployContext = context.deploy.context || (env('NETLIFY_DEV') === 'true' ? 'dev' : undefined);
+  const cliDev = env('NETLIFY_DEV') === 'true';
+  const deployContext = context.deploy.context || (cliDev ? 'dev' : undefined);
   return handleStorePreview(request, {
     deployContext,
-    openStore: () => getDeployStore('synthetic-store-orders'),
+    // The CLI emulator has isolated local storage but does not have a deployed ID.
+    openStore: () => cliDev && deployContext === 'dev'
+      ? getStore('local-store-test-orders') : getDeployStore('synthetic-store-orders'),
     policy: readPolicy(env),
   });
 }
