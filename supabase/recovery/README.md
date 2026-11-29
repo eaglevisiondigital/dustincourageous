@@ -19,20 +19,27 @@ Read [the recovery runbook](../../docs/recovery/RECOVERY_RUNBOOK.md) and
 baseline. The captured broad legacy table/default grants are preserved explicitly
 for isolated fidelity; they remain a security hardening decision for Chat.
 
-## Full local Supabase gate (Docker, Node 24, Python 3, psql)
+## Full local Supabase gate (Docker, Python 3, Supabase CLI 2.118.0)
+
+Install the pinned official Supabase CLI release on PATH. Use the same executable
+for starting the platform and for the HTTP runner's local status lookup.
 
 ```sh
-npx --yes supabase@2.118.0 start --workdir supabase/recovery/local --exclude studio,postgres-meta,realtime,imgproxy,mailpit,edge-runtime,logflare,vector,supavisor
+supabase --version
+supabase start --workdir supabase/recovery/local --exclude studio,postgres-meta,realtime,imgproxy,mailpit,edge-runtime,logflare,vector,supavisor
 python3 supabase/recovery/run.py --supabase --port 55432
-npx --yes supabase@2.118.0 stop --workdir supabase/recovery/local --no-backup
+python3 supabase/tests/client_http_regression.py
+python3 supabase/recovery/run.py --supabase --port 55432 --verify-only
+supabase stop --workdir supabase/recovery/local --no-backup
 ```
 
 Use a fresh disposable instance. The runner refuses remote hosts and an existing
 application schema, strips inherited database connection/credential settings,
-compares the entire application catalog and effective privileges, runs ten SQL
-suites and real concurrent PIN attempts, then rechecks the catalog. Schedules are
-installed inactive in the same transaction. Auth, Storage HTTP, provider callbacks
-and browser user journeys need separate end-to-end acceptance.
+compares the entire application catalog and effective privileges, runs 14 SQL
+suites and real concurrent PIN, checkout and handoff attempts, then rechecks the
+catalog. Schedules are installed inactive in the same transaction. The HTTP
+runner checks Auth and PostgREST, followed by a final schema verification.
+Storage HTTP, provider callbacks and browser user journeys need separate acceptance.
 
 The Supabase runner uses the existing administrator inside the fixed disposable
 CLI container to restore captured owner default ACLs. It never grants client roles

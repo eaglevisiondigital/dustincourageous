@@ -1,0 +1,20 @@
+[
+  {
+    "sku": "CLUB-CHILD",
+    "option": "Child",
+    "cents": 999,
+    "interval": "month"
+  },
+  {
+    "sku": "CLUB-FAMILY",
+    "option": "Family",
+    "cents": 1999,
+    "interval": "month"
+  },
+  {
+    "sku": "CLUB-MINISTRY",
+    "option": "Ministry or homeschool",
+    "cents": 4900,
+    "interval": "month"
+  }
+]
