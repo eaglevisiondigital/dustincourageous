@@ -1,5 +1,12 @@
 # Verified build state
 
+## November 29 Round 7 Club candidate
+
+[Round 7 Club evidence](docs/audits/round7-r7-3/README.md) records the shared
+mobile overflow fix and the committed David test brief. Browser coverage spans
+320, 390 and 430 px phones and a 1440 px desktop. Production stays on the
+marketing deploy at main `57b37be`.
+
 ## November 29 Round 6 Club candidate
 
 [Round 6 evidence and David’s test brief](docs/audits/round6-r6-2/README.md)
