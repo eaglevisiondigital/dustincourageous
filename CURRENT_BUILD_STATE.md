@@ -260,3 +260,18 @@ summary are implemented. Production public main remains unchanged; physical
 QR, real desktop/mobile two-family journey and full Family Hub screenshot
 acceptance BLOCKED pending external verification. Full report:
 docs/audits/2026-11-27-global-family-template-report.md.
+
+## Family Hub template uniformity candidate (2026-11-29)
+
+Handoff 5 builds on the Handoff 1 visual fixes at `78c123f`. The shared Family
+Hub skin now applies the Family Overview card palette to the primary Family
+Activities, Groups, Events, Store and Membership & Settings cards. Adventure
+Home can grow around long child names without cropping the motto. Narrow child
+section headers reserve space for the original trail sign. Settings cards use
+distinct React keys when they contain household-specific state.
+
+Chromium fixture captures cover desktop and two narrow phone widths. The
+fixture run checks the shared template root, expected skin and page overflow.
+The comparison against the founder's complete screenshot set and KEEP AS IS
+list remains open. These checks do not accept the visual design or promote a
+preview. The cream game artwork and surfaces await the founder's decision.
