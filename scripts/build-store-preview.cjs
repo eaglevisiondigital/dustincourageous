@@ -1,0 +1,34 @@
+const fs = require('node:fs');
+const path = require('node:path');
+
+const root = path.resolve(__dirname, '..');
+const output = path.join(root, 'store-preview-dist');
+fs.rmSync(output, { recursive: true, force: true });
+fs.mkdirSync(output);
+
+for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
+  if (entry.isFile() && (/\.(?:html|pdf|jpeg|jpg|png|ico|webmanifest)$/.test(entry.name) ||
+      ['_headers', '_redirects'].includes(entry.name))) {
+    fs.copyFileSync(path.join(root, entry.name), path.join(output, entry.name));
+  }
+}
+
+for (const directory of ['assets', 'book-1-coloring-sheets', 'resources']) {
+  fs.cpSync(path.join(root, directory), path.join(output, directory), { recursive: true });
+}
+
+fs.cpSync(path.join(__dirname, 'store-preview'), path.join(output, 'store-preview'), { recursive: true });
+
+const destinations = {
+  'books.html': ['book-one', 'Preview Book One checkout'],
+  'gift-box.html': ['gift-box', 'Preview Gift Box checkout'],
+  'gear.html': ['t-shirts', 'Preview T-shirt checkout'],
+  'adventure-club.html': ['adventure-club', 'Preview Club checkout'],
+};
+
+for (const [file, [fragment, label]] of Object.entries(destinations)) {
+  const target = path.join(output, file);
+  const link = `<section class="container section-tight"><a class="button secondary" href="/store-preview/#${fragment}">${label}</a></section>`;
+  const html = fs.readFileSync(target, 'utf8');
+  fs.writeFileSync(target, html.replace('</main>', `${link}</main>`));
+}

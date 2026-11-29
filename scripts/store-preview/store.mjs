@@ -1,0 +1,257 @@
+const select = id => document.getElementById(id);
+const endpoint = '/api/store-preview';
+const key = 'dc-store-preview-cart';
+const formatMoney = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+const money = cents => formatMoney.format(cents / 100);
+
+let products;
+let policy;
+let cart = new Map();
+let currentRequestId;
+let reviewing = false;
+let saving = false;
+let receipt = null;
+
+function element(tag, text, attributes = {}) {
+  const node = document.createElement(tag);
+  if (text !== null) node.textContent = text;
+  for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, value);
+  return node;
+}
+
+function button(text, label, className, callback) {
+  const node = element('button', text, { 'aria-label': label, class: className, type: 'button' });
+  node.addEventListener('click', callback);
+  return node;
+}
+
+function optionName(product) {
+  return product.option ? `${product.name} · ${product.option}` : product.name;
+}
+
+function renderCatalog() {
+  const grouped = new Map();
+  for (const product of products.values()) {
+    if (!grouped.has(product.group)) grouped.set(product.group, []);
+    grouped.get(product.group).push(product);
+  }
+  const fragments = {
+    'Book One': 'book-one',
+    'Gift Box': 'gift-box',
+    'Adventure Club': 'adventure-club',
+    'T-shirts': 't-shirts',
+  };
+
+  for (const [group, options] of grouped) {
+    const first = options[0];
+    const article = element('article', null, { class: 'store-product', id: fragments[group] });
+    const figure = element('figure', null);
+    figure.append(element('img', null, { src: `/assets/images/${first.image}`, alt: first.alt }));
+    const content = element('div', null);
+    content.append(element('h2', group));
+    if (first.name !== group) content.append(element('p', first.name));
+    if (first.contents) {
+      const contents = element('ul', null);
+      for (const item of first.contents) contents.append(element('li', item));
+      content.append(contents, element('p', 'Plus shipping and handling'));
+    }
+
+    const list = element('ul', null, { class: 'store-options' });
+    for (const option of options) {
+      const item = element('li', null, { class: 'store-option', 'data-sku': option.sku });
+      const info = element('span', option.option ?? option.name);
+      info.append(element('strong', `${money(option.cents)}${option.interval ? ' / month' : ''}`));
+      item.append(info, button('Add', `Add ${optionName(option)}`, 'button small', () => addProduct(option)));
+      list.append(item);
+    }
+    content.append(list);
+    article.append(figure, content);
+    select('catalog').append(article);
+  }
+}
+
+function addProduct(product) {
+  if (saving) return;
+  const quantity = cart.get(product.sku) ?? 0;
+  if (quantity >= (product.interval ? 1 : 20)) {
+    select('cart-status').textContent = `${optionName(product)} is already at its test-order limit.`;
+    return;
+  }
+  if (product.interval) {
+    for (const [sku] of cart) {
+      if (products.get(sku).interval) cart.delete(sku);
+    }
+  }
+  cart.set(product.sku, quantity + 1);
+  updateCart(`${optionName(product)} added.`);
+}
+
+function saveCart() {
+  try { sessionStorage.setItem(key, JSON.stringify({ items: [...cart], requestId: currentRequestId })); }
+  catch { /* Cart remains available during this page visit. */ }
+}
+
+function updateCart(message) {
+  currentRequestId = undefined;
+  reviewing = false;
+  receipt = null;
+  saveCart();
+  renderCart(message);
+}
+
+function renderCart(message = '') {
+  const items = select('cart-items');
+  const totals = select('totals');
+  items.replaceChildren();
+  totals.replaceChildren();
+  select('cart-count').textContent = [...cart.values()].reduce((sum, quantity) => sum + quantity, 0);
+  select('review').hidden = reviewing || Boolean(receipt);
+  select('review').disabled = cart.size === 0;
+  select('checkout').hidden = !reviewing;
+  select('receipt').hidden = !receipt;
+  select('cart-status').textContent = message;
+
+  if (cart.size === 0) {
+    items.append(element('p', 'Your cart is empty.'));
+    return;
+  }
+
+  const lines = element('ul', null, { class: 'store-cart-lines' });
+  let merchandise = 0;
+  let monthly = 0;
+  let shippable = false;
+
+  for (const [sku, quantity] of cart) {
+    const product = products.get(sku);
+    const title = optionName(product);
+    const line = element('li', null, { class: 'store-cart-line' });
+    line.append(element('span', title));
+    if (!reviewing && !receipt && !product.interval) {
+      const input = element('input', null, { type: 'number', min: '1', max: '20', value: quantity, 'aria-label': `Quantity of ${title}` });
+      input.addEventListener('change', () => {
+        if (!input.checkValidity() || !Number.isInteger(input.valueAsNumber)) {
+          input.value = String(quantity);
+          return;
+        }
+        cart.set(sku, input.valueAsNumber);
+        updateCart('Quantity updated.');
+        items.querySelector(`[aria-label="${CSS.escape(`Quantity of ${title}`)}"]`)?.focus();
+      });
+      line.append(input);
+    } else if (quantity > 1) {
+      line.append(element('span', `× ${quantity}`));
+    }
+    if (!reviewing && !receipt) {
+      line.append(button('Remove', `Remove ${title}`, 'return-link', () => {
+        cart.delete(sku);
+        updateCart(`${title} removed.`);
+        select('cart').querySelector('button:not(:disabled)')?.focus();
+      }));
+    }
+    lines.append(line);
+    if (product.interval) monthly += product.cents;
+    else merchandise += product.cents * quantity;
+    if (product.shippable) shippable = true;
+  }
+  items.append(lines);
+
+  const breakdown = element('ul', null, { class: 'store-totals' });
+  if (merchandise) addTotal('Merchandise', money(merchandise));
+  if (monthly) addTotal('Monthly membership', `${money(monthly)} / month`);
+  if (shippable) {
+    addTotal('Shipping and handling', policy.shipping ? money(policy.shipping.cents) : 'Pending approval');
+    if (policy.shipping) addTotal('One-time subtotal', money(merchandise + policy.shipping.cents));
+  }
+  totals.append(breakdown);
+
+  const policySummary = select('checkout-policy');
+  policySummary.replaceChildren();
+  if (shippable) {
+    policySummary.append(element('p', policy.shipping ? `Shipping method: ${policy.shipping.method}` : 'Shipping method and rates are pending approval.'));
+  }
+  policySummary.append(element('p', policy.returns ?? 'Returns policy is pending approval.'));
+
+  function addTotal(label, value) {
+    const line = element('li', null);
+    line.append(element('span', label), element('strong', value));
+    breakdown.append(line);
+  }
+}
+
+select('review').addEventListener('click', () => {
+  reviewing = true;
+  renderCart();
+  select('checkout-title').focus();
+});
+
+select('edit-cart').addEventListener('click', () => {
+  if (saving) return;
+  reviewing = false;
+  renderCart();
+  select('review').focus();
+});
+
+select('start-over').addEventListener('click', () => {
+  cart.clear();
+  updateCart('Ready for another synthetic checkout.');
+  document.querySelector('.store-option button').focus();
+});
+
+select('checkout').addEventListener('submit', async event => {
+  event.preventDefault();
+  if (saving || !reviewing || cart.size === 0) return;
+  saving = true;
+  currentRequestId ??= crypto.randomUUID();
+  saveCart();
+  const controls = document.querySelectorAll('#checkout button, .store-option button');
+  for (const control of controls) control.disabled = true;
+  select('cart-status').textContent = 'Saving synthetic order…';
+  try {
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        requestId: currentRequestId,
+        items: [...cart].map(([sku, quantity]) => ({ sku, quantity })),
+      }),
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error);
+    receipt = result.order;
+    reviewing = false;
+    select('receipt-record').textContent = `Synthetic order ${receipt.id} recorded. Amount charged: ${money(receipt.payment.chargeCents)}.`;
+    try { sessionStorage.removeItem(key); }
+    catch { /* The receipt still reflects the recorded order. */ }
+    renderCart();
+    select('receipt-title').focus();
+  } catch (error) {
+    select('cart-status').textContent = error.message || 'The synthetic order could not be confirmed.';
+  } finally {
+    saving = false;
+    for (const control of controls) control.disabled = false;
+  }
+});
+
+try {
+  const response = await fetch(endpoint);
+  if (!response.ok) throw new Error('Store preview unavailable.');
+  const data = await response.json();
+  products = new Map(data.catalog.map(product => [product.sku, product]));
+  policy = data.policy;
+  try {
+    const stored = JSON.parse(sessionStorage.getItem(key) ?? '{}');
+    const valid = (stored.items ?? []).filter(([sku, quantity]) => {
+      const product = products.get(sku);
+      return product && Number.isInteger(quantity) && quantity >= 1 && quantity <= (product.interval ? 1 : 20);
+    });
+    cart = new Map(valid);
+    currentRequestId = stored.requestId;
+  } catch { /* Ignore unavailable or invalid saved cart data. */ }
+  renderCatalog();
+  renderCart();
+  select('load-status').hidden = true;
+  select('store-layout').hidden = false;
+  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+} catch {
+  select('load-status').textContent = 'Store preview unavailable.';
+}

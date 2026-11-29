@@ -23,3 +23,7 @@
   for = "/site.webmanifest"
   [headers.values]
     Cache-Control = "no-cache, no-store, must-revalidate"
+
+[context.deploy-preview]
+  command = "node scripts/social-preview.cjs && node scripts/build-store-preview.cjs"
+  publish = "store-preview-dist"
