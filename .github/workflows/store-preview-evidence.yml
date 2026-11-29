@@ -11,7 +11,7 @@ permissions:
 jobs:
   synthetic-checkout:
     if: github.event.pull_request.head.ref == 'work/dustin-store-preview' && github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 8
     env:
       STORE_PREVIEW_URL: https://deploy-preview-${{ github.event.pull_request.number }}--dustincourageous.netlify.app
