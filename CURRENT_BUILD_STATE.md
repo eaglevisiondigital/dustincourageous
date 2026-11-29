@@ -6,6 +6,21 @@ The exact founder-approved Adventure Home / Activities Center / Family Hub scree
 
 Verified at `8537f51763134b880c9b2b76d849e576e37fdc55`: 331 application tests, full isolated Supabase recovery, unchanged kid/household security and Netlify preview ready. 6/20/40-piece puzzles and Scripture Scramble Easy/Medium/Hard are connected to real playable controls; published activities retain existing protected completion. Exact desktop/mobile screenshot comparison and founder acceptance of the *working interface* are still pending. Family Hub exact-skin rollout is next. No `main` merge, payment launch, or digital-book publication.
 
+## November 29 Adventure Club consistency handoff
+
+`handoff/dc-01-club-consistency` contains a stylesheet-only pass based on
+`29301138b40644a9f38973048834c656b497b1a9`. The visual code checkpoint is
+`78c123f7d7f12f1f0b68d5c59368343aab3be520`. Progress Snapshot, Digital Reading
+Places, Unlocked Rewards, and Notifications use the existing Family Overview
+navy card system. Adventure Home, Bible Basecamp, My Books, Trophy Room, and
+Family Overview show the same original hero art with more clearance for the
+trail sign. Activities Center uses its own approved art, which reads
+“ADVENTURE AWAITS!” Cream game panels are pending David’s decision.
+
+Original 27-page screenshot acceptance and KEEP AS IS coverage are pending the
+reference files and list. Chromium comparisons use a synthetic household and
+the two source revisions. The handoff branch is for review.
+
 ## Relationship-aware Parent / Guardian terminology
 
 Verified code checkpoint: `cc26d9b789f825a28dac3779c3008dca86408823`.
