@@ -1,0 +1,2 @@
+PASS desktop 1440×1000: [["Child","$9.99 / month"],["Family","$19.99 / month"],["Ministry or homeschool","$49.00 / month"]]; all three without enrollment controls
+PASS phone 390×844: [["Child","$9.99 / month"],["Family","$19.99 / month"],["Ministry or homeschool","$49.00 / month"]]; all three without enrollment controls
