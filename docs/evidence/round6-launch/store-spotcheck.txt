@@ -1,0 +1,9 @@
+PASS Store policy standalone: exact seller and locked returns text
+PASS Book One: named empty Amazon URL slot and zero Amazon links
+PASS shipping configuration {"bookStandardPerBookCents":799,"bookPriorityPerBookCents":1499,"giftBoxPerBoxCents":null,"other":null}
+Store shown price GIFT-BOX $69.99
+Store shown price CLUB-CHILD $9.99 / month
+Store shown price CLUB-FAMILY $19.99 / month
+Store shown price CLUB-MINISTRY $49.00 / month
+Store shown price SHIRT-KIDS $19.99
+Store shown price SHIRT-ADULT $25.00

@@ -1,0 +1,146 @@
+{
+  "environment": "Local Deploy Preview build with a test order store",
+  "url": "http://127.0.0.1:3468",
+  "commit": "d44f29f45854418e9a706a7696d85b969cc641d6",
+  "merchant": {
+    "legalName": "Dustin Courageous LLC",
+    "tradeName": "Dustin Courageous"
+  },
+  "shippingConfiguration": {
+    "bookStandardPerBookCents": 799,
+    "bookPriorityPerBookCents": 1499,
+    "giftBoxPerBoxCents": null,
+    "other": null
+  },
+  "cases": [
+    {
+      "sku": "BOOK1-PB",
+      "id": "TEST-107b6d0b-6143-4d23-b60b-cac364d2a790",
+      "status": 201,
+      "retryStatus": 200,
+      "payment": {
+        "status": "disabled",
+        "chargeCents": 0
+      },
+      "fulfillment": "disabled",
+      "orderStatus": "payment_gated",
+      "shipping": [
+        {
+          "method": "Standard book shipping",
+          "cents": 799
+        }
+      ]
+    },
+    {
+      "sku": "BOOK1-HC",
+      "id": "TEST-90b73156-1b0f-4de4-8e36-12e5b50e0a0b",
+      "status": 201,
+      "retryStatus": 200,
+      "payment": {
+        "status": "disabled",
+        "chargeCents": 0
+      },
+      "fulfillment": "disabled",
+      "orderStatus": "payment_gated",
+      "shipping": [
+        {
+          "method": "Priority book shipping",
+          "cents": 1499
+        }
+      ]
+    },
+    {
+      "sku": "GIFT-BOX",
+      "id": "TEST-684ca131-f5d8-4472-9e2a-4d6fe470a4a5",
+      "status": 201,
+      "retryStatus": 200,
+      "payment": {
+        "status": "disabled",
+        "chargeCents": 0
+      },
+      "fulfillment": "disabled",
+      "orderStatus": "payment_gated",
+      "shipping": [
+        {
+          "method": "Gift Box shipping and handling",
+          "cents": null
+        }
+      ]
+    },
+    {
+      "sku": "CLUB-CHILD",
+      "id": "TEST-356cb009-4b20-4aec-8a4b-98d276c8dfde",
+      "status": 201,
+      "retryStatus": 200,
+      "payment": {
+        "status": "disabled",
+        "chargeCents": 0
+      },
+      "fulfillment": "disabled",
+      "orderStatus": "payment_gated",
+      "shipping": []
+    },
+    {
+      "sku": "CLUB-FAMILY",
+      "id": "TEST-76c634cc-4d4b-4177-bea5-a6dfd32822f4",
+      "status": 201,
+      "retryStatus": 200,
+      "payment": {
+        "status": "disabled",
+        "chargeCents": 0
+      },
+      "fulfillment": "disabled",
+      "orderStatus": "payment_gated",
+      "shipping": []
+    },
+    {
+      "sku": "CLUB-MINISTRY",
+      "id": "TEST-0d5b02b7-8705-4863-a620-6ea188585c6d",
+      "status": 201,
+      "retryStatus": 200,
+      "payment": {
+        "status": "disabled",
+        "chargeCents": 0
+      },
+      "fulfillment": "disabled",
+      "orderStatus": "payment_gated",
+      "shipping": []
+    },
+    {
+      "sku": "SHIRT-KIDS",
+      "id": "TEST-0769b77a-f9a2-42a1-9c4f-49a3986fcb80",
+      "status": 201,
+      "retryStatus": 200,
+      "payment": {
+        "status": "disabled",
+        "chargeCents": 0
+      },
+      "fulfillment": "disabled",
+      "orderStatus": "payment_gated",
+      "shipping": [
+        {
+          "method": "T-shirt shipping and handling",
+          "cents": null
+        }
+      ]
+    },
+    {
+      "sku": "SHIRT-ADULT",
+      "id": "TEST-9193600b-e30e-44dd-bb2f-eccad585a6c4",
+      "status": 201,
+      "retryStatus": 200,
+      "payment": {
+        "status": "disabled",
+        "chargeCents": 0
+      },
+      "fulfillment": "disabled",
+      "orderStatus": "payment_gated",
+      "shipping": [
+        {
+          "method": "T-shirt shipping and handling",
+          "cents": null
+        }
+      ]
+    }
+  ]
+}
