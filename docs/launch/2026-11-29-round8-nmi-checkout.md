@@ -36,6 +36,15 @@ production: HTTP 404 Store preview unavailable.
 branch-deploy: HTTP 404 Store preview unavailable.
 ```
 
+Netlify CLI 27.20.1 detected the local publish directory and reported `Loaded function store-preview`. Its Edge bootstrap in `netlify dev --offline` failed with `Failed to handle request to /api/store-preview Error: fetch failed` from `prepareServer` in the CLI's Edge proxy. The standalone Functions server avoided that bootstrap and served the custom route over loopback. With the same local deploy context metadata that the Dev proxy supplies, it returned:
+
+```text
+netlify functions:serve --offline --functions scripts/store-functions --port 48829
+⬥ Loaded function store-preview
+GET /api/store-preview, local dev context → HTTP 503 sandbox_configuration_missing
+GET /api/store-preview, simulated production context → HTTP 404 Store preview unavailable.
+```
+
 `npm test` exercised the current normal runtime caller with intercepted HTTP and isolated test storage. The test asserted that a private key remained server-only, NMI traffic targeted only the fixed sandbox origin, tokens were not persisted, prices came from the catalog, no access or fulfillment was granted, and duplicates reused the same order and subscription. These are software regression results. Provider HTTP was intercepted and no provider transaction or renewal ran.
 
 ```text
