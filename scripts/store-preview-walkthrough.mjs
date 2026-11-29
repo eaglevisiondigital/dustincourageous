@@ -36,6 +36,7 @@ await context.tracing.start({ screenshots: true, snapshots: true });
 const page = await context.newPage();
 const errors = [];
 page.on('pageerror', error => errors.push(error.message));
+const expectedReturnsPolicy = 'All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.';
 const expected = {
   'BOOK1-PB': [1499, 0], 'BOOK1-HC': [1999, 0], 'GIFT-BOX': [6999, 0],
   'CLUB-CHILD': [0, 999], 'CLUB-FAMILY': [0, 1999], 'CLUB-MINISTRY': [0, 4900],
@@ -64,7 +65,7 @@ for (const [sku, [merchandiseCents, monthlyCents]] of Object.entries(expected)) 
   if (sku === 'BOOK1-HC') await page.getByLabel('Book shipping').selectOption('priority');
   const checkout = await page.locator('#cart').innerText();
   assert.match(checkout, /Live payment step is gated/);
-  assert.match(checkout, /Returns policy is pending approval|\[RETURNS_POLICY_TEXT\]/);
+  assert.equal(await page.locator('#checkout-policy .store-policy-text').innerText(), expectedReturnsPolicy);
   assert.match(await page.locator('footer').innerText(), /Dustin Courageous LLC, DBA Dustin Courageous/);
   assert.equal(checkout.includes('Shipping and handling'), Boolean(merchandiseCents));
   const reviewShot = `${sku}-2-review.png`;
@@ -84,7 +85,7 @@ for (const [sku, [merchandiseCents, monthlyCents]] of Object.entries(expected)) 
   assert.equal(order.shipping.status, book ? 'configured' : merchandiseCents ? 'pending_approval' : 'not_applicable');
   assert.deepEqual(order.payment, { status: 'disabled', chargeCents: 0 });
   assert.deepEqual(order.totals, { merchandiseCents, monthlyCents });
-  assert.ok(order.returnsPolicy === null || order.returnsPolicy === '[RETURNS_POLICY_TEXT]');
+  assert.equal(order.returnsPolicy, expectedReturnsPolicy);
   const shippingCents = sku === 'BOOK1-HC' ? 1499 : sku === 'BOOK1-PB' ? 799 : null;
   assert.equal(order.shipping.handlingAndShippingCents, shippingCents);
 

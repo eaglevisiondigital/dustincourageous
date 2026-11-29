@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { mountNmiHostedFields } from '../../store-preview/nmi-hosted-fields.mjs';
-import { handleStorePreview, readPreviewPolicy } from './index.mjs';
+import { handleStorePreview } from './index.mjs';
+import { readPolicy } from './store.mjs';
 import { createLiveNmiGateway, makeNmiPaymentRequest, readNmiActivation, simulateNmiPayment, testTokens } from './nmi.mjs';
 
+const expectedReturnsPolicy = 'All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.';
 const endpoint = 'https://deploy-preview.example.test/api/store-preview';
 
 function setup({ context = 'deploy-preview', simulate = simulateNmiPayment } = {}) {
@@ -33,7 +34,7 @@ function setup({ context = 'deploy-preview', simulate = simulateNmiPayment } = {
   }), {
     deployContext: context,
     openStore: () => store,
-    policy: readPreviewPolicy(() => undefined),
+    policy: readPolicy(() => undefined),
     simulate: async request => {
       requests.push(request);
       return simulate(request);
@@ -87,7 +88,7 @@ for (const [sku, initialCents, monthlyCents, shippingCents, shippingMethod = 'st
     assert.equal(order.payment.quoteComplete, Boolean(monthlyCents || shippingCents !== null));
     assert.equal(order.shipping.handlingAndShippingCents, shippingCents);
     assert.equal(order.fulfillment, 'disabled');
-    assert.equal(order.returnsPolicy, '[RETURNS_POLICY_TEXT]');
+    assert.equal(order.returnsPolicy, expectedReturnsPolicy);
     assert.deepEqual(records.get(order.id).value, { status: 'confirmed', order });
     assert.equal(JSON.stringify(records.get(order.id)).includes(testTokens.approved), false);
     assert.equal(requests.length, 1);
@@ -220,13 +221,10 @@ test('a stored gated checkout cannot be upgraded and malformed payment tokens ne
   assert.equal(requests.length, 0);
 });
 
-test('policy slots fall back to the exact placeholder and accept configured text verbatim', async () => {
-  const html = await readFile(new URL('../../store-preview/policy.html', import.meta.url), 'utf8');
-  assert.match(html, /id="returns-policy"[^>]*>\[RETURNS_POLICY_TEXT\]/);
-  assert.equal(readPreviewPolicy(() => undefined).returns, '[RETURNS_POLICY_TEXT]');
-  assert.equal(readPreviewPolicy(key => key === 'STORE_RETURNS_POLICY' ? ' \n ' : undefined).returns, '[RETURNS_POLICY_TEXT]');
-  const fixture = '  Synthetic fixture line one.\nSynthetic fixture line two.\n';
-  assert.equal(readPreviewPolicy(key => key === 'STORE_RETURNS_POLICY' ? fixture : undefined).returns, fixture);
+test('the checkout API returns the exact locked policy', async () => {
+  const { call } = setup();
+  const response = await call(undefined, 'GET');
+  assert.equal((await response.json()).policy.returns, expectedReturnsPolicy);
 });
 
 test('the NMI adapter refuses non-production contexts and requires every configuration value', () => {

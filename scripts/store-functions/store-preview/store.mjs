@@ -1,3 +1,4 @@
+import returnsPolicy from './returns-policy.cjs';
 import { bookShippingMethods, quoteShipping, readShippingConfig } from './shipping.mjs';
 
 const book = {
@@ -52,10 +53,9 @@ const syntheticAddress = { line1: '123 Example Street', city: 'Example City', re
 export const merchant = { legalName: 'Dustin Courageous LLC', tradeName: 'Dustin Courageous' };
 
 export function readPolicy(env) {
-  const returns = env('STORE_RETURNS_POLICY');
   return {
     shipping: readShippingConfig(env),
-    returns: returns?.trim() ? returns : null,
+    returns: returnsPolicy,
   };
 }
 
