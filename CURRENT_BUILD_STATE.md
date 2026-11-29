@@ -345,3 +345,14 @@ navy game changes. The [readiness record](docs/audits/round5-r5-2/README.md)
 documents the preview revision and both CI jobs. [David’s test brief](docs/audits/round5-r5-2/DAVID_TEST.md)
 includes an exact-checkout route when the preview does not match. The only
 remaining PR decision steps are David’s test and David’s merge word.
+
+## November 29 Round 6 Club template verification
+
+Branch `round6/r6-5` carries the shared mobile grid containment and activity
+shield contrast fixes. Chromium reproduced 441 px document width in a 390 px
+viewport on the PR #2 baseline at `4d19f1a`. The template branch measured
+zero document overflow across 38 checks at each of 320, 390 and 430 px, with
+five pixel-identical protected desktop pages. Both practice games passed navy
+style and interaction checks. Club tests passed 348 of 348 and the production
+build passed with the existing bundle-size warning.
+[Per-surface screenshots and logs](docs/audits/round6-r6-5/README.md).

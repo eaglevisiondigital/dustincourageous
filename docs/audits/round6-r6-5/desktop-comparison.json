@@ -1,0 +1,57 @@
+{
+  "kid-home": {
+    "before": [
+      1440,
+      1719
+    ],
+    "after": [
+      1440,
+      1719
+    ],
+    "pixel_identical": true
+  },
+  "kid-bible": {
+    "before": [
+      1440,
+      958
+    ],
+    "after": [
+      1440,
+      958
+    ],
+    "pixel_identical": true
+  },
+  "kid-books": {
+    "before": [
+      1440,
+      1699
+    ],
+    "after": [
+      1440,
+      1699
+    ],
+    "pixel_identical": true
+  },
+  "kid-activities": {
+    "before": [
+      1440,
+      900
+    ],
+    "after": [
+      1440,
+      900
+    ],
+    "pixel_identical": true
+  },
+  "kid-trophies": {
+    "before": [
+      1440,
+      1673
+    ],
+    "after": [
+      1440,
+      1673
+    ],
+    "pixel_identical": true
+  }
+}

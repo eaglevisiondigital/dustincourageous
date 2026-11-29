@@ -1,0 +1,5496 @@
+{
+  "desktop": {
+    "selectors": {
+      "family-overview": {
+        "backgroundImage": "linear-gradient(110deg, rgb(8, 32, 75), rgb(7, 63, 120))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(7, 139, 241)",
+        "color": "rgb(255, 250, 243)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "family-progress-grid": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "child-detail-progress": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "child-detail-rewards": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "child-detail-notifications": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "child-detail-reading": {
+        "backgroundImage": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(48, 109, 166)",
+        "color": "rgb(255, 255, 255)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "membership-access": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "membership-privacy": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "membership-referral-support": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "membership-settings": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "membership-order-history": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "membership-plan": {
+        "backgroundImage": "none",
+        "backgroundColor": "rgb(8, 26, 52)",
+        "borderTopColor": "rgb(233, 184, 66)",
+        "color": "rgb(255, 255, 255)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "settings-notifications": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "settings-household": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "settings-pin": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "family-activities": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "family-faith": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "family-groups": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "family-events": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "family-store": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "family-store-catalog": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "family-store-cart": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "kid-home": {
+        "backgroundImage": "radial-gradient(circle at 80% 5%, rgb(18, 84, 160), rgb(6, 20, 43) 62%)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(0, 132, 238)",
+        "color": "rgb(255, 250, 242)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "kid-personal-comet": {
+        "backgroundImage": "radial-gradient(circle at 80% 5%, rgb(18, 84, 160), rgb(6, 20, 43) 62%)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(0, 132, 238)",
+        "color": "rgb(255, 250, 242)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "kid-personal-nova": {
+        "backgroundImage": "radial-gradient(circle at 80% 5%, rgb(18, 84, 160), rgb(6, 20, 43) 62%)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(0, 132, 238)",
+        "color": "rgb(255, 250, 242)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "kid-bible": {
+        "backgroundImage": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(255, 250, 242)",
+        "color": "rgb(255, 250, 242)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "kid-books": {
+        "backgroundImage": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(255, 250, 242)",
+        "color": "rgb(255, 250, 242)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "kid-book-steps": {
+        "backgroundImage": "none",
+        "backgroundColor": "rgb(9, 9, 9)",
+        "borderTopColor": "rgb(41, 72, 106)",
+        "color": "rgb(255, 250, 242)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "kid-trophies": {
+        "backgroundImage": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(255, 250, 242)",
+        "color": "rgb(255, 250, 242)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "kid-activities": {
+        "backgroundImage": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(255, 250, 242)",
+        "color": "rgb(255, 250, 242)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "game-scramble": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(244, 248, 255)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "game-puzzle": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(244, 248, 255)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "game-puzzle-40": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(244, 248, 255)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "activity-missions": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "activity-missions-shield": {
+        "backgroundImage": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(255, 255, 255)",
+        "color": "rgb(255, 255, 255)",
+        "mixBlendMode": "multiply",
+        "clipPath": "none"
+      },
+      "activity-coloring": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "activity-coloring-shield": {
+        "backgroundImage": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(255, 255, 255)",
+        "color": "rgb(255, 255, 255)",
+        "mixBlendMode": "multiply",
+        "clipPath": "none"
+      },
+      "activity-coloring-studio": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      }
+    },
+    "geometry": {
+      "family-overview": {
+        "width": 1440,
+        "shell": {
+          ".app-shell": {
+            "width": 1440,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 1440,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 1440,
+            "grid": "245px 1195px"
+          },
+          ".side-panel": {
+            "width": 245,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 1195,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 665,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 1440,
+        "offending": []
+      },
+      "family-progress-grid": {
+        "width": 1440,
+        "shell": {
+          ".app-shell": {
+            "width": 1440,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 1440,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 1440,
+            "grid": "245px 1195px"
+          },
+          ".side-panel": {
+            "width": 245,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 1195,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 665,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 1440,
+        "offending": []
+      },
+      "child-detail-progress": {
+        "width": 1440,
+        "shell": {
+          ".app-shell": {
+            "width": 1440,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 1440,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 1440,
+            "grid": "245px 1195px"
+          },
+          ".side-panel": {
+            "width": 245,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 1195,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 665,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 1440,
+        "offending": []
+      },
+      "child-detail-rewards": {
+        "width": 1440,
+        "shell": {
+          ".app-shell": {
+            "width": 1440,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 1440,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 1440,
+            "grid": "245px 1195px"
+          },
+          ".side-panel": {
+            "width": 245,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 1195,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 665,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 1440,
+        "offending": []
+      },
+      "child-detail-notifications": {
+        "width": 1440,
+        "shell": {
+          ".app-shell": {
+            "width": 1440,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 1440,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 1440,
+            "grid": "245px 1195px"
+          },
+          ".side-panel": {
+            "width": 245,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 1195,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 665,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 1440,
+        "offending": []
+      },
+      "child-detail-reading": {
+        "width": 1440,
+        "shell": {
+          ".app-shell": {
+            "width": 1440,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 1440,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 1440,
+            "grid": "245px 1195px"
+          },
+          ".side-panel": {
+            "width": 245,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 1195,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 665,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 1440,
+        "offending": []
+      },
+      "membership-access": {
+        "width": 1440,
+        "shell": {
+          ".app-shell": {
+            "width": 1440,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 1440,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 1440,
+            "grid": "245px 1195px"
+          },
+          ".side-panel": {
+            "width": 245,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 1195,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 665,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 1440,
+        "offending": []
+      },
+      "membership-privacy": {
+        "width": 1440,
+        "shell": {
+          ".app-shell": {
+            "width": 1440,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 1440,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 1440,
+            "grid": "245px 1195px"
+          },
+          ".side-panel": {
+            "width": 245,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 1195,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 665,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 1440,
+        "offending": []
+      },
+      "membership-referral-support": {
+        "width": 1440,
+        "shell": {
+          ".app-shell": {
+            "width": 1440,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 1440,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 1440,
+            "grid": "245px 1195px"
+          },
+          ".side-panel": {
+            "width": 245,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 1195,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 665,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 1440,
+        "offending": []
+      },
+      "membership-settings": {
+        "width": 1440,
+        "shell": {
+          ".app-shell": {
+            "width": 1440,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 1440,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 1440,
+            "grid": "245px 1195px"
+          },
+          ".side-panel": {
+            "width": 245,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 1195,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 665,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 1440,
+        "offending": []
+      },
+      "membership-order-history": {
+        "width": 1440,
+        "shell": {
+          ".app-shell": {
+            "width": 1440,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 1440,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 1440,
+            "grid": "245px 1195px"
+          },
+          ".side-panel": {
+            "width": 245,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 1195,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 665,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 1440,
+        "offending": []
+      },
+      "membership-plan": {
+        "width": 1440,
+        "shell": {
+          ".app-shell": {
+            "width": 1440,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 1440,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 1440,
+            "grid": "245px 1195px"
+          },
+          ".side-panel": {
+            "width": 245,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 1195,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 665,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 1440,
+        "offending": []
+      },
+      "settings-notifications": {
+        "width": 1440,
+        "shell": {
+          ".app-shell": {
+            "width": 1440,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 1440,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 1440,
+            "grid": "245px 1195px"
+          },
+          ".side-panel": {
+            "width": 245,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 1195,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 665,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 1440,
+        "offending": []
+      },
+      "settings-household": {
+        "width": 1440,
+        "shell": {
+          ".app-shell": {
+            "width": 1440,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 1440,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 1440,
+            "grid": "245px 1195px"
+          },
+          ".side-panel": {
+            "width": 245,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 1195,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 665,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 1440,
+        "offending": []
+      },
+      "settings-pin": {
+        "width": 1440,
+        "shell": {
+          ".app-shell": {
+            "width": 1440,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 1440,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 1440,
+            "grid": "245px 1195px"
+          },
+          ".side-panel": {
+            "width": 245,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 1195,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 665,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 1440,
+        "offending": []
+      },
+      "family-activities": {
+        "width": 1440,
+        "shell": {
+          ".app-shell": {
+            "width": 1440,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 1440,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 1440,
+            "grid": "245px 1195px"
+          },
+          ".side-panel": {
+            "width": 245,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 1195,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 665,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 1440,
+        "offending": []
+      },
+      "family-faith": {
+        "width": 1440,
+        "shell": {
+          ".app-shell": {
+            "width": 1440,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 1440,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 1440,
+            "grid": "245px 1195px"
+          },
+          ".side-panel": {
+            "width": 245,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 1195,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 665,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 1440,
+        "offending": []
+      },
+      "family-groups": {
+        "width": 1440,
+        "shell": {
+          ".app-shell": {
+            "width": 1440,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 1440,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 1440,
+            "grid": "245px 1195px"
+          },
+          ".side-panel": {
+            "width": 245,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 1195,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 665,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 1440,
+        "offending": []
+      },
+      "family-events": {
+        "width": 1440,
+        "shell": {
+          ".app-shell": {
+            "width": 1440,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 1440,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 1440,
+            "grid": "245px 1195px"
+          },
+          ".side-panel": {
+            "width": 245,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 1195,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 665,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 1440,
+        "offending": []
+      },
+      "family-store": {
+        "width": 1440,
+        "shell": {
+          ".app-shell": {
+            "width": 1440,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 1440,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 1440,
+            "grid": "245px 1195px"
+          },
+          ".side-panel": {
+            "width": 245,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 1195,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 665,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 1440,
+        "offending": []
+      },
+      "family-store-catalog": {
+        "width": 1440,
+        "shell": {
+          ".app-shell": {
+            "width": 1440,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 1440,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 1440,
+            "grid": "245px 1195px"
+          },
+          ".side-panel": {
+            "width": 245,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 1195,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 665,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 1440,
+        "offending": []
+      },
+      "family-store-cart": {
+        "width": 1440,
+        "shell": {
+          ".app-shell": {
+            "width": 1440,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 1440,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 1440,
+            "grid": "245px 1195px"
+          },
+          ".side-panel": {
+            "width": 245,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 1195,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 665,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 1440,
+        "offending": []
+      },
+      "kid-home": {
+        "width": 1440,
+        "shell": {
+          ".app-shell": {
+            "width": 1440,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 1440,
+            "grid": "305px 765.188px 297.812px"
+          },
+          ".app-body": {
+            "width": 1440,
+            "grid": "246px 1194px"
+          },
+          ".side-panel": {
+            "width": 246,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 1194,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 765,
+            "grid": "145.031px 145.031px 145.047px 145.031px 145.047px"
+          }
+        },
+        "scrollWidth": 1440,
+        "offending": []
+      },
+      "kid-personal-comet": {
+        "width": 1440,
+        "shell": {
+          ".app-shell": {
+            "width": 1440,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 1440,
+            "grid": "305px 765.188px 297.812px"
+          },
+          ".app-body": {
+            "width": 1440,
+            "grid": "246px 1194px"
+          },
+          ".side-panel": {
+            "width": 246,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 1194,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 765,
+            "grid": "145.031px 145.031px 145.047px 145.031px 145.047px"
+          }
+        },
+        "scrollWidth": 1440,
+        "offending": []
+      },
+      "kid-personal-nova": {
+        "width": 1440,
+        "shell": {
+          ".app-shell": {
+            "width": 1440,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 1440,
+            "grid": "305px 765.188px 297.812px"
+          },
+          ".app-body": {
+            "width": 1440,
+            "grid": "246px 1194px"
+          },
+          ".side-panel": {
+            "width": 246,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 1194,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 765,
+            "grid": "145.031px 145.031px 145.047px 145.031px 145.047px"
+          }
+        },
+        "scrollWidth": 1440,
+        "offending": []
+      },
+      "kid-bible": {
+        "width": 1440,
+        "shell": {
+          ".app-shell": {
+            "width": 1440,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 1440,
+            "grid": "305px 765.188px 297.812px"
+          },
+          ".app-body": {
+            "width": 1440,
+            "grid": "246px 1194px"
+          },
+          ".side-panel": {
+            "width": 246,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 1194,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 765,
+            "grid": "145.031px 145.031px 145.047px 145.031px 145.047px"
+          }
+        },
+        "scrollWidth": 1440,
+        "offending": []
+      },
+      "kid-books": {
+        "width": 1440,
+        "shell": {
+          ".app-shell": {
+            "width": 1440,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 1440,
+            "grid": "305px 765.188px 297.812px"
+          },
+          ".app-body": {
+            "width": 1440,
+            "grid": "246px 1194px"
+          },
+          ".side-panel": {
+            "width": 246,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 1194,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 765,
+            "grid": "145.031px 145.031px 145.047px 145.031px 145.047px"
+          }
+        },
+        "scrollWidth": 1440,
+        "offending": []
+      },
+      "kid-book-steps": {
+        "width": 1440,
+        "shell": {
+          ".app-shell": {
+            "width": 1440,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 1440,
+            "grid": "305px 765.188px 297.812px"
+          },
+          ".app-body": {
+            "width": 1440,
+            "grid": "246px 1194px"
+          },
+          ".side-panel": {
+            "width": 246,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 1194,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 765,
+            "grid": "145.031px 145.031px 145.047px 145.031px 145.047px"
+          }
+        },
+        "scrollWidth": 1440,
+        "offending": []
+      },
+      "kid-trophies": {
+        "width": 1440,
+        "shell": {
+          ".app-shell": {
+            "width": 1440,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 1440,
+            "grid": "305px 765.188px 297.812px"
+          },
+          ".app-body": {
+            "width": 1440,
+            "grid": "246px 1194px"
+          },
+          ".side-panel": {
+            "width": 246,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 1194,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 765,
+            "grid": "145.031px 145.031px 145.047px 145.031px 145.047px"
+          }
+        },
+        "scrollWidth": 1440,
+        "offending": []
+      },
+      "kid-activities": {
+        "width": 1440,
+        "shell": {
+          ".app-shell": {
+            "width": 1440,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 1440,
+            "grid": "305px 765.188px 297.812px"
+          },
+          ".app-body": {
+            "width": 1440,
+            "grid": "246px 1194px"
+          },
+          ".side-panel": {
+            "width": 246,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 1194,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 765,
+            "grid": "145.031px 145.031px 145.047px 145.031px 145.047px"
+          }
+        },
+        "scrollWidth": 1440,
+        "offending": []
+      },
+      "game-scramble": {
+        "width": 1440,
+        "shell": {
+          ".app-shell": {
+            "width": 1440,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 1440,
+            "grid": "305px 765.188px 297.812px"
+          },
+          ".app-body": {
+            "width": 1440,
+            "grid": "246px 1194px"
+          },
+          ".side-panel": {
+            "width": 246,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 1194,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 765,
+            "grid": "145.031px 145.031px 145.047px 145.031px 145.047px"
+          }
+        },
+        "scrollWidth": 1440,
+        "offending": []
+      },
+      "game-puzzle": {
+        "width": 1440,
+        "shell": {
+          ".app-shell": {
+            "width": 1440,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 1440,
+            "grid": "305px 765.188px 297.812px"
+          },
+          ".app-body": {
+            "width": 1440,
+            "grid": "246px 1194px"
+          },
+          ".side-panel": {
+            "width": 246,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 1194,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 765,
+            "grid": "145.031px 145.031px 145.047px 145.031px 145.047px"
+          }
+        },
+        "scrollWidth": 1440,
+        "offending": []
+      },
+      "game-puzzle-40": {
+        "width": 1440,
+        "shell": {
+          ".app-shell": {
+            "width": 1440,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 1440,
+            "grid": "305px 765.188px 297.812px"
+          },
+          ".app-body": {
+            "width": 1440,
+            "grid": "246px 1194px"
+          },
+          ".side-panel": {
+            "width": 246,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 1194,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 765,
+            "grid": "145.031px 145.031px 145.047px 145.031px 145.047px"
+          }
+        },
+        "scrollWidth": 1440,
+        "offending": []
+      },
+      "activity-missions": {
+        "width": 1440,
+        "shell": {
+          ".app-shell": {
+            "width": 1440,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 1440,
+            "grid": "305px 765.188px 297.812px"
+          },
+          ".app-body": {
+            "width": 1440,
+            "grid": "246px 1194px"
+          },
+          ".side-panel": {
+            "width": 246,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 1194,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 765,
+            "grid": "145.031px 145.031px 145.047px 145.031px 145.047px"
+          }
+        },
+        "scrollWidth": 1440,
+        "offending": []
+      },
+      "activity-missions-shield": {
+        "width": 1440,
+        "shell": {
+          ".app-shell": {
+            "width": 1440,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 1440,
+            "grid": "305px 765.188px 297.812px"
+          },
+          ".app-body": {
+            "width": 1440,
+            "grid": "246px 1194px"
+          },
+          ".side-panel": {
+            "width": 246,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 1194,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 765,
+            "grid": "145.031px 145.031px 145.047px 145.031px 145.047px"
+          }
+        },
+        "scrollWidth": 1440,
+        "offending": []
+      },
+      "activity-coloring": {
+        "width": 1440,
+        "shell": {
+          ".app-shell": {
+            "width": 1440,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 1440,
+            "grid": "305px 765.188px 297.812px"
+          },
+          ".app-body": {
+            "width": 1440,
+            "grid": "246px 1194px"
+          },
+          ".side-panel": {
+            "width": 246,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 1194,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 765,
+            "grid": "145.031px 145.031px 145.047px 145.031px 145.047px"
+          }
+        },
+        "scrollWidth": 1440,
+        "offending": []
+      },
+      "activity-coloring-shield": {
+        "width": 1440,
+        "shell": {
+          ".app-shell": {
+            "width": 1440,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 1440,
+            "grid": "305px 765.188px 297.812px"
+          },
+          ".app-body": {
+            "width": 1440,
+            "grid": "246px 1194px"
+          },
+          ".side-panel": {
+            "width": 246,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 1194,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 765,
+            "grid": "145.031px 145.031px 145.047px 145.031px 145.047px"
+          }
+        },
+        "scrollWidth": 1440,
+        "offending": []
+      },
+      "activity-coloring-studio": {
+        "width": 1440,
+        "shell": {
+          ".app-shell": {
+            "width": 1440,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 1440,
+            "grid": "305px 765.188px 297.812px"
+          },
+          ".app-body": {
+            "width": 1440,
+            "grid": "246px 1194px"
+          },
+          ".side-panel": {
+            "width": 246,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 1194,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 765,
+            "grid": "145.031px 145.031px 145.047px 145.031px 145.047px"
+          }
+        },
+        "scrollWidth": 1440,
+        "offending": []
+      }
+    },
+    "gameInteractions": {
+      "scramble": {
+        "tile": true,
+        "hint": true,
+        "reveal": true
+      },
+      "puzzle": {
+        "pieces": 40,
+        "swapped": true,
+        "reveal": true,
+        "workbench": {
+          "width": 920,
+          "scrollWidth": 920,
+          "reachableOffset": 0
+        }
+      }
+    },
+    "errors": [],
+    "consoleErrors": []
+  },
+  "phone-390": {
+    "selectors": {
+      "family-overview": {
+        "backgroundImage": "linear-gradient(110deg, rgb(8, 32, 75), rgb(7, 63, 120))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(7, 139, 241)",
+        "color": "rgb(255, 250, 243)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "family-progress-grid": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "child-detail-progress": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "child-detail-rewards": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "child-detail-notifications": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "child-detail-reading": {
+        "backgroundImage": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(48, 109, 166)",
+        "color": "rgb(255, 255, 255)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "membership-access": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "membership-privacy": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "membership-referral-support": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "membership-settings": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "membership-order-history": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "membership-plan": {
+        "backgroundImage": "none",
+        "backgroundColor": "rgb(8, 26, 52)",
+        "borderTopColor": "rgb(233, 184, 66)",
+        "color": "rgb(255, 255, 255)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "settings-notifications": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "settings-household": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "settings-pin": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "family-activities": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "family-faith": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "family-groups": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "family-events": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "family-store": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "family-store-catalog": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "family-store-cart": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "kid-home": {
+        "backgroundImage": "radial-gradient(circle at 80% 5%, rgb(18, 84, 160), rgb(6, 20, 43) 62%)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(0, 132, 238)",
+        "color": "rgb(255, 250, 242)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "kid-personal-comet": {
+        "backgroundImage": "radial-gradient(circle at 80% 5%, rgb(18, 84, 160), rgb(6, 20, 43) 62%)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(0, 132, 238)",
+        "color": "rgb(255, 250, 242)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "kid-personal-nova": {
+        "backgroundImage": "radial-gradient(circle at 80% 5%, rgb(18, 84, 160), rgb(6, 20, 43) 62%)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(0, 132, 238)",
+        "color": "rgb(255, 250, 242)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "kid-bible": {
+        "backgroundImage": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(255, 250, 242)",
+        "color": "rgb(255, 250, 242)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "kid-books": {
+        "backgroundImage": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(255, 250, 242)",
+        "color": "rgb(255, 250, 242)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "kid-book-steps": {
+        "backgroundImage": "none",
+        "backgroundColor": "rgb(9, 9, 9)",
+        "borderTopColor": "rgb(41, 72, 106)",
+        "color": "rgb(255, 250, 242)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "kid-trophies": {
+        "backgroundImage": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(255, 250, 242)",
+        "color": "rgb(255, 250, 242)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "kid-activities": {
+        "backgroundImage": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(255, 250, 242)",
+        "color": "rgb(255, 250, 242)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "game-scramble": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(244, 248, 255)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "game-puzzle": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(244, 248, 255)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "game-puzzle-40": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(244, 248, 255)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "activity-missions": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "activity-missions-shield": {
+        "backgroundImage": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(255, 255, 255)",
+        "color": "rgb(255, 255, 255)",
+        "mixBlendMode": "multiply",
+        "clipPath": "none"
+      },
+      "activity-coloring": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "activity-coloring-shield": {
+        "backgroundImage": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(255, 255, 255)",
+        "color": "rgb(255, 255, 255)",
+        "mixBlendMode": "multiply",
+        "clipPath": "none"
+      },
+      "activity-coloring-studio": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      }
+    },
+    "geometry": {
+      "family-overview": {
+        "width": 390,
+        "shell": {
+          ".app-shell": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 390,
+            "grid": "390px"
+          },
+          ".side-panel": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 366,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 390,
+        "offending": []
+      },
+      "family-progress-grid": {
+        "width": 390,
+        "shell": {
+          ".app-shell": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 390,
+            "grid": "390px"
+          },
+          ".side-panel": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 366,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 390,
+        "offending": []
+      },
+      "child-detail-progress": {
+        "width": 390,
+        "shell": {
+          ".app-shell": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 390,
+            "grid": "390px"
+          },
+          ".side-panel": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 366,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 390,
+        "offending": []
+      },
+      "child-detail-rewards": {
+        "width": 390,
+        "shell": {
+          ".app-shell": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 390,
+            "grid": "390px"
+          },
+          ".side-panel": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 366,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 390,
+        "offending": []
+      },
+      "child-detail-notifications": {
+        "width": 390,
+        "shell": {
+          ".app-shell": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 390,
+            "grid": "390px"
+          },
+          ".side-panel": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 366,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 390,
+        "offending": []
+      },
+      "child-detail-reading": {
+        "width": 390,
+        "shell": {
+          ".app-shell": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 390,
+            "grid": "390px"
+          },
+          ".side-panel": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 366,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 390,
+        "offending": []
+      },
+      "membership-access": {
+        "width": 390,
+        "shell": {
+          ".app-shell": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 390,
+            "grid": "390px"
+          },
+          ".side-panel": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 366,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 390,
+        "offending": []
+      },
+      "membership-privacy": {
+        "width": 390,
+        "shell": {
+          ".app-shell": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 390,
+            "grid": "390px"
+          },
+          ".side-panel": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 366,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 390,
+        "offending": []
+      },
+      "membership-referral-support": {
+        "width": 390,
+        "shell": {
+          ".app-shell": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 390,
+            "grid": "390px"
+          },
+          ".side-panel": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 366,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 390,
+        "offending": []
+      },
+      "membership-settings": {
+        "width": 390,
+        "shell": {
+          ".app-shell": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 390,
+            "grid": "390px"
+          },
+          ".side-panel": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 366,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 390,
+        "offending": []
+      },
+      "membership-order-history": {
+        "width": 390,
+        "shell": {
+          ".app-shell": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 390,
+            "grid": "390px"
+          },
+          ".side-panel": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 366,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 390,
+        "offending": []
+      },
+      "membership-plan": {
+        "width": 390,
+        "shell": {
+          ".app-shell": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 390,
+            "grid": "390px"
+          },
+          ".side-panel": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 366,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 390,
+        "offending": []
+      },
+      "settings-notifications": {
+        "width": 390,
+        "shell": {
+          ".app-shell": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 390,
+            "grid": "390px"
+          },
+          ".side-panel": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 366,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 390,
+        "offending": []
+      },
+      "settings-household": {
+        "width": 390,
+        "shell": {
+          ".app-shell": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 390,
+            "grid": "390px"
+          },
+          ".side-panel": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 366,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 390,
+        "offending": []
+      },
+      "settings-pin": {
+        "width": 390,
+        "shell": {
+          ".app-shell": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 390,
+            "grid": "390px"
+          },
+          ".side-panel": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 366,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 390,
+        "offending": []
+      },
+      "family-activities": {
+        "width": 390,
+        "shell": {
+          ".app-shell": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 390,
+            "grid": "390px"
+          },
+          ".side-panel": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 366,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 390,
+        "offending": []
+      },
+      "family-faith": {
+        "width": 390,
+        "shell": {
+          ".app-shell": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 390,
+            "grid": "390px"
+          },
+          ".side-panel": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 366,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 390,
+        "offending": []
+      },
+      "family-groups": {
+        "width": 390,
+        "shell": {
+          ".app-shell": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 390,
+            "grid": "390px"
+          },
+          ".side-panel": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 366,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 390,
+        "offending": []
+      },
+      "family-events": {
+        "width": 390,
+        "shell": {
+          ".app-shell": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 390,
+            "grid": "390px"
+          },
+          ".side-panel": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 366,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 390,
+        "offending": []
+      },
+      "family-store": {
+        "width": 390,
+        "shell": {
+          ".app-shell": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 390,
+            "grid": "390px"
+          },
+          ".side-panel": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 366,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 390,
+        "offending": []
+      },
+      "family-store-catalog": {
+        "width": 390,
+        "shell": {
+          ".app-shell": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 390,
+            "grid": "390px"
+          },
+          ".side-panel": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 366,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 390,
+        "offending": []
+      },
+      "family-store-cart": {
+        "width": 390,
+        "shell": {
+          ".app-shell": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 390,
+            "grid": "390px"
+          },
+          ".side-panel": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 366,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 390,
+        "offending": []
+      },
+      "kid-home": {
+        "width": 390,
+        "shell": {
+          ".app-shell": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 390,
+            "grid": "238.203px 125.797px"
+          },
+          ".app-body": {
+            "width": 390,
+            "grid": "441.25px"
+          },
+          ".side-panel": {
+            "width": 441,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 441,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 372,
+            "grid": "repeat(5, minmax(0px, 1fr))"
+          }
+        },
+        "scrollWidth": 441,
+        "offending": [
+          {
+            "tag": "aside",
+            "cls": "side-panel",
+            "right": 441,
+            "text": "Your AdventurersSSallyQQA CometQ",
+            "internal": false
+          },
+          {
+            "tag": "p",
+            "cls": "eyebrow",
+            "right": 425,
+            "text": "Your Adventurers",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "children-list",
+            "right": 425,
+            "text": "SSallyQQA CometQQA Nova",
+            "internal": false
+          },
+          {
+            "tag": "main",
+            "cls": "portal-main",
+            "right": 441,
+            "text": "Dustin Courageous Adventure Club",
+            "internal": false
+          },
+          {
+            "tag": "section",
+            "cls": "welcome-card kid-adventure-hero",
+            "right": 429,
+            "text": "Dustin Courageous Adventure Club",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "kid-adventure-hero-copy",
+            "right": 427,
+            "text": "Dustin Courageous Adventure Club",
+            "internal": false
+          },
+          {
+            "tag": "p",
+            "cls": "",
+            "right": 408,
+            "text": "Ready for today’s adventure? Gro",
+            "internal": false
+          },
+          {
+            "tag": "img",
+            "cls": "dc-approved-hero-art",
+            "right": 427,
+            "text": "",
+            "internal": false
+          },
+          {
+            "tag": "section",
+            "cls": "kid-home-focus",
+            "right": 429,
+            "text": "Continue AdventureBook #1: The N",
+            "internal": false
+          },
+          {
+            "tag": "article",
+            "cls": "continue-adventure-card",
+            "right": 429,
+            "text": "Continue AdventureBook #1: The N",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "continue-adventure-copy",
+            "right": 415,
+            "text": "Continue AdventureBook #1: The N",
+            "internal": false
+          },
+          {
+            "tag": "p",
+            "cls": "eyebrow red",
+            "right": 415,
+            "text": "Continue Adventure",
+            "internal": false
+          },
+          {
+            "tag": "h2",
+            "cls": "",
+            "right": 415,
+            "text": "Book #1: The No-Fear Secret™",
+            "internal": false
+          },
+          {
+            "tag": "p",
+            "cls": "",
+            "right": 415,
+            "text": "1 of 7 required steps complete. ",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "level-progress-track continue-adventure-meter",
+            "right": 415,
+            "text": "",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "continue-adventure-meta",
+            "right": 415,
+            "text": "14%book",
+            "internal": false
+          },
+          {
+            "tag": "span",
+            "cls": "",
+            "right": 415,
+            "text": "book",
+            "internal": false
+          },
+          {
+            "tag": "button",
+            "cls": "primary-button",
+            "right": 415,
+            "text": "Continue: Read The No-Fear Secre",
+            "internal": false
+          },
+          {
+            "tag": "article",
+            "cls": "featured-power-card",
+            "right": 429,
+            "text": "◆Power Verse2 Timothy 1:7For God",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "",
+            "right": 413,
+            "text": "Power Verse2 Timothy 1:7For God ",
+            "internal": false
+          },
+          {
+            "tag": "p",
+            "cls": "eyebrow gold",
+            "right": 413,
+            "text": "Power Verse",
+            "internal": false
+          },
+          {
+            "tag": "h3",
+            "cls": "",
+            "right": 413,
+            "text": "2 Timothy 1:7",
+            "internal": false
+          },
+          {
+            "tag": "blockquote",
+            "cls": "",
+            "right": 413,
+            "text": "For God hath not given us the sp",
+            "internal": false
+          },
+          {
+            "tag": "p",
+            "cls": "",
+            "right": 413,
+            "text": "Fear does not get to tell you wh",
+            "internal": false
+          },
+          {
+            "tag": "section",
+            "cls": "dc-approved-actions",
+            "right": 429,
+            "text": "✧TODAY'S ADVENTURESSMALL STEPS. ",
+            "internal": false
+          }
+        ]
+      },
+      "kid-personal-comet": {
+        "width": 390,
+        "shell": {
+          ".app-shell": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 390,
+            "grid": "238.203px 125.797px"
+          },
+          ".app-body": {
+            "width": 390,
+            "grid": "441.25px"
+          },
+          ".side-panel": {
+            "width": 441,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 441,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 372,
+            "grid": "repeat(5, minmax(0px, 1fr))"
+          }
+        },
+        "scrollWidth": 441,
+        "offending": [
+          {
+            "tag": "aside",
+            "cls": "side-panel",
+            "right": 441,
+            "text": "Your AdventurersSSallyQQA CometQ",
+            "internal": false
+          },
+          {
+            "tag": "p",
+            "cls": "eyebrow",
+            "right": 425,
+            "text": "Your Adventurers",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "children-list",
+            "right": 425,
+            "text": "SSallyQQA CometQQA Nova",
+            "internal": false
+          },
+          {
+            "tag": "main",
+            "cls": "portal-main",
+            "right": 441,
+            "text": "Dustin Courageous Adventure Club",
+            "internal": false
+          },
+          {
+            "tag": "section",
+            "cls": "welcome-card kid-adventure-hero",
+            "right": 429,
+            "text": "Dustin Courageous Adventure Club",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "kid-adventure-hero-copy",
+            "right": 427,
+            "text": "Dustin Courageous Adventure Club",
+            "internal": false
+          },
+          {
+            "tag": "p",
+            "cls": "",
+            "right": 408,
+            "text": "Ready for today’s adventure? Gro",
+            "internal": false
+          },
+          {
+            "tag": "img",
+            "cls": "dc-approved-hero-art",
+            "right": 427,
+            "text": "",
+            "internal": false
+          },
+          {
+            "tag": "section",
+            "cls": "kid-home-focus",
+            "right": 429,
+            "text": "Continue AdventureBook #1: The N",
+            "internal": false
+          },
+          {
+            "tag": "article",
+            "cls": "continue-adventure-card",
+            "right": 429,
+            "text": "Continue AdventureBook #1: The N",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "continue-adventure-copy",
+            "right": 415,
+            "text": "Continue AdventureBook #1: The N",
+            "internal": false
+          },
+          {
+            "tag": "p",
+            "cls": "eyebrow red",
+            "right": 415,
+            "text": "Continue Adventure",
+            "internal": false
+          },
+          {
+            "tag": "h2",
+            "cls": "",
+            "right": 415,
+            "text": "Book #1: The No-Fear Secret™",
+            "internal": false
+          },
+          {
+            "tag": "p",
+            "cls": "",
+            "right": 415,
+            "text": "1 of 7 required steps complete. ",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "level-progress-track continue-adventure-meter",
+            "right": 415,
+            "text": "",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "continue-adventure-meta",
+            "right": 415,
+            "text": "14%book",
+            "internal": false
+          },
+          {
+            "tag": "span",
+            "cls": "",
+            "right": 415,
+            "text": "book",
+            "internal": false
+          },
+          {
+            "tag": "button",
+            "cls": "primary-button",
+            "right": 415,
+            "text": "Continue: Read The No-Fear Secre",
+            "internal": false
+          },
+          {
+            "tag": "article",
+            "cls": "featured-power-card",
+            "right": 429,
+            "text": "◆Power Verse2 Timothy 1:7For God",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "",
+            "right": 413,
+            "text": "Power Verse2 Timothy 1:7For God ",
+            "internal": false
+          },
+          {
+            "tag": "p",
+            "cls": "eyebrow gold",
+            "right": 413,
+            "text": "Power Verse",
+            "internal": false
+          },
+          {
+            "tag": "h3",
+            "cls": "",
+            "right": 413,
+            "text": "2 Timothy 1:7",
+            "internal": false
+          },
+          {
+            "tag": "blockquote",
+            "cls": "",
+            "right": 413,
+            "text": "For God hath not given us the sp",
+            "internal": false
+          },
+          {
+            "tag": "p",
+            "cls": "",
+            "right": 413,
+            "text": "Fear does not get to tell you wh",
+            "internal": false
+          },
+          {
+            "tag": "section",
+            "cls": "dc-approved-actions",
+            "right": 429,
+            "text": "✧TODAY'S ADVENTURESSMALL STEPS. ",
+            "internal": false
+          }
+        ]
+      },
+      "kid-personal-nova": {
+        "width": 390,
+        "shell": {
+          ".app-shell": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 390,
+            "grid": "238.203px 125.797px"
+          },
+          ".app-body": {
+            "width": 390,
+            "grid": "441.25px"
+          },
+          ".side-panel": {
+            "width": 441,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 441,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 372,
+            "grid": "repeat(5, minmax(0px, 1fr))"
+          }
+        },
+        "scrollWidth": 441,
+        "offending": [
+          {
+            "tag": "aside",
+            "cls": "side-panel",
+            "right": 406,
+            "text": "Your AdventurersSSallyQQA CometQ",
+            "internal": false
+          },
+          {
+            "tag": "main",
+            "cls": "portal-main",
+            "right": 406,
+            "text": "Dustin Courageous Adventure Club",
+            "internal": false
+          },
+          {
+            "tag": "section",
+            "cls": "welcome-card kid-adventure-hero",
+            "right": 394,
+            "text": "Dustin Courageous Adventure Club",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "kid-adventure-hero-copy",
+            "right": 392,
+            "text": "Dustin Courageous Adventure Club",
+            "internal": false
+          },
+          {
+            "tag": "img",
+            "cls": "dc-approved-hero-art",
+            "right": 392,
+            "text": "",
+            "internal": false
+          },
+          {
+            "tag": "section",
+            "cls": "kid-home-focus",
+            "right": 394,
+            "text": "Continue AdventureBook #1: The N",
+            "internal": false
+          },
+          {
+            "tag": "article",
+            "cls": "continue-adventure-card",
+            "right": 394,
+            "text": "Continue AdventureBook #1: The N",
+            "internal": false
+          },
+          {
+            "tag": "article",
+            "cls": "featured-power-card",
+            "right": 394,
+            "text": "◆Power Verse2 Timothy 1:7For God",
+            "internal": false
+          },
+          {
+            "tag": "section",
+            "cls": "dc-approved-actions",
+            "right": 394,
+            "text": "✧TODAY'S ADVENTURESSMALL STEPS. ",
+            "internal": false
+          },
+          {
+            "tag": "section",
+            "cls": "stats-grid five-up kid-stats",
+            "right": 394,
+            "text": "⚡0XP Earned★0Weekly Stars🛡️0Bad",
+            "internal": false
+          },
+          {
+            "tag": "article",
+            "cls": "kid-stat stars",
+            "right": 394,
+            "text": "★0Weekly Stars",
+            "internal": false
+          },
+          {
+            "tag": "article",
+            "cls": "kid-stat streak",
+            "right": 394,
+            "text": "🔥0Day Streak",
+            "internal": false
+          },
+          {
+            "tag": "article",
+            "cls": "kid-stat wins",
+            "right": 394,
+            "text": "🏆0Challenges Won",
+            "internal": false
+          },
+          {
+            "tag": "section",
+            "cls": "section-block",
+            "right": 394,
+            "text": "Keep GoingMore Courage Challenge",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "section-heading",
+            "right": 394,
+            "text": "Keep GoingMore Courage Challenge",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "empty-state",
+            "right": 394,
+            "text": "★Your Adventure Club is ready.Ne",
+            "internal": false
+          },
+          {
+            "tag": "section",
+            "cls": "identity-banner",
+            "right": 394,
+            "text": "Identity Connection • 1 John 4:4",
+            "internal": false
+          }
+        ]
+      },
+      "kid-bible": {
+        "width": 390,
+        "shell": {
+          ".app-shell": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 390,
+            "grid": "238.203px 125.797px"
+          },
+          ".app-body": {
+            "width": 390,
+            "grid": "441.25px"
+          },
+          ".side-panel": {
+            "width": 441,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 441,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 372,
+            "grid": "repeat(5, minmax(0px, 1fr))"
+          }
+        },
+        "scrollWidth": 441,
+        "offending": [
+          {
+            "tag": "aside",
+            "cls": "side-panel",
+            "right": 432,
+            "text": "Your AdventurersSSallyQQA CometQ",
+            "internal": false
+          },
+          {
+            "tag": "p",
+            "cls": "eyebrow",
+            "right": 416,
+            "text": "Your Adventurers",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "children-list",
+            "right": 416,
+            "text": "SSallyQQA CometQQA Nova",
+            "internal": false
+          },
+          {
+            "tag": "main",
+            "cls": "portal-main",
+            "right": 432,
+            "text": "BibleTruth for SallyKnow what Go",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "bible-hub",
+            "right": 420,
+            "text": "BibleTruth for SallyKnow what Go",
+            "internal": false
+          },
+          {
+            "tag": "section",
+            "cls": "bible-hero",
+            "right": 420,
+            "text": "BibleTruth for SallyKnow what Go",
+            "internal": false
+          },
+          {
+            "tag": "nav",
+            "cls": "bible-tabs",
+            "right": 420,
+            "text": "Power VerseMemoryDevotionalsWho ",
+            "internal": false
+          },
+          {
+            "tag": "button",
+            "cls": "bible-tab",
+            "right": 434,
+            "text": "Who I Am",
+            "internal": false
+          },
+          {
+            "tag": "button",
+            "cls": "bible-tab",
+            "right": 515,
+            "text": "Prayer",
+            "internal": false
+          },
+          {
+            "tag": "section",
+            "cls": "power-verse-card",
+            "right": 420,
+            "text": "Power Verse2 Timothy 1:7KJVFor G",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "power-verse-reference",
+            "right": 397,
+            "text": "Power Verse2 Timothy 1:7KJV",
+            "internal": false
+          },
+          {
+            "tag": "blockquote",
+            "cls": "",
+            "right": 397,
+            "text": "For God hath not given us the sp",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "power-verse-grid",
+            "right": 397,
+            "text": "What it meansFear does not get t",
+            "internal": false
+          },
+          {
+            "tag": "article",
+            "cls": "",
+            "right": 397,
+            "text": "What it meansFear does not get t",
+            "internal": false
+          },
+          {
+            "tag": "article",
+            "cls": "",
+            "right": 397,
+            "text": "Say ItGod has given me power, lo",
+            "internal": false
+          },
+          {
+            "tag": "article",
+            "cls": "",
+            "right": 397,
+            "text": "Live ItWhen fear tries to speak ",
+            "internal": false
+          },
+          {
+            "tag": "article",
+            "cls": "",
+            "right": 397,
+            "text": "Give It AwayEncourage someone el",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "bible-action-row",
+            "right": 397,
+            "text": "I practiced itI memorized it · +",
+            "internal": false
+          }
+        ]
+      },
+      "kid-books": {
+        "width": 390,
+        "shell": {
+          ".app-shell": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 390,
+            "grid": "238.203px 125.797px"
+          },
+          ".app-body": {
+            "width": 390,
+            "grid": "441.25px"
+          },
+          ".side-panel": {
+            "width": 441,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 441,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 372,
+            "grid": "repeat(5, minmax(0px, 1fr))"
+          }
+        },
+        "scrollWidth": 441,
+        "offending": [
+          {
+            "tag": "aside",
+            "cls": "side-panel",
+            "right": 432,
+            "text": "Your AdventurersSSallyQQA CometQ",
+            "internal": false
+          },
+          {
+            "tag": "p",
+            "cls": "eyebrow",
+            "right": 416,
+            "text": "Your Adventurers",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "children-list",
+            "right": 416,
+            "text": "SSallyQQA CometQQA Nova",
+            "internal": false
+          },
+          {
+            "tag": "main",
+            "cls": "portal-main",
+            "right": 432,
+            "text": "BooksSally's Adventure Bookshelf",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "bookshelf",
+            "right": 420,
+            "text": "BooksSally's Adventure Bookshelf",
+            "internal": false
+          },
+          {
+            "tag": "section",
+            "cls": "bookshelf-hero",
+            "right": 420,
+            "text": "BooksSally's Adventure Bookshelf",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "",
+            "right": 396,
+            "text": "BooksSally's Adventure Bookshelf",
+            "internal": false
+          },
+          {
+            "tag": "p",
+            "cls": "eyebrow red",
+            "right": 396,
+            "text": "Books",
+            "internal": false
+          },
+          {
+            "tag": "h1",
+            "cls": "",
+            "right": 396,
+            "text": "Sally's Adventure Bookshelf",
+            "internal": false
+          },
+          {
+            "tag": "p",
+            "cls": "",
+            "right": 396,
+            "text": "Read the story. Discover the tru",
+            "internal": false
+          },
+          {
+            "tag": "section",
+            "cls": "book-shelf-row",
+            "right": 420,
+            "text": "Book #1The No-Fear Secret™Coming",
+            "internal": false
+          },
+          {
+            "tag": "section",
+            "cls": "book-companion",
+            "right": 420,
+            "text": "Book #1The No-Fear Secret™Synthe",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "book-companion-content",
+            "right": 402,
+            "text": "Book #1The No-Fear Secret™Synthe",
+            "internal": false
+          },
+          {
+            "tag": "p",
+            "cls": "eyebrow gold",
+            "right": 402,
+            "text": "Book #1",
+            "internal": false
+          },
+          {
+            "tag": "h2",
+            "cls": "",
+            "right": 402,
+            "text": "The No-Fear Secret™",
+            "internal": false
+          },
+          {
+            "tag": "p",
+            "cls": "muted",
+            "right": 402,
+            "text": "Synthetic Book One companion fix",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "book-status-row",
+            "right": 402,
+            "text": "Coming soon",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "digital-book-entry",
+            "right": 402,
+            "text": "Digital book availability could ",
+            "internal": false
+          },
+          {
+            "tag": "p",
+            "cls": "",
+            "right": 402,
+            "text": "Digital book availability could ",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "book-progress-actions",
+            "right": 402,
+            "text": "Start readingI finished the book",
+            "internal": false
+          },
+          {
+            "tag": "section",
+            "cls": "book-adventure-path",
+            "right": 402,
+            "text": "Full Book AdventureKeep the stor",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "book-companion-grid",
+            "right": 402,
+            "text": "",
+            "internal": false
+          }
+        ]
+      },
+      "kid-book-steps": {
+        "width": 390,
+        "shell": {
+          ".app-shell": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 390,
+            "grid": "238.203px 125.797px"
+          },
+          ".app-body": {
+            "width": 390,
+            "grid": "441.25px"
+          },
+          ".side-panel": {
+            "width": 441,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 441,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 372,
+            "grid": "repeat(5, minmax(0px, 1fr))"
+          }
+        },
+        "scrollWidth": 441,
+        "offending": [
+          {
+            "tag": "aside",
+            "cls": "side-panel",
+            "right": 432,
+            "text": "Your AdventurersSSallyQQA CometQ",
+            "internal": false
+          },
+          {
+            "tag": "p",
+            "cls": "eyebrow",
+            "right": 416,
+            "text": "Your Adventurers",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "children-list",
+            "right": 416,
+            "text": "SSallyQQA CometQQA Nova",
+            "internal": false
+          },
+          {
+            "tag": "main",
+            "cls": "portal-main",
+            "right": 432,
+            "text": "BooksSally's Adventure Bookshelf",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "bookshelf",
+            "right": 420,
+            "text": "BooksSally's Adventure Bookshelf",
+            "internal": false
+          },
+          {
+            "tag": "section",
+            "cls": "bookshelf-hero",
+            "right": 420,
+            "text": "BooksSally's Adventure Bookshelf",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "",
+            "right": 396,
+            "text": "BooksSally's Adventure Bookshelf",
+            "internal": false
+          },
+          {
+            "tag": "p",
+            "cls": "eyebrow red",
+            "right": 396,
+            "text": "Books",
+            "internal": false
+          },
+          {
+            "tag": "h1",
+            "cls": "",
+            "right": 396,
+            "text": "Sally's Adventure Bookshelf",
+            "internal": false
+          },
+          {
+            "tag": "p",
+            "cls": "",
+            "right": 396,
+            "text": "Read the story. Discover the tru",
+            "internal": false
+          },
+          {
+            "tag": "section",
+            "cls": "book-shelf-row",
+            "right": 420,
+            "text": "Book #1The No-Fear Secret™Coming",
+            "internal": false
+          },
+          {
+            "tag": "section",
+            "cls": "book-companion",
+            "right": 420,
+            "text": "Book #1The No-Fear Secret™Synthe",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "book-companion-content",
+            "right": 402,
+            "text": "Book #1The No-Fear Secret™Synthe",
+            "internal": false
+          },
+          {
+            "tag": "p",
+            "cls": "eyebrow gold",
+            "right": 402,
+            "text": "Book #1",
+            "internal": false
+          },
+          {
+            "tag": "h2",
+            "cls": "",
+            "right": 402,
+            "text": "The No-Fear Secret™",
+            "internal": false
+          },
+          {
+            "tag": "p",
+            "cls": "muted",
+            "right": 402,
+            "text": "Synthetic Book One companion fix",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "book-status-row",
+            "right": 402,
+            "text": "Coming soon",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "digital-book-entry",
+            "right": 402,
+            "text": "Digital book availability could ",
+            "internal": false
+          },
+          {
+            "tag": "p",
+            "cls": "",
+            "right": 402,
+            "text": "Digital book availability could ",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "book-progress-actions",
+            "right": 402,
+            "text": "Start readingI finished the book",
+            "internal": false
+          },
+          {
+            "tag": "section",
+            "cls": "book-adventure-path",
+            "right": 402,
+            "text": "Full Book AdventureKeep the stor",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "book-companion-grid",
+            "right": 402,
+            "text": "",
+            "internal": false
+          }
+        ]
+      },
+      "kid-trophies": {
+        "width": 390,
+        "shell": {
+          ".app-shell": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 390,
+            "grid": "238.203px 125.797px"
+          },
+          ".app-body": {
+            "width": 390,
+            "grid": "441.25px"
+          },
+          ".side-panel": {
+            "width": 441,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 441,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 372,
+            "grid": "repeat(5, minmax(0px, 1fr))"
+          }
+        },
+        "scrollWidth": 441,
+        "offending": [
+          {
+            "tag": "aside",
+            "cls": "side-panel",
+            "right": 432,
+            "text": "Your AdventurersSSallyQQA CometQ",
+            "internal": false
+          },
+          {
+            "tag": "p",
+            "cls": "eyebrow",
+            "right": 416,
+            "text": "Your Adventurers",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "children-list",
+            "right": 416,
+            "text": "SSallyQQA CometQQA Nova",
+            "internal": false
+          },
+          {
+            "tag": "main",
+            "cls": "portal-main",
+            "right": 432,
+            "text": "Courage CabinetSally's Trophy Ro",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "trophy-room",
+            "right": 420,
+            "text": "Courage CabinetSally's Trophy Ro",
+            "internal": false
+          },
+          {
+            "tag": "section",
+            "cls": "trophy-hero",
+            "right": 420,
+            "text": "Courage CabinetSally's Trophy Ro",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "",
+            "right": 396,
+            "text": "Courage CabinetSally's Trophy Ro",
+            "internal": false
+          },
+          {
+            "tag": "p",
+            "cls": "eyebrow gold",
+            "right": 396,
+            "text": "Courage Cabinet",
+            "internal": false
+          },
+          {
+            "tag": "h1",
+            "cls": "",
+            "right": 396,
+            "text": "Sally's Trophy Room",
+            "internal": false
+          },
+          {
+            "tag": "p",
+            "cls": "",
+            "right": 396,
+            "text": "Every star tells a story. Every ",
+            "internal": false
+          },
+          {
+            "tag": "section",
+            "cls": "level-progress-card",
+            "right": 420,
+            "text": "Level ProgressCourage Starter0XP",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "level-progress-copy",
+            "right": 395,
+            "text": "Level ProgressCourage Starter0XP",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "level-xp",
+            "right": 395,
+            "text": "0XP",
+            "internal": false
+          },
+          {
+            "tag": "strong",
+            "cls": "",
+            "right": 395,
+            "text": "0",
+            "internal": false
+          },
+          {
+            "tag": "span",
+            "cls": "",
+            "right": 395,
+            "text": "XP",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "level-progress-track",
+            "right": 395,
+            "text": "",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "level-progress-meta",
+            "right": 395,
+            "text": "250 XP to goNext: Courage Builde",
+            "internal": false
+          },
+          {
+            "tag": "strong",
+            "cls": "",
+            "right": 395,
+            "text": "Next: Courage Builder",
+            "internal": false
+          },
+          {
+            "tag": "section",
+            "cls": "trophy-summary-grid",
+            "right": 420,
+            "text": "Weekly Wins★0Weekly StarsEarn an",
+            "internal": false
+          },
+          {
+            "tag": "article",
+            "cls": "star-vault",
+            "right": 420,
+            "text": "Weekly Wins★0Weekly StarsEarn an",
+            "internal": false
+          },
+          {
+            "tag": "p",
+            "cls": "eyebrow gold",
+            "right": 399,
+            "text": "Weekly Wins",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "star-count",
+            "right": 399,
+            "text": "★0",
+            "internal": false
+          },
+          {
+            "tag": "h3",
+            "cls": "",
+            "right": 399,
+            "text": "Weekly Stars",
+            "internal": false
+          },
+          {
+            "tag": "p",
+            "cls": "",
+            "right": 399,
+            "text": "Earn another star each time a qu",
+            "internal": false
+          },
+          {
+            "tag": "article",
+            "cls": "",
+            "right": 420,
+            "text": "Lifetime0Permanent BadgesThese a",
+            "internal": false
+          }
+        ]
+      },
+      "kid-activities": {
+        "width": 390,
+        "shell": {
+          ".app-shell": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 390,
+            "grid": "238.203px 125.797px"
+          },
+          ".app-body": {
+            "width": 390,
+            "grid": "441.25px"
+          },
+          ".side-panel": {
+            "width": 441,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 441,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 372,
+            "grid": "repeat(5, minmax(0px, 1fr))"
+          }
+        },
+        "scrollWidth": 441,
+        "offending": [
+          {
+            "tag": "aside",
+            "cls": "side-panel",
+            "right": 432,
+            "text": "Your AdventurersSSallyQQA CometQ",
+            "internal": false
+          },
+          {
+            "tag": "p",
+            "cls": "eyebrow",
+            "right": 416,
+            "text": "Your Adventurers",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "children-list",
+            "right": 416,
+            "text": "SSallyQQA CometQQA Nova",
+            "internal": false
+          },
+          {
+            "tag": "main",
+            "cls": "portal-main",
+            "right": 432,
+            "text": "Dustin Courageous Adventure Club",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "activities-hub",
+            "right": 420,
+            "text": "Dustin Courageous Adventure Club",
+            "internal": false
+          },
+          {
+            "tag": "section",
+            "cls": "activities-hero dc-approved-activities-hero",
+            "right": 420,
+            "text": "Dustin Courageous Adventure Club",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "dc-approved-activities-hero-copy",
+            "right": 418,
+            "text": "Dustin Courageous Adventure Club",
+            "internal": false
+          },
+          {
+            "tag": "p",
+            "cls": "",
+            "right": 398,
+            "text": "Choose an activity and go on an ",
+            "internal": false
+          },
+          {
+            "tag": "img",
+            "cls": "dc-approved-activities-hero-art",
+            "right": 418,
+            "text": "",
+            "internal": false
+          },
+          {
+            "tag": "section",
+            "cls": "dc-approved-activity-menu",
+            "right": 420,
+            "text": "✧CHOOSE YOUR ACTIVITYSMALL STEPS",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "dc-approved-activity-heading",
+            "right": 420,
+            "text": "✧CHOOSE YOUR ACTIVITYSMALL STEPS",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "dc-approved-activity-cards",
+            "right": 420,
+            "text": "📖ScriptureScramblePut the piece",
+            "internal": false
+          },
+          {
+            "tag": "article",
+            "cls": "dc-approved-activity-card dc-activity-scripture active",
+            "right": 415,
+            "text": "📖ScriptureScramblePut the piece",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "dc-activity-card-title",
+            "right": 401,
+            "text": "📖ScriptureScramble",
+            "internal": false
+          },
+          {
+            "tag": "p",
+            "cls": "",
+            "right": 401,
+            "text": "Put the pieces in the right orde",
+            "internal": false
+          },
+          {
+            "tag": "img",
+            "cls": "dc-activity-art",
+            "right": 401,
+            "text": "",
+            "internal": false
+          },
+          {
+            "tag": "fieldset",
+            "cls": "dc-activity-choices",
+            "right": 401,
+            "text": "CHOOSE A DIFFICULTY★Easy★★Medium",
+            "internal": false
+          },
+          {
+            "tag": "legend",
+            "cls": "",
+            "right": 401,
+            "text": "CHOOSE A DIFFICULTY",
+            "internal": false
+          },
+          {
+            "tag": "button",
+            "cls": "dc-difficulty-option dc-diff-words",
+            "right": 401,
+            "text": "★★★Hard",
+            "internal": false
+          },
+          {
+            "tag": "span",
+            "cls": "",
+            "right": 396,
+            "text": "★★★",
+            "internal": false
+          },
+          {
+            "tag": "button",
+            "cls": "dc-activity-go",
+            "right": 401,
+            "text": "▶ Start Scrambling ›",
+            "internal": false
+          },
+          {
+            "tag": "article",
+            "cls": "dc-approved-activity-card dc-activity-missions",
+            "right": 415,
+            "text": "CourageMissionsTake on fun chall",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "dc-activity-card-title",
+            "right": 401,
+            "text": "CourageMissions",
+            "internal": false
+          },
+          {
+            "tag": "p",
+            "cls": "",
+            "right": 401,
+            "text": "Take on fun challenges, grow in ",
+            "internal": false
+          },
+          {
+            "tag": "img",
+            "cls": "dc-activity-art",
+            "right": 401,
+            "text": "",
+            "internal": false
+          }
+        ]
+      },
+      "game-scramble": {
+        "width": 390,
+        "shell": {
+          ".app-shell": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 390,
+            "grid": "238.203px 125.797px"
+          },
+          ".app-body": {
+            "width": 390,
+            "grid": "441.25px"
+          },
+          ".side-panel": {
+            "width": 441,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 441,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 372,
+            "grid": "repeat(5, minmax(0px, 1fr))"
+          }
+        },
+        "scrollWidth": 441,
+        "offending": [
+          {
+            "tag": "aside",
+            "cls": "side-panel",
+            "right": 432,
+            "text": "Your AdventurersSSallyQQA CometQ",
+            "internal": false
+          },
+          {
+            "tag": "p",
+            "cls": "eyebrow",
+            "right": 416,
+            "text": "Your Adventurers",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "children-list",
+            "right": 416,
+            "text": "SSallyQQA CometQQA Nova",
+            "internal": false
+          },
+          {
+            "tag": "main",
+            "cls": "portal-main",
+            "right": 432,
+            "text": "Dustin Courageous Adventure Club",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "activities-hub",
+            "right": 420,
+            "text": "Dustin Courageous Adventure Club",
+            "internal": false
+          },
+          {
+            "tag": "section",
+            "cls": "activities-hero dc-approved-activities-hero",
+            "right": 420,
+            "text": "Dustin Courageous Adventure Club",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "dc-approved-activities-hero-copy",
+            "right": 418,
+            "text": "Dustin Courageous Adventure Club",
+            "internal": false
+          },
+          {
+            "tag": "p",
+            "cls": "",
+            "right": 398,
+            "text": "Choose an activity and go on an ",
+            "internal": false
+          },
+          {
+            "tag": "img",
+            "cls": "dc-approved-activities-hero-art",
+            "right": 418,
+            "text": "",
+            "internal": false
+          },
+          {
+            "tag": "section",
+            "cls": "dc-approved-activity-menu",
+            "right": 420,
+            "text": "✧CHOOSE YOUR ACTIVITYSMALL STEPS",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "dc-approved-activity-heading",
+            "right": 420,
+            "text": "✧CHOOSE YOUR ACTIVITYSMALL STEPS",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "dc-approved-activity-cards",
+            "right": 420,
+            "text": "📖ScriptureScramblePut the piece",
+            "internal": false
+          },
+          {
+            "tag": "article",
+            "cls": "dc-approved-activity-card dc-activity-scripture active",
+            "right": 415,
+            "text": "📖ScriptureScramblePut the piece",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "dc-activity-card-title",
+            "right": 401,
+            "text": "📖ScriptureScramble",
+            "internal": false
+          },
+          {
+            "tag": "p",
+            "cls": "",
+            "right": 401,
+            "text": "Put the pieces in the right orde",
+            "internal": false
+          },
+          {
+            "tag": "img",
+            "cls": "dc-activity-art",
+            "right": 401,
+            "text": "",
+            "internal": false
+          },
+          {
+            "tag": "fieldset",
+            "cls": "dc-activity-choices",
+            "right": 401,
+            "text": "CHOOSE A DIFFICULTY★Easy★★Medium",
+            "internal": false
+          },
+          {
+            "tag": "legend",
+            "cls": "",
+            "right": 401,
+            "text": "CHOOSE A DIFFICULTY",
+            "internal": false
+          },
+          {
+            "tag": "button",
+            "cls": "dc-difficulty-option dc-diff-words",
+            "right": 401,
+            "text": "★★★Hard",
+            "internal": false
+          },
+          {
+            "tag": "span",
+            "cls": "",
+            "right": 396,
+            "text": "★★★",
+            "internal": false
+          },
+          {
+            "tag": "button",
+            "cls": "dc-activity-go",
+            "right": 401,
+            "text": "▶ Start Scrambling ›",
+            "internal": false
+          },
+          {
+            "tag": "article",
+            "cls": "dc-approved-activity-card dc-activity-missions",
+            "right": 415,
+            "text": "CourageMissionsTake on fun chall",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "dc-activity-card-title",
+            "right": 401,
+            "text": "CourageMissions",
+            "internal": false
+          },
+          {
+            "tag": "p",
+            "cls": "",
+            "right": 401,
+            "text": "Take on fun challenges, grow in ",
+            "internal": false
+          },
+          {
+            "tag": "img",
+            "cls": "dc-activity-art",
+            "right": 401,
+            "text": "",
+            "internal": false
+          }
+        ]
+      },
+      "game-puzzle": {
+        "width": 390,
+        "shell": {
+          ".app-shell": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 390,
+            "grid": "238.203px 125.797px"
+          },
+          ".app-body": {
+            "width": 390,
+            "grid": "441.25px"
+          },
+          ".side-panel": {
+            "width": 441,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 441,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 372,
+            "grid": "repeat(5, minmax(0px, 1fr))"
+          }
+        },
+        "scrollWidth": 441,
+        "offending": [
+          {
+            "tag": "aside",
+            "cls": "side-panel",
+            "right": 421,
+            "text": "Your AdventurersSSallyQQA CometQ",
+            "internal": false
+          },
+          {
+            "tag": "p",
+            "cls": "eyebrow",
+            "right": 405,
+            "text": "Your Adventurers",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "children-list",
+            "right": 405,
+            "text": "SSallyQQA CometQQA Nova",
+            "internal": false
+          },
+          {
+            "tag": "main",
+            "cls": "portal-main",
+            "right": 421,
+            "text": "Dustin Courageous Adventure Club",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "activities-hub",
+            "right": 409,
+            "text": "Dustin Courageous Adventure Club",
+            "internal": false
+          },
+          {
+            "tag": "section",
+            "cls": "activities-hero dc-approved-activities-hero",
+            "right": 409,
+            "text": "Dustin Courageous Adventure Club",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "dc-approved-activities-hero-copy",
+            "right": 407,
+            "text": "Dustin Courageous Adventure Club",
+            "internal": false
+          },
+          {
+            "tag": "img",
+            "cls": "dc-approved-activities-hero-art",
+            "right": 407,
+            "text": "",
+            "internal": false
+          },
+          {
+            "tag": "section",
+            "cls": "dc-approved-activity-menu",
+            "right": 409,
+            "text": "✧CHOOSE YOUR ACTIVITYSMALL STEPS",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "dc-approved-activity-heading",
+            "right": 409,
+            "text": "✧CHOOSE YOUR ACTIVITYSMALL STEPS",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "dc-approved-activity-cards",
+            "right": 409,
+            "text": "📖ScriptureScramblePut the piece",
+            "internal": false
+          },
+          {
+            "tag": "article",
+            "cls": "dc-approved-activity-card dc-activity-scripture",
+            "right": 404,
+            "text": "📖ScriptureScramblePut the piece",
+            "internal": false
+          },
+          {
+            "tag": "article",
+            "cls": "dc-approved-activity-card dc-activity-missions",
+            "right": 404,
+            "text": "CourageMissionsTake on fun chall",
+            "internal": false
+          },
+          {
+            "tag": "article",
+            "cls": "dc-approved-activity-card dc-activity-puzzles active",
+            "right": 404,
+            "text": "🧩PicturePuzzlePut the pieces to",
+            "internal": false
+          },
+          {
+            "tag": "article",
+            "cls": "dc-approved-activity-card dc-activity-coloring",
+            "right": 404,
+            "text": "🎨ColoringHeadquartersBring Bibl",
+            "internal": false
+          },
+          {
+            "tag": "nav",
+            "cls": "activity-filters",
+            "right": 409,
+            "text": "all",
+            "internal": false
+          },
+          {
+            "tag": "section",
+            "cls": "activity-grid",
+            "right": 409,
+            "text": "",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "empty-state",
+            "right": 409,
+            "text": "★More activities are coming.New ",
+            "internal": false
+          }
+        ]
+      },
+      "game-puzzle-40": {
+        "width": 390,
+        "shell": {
+          ".app-shell": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 390,
+            "grid": "238.203px 125.797px"
+          },
+          ".app-body": {
+            "width": 390,
+            "grid": "441.25px"
+          },
+          ".side-panel": {
+            "width": 441,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 441,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 372,
+            "grid": "repeat(5, minmax(0px, 1fr))"
+          }
+        },
+        "scrollWidth": 441,
+        "offending": [
+          {
+            "tag": "aside",
+            "cls": "side-panel",
+            "right": 441,
+            "text": "Your AdventurersSSallyQQA CometQ",
+            "internal": false
+          },
+          {
+            "tag": "p",
+            "cls": "eyebrow",
+            "right": 425,
+            "text": "Your Adventurers",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "children-list",
+            "right": 425,
+            "text": "SSallyQQA CometQQA Nova",
+            "internal": false
+          },
+          {
+            "tag": "main",
+            "cls": "portal-main",
+            "right": 441,
+            "text": "Dustin Courageous Adventure Club",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "activities-hub",
+            "right": 429,
+            "text": "Dustin Courageous Adventure Club",
+            "internal": false
+          },
+          {
+            "tag": "section",
+            "cls": "activities-hero dc-approved-activities-hero",
+            "right": 429,
+            "text": "Dustin Courageous Adventure Club",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "dc-approved-activities-hero-copy",
+            "right": 427,
+            "text": "Dustin Courageous Adventure Club",
+            "internal": false
+          },
+          {
+            "tag": "p",
+            "cls": "",
+            "right": 407,
+            "text": "Choose an activity and go on an ",
+            "internal": false
+          },
+          {
+            "tag": "img",
+            "cls": "dc-approved-activities-hero-art",
+            "right": 427,
+            "text": "",
+            "internal": false
+          },
+          {
+            "tag": "section",
+            "cls": "dc-approved-activity-menu",
+            "right": 429,
+            "text": "✧CHOOSE YOUR ACTIVITYSMALL STEPS",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "dc-approved-activity-heading",
+            "right": 429,
+            "text": "✧CHOOSE YOUR ACTIVITYSMALL STEPS",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "dc-approved-activity-cards",
+            "right": 429,
+            "text": "📖ScriptureScramblePut the piece",
+            "internal": false
+          },
+          {
+            "tag": "article",
+            "cls": "dc-approved-activity-card dc-activity-scripture",
+            "right": 424,
+            "text": "📖ScriptureScramblePut the piece",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "dc-activity-card-title",
+            "right": 410,
+            "text": "📖ScriptureScramble",
+            "internal": false
+          },
+          {
+            "tag": "p",
+            "cls": "",
+            "right": 410,
+            "text": "Put the pieces in the right orde",
+            "internal": false
+          },
+          {
+            "tag": "img",
+            "cls": "dc-activity-art",
+            "right": 410,
+            "text": "",
+            "internal": false
+          },
+          {
+            "tag": "fieldset",
+            "cls": "dc-activity-choices",
+            "right": 410,
+            "text": "CHOOSE A DIFFICULTY★Easy★★Medium",
+            "internal": false
+          },
+          {
+            "tag": "legend",
+            "cls": "",
+            "right": 410,
+            "text": "CHOOSE A DIFFICULTY",
+            "internal": false
+          },
+          {
+            "tag": "button",
+            "cls": "dc-difficulty-option dc-diff-words",
+            "right": 410,
+            "text": "★★★Hard",
+            "internal": false
+          },
+          {
+            "tag": "span",
+            "cls": "",
+            "right": 405,
+            "text": "★★★",
+            "internal": false
+          },
+          {
+            "tag": "button",
+            "cls": "dc-activity-go",
+            "right": 410,
+            "text": "▶ Start Scrambling ›",
+            "internal": false
+          },
+          {
+            "tag": "span",
+            "cls": "",
+            "right": 397,
+            "text": "›",
+            "internal": false
+          },
+          {
+            "tag": "article",
+            "cls": "dc-approved-activity-card dc-activity-missions",
+            "right": 424,
+            "text": "CourageMissionsTake on fun chall",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "dc-activity-card-title",
+            "right": 410,
+            "text": "CourageMissions",
+            "internal": false
+          },
+          {
+            "tag": "p",
+            "cls": "",
+            "right": 410,
+            "text": "Take on fun challenges, grow in ",
+            "internal": false
+          }
+        ]
+      },
+      "activity-missions": {
+        "width": 390,
+        "shell": {
+          ".app-shell": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 390,
+            "grid": "238.203px 125.797px"
+          },
+          ".app-body": {
+            "width": 390,
+            "grid": "441.25px"
+          },
+          ".side-panel": {
+            "width": 441,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 441,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 372,
+            "grid": "repeat(5, minmax(0px, 1fr))"
+          }
+        },
+        "scrollWidth": 441,
+        "offending": [
+          {
+            "tag": "aside",
+            "cls": "side-panel",
+            "right": 421,
+            "text": "Your AdventurersSSallyQQA CometQ",
+            "internal": false
+          },
+          {
+            "tag": "p",
+            "cls": "eyebrow",
+            "right": 405,
+            "text": "Your Adventurers",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "children-list",
+            "right": 405,
+            "text": "SSallyQQA CometQQA Nova",
+            "internal": false
+          },
+          {
+            "tag": "main",
+            "cls": "portal-main",
+            "right": 421,
+            "text": "Dustin Courageous Adventure Club",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "activities-hub",
+            "right": 409,
+            "text": "Dustin Courageous Adventure Club",
+            "internal": false
+          },
+          {
+            "tag": "section",
+            "cls": "activities-hero dc-approved-activities-hero",
+            "right": 409,
+            "text": "Dustin Courageous Adventure Club",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "dc-approved-activities-hero-copy",
+            "right": 407,
+            "text": "Dustin Courageous Adventure Club",
+            "internal": false
+          },
+          {
+            "tag": "img",
+            "cls": "dc-approved-activities-hero-art",
+            "right": 407,
+            "text": "",
+            "internal": false
+          },
+          {
+            "tag": "section",
+            "cls": "dc-approved-activity-menu",
+            "right": 409,
+            "text": "✧CHOOSE YOUR ACTIVITYSMALL STEPS",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "dc-approved-activity-heading",
+            "right": 409,
+            "text": "✧CHOOSE YOUR ACTIVITYSMALL STEPS",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "dc-approved-activity-cards",
+            "right": 409,
+            "text": "📖ScriptureScramblePut the piece",
+            "internal": false
+          },
+          {
+            "tag": "article",
+            "cls": "dc-approved-activity-card dc-activity-scripture",
+            "right": 404,
+            "text": "📖ScriptureScramblePut the piece",
+            "internal": false
+          },
+          {
+            "tag": "article",
+            "cls": "dc-approved-activity-card dc-activity-missions active",
+            "right": 404,
+            "text": "CourageMissionsTake on fun chall",
+            "internal": false
+          },
+          {
+            "tag": "article",
+            "cls": "dc-approved-activity-card dc-activity-puzzles",
+            "right": 404,
+            "text": "🧩PicturePuzzlePut the pieces to",
+            "internal": false
+          },
+          {
+            "tag": "article",
+            "cls": "dc-approved-activity-card dc-activity-coloring",
+            "right": 404,
+            "text": "🎨ColoringHeadquartersBring Bibl",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "dc-approved-featured-detail",
+            "right": 409,
+            "text": "Dustin's Challenge • Book #1MY C",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "dc-book-one-zone",
+            "right": 409,
+            "text": "Dustin's Challenge • Book #1MY C",
+            "internal": false
+          },
+          {
+            "tag": "section",
+            "cls": "dc-courage-missions",
+            "right": 409,
+            "text": "Dustin's Challenge • Book #1MY C",
+            "internal": false
+          },
+          {
+            "tag": "nav",
+            "cls": "activity-filters",
+            "right": 409,
+            "text": "all",
+            "internal": false
+          },
+          {
+            "tag": "section",
+            "cls": "activity-grid",
+            "right": 409,
+            "text": "",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "empty-state",
+            "right": 409,
+            "text": "★More activities are coming.New ",
+            "internal": false
+          }
+        ]
+      },
+      "activity-missions-shield": {
+        "width": 390,
+        "shell": {
+          ".app-shell": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 390,
+            "grid": "238.203px 125.797px"
+          },
+          ".app-body": {
+            "width": 390,
+            "grid": "441.25px"
+          },
+          ".side-panel": {
+            "width": 441,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 441,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 372,
+            "grid": "repeat(5, minmax(0px, 1fr))"
+          }
+        },
+        "scrollWidth": 441,
+        "offending": [
+          {
+            "tag": "aside",
+            "cls": "side-panel",
+            "right": 421,
+            "text": "Your AdventurersSSallyQQA CometQ",
+            "internal": false
+          },
+          {
+            "tag": "p",
+            "cls": "eyebrow",
+            "right": 405,
+            "text": "Your Adventurers",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "children-list",
+            "right": 405,
+            "text": "SSallyQQA CometQQA Nova",
+            "internal": false
+          },
+          {
+            "tag": "main",
+            "cls": "portal-main",
+            "right": 421,
+            "text": "Dustin Courageous Adventure Club",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "activities-hub",
+            "right": 409,
+            "text": "Dustin Courageous Adventure Club",
+            "internal": false
+          },
+          {
+            "tag": "section",
+            "cls": "activities-hero dc-approved-activities-hero",
+            "right": 409,
+            "text": "Dustin Courageous Adventure Club",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "dc-approved-activities-hero-copy",
+            "right": 407,
+            "text": "Dustin Courageous Adventure Club",
+            "internal": false
+          },
+          {
+            "tag": "img",
+            "cls": "dc-approved-activities-hero-art",
+            "right": 407,
+            "text": "",
+            "internal": false
+          },
+          {
+            "tag": "section",
+            "cls": "dc-approved-activity-menu",
+            "right": 409,
+            "text": "✧CHOOSE YOUR ACTIVITYSMALL STEPS",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "dc-approved-activity-heading",
+            "right": 409,
+            "text": "✧CHOOSE YOUR ACTIVITYSMALL STEPS",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "dc-approved-activity-cards",
+            "right": 409,
+            "text": "📖ScriptureScramblePut the piece",
+            "internal": false
+          },
+          {
+            "tag": "article",
+            "cls": "dc-approved-activity-card dc-activity-scripture",
+            "right": 404,
+            "text": "📖ScriptureScramblePut the piece",
+            "internal": false
+          },
+          {
+            "tag": "article",
+            "cls": "dc-approved-activity-card dc-activity-missions active",
+            "right": 404,
+            "text": "CourageMissionsTake on fun chall",
+            "internal": false
+          },
+          {
+            "tag": "article",
+            "cls": "dc-approved-activity-card dc-activity-puzzles",
+            "right": 404,
+            "text": "🧩PicturePuzzlePut the pieces to",
+            "internal": false
+          },
+          {
+            "tag": "article",
+            "cls": "dc-approved-activity-card dc-activity-coloring",
+            "right": 404,
+            "text": "🎨ColoringHeadquartersBring Bibl",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "dc-approved-featured-detail",
+            "right": 409,
+            "text": "Dustin's Challenge • Book #1MY C",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "dc-book-one-zone",
+            "right": 409,
+            "text": "Dustin's Challenge • Book #1MY C",
+            "internal": false
+          },
+          {
+            "tag": "section",
+            "cls": "dc-courage-missions",
+            "right": 409,
+            "text": "Dustin's Challenge • Book #1MY C",
+            "internal": false
+          },
+          {
+            "tag": "nav",
+            "cls": "activity-filters",
+            "right": 409,
+            "text": "all",
+            "internal": false
+          },
+          {
+            "tag": "section",
+            "cls": "activity-grid",
+            "right": 409,
+            "text": "",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "empty-state",
+            "right": 409,
+            "text": "★More activities are coming.New ",
+            "internal": false
+          }
+        ]
+      },
+      "activity-coloring": {
+        "width": 390,
+        "shell": {
+          ".app-shell": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 390,
+            "grid": "238.203px 125.797px"
+          },
+          ".app-body": {
+            "width": 390,
+            "grid": "441.25px"
+          },
+          ".side-panel": {
+            "width": 441,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 441,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 372,
+            "grid": "repeat(5, minmax(0px, 1fr))"
+          }
+        },
+        "scrollWidth": 441,
+        "offending": [
+          {
+            "tag": "aside",
+            "cls": "side-panel",
+            "right": 421,
+            "text": "Your AdventurersSSallyQQA CometQ",
+            "internal": false
+          },
+          {
+            "tag": "p",
+            "cls": "eyebrow",
+            "right": 405,
+            "text": "Your Adventurers",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "children-list",
+            "right": 405,
+            "text": "SSallyQQA CometQQA Nova",
+            "internal": false
+          },
+          {
+            "tag": "main",
+            "cls": "portal-main",
+            "right": 421,
+            "text": "Dustin Courageous Adventure Club",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "activities-hub",
+            "right": 409,
+            "text": "Dustin Courageous Adventure Club",
+            "internal": false
+          },
+          {
+            "tag": "section",
+            "cls": "activities-hero dc-approved-activities-hero",
+            "right": 409,
+            "text": "Dustin Courageous Adventure Club",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "dc-approved-activities-hero-copy",
+            "right": 407,
+            "text": "Dustin Courageous Adventure Club",
+            "internal": false
+          },
+          {
+            "tag": "img",
+            "cls": "dc-approved-activities-hero-art",
+            "right": 407,
+            "text": "",
+            "internal": false
+          },
+          {
+            "tag": "section",
+            "cls": "dc-approved-activity-menu",
+            "right": 409,
+            "text": "✧CHOOSE YOUR ACTIVITYSMALL STEPS",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "dc-approved-activity-heading",
+            "right": 409,
+            "text": "✧CHOOSE YOUR ACTIVITYSMALL STEPS",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "dc-approved-activity-cards",
+            "right": 409,
+            "text": "📖ScriptureScramblePut the piece",
+            "internal": false
+          },
+          {
+            "tag": "article",
+            "cls": "dc-approved-activity-card dc-activity-scripture",
+            "right": 404,
+            "text": "📖ScriptureScramblePut the piece",
+            "internal": false
+          },
+          {
+            "tag": "article",
+            "cls": "dc-approved-activity-card dc-activity-missions",
+            "right": 404,
+            "text": "CourageMissionsTake on fun chall",
+            "internal": false
+          },
+          {
+            "tag": "article",
+            "cls": "dc-approved-activity-card dc-activity-puzzles",
+            "right": 404,
+            "text": "🧩PicturePuzzlePut the pieces to",
+            "internal": false
+          },
+          {
+            "tag": "article",
+            "cls": "dc-approved-activity-card dc-activity-coloring active",
+            "right": 404,
+            "text": "🎨ColoringHeadquartersBring Bibl",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "dc-approved-featured-detail",
+            "right": 409,
+            "text": "Coloring Headquarters • Book #1C",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "dc-book-one-zone",
+            "right": 409,
+            "text": "Coloring Headquarters • Book #1C",
+            "internal": false
+          },
+          {
+            "tag": "section",
+            "cls": "dc-coloring-zone",
+            "right": 409,
+            "text": "Coloring Headquarters • Book #1C",
+            "internal": false
+          },
+          {
+            "tag": "nav",
+            "cls": "activity-filters",
+            "right": 409,
+            "text": "all",
+            "internal": false
+          },
+          {
+            "tag": "section",
+            "cls": "activity-grid",
+            "right": 409,
+            "text": "",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "empty-state",
+            "right": 409,
+            "text": "★More activities are coming.New ",
+            "internal": false
+          }
+        ]
+      },
+      "activity-coloring-shield": {
+        "width": 390,
+        "shell": {
+          ".app-shell": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 390,
+            "grid": "238.203px 125.797px"
+          },
+          ".app-body": {
+            "width": 390,
+            "grid": "441.25px"
+          },
+          ".side-panel": {
+            "width": 441,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 441,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 372,
+            "grid": "repeat(5, minmax(0px, 1fr))"
+          }
+        },
+        "scrollWidth": 441,
+        "offending": [
+          {
+            "tag": "aside",
+            "cls": "side-panel",
+            "right": 421,
+            "text": "Your AdventurersSSallyQQA CometQ",
+            "internal": false
+          },
+          {
+            "tag": "p",
+            "cls": "eyebrow",
+            "right": 405,
+            "text": "Your Adventurers",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "children-list",
+            "right": 405,
+            "text": "SSallyQQA CometQQA Nova",
+            "internal": false
+          },
+          {
+            "tag": "main",
+            "cls": "portal-main",
+            "right": 421,
+            "text": "Dustin Courageous Adventure Club",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "activities-hub",
+            "right": 409,
+            "text": "Dustin Courageous Adventure Club",
+            "internal": false
+          },
+          {
+            "tag": "section",
+            "cls": "activities-hero dc-approved-activities-hero",
+            "right": 409,
+            "text": "Dustin Courageous Adventure Club",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "dc-approved-activities-hero-copy",
+            "right": 407,
+            "text": "Dustin Courageous Adventure Club",
+            "internal": false
+          },
+          {
+            "tag": "img",
+            "cls": "dc-approved-activities-hero-art",
+            "right": 407,
+            "text": "",
+            "internal": false
+          },
+          {
+            "tag": "section",
+            "cls": "dc-approved-activity-menu",
+            "right": 409,
+            "text": "✧CHOOSE YOUR ACTIVITYSMALL STEPS",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "dc-approved-activity-heading",
+            "right": 409,
+            "text": "✧CHOOSE YOUR ACTIVITYSMALL STEPS",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "dc-approved-activity-cards",
+            "right": 409,
+            "text": "📖ScriptureScramblePut the piece",
+            "internal": false
+          },
+          {
+            "tag": "article",
+            "cls": "dc-approved-activity-card dc-activity-scripture",
+            "right": 404,
+            "text": "📖ScriptureScramblePut the piece",
+            "internal": false
+          },
+          {
+            "tag": "article",
+            "cls": "dc-approved-activity-card dc-activity-missions",
+            "right": 404,
+            "text": "CourageMissionsTake on fun chall",
+            "internal": false
+          },
+          {
+            "tag": "article",
+            "cls": "dc-approved-activity-card dc-activity-puzzles",
+            "right": 404,
+            "text": "🧩PicturePuzzlePut the pieces to",
+            "internal": false
+          },
+          {
+            "tag": "article",
+            "cls": "dc-approved-activity-card dc-activity-coloring active",
+            "right": 404,
+            "text": "🎨ColoringHeadquartersBring Bibl",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "dc-approved-featured-detail",
+            "right": 409,
+            "text": "Coloring Headquarters • Book #1C",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "dc-book-one-zone",
+            "right": 409,
+            "text": "Coloring Headquarters • Book #1C",
+            "internal": false
+          },
+          {
+            "tag": "section",
+            "cls": "dc-coloring-zone",
+            "right": 409,
+            "text": "Coloring Headquarters • Book #1C",
+            "internal": false
+          },
+          {
+            "tag": "nav",
+            "cls": "activity-filters",
+            "right": 409,
+            "text": "all",
+            "internal": false
+          },
+          {
+            "tag": "section",
+            "cls": "activity-grid",
+            "right": 409,
+            "text": "",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "empty-state",
+            "right": 409,
+            "text": "★More activities are coming.New ",
+            "internal": false
+          }
+        ]
+      },
+      "activity-coloring-studio": {
+        "width": 390,
+        "shell": {
+          ".app-shell": {
+            "width": 390,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 390,
+            "grid": "238.203px 125.797px"
+          },
+          ".app-body": {
+            "width": 390,
+            "grid": "441.25px"
+          },
+          ".side-panel": {
+            "width": 441,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 441,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 372,
+            "grid": "repeat(5, minmax(0px, 1fr))"
+          }
+        },
+        "scrollWidth": 441,
+        "offending": [
+          {
+            "tag": "aside",
+            "cls": "side-panel",
+            "right": 421,
+            "text": "Your AdventurersSSallyQQA CometQ",
+            "internal": false
+          },
+          {
+            "tag": "p",
+            "cls": "eyebrow",
+            "right": 405,
+            "text": "Your Adventurers",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "children-list",
+            "right": 405,
+            "text": "SSallyQQA CometQQA Nova",
+            "internal": false
+          },
+          {
+            "tag": "main",
+            "cls": "portal-main",
+            "right": 421,
+            "text": "Dustin Courageous Adventure Club",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "activities-hub",
+            "right": 409,
+            "text": "Dustin Courageous Adventure Club",
+            "internal": false
+          },
+          {
+            "tag": "section",
+            "cls": "activities-hero dc-approved-activities-hero",
+            "right": 409,
+            "text": "Dustin Courageous Adventure Club",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "dc-approved-activities-hero-copy",
+            "right": 407,
+            "text": "Dustin Courageous Adventure Club",
+            "internal": false
+          },
+          {
+            "tag": "img",
+            "cls": "dc-approved-activities-hero-art",
+            "right": 407,
+            "text": "",
+            "internal": false
+          },
+          {
+            "tag": "section",
+            "cls": "dc-approved-activity-menu",
+            "right": 409,
+            "text": "✧CHOOSE YOUR ACTIVITYSMALL STEPS",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "dc-approved-activity-heading",
+            "right": 409,
+            "text": "✧CHOOSE YOUR ACTIVITYSMALL STEPS",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "dc-approved-activity-cards",
+            "right": 409,
+            "text": "📖ScriptureScramblePut the piece",
+            "internal": false
+          },
+          {
+            "tag": "article",
+            "cls": "dc-approved-activity-card dc-activity-scripture",
+            "right": 404,
+            "text": "📖ScriptureScramblePut the piece",
+            "internal": false
+          },
+          {
+            "tag": "article",
+            "cls": "dc-approved-activity-card dc-activity-missions",
+            "right": 404,
+            "text": "CourageMissionsTake on fun chall",
+            "internal": false
+          },
+          {
+            "tag": "article",
+            "cls": "dc-approved-activity-card dc-activity-puzzles",
+            "right": 404,
+            "text": "🧩PicturePuzzlePut the pieces to",
+            "internal": false
+          },
+          {
+            "tag": "article",
+            "cls": "dc-approved-activity-card dc-activity-coloring active",
+            "right": 404,
+            "text": "🎨ColoringHeadquartersBring Bibl",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "dc-approved-featured-detail",
+            "right": 409,
+            "text": "Coloring Headquarters • Book #1C",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "dc-book-one-zone",
+            "right": 409,
+            "text": "Coloring Headquarters • Book #1C",
+            "internal": false
+          },
+          {
+            "tag": "section",
+            "cls": "dc-coloring-zone",
+            "right": 409,
+            "text": "Coloring Headquarters • Book #1C",
+            "internal": false
+          },
+          {
+            "tag": "nav",
+            "cls": "activity-filters",
+            "right": 409,
+            "text": "all",
+            "internal": false
+          },
+          {
+            "tag": "section",
+            "cls": "activity-grid",
+            "right": 409,
+            "text": "",
+            "internal": false
+          },
+          {
+            "tag": "div",
+            "cls": "empty-state",
+            "right": 409,
+            "text": "★More activities are coming.New ",
+            "internal": false
+          }
+        ]
+      }
+    },
+    "gameInteractions": {
+      "scramble": {
+        "tile": true,
+        "hint": true,
+        "reveal": true
+      },
+      "puzzle": {
+        "pieces": 40,
+        "swapped": true,
+        "reveal": true,
+        "workbench": {
+          "width": 334,
+          "scrollWidth": 640,
+          "reachableOffset": 306
+        }
+      }
+    },
+    "errors": [],
+    "consoleErrors": []
+  }
+}
