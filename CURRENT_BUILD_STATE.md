@@ -281,3 +281,24 @@ previously published production deploy stays in use. Club Deploy Previews
 keep their existing build. The hold guards against replacing the public
 marketing site with the Club SPA during merge; the actual hosting and printed
 QR cutover, and the founder's merge decision, are still pending.
+
+
+### Round 2 production hold verification
+
+Draft PR #2 targets `build/adventure-club-app`. Netlify still reports active
+production deploy `6aa23a457443fc00089deafe`, `main` at
+`57b37be469569b909095172de0cd5bc392a755b8`, and a separate ready Club deploy
+`6b0992346e6d9ac6ad1af8d3` in the deploy-preview context. The current
+production marketing config publishes `.`. The Club candidate publishes
+`club-app/dist` under the root config (`base = "club-app"`, `publish = "dist"`)
+and under the Club base config (`publish = "dist"` from that base).
+
+Round 1's `ignore = "exit 0"` skips ordinary production builds. Build hooks
+bypass that ignore step, so both Club configs now override the production build
+command with `exit 1`. A hook or rebuild that reaches the candidate's production
+build fails before generating Club assets, preserving the published marketing
+deploy. Deploy-preview and branch-deploy inherit the existing Club build and SPA
+routing. The two guards cover Netlify builds that resolve either checked-in
+configuration. The production hold continues to pause new marketing deploys if
+this candidate eventually reaches `main`. David owns the merge and the separate
+production cutover.

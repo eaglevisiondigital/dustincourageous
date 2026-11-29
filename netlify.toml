@@ -1,3 +1,5 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
 [build]
   base = "club-app"
   command = "npm ci --ignore-scripts && npm run build"
@@ -9,6 +11,8 @@
 [context.production]
   # Keep the published marketing site in place until the separate Club cutover.
   ignore = "exit 0"
+  # Build hooks can bypass the ignore command. Fail before building Club assets.
+  command = "exit 1"
 
 [[redirects]]
   from = "/*"
