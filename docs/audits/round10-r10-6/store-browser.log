@@ -1,0 +1,14 @@
+GET API policy.returns: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+GET API seller, shipping, payment: [{"legalName":"Dustin Courageous LLC","tradeName":"Dustin Courageous"},{"bookStandardPerBookCents":799,"bookPriorityPerBookCents":1499,"giftBoxPerBoxCents":null,"other":null},{"mode":"synthetic","live":false}]
+Production handler: 404 {"error":"Store preview unavailable."}
+/store-preview/policy.html #returns-policy | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+/shipping-returns.html #direct-order-returns-policy | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+/dustin-courageous-netlify/shipping-returns.html #direct-order-returns-policy | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+GIFT-BOX | No-Fear Gift Box | $69.99 | ADD
+SHIRT-KIDS | Kids | $19.99 | ADD
+SHIRT-ADULT | Adult | $25.00 | ADD
+CLUB-CHILD | Child | $9.99 / month | ADD
+CLUB-FAMILY | Family | $19.99 / month | ADD
+CLUB-MINISTRY | Ministry or homeschool | $49.00 / month | ADD
+Store review: Gift Box shipping and handling · Pending approval |  | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded. |  | Store policies
+Store order and receipt: 201 {"payment":{"status":"disabled","chargeCents":0},"fulfillment":"disabled","returnsPolicy":"All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded."} | Pay disabled

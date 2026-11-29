@@ -1,0 +1,4 @@
+desktop game-scramble {"backgroundImage":"linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))","borderTopColor":"rgb(52, 119, 187)","color":"rgb(244, 248, 255)"}
+desktop game-puzzle {"backgroundImage":"linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))","borderTopColor":"rgb(52, 119, 187)","color":"rgb(244, 248, 255)"}
+phone-390 game-scramble {"backgroundImage":"linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))","borderTopColor":"rgb(52, 119, 187)","color":"rgb(244, 248, 255)"}
+phone-390 game-puzzle {"backgroundImage":"linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))","borderTopColor":"rgb(52, 119, 187)","color":"rgb(244, 248, 255)"}
