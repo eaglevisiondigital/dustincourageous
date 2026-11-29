@@ -39,6 +39,7 @@
   max-width: 14ch;
 }
 .store-heading p, .store-footer, #cart-items > p, #checkout p, .store-policy { color: var(--store-muted); }
+.store-policy-text { white-space: pre-line; }
 .store-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr); gap: 1.5rem; }
 .store-product, .store-cart {
   border: 1px solid var(--store-line);

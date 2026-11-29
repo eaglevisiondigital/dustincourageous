@@ -183,7 +183,7 @@ function renderCart(message = '') {
   for (const component of shipping.components ?? []) {
     policySummary.append(element('p', `${component.method} · ${component.cents === null ? 'Pending approval' : money(component.cents)}`));
   }
-  policySummary.append(element('p', policy.returns ?? 'Returns policy is pending approval.'));
+  policySummary.append(element('p', policy.returns, { class: 'store-policy-text' }));
   if (!select('synthetic-payment').hidden) {
     policySummary.append(element('a', 'Store policies', { href: './policy.html' }));
   }
@@ -252,9 +252,23 @@ select('checkout').addEventListener('submit', async event => {
     }
     receipt = result.order;
     reviewing = false;
-    const simulated = receipt.status !== 'payment_gated';
+    const simulated = receipt.status === 'synthetic_confirmed';
     select('receipt-title').textContent = simulated ? 'Synthetic payment test complete' : 'Payment is disabled';
-    select('receipt-record').textContent = `Synthetic order ${receipt.id} recorded. Actual amount charged: ${money(0)}.`;
+    select('receipt-record').textContent = `Synthetic order ${receipt.id} recorded. Actual amount charged ${money(receipt.payment.chargeCents)}.`;
+    select('receipt-payment').hidden = !simulated;
+    if (simulated) {
+      const { quoteComplete, simulatedAmountCents } = receipt.payment;
+      const total = money(simulatedAmountCents);
+      select('receipt-payment').textContent = quoteComplete
+        ? `Test amount ${total}.`
+        : `Test subtotal ${total}. Shipping and handling pending.`;
+    }
+    select('receipt-subscription').hidden = !receipt.subscription;
+    if (receipt.subscription) {
+      const { monthlyCents, nextBillingDate } = receipt.subscription;
+      select('receipt-subscription').textContent =
+        `Test subscription ${money(monthlyCents)} per month. Next simulated billing date ${nextBillingDate}. Club access disabled.`;
+    }
     select('receipt-policy').textContent = receipt.returnsPolicy ?? '';
     select('receipt-policy').hidden = !receipt.returnsPolicy;
     try { sessionStorage.removeItem(key); }
