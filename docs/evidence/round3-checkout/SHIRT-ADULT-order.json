@@ -1,6 +1,6 @@
 {
-  "id": "TEST-78c8a157-0ea2-459c-a0c5-35836ee4a397",
-  "createdAt": "2026-11-29T16:38:14.557Z",
+  "id": "TEST-019ff6ba-f474-4c05-b7d8-aab6538ef112",
+  "createdAt": "2026-11-29T16:43:02.580Z",
   "synthetic": true,
   "merchant": {
     "legalName": "Dustin Courageous LLC",
@@ -14,7 +14,7 @@
     "chargeCents": 0,
     "simulatedAmountCents": 2500,
     "quoteComplete": false,
-    "reference": "synthetic-txn-TEST-78c8a157-0ea2-459c-a0c5-35836ee4a397"
+    "reference": "synthetic-txn-TEST-019ff6ba-f474-4c05-b7d8-aab6538ef112"
   },
   "fulfillment": "disabled",
   "contact": {

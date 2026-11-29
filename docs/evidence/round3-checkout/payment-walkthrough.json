@@ -1,10 +1,10 @@
 {
   "environment": "Local Deploy Preview build, isolated checkout store and local NMI simulator",
-  "commit": "9e4a33921279c8834cf9b63a8ade01cde62fd761",
+  "commit": "b34f4f41c471e73d3ce0440bc3af1226430296c5",
   "cases": [
     {
       "sku": "BOOK1-PB",
-      "orderId": "TEST-6cc1d0f9-c410-4aab-98ac-73b6fe75d1f4",
+      "orderId": "TEST-63efaa9b-b304-48b7-a412-609cf49286bf",
       "subscriptionId": null,
       "initialStatus": 201,
       "duplicateStatus": 200,
@@ -20,7 +20,7 @@
     },
     {
       "sku": "BOOK1-HC",
-      "orderId": "TEST-b0949e42-f144-4472-8f30-25bd44e1b717",
+      "orderId": "TEST-5cdfd74d-7c26-47ff-b133-a748235a684b",
       "subscriptionId": null,
       "initialStatus": 201,
       "duplicateStatus": 200,
@@ -36,7 +36,7 @@
     },
     {
       "sku": "GIFT-BOX",
-      "orderId": "TEST-a1d963a9-aecb-4d44-bb27-fa793568b138",
+      "orderId": "TEST-61e1239f-b3c1-42b9-ab82-2e08711763a9",
       "subscriptionId": null,
       "initialStatus": 201,
       "duplicateStatus": 200,
@@ -52,7 +52,7 @@
     },
     {
       "sku": "SHIRT-KIDS",
-      "orderId": "TEST-387cba46-c809-4e26-90fb-9cfba1e484a5",
+      "orderId": "TEST-c7283f9b-2722-4edb-a560-77809f14201d",
       "subscriptionId": null,
       "initialStatus": 201,
       "duplicateStatus": 200,
@@ -68,7 +68,7 @@
     },
     {
       "sku": "SHIRT-ADULT",
-      "orderId": "TEST-78c8a157-0ea2-459c-a0c5-35836ee4a397",
+      "orderId": "TEST-019ff6ba-f474-4c05-b7d8-aab6538ef112",
       "subscriptionId": null,
       "initialStatus": 201,
       "duplicateStatus": 200,
@@ -84,8 +84,8 @@
     },
     {
       "sku": "CLUB-CHILD",
-      "orderId": "TEST-24960ec0-6d4e-474e-941e-e30dfc42eee8",
-      "subscriptionId": "synthetic-sub-TEST-24960ec0-6d4e-474e-941e-e30dfc42eee8",
+      "orderId": "TEST-3751d614-eaa5-479b-96db-e26f6c40af12",
+      "subscriptionId": "synthetic-sub-TEST-3751d614-eaa5-479b-96db-e26f6c40af12",
       "initialStatus": 201,
       "duplicateStatus": 200,
       "actualChargeCents": 0,
@@ -100,8 +100,8 @@
     },
     {
       "sku": "CLUB-FAMILY",
-      "orderId": "TEST-a3511e1a-31fe-451b-9cb9-db8dd62b3a41",
-      "subscriptionId": "synthetic-sub-TEST-a3511e1a-31fe-451b-9cb9-db8dd62b3a41",
+      "orderId": "TEST-a56087b9-b93a-42d9-9e6e-402f469b4bfb",
+      "subscriptionId": "synthetic-sub-TEST-a56087b9-b93a-42d9-9e6e-402f469b4bfb",
       "initialStatus": 201,
       "duplicateStatus": 200,
       "actualChargeCents": 0,
@@ -116,8 +116,8 @@
     },
     {
       "sku": "CLUB-MINISTRY",
-      "orderId": "TEST-25dcd3c2-6835-4341-a0da-19f90ba71b86",
-      "subscriptionId": "synthetic-sub-TEST-25dcd3c2-6835-4341-a0da-19f90ba71b86",
+      "orderId": "TEST-cd8052b3-86d9-4ded-94ed-bcab4665fd48",
+      "subscriptionId": "synthetic-sub-TEST-cd8052b3-86d9-4ded-94ed-bcab4665fd48",
       "initialStatus": 201,
       "duplicateStatus": 200,
       "actualChargeCents": 0,
