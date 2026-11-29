@@ -1,0 +1,101 @@
+{
+  "before": {
+    ".parent-progress-overview": [
+      "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+      "rgba(0, 0, 0, 0)",
+      "rgb(52, 119, 187)"
+    ],
+    ".parent-progress-card": [
+      "linear-gradient(145deg, rgb(17, 17, 17), rgb(13, 13, 13))",
+      "rgba(0, 0, 0, 0)",
+      "rgba(255, 255, 255, 0.1)"
+    ],
+    ".child-reading-history li": [
+      "none",
+      "rgb(21, 21, 21)",
+      "rgba(255, 255, 255, 0.1)"
+    ],
+    ".family-detail-grid > .family-section-card:first-child": [
+      "none",
+      "rgb(17, 17, 17)",
+      "rgba(255, 255, 255, 0.1)"
+    ],
+    ".family-detail-grid > .family-section-card:last-child": [
+      "none",
+      "rgb(17, 17, 17)",
+      "rgba(255, 255, 255, 0.1)"
+    ],
+    ".notification-row.unread": [
+      "none",
+      "rgb(12, 12, 12)",
+      "rgba(255, 255, 255, 0.1)"
+    ],
+    "hero": "auto 115%"
+  },
+  "after": {
+    ".parent-progress-overview": [
+      "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+      "rgba(0, 0, 0, 0)",
+      "rgb(52, 119, 187)"
+    ],
+    ".parent-progress-card": [
+      "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+      "rgba(0, 0, 0, 0)",
+      "rgb(52, 119, 187)"
+    ],
+    ".child-reading-history li": [
+      "none",
+      "rgb(8, 26, 52)",
+      "rgb(48, 109, 166)"
+    ],
+    ".family-detail-grid > .family-section-card:first-child": [
+      "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+      "rgba(0, 0, 0, 0)",
+      "rgb(52, 119, 187)"
+    ],
+    ".family-detail-grid > .family-section-card:last-child": [
+      "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+      "rgba(0, 0, 0, 0)",
+      "rgb(52, 119, 187)"
+    ],
+    ".notification-row.unread": [
+      "none",
+      "rgb(8, 26, 52)",
+      "rgb(48, 109, 166)"
+    ],
+    "hero": "auto 100%"
+  },
+  "mobile": {
+    ".parent-progress-overview": [
+      "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+      "rgba(0, 0, 0, 0)",
+      "rgb(52, 119, 187)"
+    ],
+    ".parent-progress-card": [
+      "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+      "rgba(0, 0, 0, 0)",
+      "rgb(52, 119, 187)"
+    ],
+    ".child-reading-history li": [
+      "none",
+      "rgb(8, 26, 52)",
+      "rgb(48, 109, 166)"
+    ],
+    ".family-detail-grid > .family-section-card:first-child": [
+      "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+      "rgba(0, 0, 0, 0)",
+      "rgb(52, 119, 187)"
+    ],
+    ".family-detail-grid > .family-section-card:last-child": [
+      "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+      "rgba(0, 0, 0, 0)",
+      "rgb(52, 119, 187)"
+    ],
+    ".notification-row.unread": [
+      "none",
+      "rgb(8, 26, 52)",
+      "rgb(48, 109, 166)"
+    ],
+    "hero": "auto 74%"
+  }
+}
