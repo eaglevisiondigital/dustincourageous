@@ -116,7 +116,8 @@ test("single-card Bible screens and activity shield stay within the approved ski
   assert.match(polish,/memory-grid:has\(> \.memory-card:only-child\)/);
   assert.match(polish,/identity-truth-grid:has\(> \.identity-truth-card:only-child\)/);
   assert.match(polish,/prayer-grid:has\(> \.prayer-card:only-child\)/);
-  assert.match(polish,/mix-blend-mode: multiply/);
+  assert.match(polish,/:is\(\.dc-scramble-heading, \.dc-mission-head, \.dc-coloring-head\) img\[src\*="dc-shield\.jpeg"\] \{\s*clip-path: polygon/);
+  assert.doesNotMatch(polish,/mix-blend-mode:\s*multiply/);
 });
 
 test("Bible Devotionals and Kid Challenge modal retain approved blue contrast",()=>{

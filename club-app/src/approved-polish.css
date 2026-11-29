@@ -450,18 +450,11 @@
 .dc-approved-skin .identity-truth-card blockquote {max-width:840px;color:#fff0da;}
 .dc-approved-skin .identity-say-it {max-width:840px;}
 .dc-approved-skin .prayer-card small {color:#d6c690;}
-/* Keep the shield's red and silver artwork visible on the navy panel. */
-.dc-approved-skin .dc-scramble-heading img[src*="dc-shield.jpeg"] {
+/* Keep the shield's red and silver artwork visible on navy activity panels. */
+.dc-approved-skin :is(.dc-scramble-heading, .dc-mission-head, .dc-coloring-head) img[src*="dc-shield.jpeg"] {
   clip-path: polygon(50% 1%, 68% 9%, 92% 16%, 93% 34%, 90% 53%, 82% 70%, 69% 85%, 50% 99%, 31% 85%, 18% 70%, 10% 53%, 7% 34%, 8% 16%, 32% 9%);
 }
 
-/* Remove the white edge from the shield on print-inspired panels. */
-.dc-approved-skin .dc-courage-missions img[src*="dc-shield.jpeg"],
-.dc-approved-skin .dc-coloring-zone img[src*="dc-shield.jpeg"] {
-  mix-blend-mode: multiply;
-  background: transparent;
-  border-radius: 0;
-}
 .dc-approved-skin .dc-coloring-copy a,
 .dc-approved-skin .dc-color-digitally,
 .dc-approved-skin .dc-mission-open {min-height:46px;}
