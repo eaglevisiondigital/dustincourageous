@@ -328,3 +328,11 @@ skips ordinary builds and fails closed if a build hook bypasses the skip.
 Deploy previews and branch deploys build the Club and keep SPA routing.
 The published marketing deploy `6aa23a457443fc00089deafe` remains on static
 `main` at `57b37be`. David owns the merge and production cutover.
+
+## Round 5 policy and game ruling verification
+
+The [R5-1 head-level record](docs/audits/round5-r5-1/README.md) verifies the
+Club draft PR's shared navy treatment on both practice games and all standalone
+Store Preview returns-policy insertion points on the Store draft PR. The Store
+and Club remain on separate preview lines. This verification used local builds
+and synthetic browser fixtures.

@@ -1,0 +1,90 @@
+{
+  "commit": "822836bdc23a0ec2701ec15f126b077ced1a8149",
+  "environment": "Local Store Preview build, isolated order store and synthetic gateway",
+  "staticPolicyPage": {
+    "javaScriptEnabled": "exact text",
+    "javaScriptDisabled": "exact text"
+  },
+  "cases": [
+    {
+      "sku": "BOOK1-PB",
+      "orderId": "TEST-70490bd9-6e82-41d4-a433-01a3663ef12c",
+      "checkoutPolicy": "exact text",
+      "persistedOrderPolicy": "exact text",
+      "confirmationPolicy": "exact text",
+      "initialStatus": 201,
+      "replayStatus": 200,
+      "actualChargeCents": 0
+    },
+    {
+      "sku": "BOOK1-HC",
+      "orderId": "TEST-760f4761-51fe-4fef-88d1-ca3e90481727",
+      "checkoutPolicy": "exact text",
+      "persistedOrderPolicy": "exact text",
+      "confirmationPolicy": "exact text",
+      "initialStatus": 201,
+      "replayStatus": 200,
+      "actualChargeCents": 0
+    },
+    {
+      "sku": "GIFT-BOX",
+      "orderId": "TEST-a94f3591-e666-436f-9511-65c1d90e4629",
+      "checkoutPolicy": "exact text",
+      "persistedOrderPolicy": "exact text",
+      "confirmationPolicy": "exact text",
+      "initialStatus": 201,
+      "replayStatus": 200,
+      "actualChargeCents": 0
+    },
+    {
+      "sku": "SHIRT-KIDS",
+      "orderId": "TEST-91a0f9d6-6e7f-4288-a803-4819e6f52958",
+      "checkoutPolicy": "exact text",
+      "persistedOrderPolicy": "exact text",
+      "confirmationPolicy": "exact text",
+      "initialStatus": 201,
+      "replayStatus": 200,
+      "actualChargeCents": 0
+    },
+    {
+      "sku": "SHIRT-ADULT",
+      "orderId": "TEST-f907d8bd-efa1-43ed-b43f-aea0e20489a6",
+      "checkoutPolicy": "exact text",
+      "persistedOrderPolicy": "exact text",
+      "confirmationPolicy": "exact text",
+      "initialStatus": 201,
+      "replayStatus": 200,
+      "actualChargeCents": 0
+    },
+    {
+      "sku": "CLUB-CHILD",
+      "orderId": "TEST-699fbfe8-509e-4c75-909c-40cb474e8c90",
+      "checkoutPolicy": "exact text",
+      "persistedOrderPolicy": "exact text",
+      "confirmationPolicy": "exact text",
+      "initialStatus": 201,
+      "replayStatus": 200,
+      "actualChargeCents": 0
+    },
+    {
+      "sku": "CLUB-FAMILY",
+      "orderId": "TEST-7de9a863-920d-4388-b5bf-a2ebc7eaf83a",
+      "checkoutPolicy": "exact text",
+      "persistedOrderPolicy": "exact text",
+      "confirmationPolicy": "exact text",
+      "initialStatus": 201,
+      "replayStatus": 200,
+      "actualChargeCents": 0
+    },
+    {
+      "sku": "CLUB-MINISTRY",
+      "orderId": "TEST-65e08fcb-d40e-4b8a-995d-d392c12998d1",
+      "checkoutPolicy": "exact text",
+      "persistedOrderPolicy": "exact text",
+      "confirmationPolicy": "exact text",
+      "initialStatus": 201,
+      "replayStatus": 200,
+      "actualChargeCents": 0
+    }
+  ]
+}

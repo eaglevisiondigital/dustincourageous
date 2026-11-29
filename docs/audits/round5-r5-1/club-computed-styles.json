@@ -1,0 +1,101 @@
+{
+  "commit": "dc98b4c7f205f32fe424b4bff7c2fb8888a20f04",
+  "chromium": {
+    "1440x900": {
+      "selectors": {
+        "family-overview": {
+          "backgroundImage": "linear-gradient(110deg, rgb(8, 32, 75), rgb(7, 63, 120))",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderTopColor": "rgb(7, 139, 241)",
+          "color": "rgb(255, 250, 243)"
+        },
+        "family-progress-grid": {
+          "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderTopColor": "rgb(52, 119, 187)",
+          "color": "rgb(255, 255, 255)"
+        },
+        "child-detail-progress": {
+          "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderTopColor": "rgb(52, 119, 187)",
+          "color": "rgb(255, 255, 255)"
+        },
+        "child-detail-rewards": {
+          "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderTopColor": "rgb(52, 119, 187)",
+          "color": "rgb(255, 255, 255)"
+        },
+        "child-detail-notifications": {
+          "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderTopColor": "rgb(52, 119, 187)",
+          "color": "rgb(255, 255, 255)"
+        },
+        "game-scramble": {
+          "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderTopColor": "rgb(52, 119, 187)",
+          "color": "rgb(244, 248, 255)"
+        },
+        "game-puzzle": {
+          "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderTopColor": "rgb(52, 119, 187)",
+          "color": "rgb(244, 248, 255)"
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    "390x844": {
+      "selectors": {
+        "family-overview": {
+          "backgroundImage": "linear-gradient(110deg, rgb(8, 32, 75), rgb(7, 63, 120))",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderTopColor": "rgb(7, 139, 241)",
+          "color": "rgb(255, 250, 243)"
+        },
+        "family-progress-grid": {
+          "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderTopColor": "rgb(52, 119, 187)",
+          "color": "rgb(255, 255, 255)"
+        },
+        "child-detail-progress": {
+          "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderTopColor": "rgb(52, 119, 187)",
+          "color": "rgb(255, 255, 255)"
+        },
+        "child-detail-rewards": {
+          "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderTopColor": "rgb(52, 119, 187)",
+          "color": "rgb(255, 255, 255)"
+        },
+        "child-detail-notifications": {
+          "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderTopColor": "rgb(52, 119, 187)",
+          "color": "rgb(255, 255, 255)"
+        },
+        "game-scramble": {
+          "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderTopColor": "rgb(52, 119, 187)",
+          "color": "rgb(244, 248, 255)"
+        },
+        "game-puzzle": {
+          "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderTopColor": "rgb(52, 119, 187)",
+          "color": "rgb(244, 248, 255)"
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    }
+  }
+}
