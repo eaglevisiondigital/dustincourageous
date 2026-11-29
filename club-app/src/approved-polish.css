@@ -818,6 +818,9 @@
   outline-offset:2px;
 }
 @media(max-width:760px){
+  .dc-approved-skin :is(.bible-hero, .bookshelf-hero, .trophy-hero) {
+    padding-inline-end: 86px;
+  }
   .dc-approved-skin .bible-hero::before,
   .dc-approved-skin .bookshelf-hero::before,
   .dc-approved-skin .trophy-hero::before{

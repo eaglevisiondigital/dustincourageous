@@ -53,6 +53,32 @@
 .dc-family-skin .parent-child-progress-card,
 .dc-family-skin .parent-progress-card,
 .dc-family-skin .family-detail-grid > .family-section-card{border:1px solid #3477bb;border-radius:20px;background:linear-gradient(130deg,#0e315f,#081a39);color:#fff;padding:22px}
+/* Use the Family Overview treatment for the other hub pages' primary cards. */
+.dc-family-skin :is(
+  .family-workspace > .family-section-card,
+  .family-workspace > .family-faith-card,
+  .family-workspace > .parent-approvals-card,
+  .family-groups-card,
+  .family-events-card,
+  .family-store-hero,
+  .store-catalog,
+  .store-cart,
+  .order-history-card,
+  .leader-groups-hub,
+  .referral-support-card,
+  .privacy-controls-card,
+  .family-settings .settings-card
+) {
+  border-color: #3477bb;
+  background: linear-gradient(130deg, #0e315f, #081a39);
+  color: #fff;
+}
+.dc-family-skin .family-settings-tabs {
+  border-color: #306da6;
+  background: #081a34;
+}
+.dc-family-skin .family-settings-tabs button { color: #d3dfef; }
+.dc-family-skin .family-settings-tabs button.active { background: #0b2b53; color: #fff; }
 .dc-family-skin .parent-progress-grid article,
 .dc-family-skin .membership-feature-grid>div,
 .dc-family-skin .parent-book-progress-card,
