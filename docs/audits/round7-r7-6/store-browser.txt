@@ -1,0 +1,17 @@
+9aa30f46883c246e3e45f574a2faff54dadef01c {"merchant":{"legalName":"Dustin Courageous LLC","tradeName":"Dustin Courageous"},"shipping":{"bookStandardPerBookCents":799,"bookPriorityPerBookCents":1499,"giftBoxPerBoxCents":null,"other":null},"payment":{"live":false,"mode":"synthetic"}}
+API policy.returns: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+Store and policy seller footer: Dustin Courageous LLC, DBA Dustin Courageous
+GIFT-BOX "No-Fear Gift Box\n$69.99\nADD"
+SHIRT-KIDS "Kids\n$19.99\nADD"
+SHIRT-ADULT "Adult\n$25.00\nADD"
+CLUB-CHILD "Child\n$9.99 / month\nADD"
+CLUB-FAMILY "Family\n$19.99 / month\nADD"
+CLUB-MINISTRY "Ministry or homeschool\n$49.00 / month\nADD"
+Gift Box checkout: "Gift Box shipping and handling · Pending approval\n\nAll sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.\n\nStore policies"
+Review #checkout-policy: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+Book selectors: Standard book shipping · $7.99 per book | Priority book shipping · $14.99 per book
+Checkout status: Live payment step is gated.
+Order HTTP 201, chargeCents=0, Pay disabled. Order returnsPolicy: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+Confirmation #receipt-policy: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+Static policy #returns-policy, no JavaScript: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+Marketing #direct-order-returns-policy: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
