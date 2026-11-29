@@ -1,0 +1,153 @@
+{
+  "environment": "Local Deploy Preview build, isolated checkout store and local NMI simulator",
+  "commit": "e86893bb5aaca957cb5b81f79005c4734ae183b0",
+  "cases": [
+    {
+      "sku": "BOOK1-PB",
+      "orderId": "TEST-7fffd3f3-129d-44be-b7b5-4ea4ed1ae312",
+      "subscriptionId": null,
+      "initialStatus": 201,
+      "duplicateStatus": 200,
+      "actualChargeCents": 0,
+      "simulatedCents": 2298,
+      "shippingCents": 799,
+      "monthlyCents": 0,
+      "files": [
+        "BOOK1-PB-token-step.png",
+        "BOOK1-PB-confirmation.png",
+        "BOOK1-PB-order.json"
+      ]
+    },
+    {
+      "sku": "BOOK1-HC",
+      "orderId": "TEST-89026999-530e-4654-b8a4-555d582bb660",
+      "subscriptionId": null,
+      "initialStatus": 201,
+      "duplicateStatus": 200,
+      "actualChargeCents": 0,
+      "simulatedCents": 3498,
+      "shippingCents": 1499,
+      "monthlyCents": 0,
+      "files": [
+        "BOOK1-HC-token-step.png",
+        "BOOK1-HC-confirmation.png",
+        "BOOK1-HC-order.json"
+      ]
+    },
+    {
+      "sku": "GIFT-BOX",
+      "orderId": "TEST-710d90f6-0d34-428b-bc65-a7edf5ed6549",
+      "subscriptionId": null,
+      "initialStatus": 201,
+      "duplicateStatus": 200,
+      "actualChargeCents": 0,
+      "simulatedCents": 6999,
+      "shippingCents": null,
+      "monthlyCents": 0,
+      "files": [
+        "GIFT-BOX-token-step.png",
+        "GIFT-BOX-confirmation.png",
+        "GIFT-BOX-order.json"
+      ]
+    },
+    {
+      "sku": "SHIRT-KIDS",
+      "orderId": "TEST-3ac2161d-a32f-42d5-8c03-ec31e9dc07ff",
+      "subscriptionId": null,
+      "initialStatus": 201,
+      "duplicateStatus": 200,
+      "actualChargeCents": 0,
+      "simulatedCents": 1999,
+      "shippingCents": null,
+      "monthlyCents": 0,
+      "files": [
+        "SHIRT-KIDS-token-step.png",
+        "SHIRT-KIDS-confirmation.png",
+        "SHIRT-KIDS-order.json"
+      ]
+    },
+    {
+      "sku": "SHIRT-ADULT",
+      "orderId": "TEST-f06c6cdf-44e0-4c02-b42d-97bc409c5780",
+      "subscriptionId": null,
+      "initialStatus": 201,
+      "duplicateStatus": 200,
+      "actualChargeCents": 0,
+      "simulatedCents": 2500,
+      "shippingCents": null,
+      "monthlyCents": 0,
+      "files": [
+        "SHIRT-ADULT-token-step.png",
+        "SHIRT-ADULT-confirmation.png",
+        "SHIRT-ADULT-order.json"
+      ]
+    },
+    {
+      "sku": "CLUB-CHILD",
+      "orderId": "TEST-7f35dee0-fdc7-42fc-a7e0-e8820a2f65ea",
+      "subscriptionId": "synthetic-sub-TEST-7f35dee0-fdc7-42fc-a7e0-e8820a2f65ea",
+      "initialStatus": 201,
+      "duplicateStatus": 200,
+      "actualChargeCents": 0,
+      "simulatedCents": 999,
+      "shippingCents": null,
+      "monthlyCents": 999,
+      "files": [
+        "CLUB-CHILD-token-step.png",
+        "CLUB-CHILD-confirmation.png",
+        "CLUB-CHILD-order.json"
+      ]
+    },
+    {
+      "sku": "CLUB-FAMILY",
+      "orderId": "TEST-cc6ed839-ad35-403d-8378-51a8cab929a2",
+      "subscriptionId": "synthetic-sub-TEST-cc6ed839-ad35-403d-8378-51a8cab929a2",
+      "initialStatus": 201,
+      "duplicateStatus": 200,
+      "actualChargeCents": 0,
+      "simulatedCents": 1999,
+      "shippingCents": null,
+      "monthlyCents": 1999,
+      "files": [
+        "CLUB-FAMILY-token-step.png",
+        "CLUB-FAMILY-confirmation.png",
+        "CLUB-FAMILY-order.json"
+      ]
+    },
+    {
+      "sku": "CLUB-MINISTRY",
+      "orderId": "TEST-a0a197d4-7af8-46c4-a18c-a20a13a95149",
+      "subscriptionId": "synthetic-sub-TEST-a0a197d4-7af8-46c4-a18c-a20a13a95149",
+      "initialStatus": 201,
+      "duplicateStatus": 200,
+      "actualChargeCents": 0,
+      "simulatedCents": 4900,
+      "shippingCents": null,
+      "monthlyCents": 4900,
+      "files": [
+        "CLUB-MINISTRY-token-step.png",
+        "CLUB-MINISTRY-confirmation.png",
+        "CLUB-MINISTRY-order.json"
+      ]
+    },
+    {
+      "sku": "CLUB-FAMILY",
+      "code": "test_payment_declined",
+      "status": 402,
+      "orderReturned": false,
+      "files": [
+        "test_payment_declined.png"
+      ]
+    },
+    {
+      "sku": "CLUB-FAMILY",
+      "code": "test_payment_failed",
+      "status": 503,
+      "orderReturned": false,
+      "files": [
+        "test_payment_failed.png"
+      ]
+    }
+  ],
+  "policyPage": "returns-policy-page.png"
+}
