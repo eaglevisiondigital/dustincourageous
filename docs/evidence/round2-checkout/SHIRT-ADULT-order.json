@@ -1,0 +1,60 @@
+{
+  "id": "TEST-6de96117-7d35-4013-9639-fc71a7b70f74",
+  "createdAt": "2026-11-29T16:06:26.463Z",
+  "synthetic": true,
+  "merchant": {
+    "legalName": "Dustin Courageous LLC",
+    "tradeName": "Dustin Courageous"
+  },
+  "currency": "USD",
+  "status": "synthetic_confirmed",
+  "payment": {
+    "mode": "synthetic",
+    "status": "test_approved",
+    "chargeCents": 0,
+    "simulatedAmountCents": 2500,
+    "quoteComplete": false,
+    "reference": "synthetic-txn-TEST-6de96117-7d35-4013-9639-fc71a7b70f74"
+  },
+  "fulfillment": "disabled",
+  "contact": {
+    "name": "Preview Tester",
+    "email": "store-preview@example.com"
+  },
+  "shipping": {
+    "status": "pending_approval",
+    "method": "T-shirt shipping and handling",
+    "handlingAndShippingCents": null,
+    "components": [
+      {
+        "method": "T-shirt shipping and handling",
+        "cents": null
+      }
+    ],
+    "selection": "standard",
+    "address": {
+      "line1": "123 Example Street",
+      "city": "Example City",
+      "region": "TX",
+      "postalCode": "00000",
+      "country": "US"
+    }
+  },
+  "returnsPolicy": "[RETURNS_POLICY_TEXT]",
+  "totals": {
+    "merchandiseCents": 2500,
+    "monthlyCents": 0
+  },
+  "items": [
+    {
+      "sku": "SHIRT-ADULT",
+      "name": "No Fear Here! T-shirt",
+      "option": "Adult",
+      "quantity": 1,
+      "unitCents": 2500,
+      "interval": null,
+      "shippable": true
+    }
+  ],
+  "subscription": null
+}

@@ -1,0 +1,60 @@
+{
+  "id": "TEST-ac74e00c-31f8-45e6-8309-0e0cd5902e89",
+  "createdAt": "2026-11-29T16:06:23.270Z",
+  "synthetic": true,
+  "merchant": {
+    "legalName": "Dustin Courageous LLC",
+    "tradeName": "Dustin Courageous"
+  },
+  "currency": "USD",
+  "status": "synthetic_confirmed",
+  "payment": {
+    "mode": "synthetic",
+    "status": "test_approved",
+    "chargeCents": 0,
+    "simulatedAmountCents": 3498,
+    "quoteComplete": true,
+    "reference": "synthetic-txn-TEST-ac74e00c-31f8-45e6-8309-0e0cd5902e89"
+  },
+  "fulfillment": "disabled",
+  "contact": {
+    "name": "Preview Tester",
+    "email": "store-preview@example.com"
+  },
+  "shipping": {
+    "status": "configured",
+    "method": "Priority book shipping",
+    "handlingAndShippingCents": 1499,
+    "components": [
+      {
+        "method": "Priority book shipping",
+        "cents": 1499
+      }
+    ],
+    "selection": "priority",
+    "address": {
+      "line1": "123 Example Street",
+      "city": "Example City",
+      "region": "TX",
+      "postalCode": "00000",
+      "country": "US"
+    }
+  },
+  "returnsPolicy": "[RETURNS_POLICY_TEXT]",
+  "totals": {
+    "merchandiseCents": 1999,
+    "monthlyCents": 0
+  },
+  "items": [
+    {
+      "sku": "BOOK1-HC",
+      "name": "The No-Fear Secret™",
+      "option": "Hardcover",
+      "quantity": 1,
+      "unitCents": 1999,
+      "interval": null,
+      "shippable": true
+    }
+  ],
+  "subscription": null
+}
