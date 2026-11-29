@@ -44,6 +44,9 @@ for (const [sku, [merchandiseCents, monthlyCents]] of Object.entries(expected)) 
   await option.getByRole('button', { name: /Add/ }).click();
   assert.equal(await page.locator('#cart-count').textContent(), '1');
   const group = option.locator('xpath=ancestor::article');
+  if (sku === 'GIFT-BOX') {
+    assert.match(await group.innerText(), /Signed hardcover Book One/);
+  }
   await group.scrollIntoViewIfNeeded();
   const catalogShot = `${sku}-1-catalog.png`;
   await page.screenshot({ path: path.join(output, catalogShot), animations: 'disabled' });

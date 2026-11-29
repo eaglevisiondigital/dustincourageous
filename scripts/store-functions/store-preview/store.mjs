@@ -27,7 +27,7 @@ export const catalog = [
     image: 'giftbox-approved-final.png', alt: 'Approved Dustin Courageous No-Fear Gift Box and contents',
     shippable: true,
     contents: [
-      'Hardcover Book One', 'No Fear Here! T-shirt', '3-inch DC Shield sticker',
+      'Signed hardcover Book One', 'No Fear Here! T-shirt', '3-inch DC Shield sticker',
       'Two DC wristbands', 'Dustin’s No-Fear Challenge Card', 'Premium DC Gift Box',
     ],
   },
