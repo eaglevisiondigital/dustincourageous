@@ -470,7 +470,8 @@
     height: 260px;
     top: 0;
     right: 0;
-    object-position: right bottom;
+    object-fit: contain;
+    object-position: right top;
   }
   .dc-approved-skin .kid-hero-motto img.dc-approved-motto {
     width: min(245px, 100%);
