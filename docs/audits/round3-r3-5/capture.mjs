@@ -1,3 +1,4 @@
+import assert from 'node:assert/strict';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE ? pathToFileURL(process.env.PLAYWRIGHT_MODULE) : 'playwright-core');
@@ -64,12 +65,14 @@ async function run(label, viewport) {
   const context = await fixtureContext(viewport, site);
   const page = await context.newPage();
   const selectors = {};
+  const geometry = {};
+  const gameInteractions = {};
   const errors = [];
   const consoleErrors = [];
   const wait = () => page.waitForLoadState('networkidle');
   page.on('pageerror', error => { errors.push(error.message); console.log('Browser:', error.message); });
   page.on('console', message => { if (message.type() === 'error') consoleErrors.push(message.text()); });
-  results[label] = { selectors, errors, consoleErrors };
+  results[label] = process.env.CAPTURE_WIDTHS ? { selectors, geometry, gameInteractions, errors, consoleErrors } : { selectors, errors, consoleErrors };
   const style = (node, pseudo) => {
     const {backgroundImage, backgroundColor, borderTopColor, color} = getComputedStyle(node, pseudo);
     return {backgroundImage, backgroundColor, borderTopColor, color};
@@ -82,14 +85,28 @@ async function run(label, viewport) {
     await node.waitFor({ timeout: 5000 });
     await wait();
     selectors[name] = await node.evaluate(style);
-    if (capture && captureRevision && targetActivity) {
+    if (process.env.CAPTURE_WIDTHS) geometry[name] = await page.evaluate(() => {
+      const width = document.documentElement.clientWidth;
+      const offending = [...document.querySelectorAll('body *')].flatMap(node => {
+        const rect = node.getBoundingClientRect();
+        if (rect.width === 0 || rect.right <= width + 1) return [];
+        const clip = node.parentElement?.closest('.kid-nav, .kid-subnav, .children-list, .dc-puzzle-workbench');
+        return [{ tag: node.localName, cls: String(node.className.baseVal ?? node.className), right: Math.round(rect.right), text: node.textContent?.trim().slice(0, 32), internal: Boolean(clip) }];
+      });
+      const shell = Object.fromEntries(['.app-shell', '.app-header', '.app-body', '.side-panel', '.portal-main', '.kid-subnav'].map(selector => {
+        const element = document.querySelector(selector);
+        return [selector, element && {width: Math.round(element.getBoundingClientRect().width), grid: getComputedStyle(element).gridTemplateColumns}];
+      }));
+      return { width, shell, scrollWidth: document.documentElement.scrollWidth, offending: offending.filter(item => !item.internal).slice(0, 25) };
+    });
+    if (!process.env.NO_SCREENSHOTS && capture && captureRevision && targetActivity) {
       if (main) await page.evaluate(() => document.documentElement.scrollTop = 0);
       await node.evaluate(async element => {
         await document.fonts.ready;
         await Promise.all([...element.querySelectorAll('img')].map(img => img.decode().catch(() => {})));
       });
       const target = main ? page : node;
-      const screenshotOptions = {path:out+'/'+label+'-'+name+'.jpg', quality:80, animations:'disabled'};
+      const screenshotOptions = {path:out+'/'+label+'-'+name+'.jpg', quality:Number(process.env.SCREENSHOT_QUALITY ?? 80), animations:'disabled'};
       if (main) screenshotOptions.fullPage = fullPage;
       else screenshotOptions.style = '.app-header { position: static !important; }';
       await target.screenshot(screenshotOptions);
@@ -147,8 +164,40 @@ async function run(label, viewport) {
     await save(name, target, {main:true, fullPage: name !== 'kid-activities'});
   }
   await save('game-scramble', '.dc-scripture-scramble');
+  if (process.env.CAPTURE_WIDTHS) {
+    await page.locator('.dc-scramble-bank button').first().click();
+    assert.equal(await page.locator('.dc-scramble-answer button').count(), 1);
+    await button('Give Me a Hint');
+    assert.ok((await page.locator('.dc-scramble-feedback').textContent()).trim());
+    await button('Read the Verse');
+    assert.equal(await page.locator('.dc-scramble-full-verse').isVisible(), true);
+    gameInteractions.scramble = { tile: true, hint: true, reveal: true };
+  }
   await button('Start Puzzle');
   await save('game-puzzle', '.dc-picture-puzzle');
+  if (process.env.CAPTURE_WIDTHS) {
+    const pieces = page.locator('.dc-puzzle-piece');
+    const challenge = page.getByLabel('Choose Your Challenge');
+    await challenge.selectOption('champion');
+    assert.equal(await pieces.count(), 40);
+    const workbench = page.locator('.dc-puzzle-workbench');
+    const sizing = await workbench.evaluate(element => {
+      element.scrollLeft = element.scrollWidth;
+      const sizing = { width: element.clientWidth, scrollWidth: element.scrollWidth, reachableOffset: element.scrollLeft };
+      element.scrollLeft = 0;
+      return sizing;
+    });
+    const first = await pieces.nth(0).getAttribute('aria-label');
+    const second = await pieces.nth(1).getAttribute('aria-label');
+    await pieces.nth(0).click();
+    await pieces.nth(1).click();
+    assert.match(await pieces.nth(0).getAttribute('aria-label'), new RegExp(second.split(', ')[1]));
+    assert.match(await pieces.nth(1).getAttribute('aria-label'), new RegExp(first.split(', ')[1]));
+    await button('Show Picture');
+    assert.equal(await page.locator('.dc-puzzle-reference').isVisible(), true);
+    gameInteractions.puzzle = { pieces: 40, swapped: true, reveal: true, workbench: sizing };
+    await save('game-puzzle-40', '.dc-picture-puzzle', { capture: false });
+  }
   await button('View Missions');
   await save('activity-missions', '.dc-courage-missions');
   await button('Go to Coloring');
@@ -159,7 +208,14 @@ async function run(label, viewport) {
 }
 try {
   const viewports = [['after',{width:1440,height:900}], ['mobile',{width:390,height:844}]];
-  if (!process.env.NAVY_RECHECK) viewports.unshift(['before',{width:1440,height:900}]);
+  if (process.env.CAPTURE_WIDTHS) {
+    viewports.splice(0, viewports.length, ...process.env.CAPTURE_WIDTHS.split(',').map(value => {
+      const width = Number(value);
+      return [width === 1440 ? 'desktop' : 'phone-' + width, { width, height: width === 1440 ? 900 : 844 }];
+    }));
+  } else if (!process.env.NAVY_RECHECK) {
+    viewports.unshift(['before',{width:1440,height:900}]);
+  }
   for (const [label, viewport] of viewports) {
     await run(label, viewport);
   }

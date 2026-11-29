@@ -1,0 +1,37 @@
+{
+  "kid-home": {
+    "pixelIdentical": true,
+    "dimensions": [
+      1440,
+      1719
+    ]
+  },
+  "kid-bible": {
+    "pixelIdentical": true,
+    "dimensions": [
+      1440,
+      958
+    ]
+  },
+  "kid-books": {
+    "pixelIdentical": true,
+    "dimensions": [
+      1440,
+      1035
+    ]
+  },
+  "kid-activities": {
+    "pixelIdentical": true,
+    "dimensions": [
+      1440,
+      900
+    ]
+  },
+  "kid-trophies": {
+    "pixelIdentical": true,
+    "dimensions": [
+      1440,
+      1673
+    ]
+  }
+}

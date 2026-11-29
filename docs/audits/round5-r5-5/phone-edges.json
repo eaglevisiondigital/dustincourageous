@@ -1,0 +1,2679 @@
+{
+  "phone-320": {
+    "selectors": {
+      "family-overview": {
+        "backgroundImage": "linear-gradient(110deg, rgb(8, 32, 75), rgb(7, 63, 120))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(7, 139, 241)",
+        "color": "rgb(255, 250, 243)"
+      },
+      "family-progress-grid": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "child-detail-progress": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "child-detail-rewards": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "child-detail-notifications": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "child-detail-reading": {
+        "backgroundImage": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(48, 109, 166)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "membership-access": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "membership-privacy": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "membership-referral-support": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "membership-settings": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "membership-order-history": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "membership-plan": {
+        "backgroundImage": "none",
+        "backgroundColor": "rgb(8, 26, 52)",
+        "borderTopColor": "rgb(233, 184, 66)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "settings-notifications": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "settings-household": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "settings-pin": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "family-activities": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "family-faith": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "family-groups": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "family-events": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "family-store": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "family-store-catalog": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "family-store-cart": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "kid-home": {
+        "backgroundImage": "radial-gradient(circle at 80% 5%, rgb(18, 84, 160), rgb(6, 20, 43) 62%)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(0, 132, 238)",
+        "color": "rgb(255, 250, 242)"
+      },
+      "kid-personal-comet": {
+        "backgroundImage": "radial-gradient(circle at 80% 5%, rgb(18, 84, 160), rgb(6, 20, 43) 62%)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(0, 132, 238)",
+        "color": "rgb(255, 250, 242)"
+      },
+      "kid-personal-nova": {
+        "backgroundImage": "radial-gradient(circle at 80% 5%, rgb(18, 84, 160), rgb(6, 20, 43) 62%)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(0, 132, 238)",
+        "color": "rgb(255, 250, 242)"
+      },
+      "kid-bible": {
+        "backgroundImage": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(255, 250, 242)",
+        "color": "rgb(255, 250, 242)"
+      },
+      "kid-books": {
+        "backgroundImage": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(255, 250, 242)",
+        "color": "rgb(255, 250, 242)"
+      },
+      "kid-trophies": {
+        "backgroundImage": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(255, 250, 242)",
+        "color": "rgb(255, 250, 242)"
+      },
+      "kid-activities": {
+        "backgroundImage": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(255, 250, 242)",
+        "color": "rgb(255, 250, 242)"
+      },
+      "game-scramble": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(244, 248, 255)"
+      },
+      "game-puzzle": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(244, 248, 255)"
+      },
+      "game-puzzle-40": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(244, 248, 255)"
+      },
+      "activity-missions": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "activity-coloring": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "activity-coloring-studio": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      }
+    },
+    "geometry": {
+      "family-overview": {
+        "width": 320,
+        "shell": {
+          ".app-shell": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 320,
+            "grid": "320px"
+          },
+          ".side-panel": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 296,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 320,
+        "offending": []
+      },
+      "family-progress-grid": {
+        "width": 320,
+        "shell": {
+          ".app-shell": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 320,
+            "grid": "320px"
+          },
+          ".side-panel": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 296,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 320,
+        "offending": []
+      },
+      "child-detail-progress": {
+        "width": 320,
+        "shell": {
+          ".app-shell": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 320,
+            "grid": "320px"
+          },
+          ".side-panel": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 296,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 320,
+        "offending": []
+      },
+      "child-detail-rewards": {
+        "width": 320,
+        "shell": {
+          ".app-shell": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 320,
+            "grid": "320px"
+          },
+          ".side-panel": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 296,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 320,
+        "offending": []
+      },
+      "child-detail-notifications": {
+        "width": 320,
+        "shell": {
+          ".app-shell": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 320,
+            "grid": "320px"
+          },
+          ".side-panel": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 296,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 320,
+        "offending": []
+      },
+      "child-detail-reading": {
+        "width": 320,
+        "shell": {
+          ".app-shell": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 320,
+            "grid": "320px"
+          },
+          ".side-panel": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 296,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 320,
+        "offending": []
+      },
+      "membership-access": {
+        "width": 320,
+        "shell": {
+          ".app-shell": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 320,
+            "grid": "320px"
+          },
+          ".side-panel": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 296,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 320,
+        "offending": []
+      },
+      "membership-privacy": {
+        "width": 320,
+        "shell": {
+          ".app-shell": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 320,
+            "grid": "320px"
+          },
+          ".side-panel": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 296,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 320,
+        "offending": []
+      },
+      "membership-referral-support": {
+        "width": 320,
+        "shell": {
+          ".app-shell": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 320,
+            "grid": "320px"
+          },
+          ".side-panel": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 296,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 320,
+        "offending": []
+      },
+      "membership-settings": {
+        "width": 320,
+        "shell": {
+          ".app-shell": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 320,
+            "grid": "320px"
+          },
+          ".side-panel": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 296,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 320,
+        "offending": []
+      },
+      "membership-order-history": {
+        "width": 320,
+        "shell": {
+          ".app-shell": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 320,
+            "grid": "320px"
+          },
+          ".side-panel": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 296,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 320,
+        "offending": []
+      },
+      "membership-plan": {
+        "width": 320,
+        "shell": {
+          ".app-shell": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 320,
+            "grid": "320px"
+          },
+          ".side-panel": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 296,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 320,
+        "offending": []
+      },
+      "settings-notifications": {
+        "width": 320,
+        "shell": {
+          ".app-shell": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 320,
+            "grid": "320px"
+          },
+          ".side-panel": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 296,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 320,
+        "offending": []
+      },
+      "settings-household": {
+        "width": 320,
+        "shell": {
+          ".app-shell": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 320,
+            "grid": "320px"
+          },
+          ".side-panel": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 296,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 320,
+        "offending": []
+      },
+      "settings-pin": {
+        "width": 320,
+        "shell": {
+          ".app-shell": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 320,
+            "grid": "320px"
+          },
+          ".side-panel": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 296,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 320,
+        "offending": []
+      },
+      "family-activities": {
+        "width": 320,
+        "shell": {
+          ".app-shell": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 320,
+            "grid": "320px"
+          },
+          ".side-panel": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 296,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 320,
+        "offending": []
+      },
+      "family-faith": {
+        "width": 320,
+        "shell": {
+          ".app-shell": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 320,
+            "grid": "320px"
+          },
+          ".side-panel": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 296,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 320,
+        "offending": []
+      },
+      "family-groups": {
+        "width": 320,
+        "shell": {
+          ".app-shell": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 320,
+            "grid": "320px"
+          },
+          ".side-panel": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 296,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 320,
+        "offending": []
+      },
+      "family-events": {
+        "width": 320,
+        "shell": {
+          ".app-shell": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 320,
+            "grid": "320px"
+          },
+          ".side-panel": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 296,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 320,
+        "offending": []
+      },
+      "family-store": {
+        "width": 320,
+        "shell": {
+          ".app-shell": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 320,
+            "grid": "320px"
+          },
+          ".side-panel": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 296,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 320,
+        "offending": []
+      },
+      "family-store-catalog": {
+        "width": 320,
+        "shell": {
+          ".app-shell": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 320,
+            "grid": "320px"
+          },
+          ".side-panel": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 296,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 320,
+        "offending": []
+      },
+      "family-store-cart": {
+        "width": 320,
+        "shell": {
+          ".app-shell": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 320,
+            "grid": "320px"
+          },
+          ".side-panel": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 296,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 320,
+        "offending": []
+      },
+      "kid-home": {
+        "width": 320,
+        "shell": {
+          ".app-shell": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 320,
+            "grid": "168.203px 125.797px"
+          },
+          ".app-body": {
+            "width": 320,
+            "grid": "320px"
+          },
+          ".side-panel": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 302,
+            "grid": "repeat(5, minmax(0px, 1fr))"
+          }
+        },
+        "scrollWidth": 320,
+        "offending": []
+      },
+      "kid-personal-comet": {
+        "width": 320,
+        "shell": {
+          ".app-shell": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 320,
+            "grid": "168.203px 125.797px"
+          },
+          ".app-body": {
+            "width": 320,
+            "grid": "320px"
+          },
+          ".side-panel": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 302,
+            "grid": "repeat(5, minmax(0px, 1fr))"
+          }
+        },
+        "scrollWidth": 320,
+        "offending": []
+      },
+      "kid-personal-nova": {
+        "width": 320,
+        "shell": {
+          ".app-shell": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 320,
+            "grid": "168.203px 125.797px"
+          },
+          ".app-body": {
+            "width": 320,
+            "grid": "320px"
+          },
+          ".side-panel": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 302,
+            "grid": "repeat(5, minmax(0px, 1fr))"
+          }
+        },
+        "scrollWidth": 320,
+        "offending": []
+      },
+      "kid-bible": {
+        "width": 320,
+        "shell": {
+          ".app-shell": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 320,
+            "grid": "168.203px 125.797px"
+          },
+          ".app-body": {
+            "width": 320,
+            "grid": "320px"
+          },
+          ".side-panel": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 302,
+            "grid": "repeat(5, minmax(0px, 1fr))"
+          }
+        },
+        "scrollWidth": 320,
+        "offending": [
+          {
+            "tag": "button",
+            "cls": "bible-tab",
+            "right": 341,
+            "text": "Devotionals",
+            "internal": false
+          },
+          {
+            "tag": "button",
+            "cls": "bible-tab",
+            "right": 443,
+            "text": "Who I Am",
+            "internal": false
+          },
+          {
+            "tag": "button",
+            "cls": "bible-tab",
+            "right": 524,
+            "text": "Prayer",
+            "internal": false
+          }
+        ]
+      },
+      "kid-books": {
+        "width": 320,
+        "shell": {
+          ".app-shell": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 320,
+            "grid": "168.203px 125.797px"
+          },
+          ".app-body": {
+            "width": 320,
+            "grid": "320px"
+          },
+          ".side-panel": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 302,
+            "grid": "repeat(5, minmax(0px, 1fr))"
+          }
+        },
+        "scrollWidth": 320,
+        "offending": []
+      },
+      "kid-trophies": {
+        "width": 320,
+        "shell": {
+          ".app-shell": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 320,
+            "grid": "168.203px 125.797px"
+          },
+          ".app-body": {
+            "width": 320,
+            "grid": "320px"
+          },
+          ".side-panel": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 302,
+            "grid": "repeat(5, minmax(0px, 1fr))"
+          }
+        },
+        "scrollWidth": 320,
+        "offending": []
+      },
+      "kid-activities": {
+        "width": 320,
+        "shell": {
+          ".app-shell": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 320,
+            "grid": "168.203px 125.797px"
+          },
+          ".app-body": {
+            "width": 320,
+            "grid": "320px"
+          },
+          ".side-panel": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 302,
+            "grid": "repeat(5, minmax(0px, 1fr))"
+          }
+        },
+        "scrollWidth": 320,
+        "offending": []
+      },
+      "game-scramble": {
+        "width": 320,
+        "shell": {
+          ".app-shell": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 320,
+            "grid": "168.203px 125.797px"
+          },
+          ".app-body": {
+            "width": 320,
+            "grid": "320px"
+          },
+          ".side-panel": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 302,
+            "grid": "repeat(5, minmax(0px, 1fr))"
+          }
+        },
+        "scrollWidth": 320,
+        "offending": []
+      },
+      "game-puzzle": {
+        "width": 320,
+        "shell": {
+          ".app-shell": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 320,
+            "grid": "168.203px 125.797px"
+          },
+          ".app-body": {
+            "width": 320,
+            "grid": "320px"
+          },
+          ".side-panel": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 302,
+            "grid": "repeat(5, minmax(0px, 1fr))"
+          }
+        },
+        "scrollWidth": 320,
+        "offending": []
+      },
+      "game-puzzle-40": {
+        "width": 320,
+        "shell": {
+          ".app-shell": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 320,
+            "grid": "168.203px 125.797px"
+          },
+          ".app-body": {
+            "width": 320,
+            "grid": "320px"
+          },
+          ".side-panel": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 302,
+            "grid": "repeat(5, minmax(0px, 1fr))"
+          }
+        },
+        "scrollWidth": 320,
+        "offending": []
+      },
+      "activity-missions": {
+        "width": 320,
+        "shell": {
+          ".app-shell": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 320,
+            "grid": "168.203px 125.797px"
+          },
+          ".app-body": {
+            "width": 320,
+            "grid": "320px"
+          },
+          ".side-panel": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 302,
+            "grid": "repeat(5, minmax(0px, 1fr))"
+          }
+        },
+        "scrollWidth": 320,
+        "offending": []
+      },
+      "activity-coloring": {
+        "width": 320,
+        "shell": {
+          ".app-shell": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 320,
+            "grid": "168.203px 125.797px"
+          },
+          ".app-body": {
+            "width": 320,
+            "grid": "320px"
+          },
+          ".side-panel": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 302,
+            "grid": "repeat(5, minmax(0px, 1fr))"
+          }
+        },
+        "scrollWidth": 320,
+        "offending": []
+      },
+      "activity-coloring-studio": {
+        "width": 320,
+        "shell": {
+          ".app-shell": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 320,
+            "grid": "168.203px 125.797px"
+          },
+          ".app-body": {
+            "width": 320,
+            "grid": "320px"
+          },
+          ".side-panel": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 320,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 302,
+            "grid": "repeat(5, minmax(0px, 1fr))"
+          }
+        },
+        "scrollWidth": 320,
+        "offending": []
+      }
+    },
+    "gameInteractions": {
+      "scramble": {
+        "tile": true,
+        "hint": true,
+        "reveal": true
+      },
+      "puzzle": {
+        "pieces": 40,
+        "swapped": true,
+        "reveal": true,
+        "workbench": {
+          "width": 264,
+          "scrollWidth": 640,
+          "reachableOffset": 376
+        }
+      }
+    },
+    "errors": [],
+    "consoleErrors": []
+  },
+  "phone-430": {
+    "selectors": {
+      "family-overview": {
+        "backgroundImage": "linear-gradient(110deg, rgb(8, 32, 75), rgb(7, 63, 120))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(7, 139, 241)",
+        "color": "rgb(255, 250, 243)"
+      },
+      "family-progress-grid": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "child-detail-progress": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "child-detail-rewards": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "child-detail-notifications": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "child-detail-reading": {
+        "backgroundImage": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(48, 109, 166)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "membership-access": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "membership-privacy": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "membership-referral-support": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "membership-settings": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "membership-order-history": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "membership-plan": {
+        "backgroundImage": "none",
+        "backgroundColor": "rgb(8, 26, 52)",
+        "borderTopColor": "rgb(233, 184, 66)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "settings-notifications": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "settings-household": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "settings-pin": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "family-activities": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "family-faith": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "family-groups": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "family-events": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "family-store": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "family-store-catalog": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "family-store-cart": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "kid-home": {
+        "backgroundImage": "radial-gradient(circle at 80% 5%, rgb(18, 84, 160), rgb(6, 20, 43) 62%)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(0, 132, 238)",
+        "color": "rgb(255, 250, 242)"
+      },
+      "kid-personal-comet": {
+        "backgroundImage": "radial-gradient(circle at 80% 5%, rgb(18, 84, 160), rgb(6, 20, 43) 62%)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(0, 132, 238)",
+        "color": "rgb(255, 250, 242)"
+      },
+      "kid-personal-nova": {
+        "backgroundImage": "radial-gradient(circle at 80% 5%, rgb(18, 84, 160), rgb(6, 20, 43) 62%)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(0, 132, 238)",
+        "color": "rgb(255, 250, 242)"
+      },
+      "kid-bible": {
+        "backgroundImage": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(255, 250, 242)",
+        "color": "rgb(255, 250, 242)"
+      },
+      "kid-books": {
+        "backgroundImage": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(255, 250, 242)",
+        "color": "rgb(255, 250, 242)"
+      },
+      "kid-trophies": {
+        "backgroundImage": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(255, 250, 242)",
+        "color": "rgb(255, 250, 242)"
+      },
+      "kid-activities": {
+        "backgroundImage": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(255, 250, 242)",
+        "color": "rgb(255, 250, 242)"
+      },
+      "game-scramble": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(244, 248, 255)"
+      },
+      "game-puzzle": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(244, 248, 255)"
+      },
+      "game-puzzle-40": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(244, 248, 255)"
+      },
+      "activity-missions": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "activity-coloring": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "activity-coloring-studio": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      }
+    },
+    "geometry": {
+      "family-overview": {
+        "width": 430,
+        "shell": {
+          ".app-shell": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 430,
+            "grid": "430px"
+          },
+          ".side-panel": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 406,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 430,
+        "offending": []
+      },
+      "family-progress-grid": {
+        "width": 430,
+        "shell": {
+          ".app-shell": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 430,
+            "grid": "430px"
+          },
+          ".side-panel": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 406,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 430,
+        "offending": []
+      },
+      "child-detail-progress": {
+        "width": 430,
+        "shell": {
+          ".app-shell": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 430,
+            "grid": "430px"
+          },
+          ".side-panel": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 406,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 430,
+        "offending": []
+      },
+      "child-detail-rewards": {
+        "width": 430,
+        "shell": {
+          ".app-shell": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 430,
+            "grid": "430px"
+          },
+          ".side-panel": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 406,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 430,
+        "offending": []
+      },
+      "child-detail-notifications": {
+        "width": 430,
+        "shell": {
+          ".app-shell": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 430,
+            "grid": "430px"
+          },
+          ".side-panel": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 406,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 430,
+        "offending": []
+      },
+      "child-detail-reading": {
+        "width": 430,
+        "shell": {
+          ".app-shell": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 430,
+            "grid": "430px"
+          },
+          ".side-panel": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 406,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 430,
+        "offending": []
+      },
+      "membership-access": {
+        "width": 430,
+        "shell": {
+          ".app-shell": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 430,
+            "grid": "430px"
+          },
+          ".side-panel": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 406,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 430,
+        "offending": []
+      },
+      "membership-privacy": {
+        "width": 430,
+        "shell": {
+          ".app-shell": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 430,
+            "grid": "430px"
+          },
+          ".side-panel": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 406,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 430,
+        "offending": []
+      },
+      "membership-referral-support": {
+        "width": 430,
+        "shell": {
+          ".app-shell": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 430,
+            "grid": "430px"
+          },
+          ".side-panel": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 406,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 430,
+        "offending": []
+      },
+      "membership-settings": {
+        "width": 430,
+        "shell": {
+          ".app-shell": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 430,
+            "grid": "430px"
+          },
+          ".side-panel": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 406,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 430,
+        "offending": []
+      },
+      "membership-order-history": {
+        "width": 430,
+        "shell": {
+          ".app-shell": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 430,
+            "grid": "430px"
+          },
+          ".side-panel": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 406,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 430,
+        "offending": []
+      },
+      "membership-plan": {
+        "width": 430,
+        "shell": {
+          ".app-shell": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 430,
+            "grid": "430px"
+          },
+          ".side-panel": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 406,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 430,
+        "offending": []
+      },
+      "settings-notifications": {
+        "width": 430,
+        "shell": {
+          ".app-shell": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 430,
+            "grid": "430px"
+          },
+          ".side-panel": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 406,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 430,
+        "offending": []
+      },
+      "settings-household": {
+        "width": 430,
+        "shell": {
+          ".app-shell": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 430,
+            "grid": "430px"
+          },
+          ".side-panel": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 406,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 430,
+        "offending": []
+      },
+      "settings-pin": {
+        "width": 430,
+        "shell": {
+          ".app-shell": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 430,
+            "grid": "430px"
+          },
+          ".side-panel": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 406,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 430,
+        "offending": []
+      },
+      "family-activities": {
+        "width": 430,
+        "shell": {
+          ".app-shell": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 430,
+            "grid": "430px"
+          },
+          ".side-panel": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 406,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 430,
+        "offending": []
+      },
+      "family-faith": {
+        "width": 430,
+        "shell": {
+          ".app-shell": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 430,
+            "grid": "430px"
+          },
+          ".side-panel": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 406,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 430,
+        "offending": []
+      },
+      "family-groups": {
+        "width": 430,
+        "shell": {
+          ".app-shell": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 430,
+            "grid": "430px"
+          },
+          ".side-panel": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 406,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 430,
+        "offending": []
+      },
+      "family-events": {
+        "width": 430,
+        "shell": {
+          ".app-shell": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 430,
+            "grid": "430px"
+          },
+          ".side-panel": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 406,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 430,
+        "offending": []
+      },
+      "family-store": {
+        "width": 430,
+        "shell": {
+          ".app-shell": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 430,
+            "grid": "430px"
+          },
+          ".side-panel": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 406,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 430,
+        "offending": []
+      },
+      "family-store-catalog": {
+        "width": 430,
+        "shell": {
+          ".app-shell": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 430,
+            "grid": "430px"
+          },
+          ".side-panel": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 406,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 430,
+        "offending": []
+      },
+      "family-store-cart": {
+        "width": 430,
+        "shell": {
+          ".app-shell": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".app-body": {
+            "width": 430,
+            "grid": "430px"
+          },
+          ".side-panel": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 406,
+            "grid": "none"
+          }
+        },
+        "scrollWidth": 430,
+        "offending": []
+      },
+      "kid-home": {
+        "width": 430,
+        "shell": {
+          ".app-shell": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 430,
+            "grid": "278.203px 125.797px"
+          },
+          ".app-body": {
+            "width": 430,
+            "grid": "430px"
+          },
+          ".side-panel": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 412,
+            "grid": "repeat(5, minmax(0px, 1fr))"
+          }
+        },
+        "scrollWidth": 430,
+        "offending": []
+      },
+      "kid-personal-comet": {
+        "width": 430,
+        "shell": {
+          ".app-shell": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 430,
+            "grid": "278.203px 125.797px"
+          },
+          ".app-body": {
+            "width": 430,
+            "grid": "430px"
+          },
+          ".side-panel": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 412,
+            "grid": "repeat(5, minmax(0px, 1fr))"
+          }
+        },
+        "scrollWidth": 430,
+        "offending": []
+      },
+      "kid-personal-nova": {
+        "width": 430,
+        "shell": {
+          ".app-shell": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 430,
+            "grid": "278.203px 125.797px"
+          },
+          ".app-body": {
+            "width": 430,
+            "grid": "430px"
+          },
+          ".side-panel": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 412,
+            "grid": "repeat(5, minmax(0px, 1fr))"
+          }
+        },
+        "scrollWidth": 430,
+        "offending": []
+      },
+      "kid-bible": {
+        "width": 430,
+        "shell": {
+          ".app-shell": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 430,
+            "grid": "278.203px 125.797px"
+          },
+          ".app-body": {
+            "width": 430,
+            "grid": "430px"
+          },
+          ".side-panel": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 412,
+            "grid": "repeat(5, minmax(0px, 1fr))"
+          }
+        },
+        "scrollWidth": 430,
+        "offending": [
+          {
+            "tag": "button",
+            "cls": "bible-tab",
+            "right": 443,
+            "text": "Who I Am",
+            "internal": false
+          },
+          {
+            "tag": "button",
+            "cls": "bible-tab",
+            "right": 524,
+            "text": "Prayer",
+            "internal": false
+          }
+        ]
+      },
+      "kid-books": {
+        "width": 430,
+        "shell": {
+          ".app-shell": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 430,
+            "grid": "278.203px 125.797px"
+          },
+          ".app-body": {
+            "width": 430,
+            "grid": "430px"
+          },
+          ".side-panel": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 412,
+            "grid": "repeat(5, minmax(0px, 1fr))"
+          }
+        },
+        "scrollWidth": 430,
+        "offending": []
+      },
+      "kid-trophies": {
+        "width": 430,
+        "shell": {
+          ".app-shell": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 430,
+            "grid": "278.203px 125.797px"
+          },
+          ".app-body": {
+            "width": 430,
+            "grid": "430px"
+          },
+          ".side-panel": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 412,
+            "grid": "repeat(5, minmax(0px, 1fr))"
+          }
+        },
+        "scrollWidth": 430,
+        "offending": []
+      },
+      "kid-activities": {
+        "width": 430,
+        "shell": {
+          ".app-shell": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 430,
+            "grid": "278.203px 125.797px"
+          },
+          ".app-body": {
+            "width": 430,
+            "grid": "430px"
+          },
+          ".side-panel": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 412,
+            "grid": "repeat(5, minmax(0px, 1fr))"
+          }
+        },
+        "scrollWidth": 430,
+        "offending": []
+      },
+      "game-scramble": {
+        "width": 430,
+        "shell": {
+          ".app-shell": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 430,
+            "grid": "278.203px 125.797px"
+          },
+          ".app-body": {
+            "width": 430,
+            "grid": "430px"
+          },
+          ".side-panel": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 412,
+            "grid": "repeat(5, minmax(0px, 1fr))"
+          }
+        },
+        "scrollWidth": 430,
+        "offending": []
+      },
+      "game-puzzle": {
+        "width": 430,
+        "shell": {
+          ".app-shell": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 430,
+            "grid": "278.203px 125.797px"
+          },
+          ".app-body": {
+            "width": 430,
+            "grid": "430px"
+          },
+          ".side-panel": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 412,
+            "grid": "repeat(5, minmax(0px, 1fr))"
+          }
+        },
+        "scrollWidth": 430,
+        "offending": []
+      },
+      "game-puzzle-40": {
+        "width": 430,
+        "shell": {
+          ".app-shell": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 430,
+            "grid": "278.203px 125.797px"
+          },
+          ".app-body": {
+            "width": 430,
+            "grid": "430px"
+          },
+          ".side-panel": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 412,
+            "grid": "repeat(5, minmax(0px, 1fr))"
+          }
+        },
+        "scrollWidth": 430,
+        "offending": []
+      },
+      "activity-missions": {
+        "width": 430,
+        "shell": {
+          ".app-shell": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 430,
+            "grid": "278.203px 125.797px"
+          },
+          ".app-body": {
+            "width": 430,
+            "grid": "430px"
+          },
+          ".side-panel": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 412,
+            "grid": "repeat(5, minmax(0px, 1fr))"
+          }
+        },
+        "scrollWidth": 430,
+        "offending": []
+      },
+      "activity-coloring": {
+        "width": 430,
+        "shell": {
+          ".app-shell": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 430,
+            "grid": "278.203px 125.797px"
+          },
+          ".app-body": {
+            "width": 430,
+            "grid": "430px"
+          },
+          ".side-panel": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 412,
+            "grid": "repeat(5, minmax(0px, 1fr))"
+          }
+        },
+        "scrollWidth": 430,
+        "offending": []
+      },
+      "activity-coloring-studio": {
+        "width": 430,
+        "shell": {
+          ".app-shell": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".app-header": {
+            "width": 430,
+            "grid": "278.203px 125.797px"
+          },
+          ".app-body": {
+            "width": 430,
+            "grid": "430px"
+          },
+          ".side-panel": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".portal-main": {
+            "width": 430,
+            "grid": "none"
+          },
+          ".kid-subnav": {
+            "width": 412,
+            "grid": "repeat(5, minmax(0px, 1fr))"
+          }
+        },
+        "scrollWidth": 430,
+        "offending": []
+      }
+    },
+    "gameInteractions": {
+      "scramble": {
+        "tile": true,
+        "hint": true,
+        "reveal": true
+      },
+      "puzzle": {
+        "pieces": 40,
+        "swapped": true,
+        "reveal": true,
+        "workbench": {
+          "width": 374,
+          "scrollWidth": 640,
+          "reachableOffset": 266
+        }
+      }
+    },
+    "errors": [],
+    "consoleErrors": []
+  }
+}
