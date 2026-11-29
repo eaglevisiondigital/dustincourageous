@@ -27,7 +27,7 @@ export function previewPaymentGate(context, env) {
 
 function dollars(cents) {
   if (!Number.isSafeInteger(cents) || cents <= 0) throw new Error('Invalid payment amount.');
-  return (cents / 100).toFixed(2);
+  return cents / 100;
 }
 
 function monthlySchedule(now) {
