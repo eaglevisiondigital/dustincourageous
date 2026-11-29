@@ -328,3 +328,20 @@ skips ordinary builds and fails closed if a build hook bypasses the skip.
 Deploy previews and branch deploys build the Club and keep SPA routing.
 The published marketing deploy `6aa23a457443fc00089deafe` remains on static
 `main` at `57b37be`. David owns the merge and production cutover.
+
+## November 29 Round 5 Club readiness
+
+Draft [PR #2](https://github.com/eaglevisiondigital/dustincourageous/pull/2)
+remains open and mergeable at the tested Club runtime `dc98b4c`. Both
+exact-head GitHub Actions jobs passed. The local build and Edge syntax checks
+passed with 348 of 348 tests. R5-1 confirmed both navy game surfaces are already
+on this head. Both Netlify configuration paths skip routine production builds
+and fail closed when a build hook reaches the production command. Netlify
+still reports static marketing `main` at `57b37be` as the current production
+deploy.
+
+The ready hosted Club preview is from `e44c16d`, before the candidate’s
+navy game changes. The [readiness record](docs/audits/round5-r5-2/README.md)
+documents the preview revision and both CI jobs. [David’s test brief](docs/audits/round5-r5-2/DAVID_TEST.md)
+includes an exact-checkout route when the preview does not match. The only
+remaining PR decision steps are David’s test and David’s merge word.
