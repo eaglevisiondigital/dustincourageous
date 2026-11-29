@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import test from 'node:test';
 import { mountNmiHostedFields } from '../../store-preview/nmi-hosted-fields.mjs';
-import { handleStorePreview } from './index.mjs';
+import storePreview, { handleStorePreview } from './index.mjs';
 import { readPolicy } from './store.mjs';
 import { createLiveNmiGateway, makeNmiPaymentRequest, readNmiActivation, simulateNmiPayment, testTokens } from './nmi.mjs';
 
@@ -448,6 +448,15 @@ test('the normal checkout route uses the authenticated adapter only with explici
   assert.equal(blocked.code, 'sandbox_configuration_missing');
   assert.equal(records.size, 0);
   assert.equal(dispatch.mock.callCount(), 0);
+
+  const cliRequest = new Request(checkoutUrl);
+  const missingContext = { deploy: { context: '' } };
+  assert.equal((await storePreview(cliRequest, missingContext)).status, 404);
+  env.NETLIFY_DEV = 'true';
+  const devCatalog = await storePreview(cliRequest, missingContext);
+  assert.equal(devCatalog.status, 200);
+  assert.equal((await devCatalog.json()).payment.mode, 'sandbox_unavailable');
+  assert.equal((await storePreview(cliRequest, { deploy: { context: 'production' } })).status, 404);
   t.diagnostic(`Local gate without keys: catalog HTTP ${unavailable.status} ${gatedCatalog.payment.mode}, submit HTTP ${unavailableSubmit.status} ${blocked.code}`);
 
   Object.assign(env, {

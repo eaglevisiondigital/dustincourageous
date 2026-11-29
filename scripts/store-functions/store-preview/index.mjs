@@ -77,8 +77,10 @@ export async function handleStorePreview(request, { deployContext, openStore, po
 }
 
 export default function storePreview(request, context) {
+  // Netlify Dev may omit Context.deploy.context, but injects NETLIFY_DEV into the runtime.
+  const deployContext = context.deploy.context || (env('NETLIFY_DEV') === 'true' ? 'dev' : undefined);
   return handleStorePreview(request, {
-    deployContext: context.deploy.context,
+    deployContext,
     openStore: () => getDeployStore('synthetic-store-orders'),
     policy: readPolicy(env),
   });
