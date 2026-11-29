@@ -1,6 +1,28 @@
 # Book One inventory checkpoint and Q2 intake
 
-Repository `eaglevisiondigital/dustincourageous` · remote `https://github.com/eaglevisiondigital/dustincourageous.git` · branch `round9/r9-3`. Dates and deadlines use Central time.
+Repository `eaglevisiondigital/dustincourageous` · remote `https://github.com/eaglevisiondigital/dustincourageous.git` · branch `round10/r10-3`. Dates and deadlines use Central time.
+
+## Round 10 checkpoint verification
+
+**VERIFIED-ARMED.** The Round 9 finish summary for task `6b0c9178`, as reproduced in the Round 10 bundle, omits the checkpoint path, commit, and field read-back. GitHub returned `f4dd9a085f250ca33582a3c566ebd1e9bc9467b5` for `refs/heads/round9/r9-3`. The file at `docs/launch/2026-11-29-round7-book-one-checkpoint.md` on that commit supplies the following evidence.
+
+| Requirement | Round 9 record read-back |
+| --- | --- |
+| On-hand intake fields | Confirmation source, confirmation date and time received (Central), edition or format, count ordered, count shipped, expected or actual delivery date, count physically confirmed, and evidence filing location and reference. All eight entries are blank. |
+| Deadline flag | At 11:59 p.m. Central on December 3, the engineer records **Book One inventory unconfirmed** if evidence or physical receipt is missing, or **Book One inventory shortfall** if physical receipt establishes fewer than 100 copies. The log records status, Central check time, missing evidence or the shortfall, and follow-up owner. |
+| Effect of the flag | On-hand claims and fulfillment promises remain gated. Checkout activation follows its own sequence. |
+| Gift box shipping | `STORE_GIFT_BOX_SHIPPING_PER_BOX_CENTS` is an unset field owned by David. A gift-box cart holds at the shipping quote while the rate is unset. Any book component uses its own configured rate. |
+| Merchant and VAR slip | If merchant and VAR setup slips past Wednesday, December 2, gated Store evidence, draft Club testing support, any supplied Q2 intake, and refreshed launch records carry on this week. Live payment activation carries forward. |
+
+The Round 10 intake found only the engineer bundle in the attachment, library, download, and scratch folders. The confirmation fields remain empty. The existing Thursday procedure below meets the requested checkpoint structure. This commit records the Round 10 read-back and fresh gift-box hold check.
+
+The gift-box hold check imported the shipping module from GitHub PR #3 head `9aa30f46883c246e3e45f574a2faff54dadef01c` and ran with no supplied configuration values.
+
+```text
+PASS STORE_GIFT_BOX_SHIPPING_PER_BOX_CENTS unset -> giftBoxPerBoxCents=null
+PASS standard mixed cart -> book=799; box=null; total=null; status=pending_approval
+PASS priority mixed cart -> book=1499; box=null; total=null; status=pending_approval
+```
 
 ## Round 9 state verification
 
