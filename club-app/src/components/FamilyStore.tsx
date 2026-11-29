@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { supabase } from "../lib/supabase";
 import type { Database } from "../types/database";
 import { hasCurrentMemberPricing, prepareHostedCheckout } from "../lib/storeCheckout";
+import returnsPolicy from "../../../shared/returns-policy.json";
 
 type Variant = {
   id: string;
@@ -426,6 +427,7 @@ export function FamilyStore({ householdId }: { householdId: string }) {
             {returnStatus === "canceled" && "This checkout did not complete. Your cart is still here if you want to try again."}
             {returnStatus === "unavailable" && "We could not verify this checkout in this browser. Check Orders & fulfillment or contact support before trying again."}
           </p>
+          <p>{returnsPolicy}</p>
           {(returnStatus === "pending" || returnStatus === "unavailable") && (
             <div className="button-row">
               <button type="button" className="secondary-button" disabled={working} onClick={() => void checkReturnedCheckout()}>
@@ -639,6 +641,8 @@ export function FamilyStore({ householdId }: { householdId: string }) {
                   The catalog and cart are ready. Live payment stays disabled until the approved hosted checkout provider is connected.
                 </p>
               )}
+
+              <p className="privacy-note">{returnsPolicy}</p>
 
               <p className="privacy-note">
                 Adventure Club does not collect or store your card number or CVV. Payment is
