@@ -11,5 +11,7 @@ Store review: All sales final except damaged, defective, or wrong item. Items th
 Order record: 201 0 All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
 Confirmation: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
 Pay disabled: true
+BOOK1-PB shipping: [{"method":"Standard book shipping","cents":799}]
+BOOK1-HC shipping: [{"method":"Priority book shipping","cents":1499}]
 static policy: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
 marketing policy: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
