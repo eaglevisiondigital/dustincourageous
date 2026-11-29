@@ -260,3 +260,23 @@ summary are implemented. Production public main remains unchanged; physical
 QR, real desktop/mobile two-family journey and full Family Hub screenshot
 acceptance BLOCKED pending external verification. Full report:
 docs/audits/2026-11-27-global-family-template-report.md.
+
+## November 29 Club merge preparation
+
+At the start of this handoff, PR #1 was open, draft and conflict-free at
+`29301138b40644a9f38973048834c656b497b1a9`. The active Netlify production
+deploy `6aa23a457443fc00089deafe` serves the static marketing site from
+`main` at `57b37be469569b909095172de0cd5bc392a755b8`. The ready November 27
+Club preview `6b0992346e6d9ac6ad1af8d3` is from `e44c16d`. Netlify canceled
+the exact `2930113` preview build because there was no change to the
+publishable app. The Club source and deployment configuration are identical
+between those two checkpoints.
+
+The merge-preparation branch enables Club checks on pull requests and adds
+a production-only Netlify build hold. If merged, this hold skips every
+automatic production build from that config, including marketing changes,
+until it is replaced or removed in a separately approved release. The
+previously published production deploy stays in use. Club Deploy Previews
+keep their existing build. The hold guards against replacing the public
+marketing site with the Club SPA during merge; the actual hosting and printed
+QR cutover, and the founder's merge decision, are still pending.

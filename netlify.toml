@@ -6,6 +6,10 @@
 [build.environment]
   NODE_VERSION = "24"
 
+[context.production]
+  # Keep the published marketing site in place until the separate Club cutover.
+  ignore = "exit 0"
+
 [[redirects]]
   from = "/*"
   to = "/index.html"
