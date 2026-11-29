@@ -1,0 +1,130 @@
+const productionEndpoint = 'https://secure.nmi.com/api/v5';
+const unavailable = Object.freeze({ live: false });
+
+export const testTokens = Object.freeze({
+  approved: 'dc-synthetic-approved',
+  declined: 'dc-synthetic-declined',
+  failed: 'dc-synthetic-failed',
+});
+
+export function readNmiActivation(context, env) {
+  if (context !== 'production' || env('DC_NMI_LIVE') !== 'true') return unavailable;
+
+  const merchantId = env('DC_NMI_MERCHANT_ID')?.trim();
+  const privateKey = env('DC_NMI_PRIVATE_API_KEY')?.trim();
+  const tokenizationKey = env('DC_NMI_PUBLIC_TOKENIZATION_KEY')?.trim();
+  if (!merchantId || !privateKey || !tokenizationKey) return unavailable;
+
+  return { live: true, merchantId, privateKey, tokenizationKey };
+}
+
+export function previewPaymentGate(context, env) {
+  const activation = readNmiActivation(context, env);
+  if (context !== 'deploy-preview' && context !== 'dev') return { live: activation.live, mode: 'closed' };
+
+  return { live: activation.live, mode: 'synthetic', testTokens };
+}
+
+function dollars(cents) {
+  if (!Number.isSafeInteger(cents) || cents <= 0) throw new Error('Invalid payment amount.');
+  return (cents / 100).toFixed(2);
+}
+
+function monthlySchedule(now) {
+  const year = now.getUTCFullYear();
+  const month = now.getUTCMonth();
+  const day = now.getUTCDate();
+  const lastDayNextMonth = new Date(Date.UTC(year, month + 2, 0)).getUTCDate();
+  const next = new Date(Date.UTC(year, month + 1, Math.min(day, lastDayNextMonth)));
+  return {
+    month_frequency: 1,
+    day_of_month: day,
+    start_date: next.toISOString().slice(0, 10).replaceAll('-', ''),
+  };
+}
+
+export function makeNmiPaymentRequest({ orderId, token, initialCents, monthlyCents, now = new Date() }) {
+  if (typeof token !== 'string' || !token || token.length > 256 || /\s/.test(token)) {
+    throw new Error('Invalid payment token.');
+  }
+  if (!Number.isSafeInteger(monthlyCents) || monthlyCents < 0) throw new Error('Invalid subscription amount.');
+
+  const body = {
+    amount: dollars(initialCents),
+    payment_details: { payment_token: token },
+    order_details: { order_id: orderId },
+  };
+  if (monthlyCents === 0) {
+    return { path: '/payments/sale', body: { ...body, currency: 'USD', industry: 'ecommerce' } };
+  }
+
+  return {
+    path: '/subscriptions',
+    body: {
+      ...body,
+      type: 'sale',
+      plan_payments: 0,
+      plan_amount: dollars(monthlyCents),
+      ...monthlySchedule(now),
+    },
+  };
+}
+
+function validReference(value) {
+  return typeof value === 'string' && /^[a-z0-9_-]{1,128}$/i.test(value) && value !== '0';
+}
+
+export function interpretNmiPaymentResponse(body, recurring) {
+  if (String(body?.response) === '2') return { status: 'declined' };
+  if (String(body?.response) === '3') return { status: 'failed' };
+  if (String(body?.response) !== '1') return { status: 'unknown' };
+
+  const transactionId = recurring ? body.transaction_id : body.id;
+  if (!validReference(transactionId) || (recurring && !validReference(body.id))) return { status: 'unknown' };
+
+  return { status: 'approved', transactionId, subscriptionId: recurring ? body.id : null };
+}
+
+export function simulateNmiPayment({ path, body }) {
+  // The preview maps only named synthetic token fixtures. It has no NMI network client.
+  const token = body.payment_details.payment_token;
+  if (token === testTokens.declined) return { response: '2' };
+  if (token === testTokens.failed) return { response: '3' };
+  if (token !== testTokens.approved) return null;
+
+  const reference = body.order_details.order_id;
+  return path === '/subscriptions'
+    ? { response: '1', id: `synthetic-sub-${reference}`, transaction_id: `synthetic-txn-${reference}` }
+    : { response: '1', id: `synthetic-txn-${reference}` };
+}
+
+export function createLiveNmiGateway({ context, env, send = fetch }) {
+  const activation = readNmiActivation(context, env);
+  if (!activation.live) return null;
+
+  return {
+    tokenizationKey: activation.tokenizationKey,
+    async process(intent) {
+      if (/^TEST-/i.test(intent.orderId) || Object.values(testTokens).includes(intent.token)) {
+        throw new Error('Synthetic checkout cannot use the payment gateway.');
+      }
+
+      const { path, body } = makeNmiPaymentRequest(intent);
+      try {
+        const response = await send(`${productionEndpoint}${path}`, {
+          method: 'POST',
+          redirect: 'error',
+          signal: AbortSignal.timeout(10000),
+          headers: { authorization: activation.privateKey, 'content-type': 'application/json', accept: 'application/json' },
+          body: JSON.stringify(body),
+        });
+        if (!response.ok) return { status: 'unknown' };
+        const result = interpretNmiPaymentResponse(await response.json(), path === '/subscriptions');
+        // A general provider error can be ambiguous. Keep the attempt reserved for reconciliation.
+        return result.status === 'failed' ? { status: 'unknown' } : result;
+      } catch {
+        return { status: 'unknown' };
+      }
+    },
+  };
+}

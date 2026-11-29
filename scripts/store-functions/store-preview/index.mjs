@@ -1,15 +1,25 @@
 import { getDeployStore } from '@netlify/blobs';
+import { previewPaymentGate } from './nmi.mjs';
 import { catalog, makeOrder, merchant, parseCart, readPolicy } from './store.mjs';
+import { recordGatedCheckout, recordSyntheticPayment } from './synthetic-payment.mjs';
 
 const responseHeaders = { 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow' };
 const json = (body, status = 200) => Response.json(body, { status, headers: responseHeaders });
+const env = key => globalThis.Netlify?.env.get(key);
+const returnsPolicyPlaceholder = '[RETURNS_POLICY_TEXT]';
 
-export async function handleStorePreview(request, { deployContext, openStore, policy }) {
+export function readPreviewPolicy(readEnv) {
+  const policy = readPolicy(readEnv);
+  return { ...policy, returns: policy.returns ?? returnsPolicyPlaceholder };
+}
+
+export async function handleStorePreview(request, { deployContext, openStore, policy, simulate }) {
   if (deployContext !== 'deploy-preview' && deployContext !== 'dev') {
     return json({ error: 'Store preview unavailable.' }, 404);
   }
 
-  if (request.method === 'GET') return json({ catalog, merchant, policy });
+  const payment = previewPaymentGate(deployContext, env);
+  if (request.method === 'GET') return json({ catalog, merchant, policy, payment });
   if (request.method !== 'POST') {
     return new Response(null, { status: 405, headers: { ...responseHeaders, allow: 'GET, POST' } });
   }
@@ -24,25 +34,29 @@ export async function handleStorePreview(request, { deployContext, openStore, po
   if (payload.length > 4096) return json({ error: 'Preview request too large.' }, 413);
 
   let cart;
+  let paymentToken;
   try {
-    cart = parseCart(JSON.parse(payload));
+    const { paymentToken: token, ...cartPayload } = JSON.parse(payload);
+    cart = parseCart(cartPayload);
+    if (token !== undefined && !Object.values(payment.testTokens).includes(token)) {
+      return json({ error: 'Choose a synthetic payment token from the preview.' }, 400);
+    }
+    paymentToken = token;
   } catch (error) {
-    return json({ error: error instanceof SyntaxError ? 'Invalid preview request.' : error.message }, 400);
+    const invalidPayload = error instanceof SyntaxError || error instanceof TypeError;
+    return json({ error: invalidPayload ? 'Invalid preview request.' : error.message }, 400);
   }
 
   try {
     const store = openStore();
-    const order = makeOrder(cart, policy);
-    const { modified } = await store.setJSON(order.id, order, { onlyIfNew: true });
-    const recorded = await store.get(order.id, { type: 'json', consistency: 'strong' });
-    if (!recorded) throw new Error('Preview order could not be read after creation.');
-    if (JSON.stringify(recorded.items) !== JSON.stringify(cart.items) ||
-        (recorded.shipping.selection ?? 'standard') !== cart.shippingMethod) {
-      return json({ error: 'That preview request ID already belongs to a different cart.' }, 409);
-    }
-    return json({ order: recorded }, modified ? 201 : 200);
-  } catch (error) {
-    console.error('Synthetic store order could not be recorded.', error);
+    const draft = makeOrder(cart, policy);
+    const result = paymentToken === undefined
+      ? await recordGatedCheckout(store, draft)
+      : await recordSyntheticPayment(store, draft, paymentToken, simulate);
+    const { status, ...body } = result;
+    return json(body, status);
+  } catch {
+    console.error('Synthetic store checkout result could not be recorded.');
     return json({ error: 'The test order could not be confirmed. Retry from this checkout.' }, 503);
   }
 }
@@ -51,7 +65,7 @@ export default function storePreview(request, context) {
   return handleStorePreview(request, {
     deployContext: context.deploy.context,
     openStore: () => getDeployStore('synthetic-store-orders'),
-    policy: readPolicy(key => globalThis.Netlify?.env.get(key)),
+    policy: readPreviewPolicy(env),
   });
 }
 
