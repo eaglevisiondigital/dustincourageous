@@ -28,7 +28,7 @@ Repository `eaglevisiondigital/dustincourageous`, remote `https://github.com/eag
 
 ## Q2 intake
 
-The Round 2 and 3 checklists are at `948cf79` and `ebdcd0c`. The Round 4 intake is at `ab42875`. The Round 5 attachment directory contained the engineer bundle. The shared downloads, library files and scratch directories contained no files, and no Q2 materials accompanied the bundle. These three slots remain empty and can be filled on arrival.
+The Round 2 and 3 checklists are at `948cf79` and `ebdcd0c`. The Round 4 intake is at `ab42875`. The Round 5 attachment directory contained the engineer bundle. The shared downloads, library files and scratch directories contained no files, and no Q2 materials accompanied the bundle. A filename scan of the workspace for KDP, ASIN, Q2, shipment and 100-copy evidence yielded no intake files. These three slots remain empty and can be filled on arrival.
 
 | Item | Arrival and intake | Destination and verification |
 | --- | --- | --- |
@@ -44,7 +44,7 @@ The Round 2 and 3 checklists are at `948cf79` and `ebdcd0c`. The Round 4 intake 
 | Draft PR #2 readiness and David test brief | In flight under R5-2 | The fetched PR head was `dc98b4c7f205f32fe424b4bff7c2fb8888a20f04`. [Draft PR #2](https://github.com/eaglevisiondigital/dustincourageous/pull/2) |
 | Club acceptance and merge | Waiting on David | David tests the draft Club preview, records a pass or note for each surface and gives the merge word only after acceptance. The two-family signed-in desktop and phone acceptance and physical QR check remain in David's queue per `2930113`. |
 | Shared kid and Family Hub template | In flight under R5-5 | R5-5 follows R5-1 and owns the inherited mobile shell and the full surface pass. |
-| Q1 visual references | Supplied inline | The bundle manifest lists the approved kids Home and 27 references. Individual inline preview filenames are unavailable for matching. |
+| Q1 visual references | Supplied inline | Twenty-eight inline previews are visible, matching the 28-entry manifest for the approved kids Home and 27 references. The preview filename metadata is unavailable for per-image matching. |
 | TLC 2 game surfaces | Ruled by David, head verification in flight under R5-1 | David ruled November 29 at 11:08 a.m. Central that Scripture Scramble and picture puzzle use the shared navy card system. `4e6c73a` records the earlier verification. R5-1 establishes the verdict from the PR heads and R5-5 re-verifies both surfaces. |
 | Store selling entity and catalog prices | Done as rulings | Dustin Courageous LLC, DBA Dustin Courageous. Gift box $69.99 plus shipping and handling. Monthly Club tiers $9.99 child, $19.99 family and $49 ministry or homeschool. T-shirts $19.99 kids and $25 adult. The Round 4 gated walkthroughs at `822836bd` recorded the seller for each synthetic order. |
 | Draft PR #3 Store readiness | In flight under R5-3 | The fetched PR head was `822836bdc23a0ec2701ec15f126b077ced1a8149`. R5-3 owns current-head reconciliation and gated walkthroughs. [Draft PR #3](https://github.com/eaglevisiondigital/dustincourageous/pull/3) |
@@ -52,7 +52,7 @@ The Round 2 and 3 checklists are at `948cf79` and `ebdcd0c`. The Round 4 intake 
 | Gift box shipping and handling | Waiting on David | `STORE_GIFT_BOX_SHIPPING_PER_BOX_CENTS` is visibly unset. David owns the ruling. Gift box checkout holds here while it remains unset. |
 | T-shirt shipping | Waiting on David | `STORE_SHIPPING_METHOD` and `STORE_SHIPPING_HANDLING_CENTS` are pending per the carried R4-4 checklist. |
 | Returns policy | Locked by David, head verification in flight under R5-1 and R5-4 | Locked November 29 at 10:30 a.m. Central. The PR #3 base carries `08ce75f`, the Store-side application of `dfa22e5`. R5-1 owns both PR lines and the three insertion points, and R5-4 owns the checkout-side confirmation. |
-| Credential-only checkout activation and recurring Club path | In flight under R5-4 | Target is the week of Nov 30. The carried R4-4 evidence at `b8073db` used a simulator and recorded remaining production work. Checkout remains gated. |
+| Credential-only checkout activation and recurring Club path | In flight under R5-4 | Target is the week of Nov 30. Credential-only activation remains unproven. R5-4 carried server-side price and shipping enforcement at `1500219` and added a tampered-price HTTP check at `e86893b`. The production checkout route and build, mounted NMI hosted fields, customer and shipping persistence, durable order ledger, fulfillment, authenticated Club enrollment and plan mapping, atomic paid access, event provenance, reconciliation, renewals and cancellations remain open in the current checkout record. Checkout remains gated. |
 | Fulfillment destination and coverage | Waiting on David | Carried from R4-4. David confirms the fulfillment destination and supported destinations before production fulfillment wiring can be verified. |
 | Club plan seat caps and entitlements | Waiting on David | Carried from R4-4. David confirms plan caps and entitlements for authenticated subscription mapping. |
 | NMI merchant account and VAR under Eagle Vision Payments | Waiting on David | David owns setup for Dustin Courageous LLC and obtains approved merchant specifications and test access. |
