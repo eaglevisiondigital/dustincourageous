@@ -30,6 +30,14 @@ async function waitForExactDeploy() {
   throw new Error(`Netlify did not serve Deploy Preview revision ${commit}`);
 }
 await waitForExactDeploy();
+const catalogResponse = await fetch(`${origin}/api/store-preview`);
+assert.equal(catalogResponse.status, 200);
+const { catalog, merchant, policy } = await catalogResponse.json();
+assert.deepEqual(merchant, { legalName: 'Dustin Courageous LLC', tradeName: 'Dustin Courageous' });
+assert.equal(policy.shipping.bookStandardPerBookCents, 799);
+assert.equal(policy.shipping.bookPriorityPerBookCents, 1499);
+assert.equal(policy.shipping.giftBoxPerBoxCents, null);
+
 const browser = await chromium.launch({ executablePath });
 const context = await browser.newContext({ viewport: { width: 1440, height: 1040 } });
 await context.tracing.start({ screenshots: true, snapshots: true });
@@ -41,11 +49,15 @@ const expected = {
   'CLUB-CHILD': [0, 999], 'CLUB-FAMILY': [0, 1999], 'CLUB-MINISTRY': [0, 4900],
   'SHIRT-KIDS': [1999, 0], 'SHIRT-ADULT': [2500, 0],
 };
+assert.deepEqual(catalog.map(product => product.sku).sort(), Object.keys(expected).sort());
 const cases = [];
 for (const [sku, [merchandiseCents, monthlyCents]] of Object.entries(expected)) {
   await page.goto(`${origin}/store-preview/`);
   const option = page.locator(`[data-sku="${sku}"]`);
   await option.waitFor();
+  const displayPrice = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' })
+    .format((merchandiseCents || monthlyCents) / 100);
+  assert.equal(await option.locator('strong').textContent(), monthlyCents ? `${displayPrice} / month` : displayPrice);
   await option.getByRole('button', { name: /Add/ }).click();
   assert.equal(await page.locator('#cart-count').textContent(), '1');
   const group = option.locator('xpath=ancestor::article');
@@ -77,6 +89,8 @@ for (const [sku, [merchandiseCents, monthlyCents]] of Object.entries(expected)) 
   assert.equal(post.status(), 201, await post.text());
   const { order } = await post.json();
   assert.equal(order.items[0].sku, sku);
+  assert.equal(order.items[0].interval, monthlyCents ? 'month' : null);
+  assert.deepEqual(order.merchant, merchant);
   assert.equal(order.synthetic, true);
   assert.equal(order.status, 'payment_gated');
   assert.equal(order.fulfillment, 'disabled');
@@ -87,6 +101,10 @@ for (const [sku, [merchandiseCents, monthlyCents]] of Object.entries(expected)) 
   assert.ok(order.returnsPolicy === null || order.returnsPolicy === '[RETURNS_POLICY_TEXT]');
   const shippingCents = sku === 'BOOK1-HC' ? 1499 : sku === 'BOOK1-PB' ? 799 : null;
   assert.equal(order.shipping.handlingAndShippingCents, shippingCents);
+  if (sku === 'GIFT-BOX') {
+    assert.deepEqual(order.shipping.components, [{ method: 'Gift Box shipping and handling', cents: null }]);
+    assert.match(checkout, /shipping and handling.{0,25}pending/is);
+  }
 
   await page.getByRole('heading', { name: 'Payment is disabled' }).waitFor();
   assert.equal(await page.getByRole('button', { name: 'Pay', exact: true }).isDisabled(), true);
@@ -99,7 +117,11 @@ for (const [sku, [merchandiseCents, monthlyCents]] of Object.entries(expected)) 
   assert.deepEqual((await duplicate.json()).order, order);
   const orderFile = `${sku}-order.json`;
   await writeFile(path.join(output, orderFile), `${JSON.stringify(order, null, 2)}\n`);
-  cases.push({ sku, id: order.id, status: post.status(), retryStatus: duplicate.status(), files: [catalogShot, reviewShot, paymentShot, orderFile] });
+  cases.push({
+    sku, id: order.id, status: post.status(), retryStatus: duplicate.status(),
+    payment: order.payment, fulfillment: order.fulfillment, orderStatus: order.status,
+    shipping: order.shipping.components, files: [catalogShot, reviewShot, paymentShot, orderFile],
+  });
 }
 assert.deepEqual(errors, []);
 await context.tracing.stop({ path: path.join(output, 'store-checkout-walkthrough.zip') });
@@ -118,6 +140,8 @@ await writeFile(path.join(output, 'walkthrough-index.json'), `${JSON.stringify({
   environment: local ? 'Local Deploy Preview build with a test order store' : 'Netlify hosted Deploy Preview',
   url: origin,
   commit,
+  merchant,
+  shippingConfiguration: policy.shipping,
   cases,
 }, null, 2)}\n`);
 console.log(JSON.stringify(cases.map(({ sku, id, status, retryStatus }) => ({ sku, id, status, retryStatus })), null, 2));
