@@ -345,3 +345,7 @@ navy game changes. The [readiness record](docs/audits/round5-r5-2/README.md)
 documents the preview revision and both CI jobs. [David’s test brief](docs/audits/round5-r5-2/DAVID_TEST.md)
 includes an exact-checkout route when the preview does not match. The only
 remaining PR decision steps are David’s test and David’s merge word.
+
+## November 29 Round 6 rulings verification
+
+R6-1 re-ran exact-head browser evidence for PR #2 at `4d19f1a` and PR #3 at `38591c0`. Both Club games render on navy at 1440 and 390 px. Checkout review, its saved order and the confirmation match the locked returns text for all eight synthetic Store variants. The static policy page matches with JavaScript enabled and disabled. [Round 6 evidence](docs/audits/round6-r6-1/README.md)

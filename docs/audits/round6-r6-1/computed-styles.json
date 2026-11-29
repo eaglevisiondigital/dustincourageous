@@ -1,0 +1,422 @@
+{
+  "after": {
+    "selectors": {
+      "family-overview": {
+        "backgroundImage": "linear-gradient(110deg, rgb(8, 32, 75), rgb(7, 63, 120))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(7, 139, 241)",
+        "color": "rgb(255, 250, 243)"
+      },
+      "family-progress-grid": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "child-detail-progress": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "child-detail-rewards": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "child-detail-notifications": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "child-detail-reading": {
+        "backgroundImage": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(48, 109, 166)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "membership-access": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "membership-privacy": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "membership-referral-support": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "membership-settings": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "membership-order-history": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "membership-plan": {
+        "backgroundImage": "none",
+        "backgroundColor": "rgb(8, 26, 52)",
+        "borderTopColor": "rgb(233, 184, 66)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "settings-notifications": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "settings-household": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "settings-pin": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "family-activities": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "family-faith": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "family-groups": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "family-events": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "family-store": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "family-store-catalog": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "family-store-cart": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "kid-home": {
+        "backgroundImage": "radial-gradient(circle at 80% 5%, rgb(18, 84, 160), rgb(6, 20, 43) 62%)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(0, 132, 238)",
+        "color": "rgb(255, 250, 242)"
+      },
+      "kid-personal-comet": {
+        "backgroundImage": "radial-gradient(circle at 80% 5%, rgb(18, 84, 160), rgb(6, 20, 43) 62%)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(0, 132, 238)",
+        "color": "rgb(255, 250, 242)"
+      },
+      "kid-personal-nova": {
+        "backgroundImage": "radial-gradient(circle at 80% 5%, rgb(18, 84, 160), rgb(6, 20, 43) 62%)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(0, 132, 238)",
+        "color": "rgb(255, 250, 242)"
+      },
+      "kid-bible": {
+        "backgroundImage": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(255, 250, 242)",
+        "color": "rgb(255, 250, 242)"
+      },
+      "kid-books": {
+        "backgroundImage": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(255, 250, 242)",
+        "color": "rgb(255, 250, 242)"
+      },
+      "kid-trophies": {
+        "backgroundImage": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(255, 250, 242)",
+        "color": "rgb(255, 250, 242)"
+      },
+      "kid-activities": {
+        "backgroundImage": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(255, 250, 242)",
+        "color": "rgb(255, 250, 242)"
+      },
+      "game-scramble": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(244, 248, 255)"
+      },
+      "game-puzzle": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(244, 248, 255)"
+      },
+      "activity-missions": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "activity-coloring": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "activity-coloring-studio": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      }
+    },
+    "errors": [],
+    "consoleErrors": []
+  },
+  "mobile": {
+    "selectors": {
+      "family-overview": {
+        "backgroundImage": "linear-gradient(110deg, rgb(8, 32, 75), rgb(7, 63, 120))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(7, 139, 241)",
+        "color": "rgb(255, 250, 243)"
+      },
+      "family-progress-grid": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "child-detail-progress": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "child-detail-rewards": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "child-detail-notifications": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "child-detail-reading": {
+        "backgroundImage": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(48, 109, 166)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "membership-access": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "membership-privacy": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "membership-referral-support": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "membership-settings": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "membership-order-history": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "membership-plan": {
+        "backgroundImage": "none",
+        "backgroundColor": "rgb(8, 26, 52)",
+        "borderTopColor": "rgb(233, 184, 66)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "settings-notifications": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "settings-household": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "settings-pin": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "family-activities": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "family-faith": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "family-groups": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "family-events": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "family-store": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "family-store-catalog": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "family-store-cart": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "kid-home": {
+        "backgroundImage": "radial-gradient(circle at 80% 5%, rgb(18, 84, 160), rgb(6, 20, 43) 62%)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(0, 132, 238)",
+        "color": "rgb(255, 250, 242)"
+      },
+      "kid-personal-comet": {
+        "backgroundImage": "radial-gradient(circle at 80% 5%, rgb(18, 84, 160), rgb(6, 20, 43) 62%)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(0, 132, 238)",
+        "color": "rgb(255, 250, 242)"
+      },
+      "kid-personal-nova": {
+        "backgroundImage": "radial-gradient(circle at 80% 5%, rgb(18, 84, 160), rgb(6, 20, 43) 62%)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(0, 132, 238)",
+        "color": "rgb(255, 250, 242)"
+      },
+      "kid-bible": {
+        "backgroundImage": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(255, 250, 242)",
+        "color": "rgb(255, 250, 242)"
+      },
+      "kid-books": {
+        "backgroundImage": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(255, 250, 242)",
+        "color": "rgb(255, 250, 242)"
+      },
+      "kid-trophies": {
+        "backgroundImage": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(255, 250, 242)",
+        "color": "rgb(255, 250, 242)"
+      },
+      "kid-activities": {
+        "backgroundImage": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(255, 250, 242)",
+        "color": "rgb(255, 250, 242)"
+      },
+      "game-scramble": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(244, 248, 255)"
+      },
+      "game-puzzle": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(244, 248, 255)"
+      },
+      "activity-missions": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "activity-coloring": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "activity-coloring-studio": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(255, 255, 255)"
+      }
+    },
+    "errors": [],
+    "consoleErrors": []
+  }
+}
