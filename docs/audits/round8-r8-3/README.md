@@ -55,6 +55,30 @@ phone-390 PASS Family Settings | Ministry or homeschool | $49.00 / month
 
 Each viewport asserted the closed paid enrollment message, the seller Dustin Courageous LLC, DBA Dustin Courageous, and the absence of enrollment controls in the paid tier card. [Desktop Family Settings](screenshots/desktop-membership-tiers.jpg) · [390px Family Settings](screenshots/phone-390-membership-tiers.jpg)
 
+## Isolated Club restore
+
+Round 8 reran the Club restore from the reconciled `6f2f59e` checkout using Supabase CLI 2.118.0 on PATH. The default CLI state path produced `EROFS: read-only file system, mkdir '/home/agent/.supabase'`. Setting `SUPABASE_HOME` to a writable scratch directory resolved it, with a scratch `DOCKER_CONFIG` to avoid proxy injection into container health probes. The default public ECR registry returned `Error response from daemon: Get "https://public.ecr.aws/v2/": Forbidden`; the CLI fetched the same pinned images from the official GHCR mirror. No further runner code change was needed.
+
+Executed `python3 supabase/recovery/generate.py` and `git diff --exit-code -- supabase/recovery/bootstrap.sql`, then `supabase start --workdir supabase/recovery/local --exclude studio,postgres-meta,realtime,imgproxy,mailpit,edge-runtime,logflare,vector,supavisor`. The generator printed `Generated 121 tables, 25 views, 219 functions; SHA256 5f6b856a914919fff2d7462edda0f21f6f1453a0ac374541b4ef4336eeb986b5`. The bootstrap had no diff.
+
+The next commands ran in sequence against the disposable stack:
+
+```sh
+python3 supabase/recovery/run.py --supabase --port 55432
+python3 supabase/tests/client_http_regression.py
+python3 supabase/recovery/run.py --supabase --port 55432 --verify-only
+supabase stop --workdir supabase/recovery/local --no-backup
+```
+
+```text
+PASS: isolated restoration, 14 SQL suites, PIN/checkout/handoff concurrency and post-test catalog verification
+PASS: 94 Auth/PostgREST checks; synthetic data remains only in disposable container for teardown
+Catalog, security invariants and paused schedule verification passed
+Stopped supabase local development setup.
+```
+
+[Executed Round 8 restore assertions](restore.log) · [GitHub recovery job on PR #2](https://github.com/eaglevisiondigital/dustincourageous/actions/runs/46302513517/job/141470398391)
+
 ## Book One checkpoint
 
 The [armed checkpoint](../../launch/2026-11-29-round7-book-one-checkpoint.md) was committed at `18da2eeabbb06a7bf66c889a607ac0a4bf996699`. It has named fields for the confirmation source, timestamp received, physical count and evidence filing location. December 3 at 11:59 p.m. Central is the flag deadline. An unconfirmed or shortfall flag gates inventory claims and fulfillment promises. Checkout activation follows the separate merchant and gateway sequence. `STORE_GIFT_BOX_SHIPPING_PER_BOX_CENTS` stays unset and holds the gift-box shipping quote. The book rate never applies to the gift box. If merchant and VAR setup slips past Wednesday, December 2, the week's other work ships and live payment activation carries forward.

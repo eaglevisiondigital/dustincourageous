@@ -1,0 +1,129 @@
+Starting database...
+Applying current-state bootstrap to isolated local database
+PASS: full application catalog and effective ACL comparison (PostgreSQL 17.6; Supabase platform)
+PASS: RLS, guarded helpers, private tables, anonymous RPCs and isolated schedule invariants
+Running guardian_pin_security_regression.sql
+Running guardian_rpc_security_regression.sql
+Running book_adventure_security_regression.sql
+Running admin_launch_security_regression.sql
+Running deployed_household_rls_regression.sql
+Running household_onboarding_regression.sql
+PASS: authenticated creation, owner visibility/membership, consent, family isolation and anonymous denial
+Running guardian_decision_regression.sql
+PASS: approval, return, completed protection, invalid sessions, and stale decisions
+Running digital_book_reader_regression.sql
+Running reading_privacy_regression.sql
+Running digital_book_launch_gate_regression.sql
+Running client_privilege_regression.sql
+Running checkout_creation_regression.sql
+Running payment_checkout_lock_regression.sql
+Running provider_handoff_regression.sql
+Running real concurrent authenticated PIN attempts
+Running concurrent authenticated checkout inventory reservations
+PASS: concurrent product checkout waited, rechecked stock and rolled back loser
+PASS: concurrent variant checkout waited, rechecked stock and rolled back loser
+Running concurrent authenticated provider handoff
+PASS: competing authenticated claims authorize exactly one adapter dispatch
+PASS: competing finalizations preserve one reference and one transition timestamp
+PASS: expiry is rechecked after acquiring checkout then order locks
+PASS: full application catalog and effective ACL comparison (PostgreSQL 17.6; Supabase platform)
+PASS: RLS, guarded helpers, private tables, anonymous RPCs and isolated schedule invariants
+PASS: isolated restoration, 14 SQL suites, PIN/checkout/handoff concurrency and post-test catalog verification
+PASS: isolated Auth signup A
+PASS: password sign-in A
+PASS: isolated Auth signup B
+PASS: password sign-in B
+PASS: isolated Auth signup invitee
+PASS: password sign-in invitee
+PASS: isolated Auth signup admin
+PASS: password sign-in admin
+PASS: independent household/child onboarding
+PASS: HTTP checkout uses server variant price/promo/currency
+PASS: HTTP order number valid
+PASS: HTTP order is own Auth-bound unpaid draft
+PASS: Existing Edge summary read receives server checkout foundation
+PASS: HTTP checkout lines use catalog prices
+PASS: HTTP checkout reserves variant inventory
+PASS: Repeated HTTP RPC creates separate unique draft
+PASS: Anonymous checkout RPC denied over HTTP
+PASS: Foreign household checkout denied over HTTP
+PASS: Foreign HTTP orders read denied
+PASS: Foreign HTTP order_items read denied
+PASS: Foreign HTTP checkout_sessions read denied
+PASS: Foreign HTTP inventory_reservations read denied
+PASS: HTTP checkout rejects invalid product
+PASS: HTTP checkout rejects invalid variant
+PASS: HTTP checkout rejects inactive product
+PASS: HTTP checkout rejects late line failure
+PASS: HTTP failures leave no partial orders/reservations
+PASS: HTTP API has no client-total parameter
+PASS: HTTP direct paid order insertion denied
+PASS: HTTP direct paid/total UPDATE cannot affect order
+PASS: HTTP direct cheap line insertion denied
+PASS: HTTP service payment RPC denied
+PASS: HTTP checkout grants no direct entitlement privilege
+PASS: HTTP anonymous handoff claim denied
+PASS: HTTP foreign handoff claim denied
+PASS: HTTP owner obtains first durable handoff claim
+PASS: HTTP duplicate claim cannot redispatch
+PASS: HTTP guardian cannot finalize unrecorded provider reference
+PASS: HTTP guardian cannot attest to provider receipt
+PASS: HTTP direct session/provider writes still denied
+PASS: HTTP server-recorded receipt is recoverable before finalization
+PASS: HTTP caller cannot replace trusted provider reference
+PASS: HTTP valid handoff preserves authoritative pending-payment order
+PASS: HTTP repeat reuses finalized reference
+PASS: HTTP foreign finalization denied
+PASS: HTTP anonymous finalization denied
+PASS: HTTP uncertain adapter outcome blocks redispatch
+PASS: HTTP trusted reconciliation can recover an uncertain attempt
+PASS: HTTP late receipt cannot revive expired checkout
+PASS: HTTP handoff never grants guardian payment authority
+PASS: HTTP service callback and replay retain existing behavior
+PASS: HTTP paid checkout cannot reenter handoff
+PASS: cross-household households read denied
+PASS: cross-household households update denied
+PASS: cross-household child_profiles read denied
+PASS: cross-household child_profiles update denied
+PASS: onboarding consents created and readable
+PASS: owner membership visible
+PASS: own child edit succeeds
+PASS: guardian all approved table/view reads
+PASS: admin all approved table/view reads
+PASS: PostgREST embedded relations
+PASS: PIN setup/status
+PASS: failed PIN HTTP request returns denial
+PASS: failed PIN HTTP request returns denial
+PASS: failed PIN HTTP request returns denial
+PASS: failed PIN HTTP request returns denial
+PASS: failed PIN HTTP request returns denial
+PASS: cooldown persists across HTTP transactions
+PASS: guardian unlock HTTP token issued
+PASS: guardian HTTP revocation persisted
+PASS: invitation acceptance and membership
+PASS: privacy request creation/read
+PASS: cross-household privacy request denied
+PASS: authenticated export payload RPC
+PASS: cross-household export RPC denied
+PASS: identity INSERT works without any sequence grant
+PASS: direct app_admins mutation denied
+PASS: direct household_entitlement_grants mutation denied
+PASS: direct xp_ledger mutation denied
+PASS: direct badge_awards mutation denied
+PASS: guardian admin gate denied
+PASS: authorized admin launch gate
+PASS: authorized admin draft creation
+PASS: released entitled digital book HTTP read
+PASS: foreign child digital book denied
+PASS: reading position RPC
+PASS: reading position survives next HTTP request
+PASS: activity completion with guarded XP trigger
+PASS: Book Adventure HTTP completion
+PASS: duplicate completion does not award duplicate XP
+PASS: weak password change rejected cleanly
+PASS: valid password change and new sign-in
+PASS: recovery verification and password reset
+PASS: 94 Auth/PostgREST checks; synthetic data remains only in disposable container for teardown
+PASS: full application catalog and effective ACL comparison (PostgreSQL 17.6; Supabase platform)
+PASS: RLS, guarded helpers, private tables, anonymous RPCs and isolated schedule invariants
+Catalog, security invariants and paused schedule verification passed
