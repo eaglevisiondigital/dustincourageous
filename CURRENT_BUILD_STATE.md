@@ -264,3 +264,7 @@ docs/audits/2026-11-27-global-family-template-report.md.
 ## November 29 Round 2 Family Hub consistency
 
 The Family Overview progress, approval, rewards, and notification cards share the Family Hub navy surface. Saved reading places, reward rows, and notification controls use the same inset navy cards as the Family Overview stat grid. The Family Overview hero uses the complete vertical extent of the existing artwork on desktop. The child hero is shared by KEEP AS IS references and remains under the existing visual lock. The cream Scripture Scramble and Picture Puzzle surfaces await David's decision.
+
+## November 29 Round 2 template verification
+
+The shared navy card treatment now also covers the Family Hub settings and activity tabs, Courage Missions, and Coloring Headquarters. The local Chromium verification and document receipt limits are recorded in [the R2-5 audit](docs/audits/2026-11-29-r2-5-template-verification/README.md).
