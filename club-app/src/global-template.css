@@ -47,9 +47,19 @@
 .dc-family-skin .parent-modules strong{color:#fff}
 .dc-family-skin .parent-progress-overview,
 .dc-family-skin .membership-access-card,
-.dc-family-skin .portal-main > .parent-approvals-card,
+.dc-family-skin .parent-approvals-card,
 .dc-family-skin .parent-progress-card,
-.dc-family-skin .family-detail-grid > .family-section-card {
+.dc-family-skin .family-section-card,
+.dc-family-skin .family-faith-card,
+.dc-family-skin .family-groups-card,
+.dc-family-skin .family-events-card,
+.dc-family-skin .family-store :is(.family-store-hero, .store-catalog, .store-cart),
+.dc-family-skin .order-history-card,
+.dc-family-skin .leader-groups-hub,
+.dc-family-skin .referral-support-card,
+.dc-family-skin .privacy-controls-card,
+.dc-family-skin .settings-card,
+.dc-global-template.dc-approved-skin :is(.dc-courage-missions, .dc-coloring-zone, .dc-digital-coloring) {
   border: 1px solid #3477bb;
   border-radius: 20px;
   background: linear-gradient(130deg,#0e315f,#081a39);
@@ -62,11 +72,37 @@
 .dc-family-skin .parent-progress-card .child-reading-history li,
 .dc-family-skin .family-detail-grid .reward-row,
 .dc-family-skin .family-detail-grid .notification-row:is(:hover, .unread),
-.dc-family-skin .family-detail-grid .notification-filter select {
+.dc-family-skin .family-detail-grid .notification-filter select,
+.dc-family-skin :is(.family-settings-tabs, .membership-plan-card, .order-history-row, .family-group-row, .family-event-row, .privacy-panel, .privacy-data-inventory, .privacy-request-panel, .family-faith-block, .family-activity-history li, .store-product-card),
+.dc-global-template.dc-approved-skin :is(.dc-mission-card, .dc-coloring-card, .dc-coloring-palette) {
   border: 1px solid #306da6;
   background: #081a34;
   border-radius: 13px;
   color: #fff;
+}
+.dc-family-skin .family-settings-tabs button {
+  color: #d3dfef;
+}
+.dc-family-skin .family-settings-tabs button.active {
+  background: linear-gradient(#0875c8,#0a3165);
+  color: #fff;
+}
+.dc-family-skin :is(.membership-plan-card.current, .family-faith-block.scripture),
+.dc-global-template.dc-approved-skin .dc-mission-card.open {
+  border-color: #e9b842;
+}
+.dc-global-template.dc-approved-skin :is(.dc-mission-head, .dc-coloring-head) h2,
+.dc-global-template.dc-approved-skin :is(.dc-mission-card, .dc-coloring-card, .dc-coloring-game-head) h3 {
+  color: #fff;
+}
+.dc-global-template.dc-approved-skin :is(.dc-mission-top, .dc-coloring-status) {
+  color: var(--dc-gold);
+}
+.dc-family-skin :is(.membership-plan-card p, .membership-plan-row p, .family-faith-intro p, .family-store-hero p:last-child),
+.dc-global-template.dc-approved-skin :is(.dc-mission-head, .dc-coloring-head, .dc-coloring-game-head) p:not(.eyebrow),
+.dc-global-template.dc-approved-skin :is(.dc-mission-card > p, .dc-coloring-card p, .dc-coloring-tools span, .dc-coloring-help),
+.dc-global-template.dc-approved-skin :is(.dc-courage-missions, .dc-coloring-zone) .dc-zone-disclaimer {
+  color: #d3dfef;
 }
 .dc-family-skin .parent-progress-card .child-reading-history {
   border-color: #306da6;
