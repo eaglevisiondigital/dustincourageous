@@ -1,0 +1,14 @@
+Browser: Chromium 156.0.8078.79
+BOOK1-PB: cart and review rendered, Standard book shipping · $7.99; POST HTTP 503 sandbox_configuration_missing; hosted fields, synthetic action and receipt closed
+BOOK1-HC: cart and review rendered, Priority book shipping · $14.99; POST HTTP 503 sandbox_configuration_missing; hosted fields, synthetic action and receipt closed
+GIFT-BOX: cart and review rendered, Gift Box shipping and handling · Pending approval; POST HTTP 503 sandbox_configuration_missing; hosted fields, synthetic action and receipt closed
+SHIRT-KIDS: cart and review rendered, T-shirt shipping and handling · Pending approval; POST HTTP 503 sandbox_configuration_missing; hosted fields, synthetic action and receipt closed
+SHIRT-ADULT: cart and review rendered, T-shirt shipping and handling · Pending approval; POST HTTP 503 sandbox_configuration_missing; hosted fields, synthetic action and receipt closed
+CLUB-CHILD: cart and review rendered, $9.99 / month; POST HTTP 503 sandbox_configuration_missing; hosted fields, synthetic action and receipt closed
+CLUB-FAMILY: cart and review rendered, $19.99 / month; POST HTTP 503 sandbox_configuration_missing; hosted fields, synthetic action and receipt closed
+Safety, client-supplied price: HTTP 400; Send a preview request ID and a nonempty cart.
+Safety, repeated request ID before configuration: HTTP 503/503; no order or subscription returned
+Safety, decline/ambiguous case precondition: HTTP 503 sandbox_configuration_missing; browser showed configuration hold, provider result unavailable
+Renewal precondition: HTTP 503 sandbox_configuration_missing; neither initial transaction nor subscription ID returned for reconciliation
+CLUB-MINISTRY: cart and review rendered, $49.00 / month; POST HTTP 503 sandbox_configuration_missing; hosted fields, synthetic action and receipt closed
+Browser check complete: 8/8, hosted fields not mounted, provider browser requests 0
