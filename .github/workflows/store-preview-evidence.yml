@@ -1,0 +1,36 @@
+name: Store Preview Evidence
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  synthetic-checkout:
+    if: github.event.pull_request.head.ref == 'work/dustin-store-preview' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      STORE_PREVIEW_URL: https://deploy-preview-${{ github.event.pull_request.number }}--dustincourageous.netlify.app
+      STORE_PREVIEW_COMMIT: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: npm install --ignore-scripts --no-save --no-package-lock playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/store-preview-walkthrough.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dustin-store-synthetic-walkthrough
+          path: store-preview-evidence/
+          if-no-files-found: ignore

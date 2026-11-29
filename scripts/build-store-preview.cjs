@@ -1,5 +1,6 @@
 const fs = require('node:fs');
 const path = require('node:path');
+const { execFileSync } = require('node:child_process');
 
 const root = path.resolve(__dirname, '..');
 const output = path.join(root, 'store-preview-dist');
@@ -18,6 +19,9 @@ for (const directory of ['assets', 'book-1-coloring-sheets', 'resources']) {
 }
 
 fs.cpSync(path.join(__dirname, 'store-preview'), path.join(output, 'store-preview'), { recursive: true });
+
+const commit = process.env.COMMIT_REF ?? execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim();
+fs.writeFileSync(path.join(output, 'store-preview', 'revision.json'), JSON.stringify({ commit }));
 
 const destinations = {
   'books.html': ['book-one', 'Preview Book One checkout'],

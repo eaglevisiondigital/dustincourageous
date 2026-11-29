@@ -1,0 +1,107 @@
+import assert from 'node:assert/strict';
+import { mkdir, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { chromium } from 'playwright';
+import { setTimeout as wait } from 'node:timers/promises';
+
+const { STORE_PREVIEW_URL: origin, STORE_PREVIEW_COMMIT: commit } = process.env;
+assert.match(origin ?? '', /^https:\/\/deploy-preview-\d+--dustincourageous\.netlify\.app$/);
+assert.match(commit ?? '', /^[a-f0-9]{40}$/);
+const output = path.resolve('store-preview-evidence');
+await mkdir(output, { recursive: true });
+
+async function waitForExactDeploy() {
+  const deadline = Date.now() + 180_000;
+  while (Date.now() < deadline) {
+    try {
+      const result = await fetch(`${origin}/store-preview/revision.json`, {
+        cache: 'no-store',
+        signal: AbortSignal.timeout(5000),
+      });
+      if (result.ok && (await result.json()).commit === commit) return;
+    } catch { /* Netlify is still making the exact deploy available. */ }
+    await wait(5000);
+  }
+  throw new Error(`Netlify did not serve Deploy Preview revision ${commit}`);
+}
+await waitForExactDeploy();
+const browser = await chromium.launch();
+const context = await browser.newContext({ viewport: { width: 1440, height: 1040 } });
+await context.tracing.start({ screenshots: true, snapshots: true });
+const page = await context.newPage();
+const errors = [];
+page.on('pageerror', error => errors.push(error.message));
+const expected = {
+  'BOOK1-PB': [1499, 0], 'BOOK1-HC': [1999, 0], 'GIFT-BOX': [6999, 0],
+  'CLUB-CHILD': [0, 999], 'CLUB-FAMILY': [0, 1999], 'CLUB-MINISTRY': [0, 4900],
+  'SHIRT-KIDS': [1999, 0], 'SHIRT-ADULT': [2500, 0],
+};
+const cases = [];
+for (const [sku, [merchandiseCents, monthlyCents]] of Object.entries(expected)) {
+  await page.goto(`${origin}/store-preview/`);
+  const option = page.locator(`[data-sku="${sku}"]`);
+  await option.waitFor();
+  await option.getByRole('button', { name: /Add/ }).click();
+  assert.equal(await page.locator('#cart-count').textContent(), '1');
+  const group = option.locator('xpath=ancestor::article');
+  await group.scrollIntoViewIfNeeded();
+  const catalogShot = `${sku}-1-catalog.png`;
+  await page.screenshot({ path: path.join(output, catalogShot), animations: 'disabled' });
+
+  await page.getByRole('button', { name: 'Review test order' }).click();
+  await page.locator('#checkout').waitFor();
+  const checkout = await page.locator('#cart').innerText();
+  assert.match(checkout, /Returns policy is pending approval/);
+  assert.equal(checkout.includes('Shipping and handling'), Boolean(merchandiseCents));
+  const reviewShot = `${sku}-2-review.png`;
+  await page.locator('#cart').screenshot({ path: path.join(output, reviewShot), animations: 'disabled' });
+
+  const [post] = await Promise.all([
+    page.waitForResponse(response => response.url() === `${origin}/api/store-preview` && response.request().method() === 'POST'),
+    page.getByRole('button', { name: 'Save synthetic order' }).click(),
+  ]);
+  assert.equal(post.status(), 201, await post.text());
+  const { order } = await post.json();
+  assert.equal(order.items[0].sku, sku);
+  assert.equal(order.synthetic, true);
+  assert.equal(order.status, 'payment_gated');
+  assert.equal(order.fulfillment, 'disabled');
+  assert.equal(order.shipping.status, merchandiseCents ? 'pending_approval' : 'not_applicable');
+  assert.deepEqual(order.payment, { status: 'disabled', chargeCents: 0 });
+  assert.deepEqual(order.totals, { merchandiseCents, monthlyCents });
+  assert.equal(order.returnsPolicy, null);
+  assert.equal(order.shipping.handlingAndShippingCents, null);
+
+  await page.getByRole('heading', { name: 'Payment is disabled' }).waitFor();
+  assert.equal(await page.getByRole('button', { name: 'Pay', exact: true }).isDisabled(), true);
+  assert.match(await page.locator('#receipt-record').innerText(), new RegExp(order.id));
+  const paymentShot = `${sku}-3-payment-gated.png`;
+  await page.locator('#cart').screenshot({ path: path.join(output, paymentShot), animations: 'disabled' });
+
+  const duplicate = await context.request.post(`${origin}/api/store-preview`, { data: post.request().postDataJSON() });
+  assert.equal(duplicate.status(), 200);
+  assert.deepEqual((await duplicate.json()).order, order);
+  const orderFile = `${sku}-order.json`;
+  await writeFile(path.join(output, orderFile), `${JSON.stringify(order, null, 2)}\n`);
+  cases.push({ sku, id: order.id, status: post.status(), retryStatus: duplicate.status(), files: [catalogShot, reviewShot, paymentShot, orderFile] });
+}
+assert.deepEqual(errors, []);
+await context.tracing.stop({ path: path.join(output, 'store-checkout-walkthrough.zip') });
+await context.close();
+
+const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, deviceScaleFactor: 1, hasTouch: true });
+await mobile.goto(`${origin}/store-preview/`);
+await mobile.locator('[data-sku="GIFT-BOX"]').getByRole('button', { name: /Add/ }).click();
+await mobile.getByRole('link', { name: /Cart/ }).click();
+await mobile.getByRole('button', { name: 'Review test order' }).click();
+assert.equal(await mobile.evaluate(() => document.documentElement.scrollWidth), 390);
+await mobile.locator('#cart').screenshot({ path: path.join(output, 'GIFT-BOX-mobile-review.png'), animations: 'disabled' });
+await browser.close();
+
+await writeFile(path.join(output, 'walkthrough-index.json'), `${JSON.stringify({
+  environment: 'Netlify hosted Deploy Preview',
+  url: origin,
+  commit,
+  cases,
+}, null, 2)}\n`);
+console.log(JSON.stringify(cases.map(({ sku, id, status, retryStatus }) => ({ sku, id, status, retryStatus })), null, 2));
