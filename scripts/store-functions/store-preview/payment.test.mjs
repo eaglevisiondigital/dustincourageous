@@ -224,6 +224,21 @@ test('a stored gated checkout cannot be upgraded and malformed payment tokens ne
   assert.equal(requests.length, 0);
 });
 
+test('preview rejects buyer-supplied prices before any order claim or payment dispatch', async () => {
+  const { call, records, requests } = setup();
+  const input = cart('BOOK1-PB', testTokens.approved);
+  for (const payload of [
+    { ...input, initialCents: 1 },
+    { ...input, items: [{ ...input.items[0], unitCents: 1 }] },
+  ]) {
+    const response = await call(payload);
+    assert.equal(response.status, 400);
+    assert.equal((await response.json()).order, undefined);
+  }
+  assert.equal(records.size, 0);
+  assert.equal(requests.length, 0);
+});
+
 test('the checkout API returns the exact locked policy', async () => {
   const { call } = setup();
   const response = await call(undefined, 'GET');
