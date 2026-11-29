@@ -1,6 +1,6 @@
 {
-  "id": "TEST-61e1239f-b3c1-42b9-ab82-2e08711763a9",
-  "createdAt": "2026-11-29T16:43:00.181Z",
+  "id": "TEST-bb4e2321-9cb6-426a-b19c-b601a8dbfb85",
+  "createdAt": "2026-11-29T17:10:24.607Z",
   "synthetic": true,
   "merchant": {
     "legalName": "Dustin Courageous LLC",
@@ -14,7 +14,7 @@
     "chargeCents": 0,
     "simulatedAmountCents": 6999,
     "quoteComplete": false,
-    "reference": "synthetic-txn-TEST-61e1239f-b3c1-42b9-ab82-2e08711763a9"
+    "reference": "synthetic-txn-TEST-bb4e2321-9cb6-426a-b19c-b601a8dbfb85"
   },
   "fulfillment": "disabled",
   "contact": {
@@ -40,7 +40,7 @@
       "country": "US"
     }
   },
-  "returnsPolicy": "[RETURNS_POLICY_TEXT]",
+  "returnsPolicy": "All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.",
   "totals": {
     "merchandiseCents": 6999,
     "monthlyCents": 0
