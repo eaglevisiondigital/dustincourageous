@@ -1,5 +1,15 @@
 # Verified build state
 
+## November 29 Round 9 Club candidate
+
+[Round 9 Club and Store evidence](docs/audits/round9-r9-2/README.md) records
+the locked returns policy across the populated Club cart, checkout return
+and order history. The app suite passed 348 checks, and the isolated restore
+passed 14 SQL suites and 94 Auth/PostgREST checks. Chromium observed no
+document overflow at 320, 390 or 430 px. The three Family Settings tiers match
+the Store's shared catalog. David's signed-in review and merge decision
+remain open. Production serves the marketing deploy from main `57b37be`.
+
 ## November 29 Round 7 Club candidate
 
 [Round 7 Club evidence](docs/audits/round7-r7-3/README.md) records the shared

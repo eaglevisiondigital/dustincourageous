@@ -18,6 +18,8 @@ Use the Walker Family QA household and Sally’s profile with your existing adul
 | Trophy Room | Sally’s level progress, Weekly Wins, Lifetime and Consistency cards, Weekly Streaks, Lifetime Achievements and Next Badges use the approved layout and saved state. |
 | Family Hub | Choose **Unlock Family Hub**, enter the existing Family PIN and open Family Overview, Sally’s child detail and Membership & Settings. The Walker Family and Sally labels, progress, rewards and notices remain readable on navy. The parent header includes **Lock Kid View**, **Family Hub** and **Sign Out**. |
 
+4. In Family Hub, confirm **Store** shows the locked returns policy in a cart containing a product and **Membership & Settings → Orders & fulfillment** shows the same policy. Keep payment gated. In **Membership & Settings** confirm Child $9.99, Family $19.99 and Ministry or homeschool $49.00 are each listed per month and the page says paid enrollment has yet to open.
+
 ## Run the exact candidate locally if needed
 
 Use Node 24 and the public frontend configuration approved for QA:
@@ -38,4 +40,4 @@ Confirm `git rev-parse HEAD` matches the PR SHA you recorded. Open the Vite loca
 
 ## Report back
 
-Include the URL and SHA tested, desktop and phone browser, and one line per surface such as `Picture Puzzle — Pass` or `Family Hub — Note: [what happened and how to reproduce it]`. If access blocks a check, record where it stopped. Attach screenshots for notes where they help. Give the merge word separately after you’ve reviewed the notes.
+Include the URL and SHA tested, desktop and phone browser, and one line per surface such as `Picture Puzzle — Pass` or `Family Hub — Note: [what happened and how to reproduce it]`. If access blocks a check, record where it stopped. Attach screenshots for notes where they help. Include a line for the Store cart, Orders & fulfillment and the tier cards. Give the merge word separately after you’ve reviewed the notes.

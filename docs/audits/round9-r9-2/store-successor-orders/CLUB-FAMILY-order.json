@@ -1,0 +1,44 @@
+{
+  "id": "TEST-05717dc3-0116-45f3-9c62-0c6ce345b8d2",
+  "createdAt": "2026-11-29T21:07:51.843Z",
+  "synthetic": true,
+  "merchant": {
+    "legalName": "Dustin Courageous LLC",
+    "tradeName": "Dustin Courageous"
+  },
+  "currency": "USD",
+  "status": "payment_gated",
+  "payment": {
+    "status": "disabled",
+    "chargeCents": 0
+  },
+  "fulfillment": "disabled",
+  "contact": {
+    "name": "Preview Tester",
+    "email": "store-preview@example.com"
+  },
+  "shipping": {
+    "status": "not_applicable",
+    "method": null,
+    "handlingAndShippingCents": null,
+    "components": [],
+    "selection": "standard",
+    "address": null
+  },
+  "returnsPolicy": "All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.",
+  "totals": {
+    "merchandiseCents": 0,
+    "monthlyCents": 1999
+  },
+  "items": [
+    {
+      "sku": "CLUB-FAMILY",
+      "name": "Adventure Club",
+      "option": "Family",
+      "quantity": 1,
+      "unitCents": 1999,
+      "interval": "month",
+      "shippable": false
+    }
+  ]
+}
