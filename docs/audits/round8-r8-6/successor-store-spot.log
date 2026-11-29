@@ -1,0 +1,13 @@
+Store API: {"merchant":{"legalName":"Dustin Courageous LLC","tradeName":"Dustin Courageous"},"policy":{"shipping":{"bookStandardPerBookCents":799,"bookPriorityPerBookCents":1499,"giftBoxPerBoxCents":null,"other":null},"returns":"All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded."},"payment":{"live":false,"mode":"synthetic"}}
+Production gate: 404 {"error":"Store preview unavailable."}
+GIFT-BOX: "No-Fear Gift Box\n$69.99\nADD"
+SHIRT-KIDS: "Kids\n$19.99\nADD"
+SHIRT-ADULT: "Adult\n$25.00\nADD"
+CLUB-CHILD: "Child\n$9.99 / month\nADD"
+CLUB-FAMILY: "Family\n$19.99 / month\nADD"
+CLUB-MINISTRY: "Ministry or homeschool\n$49.00 / month\nADD"
+Store review #checkout-policy: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+Store order returnsPolicy and charge:  201 All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded. 0
+Store receipt #receipt-policy: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+Static Store policy #returns-policy: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+Root marketing #direct-order-returns-policy: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
