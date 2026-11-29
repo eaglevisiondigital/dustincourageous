@@ -18,7 +18,7 @@ The underlying invocation in this workspace initially reported `npm error enoent
 
 Before the change, `FamilySettings.tsx` queried active `membership_plans` and offered a generic `premium` preview card with pricing marked pending. The Store draft at `d44f29f` hardcoded the three options in `scripts/store-functions/store-preview/store.mjs` and formatted them in `scripts/store-preview/store.mjs`.
 
-The Family Settings section now renders the shared catalog source `shared/club-membership-tiers.json`. Its SHA-256 is `8dabea2fe220203d9d2bc42b9aa1eea6bca44781746a83055c2bf6ab494d0841`. The shared file is applied to the Store line by the Store owner. The active household plan and entitlements still come from the subscription and its actual access grants.
+The Family Settings section now renders the shared catalog source `shared/club-membership-tiers.json`. Its SHA-256 is `8dabea2fe220203d9d2bc42b9aa1eea6bca44781746a83055c2bf6ab494d0841`. The Store owner applied the same file at `9aa30f46883c246e3e45f574a2faff54dadef01c`. I verified the digest from the GitHub ref and executed an import of the Store catalog to compare its names, cents and recurrence with the rendered Family Settings cards. The active household plan and entitlements still come from the subscription and its actual access grants.
 
 | Store option | Family Settings monthly display |
 | --- | --- |
@@ -43,3 +43,17 @@ The app typechecked and built. The complete Club suite on `60a566c` passed, incl
 ```
 
 [Executed Club checks](club-checks.log)
+
+## End-to-end restore
+
+GitHub Actions recovery job 141470398391 checked out merge ref `be90cd8`, which contains draft PR #2 head `ed055d728c6b6dfd663da86e07d19f35f9f581ad` and this handoff's runner fix. It started the isolated platform, ran all 14 SQL suites and three concurrency checks, ran the Auth/PostgREST runner through the previously failing status lookup, verified the catalog after HTTP fixtures, and stopped the isolated stack.
+
+```text
+PASS: isolated restoration, 14 SQL suites, PIN/checkout/handoff concurrency and post-test catalog verification
+PASS: 94 Auth/PostgREST checks; synthetic data remains only in disposable container for teardown
+Catalog, security invariants and paused schedule verification passed
+Stopped supabase local development setup.
+```
+
+- [Executed recovery output](hosted-recovery.log)
+- [GitHub Actions recovery job](https://github.com/eaglevisiondigital/dustincourageous/actions/runs/46302513517/job/141470398391)

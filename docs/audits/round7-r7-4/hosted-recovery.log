@@ -1,0 +1,20 @@
+GitHub Actions run 46302513517, recovery job 141470398391
+2026-11-29T19:44:01.2056030Z HEAD is now at be90cd8 Merge ed055d728c6b6dfd663da86e07d19f35f9f581ad into 29301138b40644a9f38973048834c656b497b1a9
+2026-11-29T19:44:58.6104317Z Running guardian_pin_security_regression.sql
+2026-11-29T19:44:59.1204087Z Running guardian_rpc_security_regression.sql
+2026-11-29T19:44:59.5009020Z Running book_adventure_security_regression.sql
+2026-11-29T19:44:59.6118403Z Running admin_launch_security_regression.sql
+2026-11-29T19:44:59.6915252Z Running deployed_household_rls_regression.sql
+2026-11-29T19:44:59.7610704Z Running household_onboarding_regression.sql
+2026-11-29T19:44:59.8153806Z Running guardian_decision_regression.sql
+2026-11-29T19:44:59.8666862Z Running digital_book_reader_regression.sql
+2026-11-29T19:44:59.9423390Z Running reading_privacy_regression.sql
+2026-11-29T19:45:00.0128997Z Running digital_book_launch_gate_regression.sql
+2026-11-29T19:45:00.0660995Z Running client_privilege_regression.sql
+2026-11-29T19:45:00.1253921Z Running checkout_creation_regression.sql
+2026-11-29T19:45:00.2131245Z Running payment_checkout_lock_regression.sql
+2026-11-29T19:45:00.2736245Z Running provider_handoff_regression.sql
+2026-11-29T19:45:39.1986646Z PASS: isolated restoration, 14 SQL suites, PIN/checkout/handoff concurrency and post-test catalog verification
+2026-11-29T19:45:42.6204922Z PASS: 94 Auth/PostgREST checks; synthetic data remains only in disposable container for teardown
+2026-11-29T19:45:42.9609547Z Catalog, security invariants and paused schedule verification passed
+2026-11-29T19:45:43.7285509Z Stopped supabase local development setup.
