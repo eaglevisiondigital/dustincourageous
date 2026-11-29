@@ -1,5 +1,5 @@
 import { getDeployStore } from '@netlify/blobs';
-import { previewPaymentGate } from './nmi.mjs';
+import { createPreviewNmiGateway, previewPaymentGate } from './nmi.mjs';
 import { catalog, makeOrder, merchant, parseCart, readPolicy } from './store.mjs';
 import { recordGatedCheckout, recordSyntheticPayment } from './synthetic-payment.mjs';
 
@@ -7,7 +7,7 @@ const responseHeaders = { 'cache-control': 'no-store', 'x-robots-tag': 'noindex,
 const json = (body, status = 200) => Response.json(body, { status, headers: responseHeaders });
 const env = key => globalThis.Netlify?.env.get(key);
 
-export async function handleStorePreview(request, { deployContext, openStore, policy, simulate }) {
+export async function handleStorePreview(request, { deployContext, openStore, policy, simulate, sendFixture }) {
   if (deployContext !== 'deploy-preview' && deployContext !== 'dev') {
     return json({ error: 'Store preview unavailable.' }, 404);
   }
@@ -46,7 +46,9 @@ export async function handleStorePreview(request, { deployContext, openStore, po
     const draft = makeOrder(cart, policy);
     const result = paymentToken === undefined
       ? await recordGatedCheckout(store, draft)
-      : await recordSyntheticPayment(store, draft, paymentToken, simulate);
+      : await recordSyntheticPayment(store, draft, paymentToken, createPreviewNmiGateway({
+        payment, simulate, send: deployContext === 'dev' ? sendFixture : undefined,
+      }));
     const { status, ...body } = result;
     return json(body, status);
   } catch {

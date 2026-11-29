@@ -1,4 +1,4 @@
-import { interpretNmiPaymentResponse, makeNmiPaymentRequest, simulateNmiPayment } from './nmi.mjs';
+import { makeNmiPaymentRequest } from './nmi.mjs';
 
 const responseForAttempt = {
   processing: {
@@ -44,7 +44,7 @@ export async function recordGatedCheckout(store, draft) {
   return checkoutResult(recorded, draft, modified);
 }
 
-export async function recordSyntheticPayment(store, draft, token, simulate = simulateNmiPayment) {
+export async function recordSyntheticPayment(store, draft, token, gateway) {
   const { merchandiseCents, monthlyCents } = draft.totals;
   const quoteComplete = draft.shipping.status !== 'pending_approval';
   const knownShippingCents = draft.shipping.components.reduce((total, component) => total + (component.cents ?? 0), 0);
@@ -66,7 +66,7 @@ export async function recordSyntheticPayment(store, draft, token, simulate = sim
 
   let result;
   try {
-    result = interpretNmiPaymentResponse(await simulate(request), monthlyCents > 0);
+    result = await gateway.process(request);
   } catch {
     result = { status: 'unknown' };
   }

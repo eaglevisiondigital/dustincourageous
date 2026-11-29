@@ -2,6 +2,7 @@ import { parseCart, priceCart } from './store.mjs';
 import { readShippingConfig } from './shipping.mjs';
 
 const productionEndpoint = 'https://secure.nmi.com/api/v5';
+const fixtureEndpoint = 'https://nmi-checkout.test/api/v5';
 const unavailable = Object.freeze({ live: false });
 
 export const testTokens = Object.freeze({
@@ -89,7 +90,7 @@ export function interpretNmiPaymentResponse(body, recurring) {
 }
 
 export function simulateNmiPayment({ path, body }) {
-  // The preview maps only named synthetic token fixtures. It has no NMI network client.
+  // The fixture accepts only the named synthetic tokens.
   const token = body.payment_details.payment_token;
   if (token === testTokens.declined) return { response: '2' };
   if (token === testTokens.failed) return { response: '3' };
@@ -123,21 +124,43 @@ export function createLiveNmiGateway({ context, env, send = fetch }) {
       const { path, body } = makeNmiPaymentRequest({
         orderId, token, initialCents: merchandiseCents + monthlyCents + knownShippingCents, monthlyCents,
       });
-      try {
-        const response = await send(`${productionEndpoint}${path}`, {
-          method: 'POST',
-          redirect: 'error',
-          signal: AbortSignal.timeout(10000),
-          headers: { authorization: activation.privateKey, 'content-type': 'application/json', accept: 'application/json' },
-          body: JSON.stringify(body),
-        });
-        if (!response.ok) return { status: 'unknown' };
-        const result = interpretNmiPaymentResponse(await response.json(), path === '/subscriptions');
-        // A general provider error can be ambiguous. Keep the attempt reserved for reconciliation.
-        return result.status === 'failed' ? { status: 'unknown' } : result;
-      } catch {
-        return { status: 'unknown' };
+      const result = await dispatchNmiRequest({ request: { path, body }, endpoint: productionEndpoint, send,
+        headers: { authorization: activation.privateKey } });
+      // A general provider error can be ambiguous. Keep the attempt reserved for reconciliation.
+      return result.status === 'failed' ? { status: 'unknown' } : result;
+    },
+  };
+}
+
+async function dispatchNmiRequest({ request, endpoint, send, headers = {} }) {
+  try {
+    const response = await send(`${endpoint}${request.path}`, {
+      method: 'POST',
+      redirect: 'error',
+      signal: AbortSignal.timeout(10000),
+      headers: { 'content-type': 'application/json', accept: 'application/json', ...headers },
+      body: JSON.stringify(request.body),
+    });
+    if (!response.ok) return { status: 'unknown' };
+    return interpretNmiPaymentResponse(await response.json(), request.path === '/subscriptions');
+  } catch {
+    return { status: 'unknown' };
+  }
+}
+
+export function createPreviewNmiGateway({ payment, simulate = simulateNmiPayment, send }) {
+  if (payment.live || payment.mode !== 'synthetic') return null;
+
+  const transport = send ?? (async (url, { body }) => Response.json(await simulate({
+    path: new URL(url).pathname.slice('/api/v5'.length),
+    body: JSON.parse(body),
+  })));
+  return {
+    async process(request) {
+      if (!Object.values(payment.testTokens).includes(request.body.payment_details.payment_token)) {
+        throw new Error('Choose a synthetic payment token from the preview.');
       }
+      return dispatchNmiRequest({ request, endpoint: fixtureEndpoint, send: transport });
     },
   };
 }

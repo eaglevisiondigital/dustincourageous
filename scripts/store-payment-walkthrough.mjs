@@ -7,6 +7,9 @@ const { STORE_PREVIEW_URL: origin, STORE_PREVIEW_COMMIT: commit, STORE_PREVIEW_C
 const local = /^http:\/\/127\.0\.0\.1:\d+$/.test(origin ?? '');
 if (!local) assert.match(origin ?? '', /^https:\/\/deploy-preview-\d+--dustincourageous\.netlify\.app$/);
 assert.match(commit ?? '', /^[a-f0-9]{40}$/);
+const configuredFixtureShipping = local && process.env.STORE_PREVIEW_FIXTURE_SHIPPING === 'true';
+const giftBoxShipping = configuredFixtureShipping ? 1234 : null;
+const shirtShipping = configuredFixtureShipping ? 456 : null;
 const revision = await fetch(`${origin}/store-preview/revision.json`, { signal: AbortSignal.timeout(5000) });
 assert.equal((await revision.json()).commit, commit);
 
@@ -24,9 +27,9 @@ const expectedReturnsPolicy = 'All sales final except damaged, defective, or wro
 const cases = [
   ['BOOK1-PB', 2298, 799, 0],
   ['BOOK1-HC', 3498, 1499, 0],
-  ['GIFT-BOX', 6999, null, 0],
-  ['SHIRT-KIDS', 1999, null, 0],
-  ['SHIRT-ADULT', 2500, null, 0],
+  ['GIFT-BOX', 6999 + giftBoxShipping, giftBoxShipping, 0],
+  ['SHIRT-KIDS', 1999 + shirtShipping, shirtShipping, 0],
+  ['SHIRT-ADULT', 2500 + shirtShipping, shirtShipping, 0],
   ['CLUB-CHILD', 999, null, 999],
   ['CLUB-FAMILY', 1999, null, 1999],
   ['CLUB-MINISTRY', 4900, null, 4900],
@@ -133,7 +136,7 @@ try {
   await page.screenshot({ path: path.join(output, 'returns-policy-page.png'), animations: 'disabled' });
   assert.deepEqual(errors, []);
   await writeFile(path.join(output, 'payment-walkthrough.json'), `${JSON.stringify({
-    environment: local ? 'Local Deploy Preview build, isolated checkout store and local NMI simulator' : 'Netlify Deploy Preview, isolated checkout store and local NMI simulator',
+    environment: local ? 'Local Deploy Preview build, isolated checkout store and loopback NMI fixture' : 'Netlify Deploy Preview, isolated checkout store and local NMI simulator',
     commit, cases: records, policyPage: 'returns-policy-page.png',
   }, null, 2)}\n`);
   console.log(JSON.stringify(records.map(({ sku, initialStatus, duplicateStatus, code, status }) =>
