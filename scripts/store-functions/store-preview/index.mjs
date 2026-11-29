@@ -14,12 +14,6 @@ export async function handleStorePreview(request, { deployContext, openStore, po
 
   const { gateway, ...payment } = previewPaymentGate(deployContext, env, new URL(request.url).hostname);
   if (request.method === 'GET') return json({ catalog, merchant, policy, payment });
-  if (payment.mode === 'sandbox_unavailable') {
-    return json({
-      code: 'sandbox_configuration_missing',
-      error: 'NMI sandbox checkout requires its merchant ID and private and public test keys.',
-    }, 503);
-  }
   if (request.method !== 'POST') {
     return new Response(null, { status: 405, headers: { ...responseHeaders, allow: 'GET, POST' } });
   }
@@ -38,19 +32,26 @@ export async function handleStorePreview(request, { deployContext, openStore, po
   try {
     const { paymentToken: token, ...cartPayload } = JSON.parse(payload);
     cart = parseCart(cartPayload);
-    if (token !== undefined) {
-      const validToken = gateway ? isNmiToken(token) : Object.values(payment.testTokens).includes(token);
-      if (!validToken) {
-        return json({
-          error: gateway ? 'Use a token issued by NMI sandbox hosted fields.'
-            : 'Choose a synthetic payment token from the preview.',
-        }, 400);
-      }
-    }
     paymentToken = token;
   } catch (error) {
     const invalidPayload = error instanceof SyntaxError || error instanceof TypeError;
     return json({ error: invalidPayload ? 'Invalid preview request.' : error.message }, 400);
+  }
+
+  if (payment.mode === 'sandbox_unavailable') {
+    return json({
+      code: 'sandbox_configuration_missing',
+      error: 'NMI sandbox checkout requires its merchant ID and private and public test keys.',
+    }, 503);
+  }
+  if (paymentToken !== undefined) {
+    const validToken = gateway ? isNmiToken(paymentToken) : Object.values(payment.testTokens).includes(paymentToken);
+    if (!validToken) {
+      return json({
+        error: gateway ? 'Use a token issued by NMI sandbox hosted fields.'
+          : 'Choose a synthetic payment token from the preview.',
+      }, 400);
+    }
   }
 
   try {

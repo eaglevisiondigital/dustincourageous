@@ -446,6 +446,9 @@ test('the normal checkout route uses the authenticated adapter only with explici
   const blocked = await unavailableSubmit.json();
   assert.equal(unavailableSubmit.status, 503);
   assert.equal(blocked.code, 'sandbox_configuration_missing');
+  const invalidPrice = await call({ ...cart('CLUB-FAMILY'), initialCents: 1 });
+  assert.equal(invalidPrice.status, 400);
+  assert.deepEqual(await invalidPrice.json(), { error: 'Send a preview request ID and a nonempty cart.' });
   assert.equal(records.size, 0);
   assert.equal(dispatch.mock.callCount(), 0);
 
@@ -458,6 +461,7 @@ test('the normal checkout route uses the authenticated adapter only with explici
   assert.equal((await devCatalog.json()).payment.mode, 'sandbox_unavailable');
   assert.equal((await storePreview(cliRequest, { deploy: { context: 'production' } })).status, 404);
   t.diagnostic(`Local gate without keys: catalog HTTP ${unavailable.status} ${gatedCatalog.payment.mode}, submit HTTP ${unavailableSubmit.status} ${blocked.code}`);
+  t.diagnostic(`Client-supplied price without keys: HTTP ${invalidPrice.status}, no ledger entry or outbound dispatch`);
 
   Object.assign(env, {
     // In-memory stubs are used only by this test, which intercepts all fetch calls.
