@@ -1080,9 +1080,9 @@ function FamilyPortal({
                   <div><p className="eyebrow gold">Together As A Family</p><h1>Family Activities</h1><p className="muted">Choose an activity, check who took part, and save each child’s participation or completion.</p></div>
                   <FamilyAssignments householdId={household.id} children={children.map(child=>({id:child.id,display_name:child.display_name}))}/>
                   <FamilyChallenges householdId={household.id} children={children.map(child=>({id:child.id,display_name:child.display_name}))}/>
-                  <ParentApprovals key={household.id} householdId={household.id} childIds={children.map(child=>child.id)} relationship={relationship} />
-                  <FamilyFaithAtHome key={household.id} householdId={household.id} children={children.map(child=>({id:child.id,display_name:child.display_name}))}/>
-                  <FamilyActivityHistory key={household.id} householdId={household.id} children={children.map(child=>({id:child.id,display_name:child.display_name}))}/>
+                  <ParentApprovals key={`approvals:${household.id}`} householdId={household.id} childIds={children.map(child=>child.id)} relationship={relationship} />
+                  <FamilyFaithAtHome key={`faith:${household.id}`} householdId={household.id} children={children.map(child=>({id:child.id,display_name:child.display_name}))}/>
+                  <FamilyActivityHistory key={`history:${household.id}`} householdId={household.id} children={children.map(child=>({id:child.id,display_name:child.display_name}))}/>
                 </div>
               ) : parentSection === "groups" ? (
                 <FamilyGroupsCard
