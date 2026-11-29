@@ -302,3 +302,7 @@ routing. The two guards cover Netlify builds that resolve either checked-in
 configuration. The production hold continues to pause new marketing deploys if
 this candidate eventually reaches `main`. David owns the merge and the separate
 production cutover.
+ 
+## November 29 Round 2 Family Hub consistency
+
+The Family Overview progress, approval, rewards, and notification cards share the Family Hub navy surface. Saved reading places, reward rows, and notification controls use the same inset navy cards as the Family Overview stat grid. The Family Overview hero uses the complete vertical extent of the existing artwork on desktop. The child hero is shared by KEEP AS IS references and remains under the existing visual lock. The cream Scripture Scramble and Picture Puzzle surfaces await David's decision.
