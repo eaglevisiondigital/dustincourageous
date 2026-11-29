@@ -57,3 +57,9 @@ Stopped supabase local development setup.
 
 - [Executed recovery output](hosted-recovery.log)
 - [GitHub Actions recovery job](https://github.com/eaglevisiondigital/dustincourageous/actions/runs/46302513517/job/141470398391)
+
+A second execution on the R7-4 worktree used the official 2.118.0 release and the same pinned images. The managed environment's Docker client initially injected a proxy into service health checks. Auth and Storage probed through the proxy and returned `wget: server returned error: HTTP/1.1 403 Forbidden`. The CLI stopped that first local stack while it was running the concurrency tests. For the successful repeat, a scratch `DOCKER_CONFIG` omitted proxy injection and scratch `SUPABASE_HOME` held local CLI state. The CLI automatically fetched the same pinned images from Supabase's official GHCR location after the ECR registry returned HTTP 403.
+
+The repeat passed all 14 SQL suites, three concurrency checks, 94 Auth/PostgREST checks and the post-HTTP catalog comparison. The isolated containers were stopped.
+
+[Executed local recovery output](local-recovery.log)
