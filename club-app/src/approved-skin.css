@@ -386,7 +386,7 @@
 .dc-approved-skin .kid-adventure-hero > img.dc-approved-hero-art {
   width: 63%;
   object-fit: cover;
-  object-position: center;
+  object-position: right bottom;
   filter: none;
   opacity: 1;
 }
@@ -458,7 +458,7 @@
     min-height: 420px;
     padding: 195px 19px 22px;
     justify-content: flex-end;
-    background: linear-gradient(180deg, transparent 0%, #041735ef 48%, #041735 85%);
+    background: linear-gradient(180deg, transparent 120px, #041735ef 240px, #041735 285px);
   }
   .dc-approved-skin .kid-adventure-hero h1 {
     font-size: clamp(2.45rem, 9.4vw, 3.8rem);
@@ -470,7 +470,7 @@
     height: 260px;
     top: 0;
     right: 0;
-    object-position: center top;
+    object-position: right bottom;
   }
   .dc-approved-skin .kid-hero-motto img.dc-approved-motto {
     width: min(245px, 100%);

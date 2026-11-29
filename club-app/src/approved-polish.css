@@ -764,7 +764,7 @@
   inset:0;
   pointer-events:none;
   opacity:.8;
-  background:url('/assets/approved-ui/home-hero-art.webp') right center/auto 116% no-repeat;
+  background:url('/assets/approved-ui/home-hero-art.webp') right center/auto 100% no-repeat;
   -webkit-mask-image:linear-gradient(90deg,transparent 0%,transparent 35%,rgba(0,0,0,.20) 53%,#000 82%);
   mask-image:linear-gradient(90deg,transparent 0%,transparent 35%,rgba(0,0,0,.20) 53%,#000 82%);
 }
@@ -773,6 +773,14 @@
 .dc-approved-skin .trophy-hero>* {
   position:relative;
   z-index:1;
+}
+/* Leave the right edge of the original illustration clear for its trail sign. */
+@media(min-width:761px){
+  .dc-approved-skin .bible-hero .bible-hero-mark,
+  .dc-approved-skin .bookshelf-hero .bookshelf-count,
+  .dc-approved-skin .trophy-hero .level-medallion{
+    margin-inline-end:clamp(42px,5.4vw,86px);
+  }
 }
 .dc-approved-skin .bible-hero,
 .dc-approved-skin .bookshelf-hero,
