@@ -1,0 +1,39 @@
+
+> dustin-courageous-store-preview@1.0.0 test
+> node --test scripts/store-functions/store-preview/*.test.mjs
+
+✔ the deployment boundary exposes named test tokens only in preview and local development (36.937658ms)
+✔ synthetic token → NMI request contract → stored confirmation for BOOK1-PB × 1 (standard) (4.642452ms)
+✔ synthetic token → NMI request contract → stored confirmation for BOOK1-HC × 1 (priority) (1.897296ms)
+✔ synthetic token → NMI request contract → stored confirmation for BOOK1-PB × 2 (priority) (1.278614ms)
+✔ synthetic token → NMI request contract → stored confirmation for GIFT-BOX × 1 (standard) (1.28959ms)
+✔ synthetic token → NMI request contract → stored confirmation for SHIRT-KIDS × 1 (standard) (1.477956ms)
+✔ synthetic token → NMI request contract → stored confirmation for SHIRT-ADULT × 1 (standard) (1.190082ms)
+✔ synthetic token → NMI request contract → stored confirmation for CLUB-CHILD × 1 (standard) (1.900472ms)
+✔ synthetic token → NMI request contract → stored confirmation for CLUB-FAMILY × 1 (standard) (3.787144ms)
+✔ synthetic token → NMI request contract → stored confirmation for CLUB-MINISTRY × 1 (standard) (1.524671ms)
+✔ a partial mixed quote includes configured shipping and separates the recurring amount (11.693324ms)
+✔ system error and decline stop confirmation, order creation and opt-in to Club access (2.169299ms)
+✔ only one concurrent payment can dispatch and a completed checkout replays the same order and subscription (1.421677ms)
+✔ an uncertain provider outcome is durable and cannot dispatch again (0.735106ms)
+✔ a stored gated checkout cannot be upgraded and malformed payment tokens never claim an order (1.071203ms)
+✔ the checkout API returns the exact locked policy (0.264017ms)
+✔ the NMI adapter refuses non-production contexts and requires every configuration value (0.455938ms)
+✔ the live adapter contract uses a stub transport, rejects synthetic inputs and classifies uncertainty (1.723058ms)
+✔ the NMI recurring transport sends JSON numbers and preserves both provider references (0.469207ms)
+✔ the monthly plan preserves the intended billing day across a short first month (0.177239ms)
+✔ hosted fields honor the server activation result and forward only one token at a time (0.392806ms)
+✔ every product or variant persists as a synthetic USD order at the payment gate (41.969796ms)
+✔ ordinary production and branch contexts cannot open preview order storage (1.570433ms)
+✔ concurrent retries use one persisted order and an altered cart cannot overwrite it (12.973499ms)
+✔ spoofed pricing, buyer data, duplicate items and multiple membership tiers are rejected (2.069182ms)
+✔ shipping fields follow the book ruling and leave the gift box rate unset (0.519315ms)
+✔ shipping quotes distinguish book rates from pending box shipping (2.498303ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 192.197698
