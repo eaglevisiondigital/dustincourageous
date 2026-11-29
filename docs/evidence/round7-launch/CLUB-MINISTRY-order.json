@@ -1,0 +1,44 @@
+{
+  "id": "TEST-9bd92f4f-3b3a-4734-9ab3-31771b703cfe",
+  "createdAt": "2026-11-29T19:39:20.627Z",
+  "synthetic": true,
+  "merchant": {
+    "legalName": "Dustin Courageous LLC",
+    "tradeName": "Dustin Courageous"
+  },
+  "currency": "USD",
+  "status": "payment_gated",
+  "payment": {
+    "status": "disabled",
+    "chargeCents": 0
+  },
+  "fulfillment": "disabled",
+  "contact": {
+    "name": "Preview Tester",
+    "email": "store-preview@example.com"
+  },
+  "shipping": {
+    "status": "not_applicable",
+    "method": null,
+    "handlingAndShippingCents": null,
+    "components": [],
+    "selection": "standard",
+    "address": null
+  },
+  "returnsPolicy": "All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.",
+  "totals": {
+    "merchandiseCents": 0,
+    "monthlyCents": 4900
+  },
+  "items": [
+    {
+      "sku": "CLUB-MINISTRY",
+      "name": "Adventure Club",
+      "option": "Ministry or homeschool",
+      "quantity": 1,
+      "unitCents": 4900,
+      "interval": "month",
+      "shippable": false
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+57b37be469569b909095172de0cd5bc392a755b8	refs/heads/main
+a4fc5abf58a276bc82299978c35582054fec42d2	refs/heads/round5/r5-6
+df61edb0fe13cfe3258c554e271d11aeb50c61a4	refs/heads/round6/r6-6
+0ba9e43d8a450eb2eb6652d320f94db7c23bed47	refs/pull/2/head
+d44f29f45854418e9a706a7696d85b969cc641d6	refs/pull/3/head
+d44f29f:scripts/store-functions/store-preview/nmi.mjs:104:export function createLiveNmiGateway({ context, env, send = fetch }) {
+d44f29f:scripts/store-functions/store-preview/payment.test.mjs:7:import { createLiveNmiGateway, makeNmiPaymentRequest, readNmiActivation, simulateNmiPayment, testTokens } from './nmi.mjs';
+d44f29f:scripts/store-functions/store-preview/payment.test.mjs:258:    assert.equal(createLiveNmiGateway({ context, env: read }), null);
+d44f29f:scripts/store-functions/store-preview/payment.test.mjs:263:    assert.equal(createLiveNmiGateway({ context: 'production', env: read }), null);
+d44f29f:scripts/store-functions/store-preview/payment.test.mjs:277:  const gateway = createLiveNmiGateway({
+d44f29f:scripts/store-functions/store-preview/payment.test.mjs:307:  const uncertain = createLiveNmiGateway({
+d44f29f:scripts/store-functions/store-preview/payment.test.mjs:323:  const gateway = createLiveNmiGateway({
+d44f29f:scripts/store-functions/store-preview/index.mjs:1:import { getDeployStore } from '@netlify/blobs';
+d44f29f:scripts/store-functions/store-preview/index.mjs:11:  if (deployContext !== 'deploy-preview' && deployContext !== 'dev') {
+d44f29f:scripts/store-functions/store-preview/index.mjs:61:    openStore: () => getDeployStore('synthetic-store-orders'),
+0ba9e43:club-app/src/components/FamilyStore.tsx:86:  provider_configured: boolean;
+0ba9e43:club-app/src/components/FamilyStore.tsx:343:    if (!checkoutReadiness?.provider_configured) {
+0ba9e43:club-app/src/components/FamilyStore.tsx:625:                disabled={working || checkoutUncertain || !checkoutReadiness?.provider_configured}
+0ba9e43:club-app/src/components/FamilyStore.tsx:632:                  : checkoutReadiness?.provider_configured
+0ba9e43:club-app/src/components/FamilyStore.tsx:637:              {!checkoutReadiness?.provider_configured && (
+d44f29f:scripts/store-preview/store.mjs:51:    if (group === 'Book One') article.dataset.amazonUrl = '';
+engineer-bundle-dustin-round7-20261129.md

@@ -1,0 +1,11 @@
+{
+  "revision": "d44f29f45854418e9a706a7696d85b969cc641d6",
+  "shipping": {
+    "bookStandardPerBookCents": 799,
+    "bookPriorityPerBookCents": 1499,
+    "giftBoxPerBoxCents": null,
+    "other": null
+  },
+  "amazonUrl": "",
+  "amazonLinks": 0
+}
