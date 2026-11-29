@@ -47,8 +47,8 @@ export async function recordGatedCheckout(store, draft) {
 export async function recordSyntheticPayment(store, draft, token, simulate = simulateNmiPayment) {
   const { merchandiseCents, monthlyCents } = draft.totals;
   const quoteComplete = draft.shipping.status !== 'pending_approval';
-  const simulatedAmountCents = merchandiseCents + monthlyCents
-    + (quoteComplete ? draft.shipping.handlingAndShippingCents ?? 0 : 0);
+  const knownShippingCents = draft.shipping.components.reduce((total, component) => total + (component.cents ?? 0), 0);
+  const simulatedAmountCents = merchandiseCents + monthlyCents + knownShippingCents;
   const request = makeNmiPaymentRequest({
     orderId: draft.id, token, initialCents: simulatedAmountCents, monthlyCents, now: new Date(draft.createdAt),
   });

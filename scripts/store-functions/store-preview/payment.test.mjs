@@ -109,6 +109,33 @@ for (const [sku, initialCents, monthlyCents, shippingCents, shippingMethod = 'st
   });
 }
 
+test('a partial mixed quote includes configured shipping and separates the recurring amount', async () => {
+  const { call, requests } = setup();
+  const response = await call({
+    requestId: randomUUID(),
+    items: [
+      { sku: 'BOOK1-PB', quantity: 2 },
+      { sku: 'GIFT-BOX', quantity: 1 },
+      { sku: 'CLUB-FAMILY', quantity: 1 },
+    ],
+    shippingMethod: 'priority',
+    paymentToken: testTokens.approved,
+  });
+  assert.equal(response.status, 201);
+  const { order } = await response.json();
+  assert.equal(order.shipping.status, 'pending_approval');
+  assert.equal(order.shipping.handlingAndShippingCents, null);
+  assert.deepEqual(order.shipping.components.map(({ cents }) => cents), [2998, null]);
+  assert.equal(order.payment.quoteComplete, false);
+  assert.equal(order.payment.chargeCents, 0);
+  assert.equal(order.payment.simulatedAmountCents, 14994);
+  assert.equal(order.subscription.monthlyCents, 1999);
+  assert.equal(order.subscription.clubAccess, 'disabled');
+  assert.equal(requests[0].path, '/subscriptions');
+  assert.equal(requests[0].body.amount, '149.94');
+  assert.equal(requests[0].body.plan_amount, '19.99');
+});
+
 test('system error and decline stop confirmation, order creation and opt-in to Club access', async () => {
   for (const [fixture, status, expected] of [['declined', 402, 'declined'], ['failed', 503, 'failed']]) {
     const { call, records, requests } = setup();
@@ -196,7 +223,8 @@ test('policy slots fall back to the exact placeholder and accept configured text
   const html = await readFile(new URL('../../store-preview/policy.html', import.meta.url), 'utf8');
   assert.match(html, /id="returns-policy"[^>]*>\[RETURNS_POLICY_TEXT\]/);
   assert.equal(readPreviewPolicy(() => undefined).returns, '[RETURNS_POLICY_TEXT]');
-  const fixture = 'Synthetic fixture line one.\nSynthetic fixture line two.';
+  assert.equal(readPreviewPolicy(key => key === 'STORE_RETURNS_POLICY' ? ' \n ' : undefined).returns, '[RETURNS_POLICY_TEXT]');
+  const fixture = '  Synthetic fixture line one.\nSynthetic fixture line two.\n';
   assert.equal(readPreviewPolicy(key => key === 'STORE_RETURNS_POLICY' ? fixture : undefined).returns, fixture);
 });
 
