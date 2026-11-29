@@ -77,11 +77,12 @@ async function run(label, viewport) {
   async function save(name, selector, options = {}) {
     const { capture = true, main = false, fullPage = false } = options;
     const captureRevision = label !== 'before' || /^(kid-|game-|membership-settings$|family-events$|activity-)/.test(name);
+    const targetActivity = !process.env.NAVY_RECHECK || /^(kid-|game-)/.test(name);
     const node = page.locator(selector).first();
     await node.waitFor({ timeout: 5000 });
     await wait();
     selectors[name] = await node.evaluate(style);
-    if (capture && captureRevision) {
+    if (capture && captureRevision && targetActivity) {
       if (main) await page.evaluate(() => document.documentElement.scrollTop = 0);
       await node.evaluate(async element => {
         await document.fonts.ready;
@@ -157,7 +158,9 @@ async function run(label, viewport) {
   await context.close();
 }
 try {
-  for (const [label, viewport] of [['before',{width:1440,height:900}],['after',{width:1440,height:900}], ['mobile',{width:390,height:844}]]) {
+  const viewports = [['after',{width:1440,height:900}], ['mobile',{width:390,height:844}]];
+  if (!process.env.NAVY_RECHECK) viewports.unshift(['before',{width:1440,height:900}]);
+  for (const [label, viewport] of viewports) {
     await run(label, viewport);
   }
 } finally {

@@ -19,7 +19,7 @@ Repository `eaglevisiondigital/dustincourageous`. Branch `round3/r3-5-template-v
 | Family Activities and Faith at Home | FAIL. Charcoal panels and duplicate React sibling identity. | PASS. Shared navy panel and inset styles. | [Family Activities](screenshots/after-family-activities.jpg), [Faith at Home](screenshots/after-family-faith.jpg) |
 | Family Groups and Events | FAIL. Charcoal panels. | PASS. Shared navy gradient and blue border. | [Groups](screenshots/after-family-groups.jpg), [Events before](screenshots/before-family-events.jpg), [Events after](screenshots/after-family-events.jpg) |
 | Family Store tab | FAIL. Charcoal hero, catalog and cart. | PASS. Shared navy panels on the checked Club surface. | [Store](screenshots/after-family-store.jpg), [computed card styles](computed-styles.json) |
-| Scripture Scramble and Picture Puzzle | PASS against each other | PASS against each other. Same cream gradient, red border and text color. David's cream-versus-navy decision is open. | [Scramble](screenshots/after-game-scramble.jpg), [Puzzle](screenshots/after-game-puzzle.jpg) |
+| Scripture Scramble and Picture Puzzle | PASS against each other | PASS against each other. David approved navy for both games. They share the navy panel, blue border and light text at desktop and mobile widths. | [Scramble](navy-recheck/screenshots/after-game-scramble.jpg), [Puzzle](navy-recheck/screenshots/after-game-puzzle.jpg) |
 | Courage Missions | FAIL. Cream panel. | PASS. Shared navy outer panel and inset mission cards. | [Before](screenshots/before-activity-missions.jpg), [after](screenshots/after-activity-missions.jpg) |
 | Coloring Headquarters and digital coloring studio | FAIL. Cream and pale panels. | PASS. Shared navy chrome around the activity surfaces. | [Before](screenshots/before-activity-coloring.jpg), [after](screenshots/after-activity-coloring.jpg), [open studio](screenshots/after-activity-coloring-studio.jpg) |
 
@@ -31,4 +31,17 @@ Repository `eaglevisiondigital/dustincourageous`. Branch `round3/r3-5-template-v
 - `f3f98c5e20844cf68ad7344d7dee5058030224af` brings in the existing distinct keys for the settings referral and privacy cards. `f9226f69f2009fc57f2d6ce7bd2cb64e25a8d08e` sets distinct keys on the Family tab's Approvals, Faith at Home and Activity History cards.
 - The builds use local Vite and synthetic browser fixtures. To reproduce the [capture](capture.mjs), start each revision's Vite process with `VITE_SUPABASE_URL=https://r21fixture.invalid` and `VITE_SUPABASE_PUBLISHABLE_KEY=fixture`. Set `BASELINE_SITE` to the R3-1 process and `FIXTURE_SITE` to the R3-5 process. Run the script from the repository root with Chromium and Playwright Core. `PLAYWRIGHT_MODULE` can point to the Playwright Core `index.mjs`, and `EVIDENCE_DIR` overrides the screenshot directory.
 
-All 34 selectors were checked at desktop baseline, desktop recheck and mobile recheck. No uncaught browser errors occurred. The baseline logged 11 duplicate-key console warnings. The updated desktop and mobile both logged zero. Decoded desktop screenshot pixels matched exactly between revisions for all five KEEP AS IS pages, both additional child Home views and both cream games. The final TypeScript and Vite build and all 348 app tests passed.
+All 34 selectors were checked at desktop baseline, desktop recheck and mobile recheck. No uncaught browser errors occurred. The baseline logged 11 duplicate-key console warnings. The updated desktop and mobile both logged zero. Before David’s TLC 2 ruling, decoded desktop screenshot pixels matched exactly between revisions for all five KEEP AS IS pages, both additional child Home views and both cream games. The final TypeScript and Vite build and all 348 app tests passed.
+
+## TLC 2 navy ruling
+
+David approved navy for Scripture Scramble and Picture Puzzle. Commit `2694419` ports the R3-1 CSS change from `4826aee`. The shared selector styles both game panels and their controls. The change leaves the approved Activities Center launcher and the other KEEP AS IS surfaces outside its selectors.
+
+| Game | Desktop at 1440 px | Mobile at 390 px |
+| --- | --- | --- |
+| Scripture Scramble | [Navy panel and controls](navy-recheck/screenshots/after-game-scramble.jpg) | [Navy panel and controls](navy-recheck/screenshots/mobile-game-scramble.jpg) |
+| Picture Puzzle | [Navy panel and controls](navy-recheck/screenshots/after-game-puzzle.jpg) | [Navy panel and controls](navy-recheck/screenshots/mobile-game-puzzle.jpg) |
+
+[Navy recheck browser styles](navy-recheck/computed-styles.json) were generated with the capture script using `NAVY_RECHECK=1` and the linked screenshot directory as `EVIDENCE_DIR`.
+
+Both games computed the same navy gradient, blue border and light foreground at 1440 and 390 px. The post-ruling desktop renders matched the earlier R3-5 screenshots pixel for pixel on all five KEEP AS IS pages and both additional child Home views. Six of the seven mobile screenshots were also pixel-identical. The mobile Basecamp capture had no size difference and had 261 pixels with minor color variation. The Activities Center launcher matched exactly at both sizes. Both browser runs recorded zero errors or console warnings. The build and all 348 app tests passed on the navy revision.
