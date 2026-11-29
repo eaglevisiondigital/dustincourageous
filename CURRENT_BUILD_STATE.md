@@ -302,7 +302,29 @@ routing. The two guards cover Netlify builds that resolve either checked-in
 configuration. The production hold continues to pause new marketing deploys if
 this candidate eventually reaches `main`. David owns the merge and the separate
 production cutover.
- 
+
 ## November 29 Round 2 Family Hub consistency
 
-The Family Overview progress, approval, rewards, and notification cards share the Family Hub navy surface. Saved reading places, reward rows, and notification controls use the same inset navy cards as the Family Overview stat grid. The Family Overview hero uses the complete vertical extent of the existing artwork on desktop. The child hero is shared by KEEP AS IS references and remains under the existing visual lock. The cream Scripture Scramble and Picture Puzzle surfaces await David's decision.
+The Family Overview progress, approval, rewards, and notification cards share the Family Hub navy surface. Saved reading places, reward rows, and notification controls use the same inset navy cards as the Family Overview stat grid. The Family Overview hero uses the complete vertical extent of the existing artwork on desktop. The child hero is shared by KEEP AS IS references and remains under the existing visual lock. At that handoff, the cream Scripture Scramble and Picture Puzzle surfaces were awaiting David's decision.
+
+## November 29 Round 4 Club readiness
+
+Draft PR #2 integrates the Round 3 navy Family Hub and opened activities from
+`round3/r3-5-template-verification` at `fe0931c`. The two navy game panels,
+mobile puzzle containment and shield-contrast changes from the Round 3
+consistency line are included through the equivalent commits on that template
+line. Round 4's game ruling and broader template verification are recorded
+in R4-1 and R4-5. The locked returns text is tracked on the separate Store
+and checkout lines.
+
+The local build, all 348 app tests and Edge Function syntax check passed.
+Deterministic recovery regeneration reproduced 121 tables, 25 views and
+219 functions without changing the tracked bootstrap. The draft PR records
+the hosted job results for its current head.
+
+Netlify's configuration resolver confirmed both checked-in configuration
+paths resolve the Club build to `club-app/dist`. Each production context
+skips ordinary builds and fails closed if a build hook bypasses the skip.
+Deploy previews and branch deploys build the Club and keep SPA routing.
+The published marketing deploy `6aa23a457443fc00089deafe` remains on static
+`main` at `57b37be`. David owns the merge and production cutover.
