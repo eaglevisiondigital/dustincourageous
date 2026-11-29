@@ -1,5 +1,21 @@
 # Verified build state
 
+## November 29 Round 6 Club candidate
+
+[Round 6 evidence and David’s test brief](docs/audits/round6-r6-2/README.md)
+use draft PR #2 runtime `4d19f1a7bc8cc38b32769c490a2d8aad0eb91d5a`.
+The locked build and Edge syntax check passed, with all 348 application tests
+passing. Isolated recovery passed 14 SQL suites, concurrency, 94 Auth/PostgREST
+checks and post-fixture catalog verification. Both Club Netlify configurations skip normal production builds and fail
+before building Club assets on a hook bypass. Netlify still identifies production
+as the ready marketing deploy on main `57b37be`. The known PR #1 preview is
+older than the candidate. The brief includes an exact local PR checkout.
+
+R6-1 verified both opened practice games on navy. R6-5 reproduced document
+overflow at 390px on this runtime and carried the correction on its dedicated
+branch. David’s signed-in desktop and phone acceptance and his merge decision
+remain pending. No Club production deploy or merge occurred.
+
 ## October 15 locked visual rollout: Activities Center implementation
 
 The exact founder-approved Adventure Home / Activities Center / Family Hub screenshots remain the ONLY authorized visual contracts. Following the verified Adventure Home first implementation, the Activities Center's four illustrated functioning activity cards, approved source-art crops and activity selection state were implemented on `build/adventure-club-app`.
