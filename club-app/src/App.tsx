@@ -1060,9 +1060,9 @@ function FamilyPortal({
                   <MembershipAccessCard householdId={household.id} />
                   <OrderHistoryCard key={household.id} householdId={household.id} />
                   <LeaderGroupsHub />
-                  <ReferralSupportCard key={household.id+":"+user.id} householdId={household.id} user={user} />
+                  <ReferralSupportCard key={"referral:"+household.id+":"+user.id} householdId={household.id} user={user} />
                   <PrivacyDataControls
-                    key={household.id+":"+user.id}
+                    key={"privacy:"+household.id+":"+user.id}
                     householdId={household.id}
                     user={user}
                     onHouseholdUpdated={reload}
