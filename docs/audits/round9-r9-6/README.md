@@ -14,3 +14,50 @@ The fetched opening PR #2 head was `ed055d728c6b6dfd663da86e07d19f35f9f581ad` an
 | Store PR #3 at opening | `08ce75f` is an ancestor (exit 0) and supplies the standalone Store policy. `9aa30f4` supplies the root marketing copy. The legacy mirror was missing the locked paragraph. | The three Club implementation commits are absent (exit 1). This Store candidate does not build the Club or its games. |
 
 [R9-1 checkout foundation](https://github.com/eaglevisiondigital/dustincourageous/blob/round9/r9-1/docs/launch/2026-11-29-round9-nmi-foundation.md) · [Round 8 placement patch](https://github.com/eaglevisiondigital/dustincourageous/commit/8472516c19dcc8c8bfab91e4c436b6defa67baa4)
+
+## Candidate code and read-back
+
+- The R9-2 Club code is `9389ba649c6f469aaef296249322b343e2042632`, a carry of `8472516` with all four touched paths. The opening ancestry results for both rulings persist. The four paths supply the Club cart, checkout return status, Orders & Fulfillment, and the legacy marketing mirror. The handling of the three Club positions uses the single string in `shared/returns-policy.json`.
+- The R9-1 Store successor code is `168f293a74fee805e4b9fc0f245a2eccaefc502e`. Existing Store placements inherit `08ce75f` and `9aa30f4`. The isolated `168f293` carry fixes the legacy marketing mirror. `git merge-base --is-ancestor` still returned 1 for `37aa25f`, `4e6c73a`, and each Club game implementation commit. This line publishes only the standalone Store and its marketing pages.
+- The Club browser checks used local fixture authentication and a synthetic household. The checkout status check opened a canceled return without a corresponding provider record and verified the Club's unverified-return screen. The Store checks used the exact preview build, actual preview request handler and isolated in-memory order storage. Neither browser check established provider-backed payment or David's signed-in acceptance.
+
+## Verification
+
+| Item | Verdict | Evidence |
+| --- | --- | --- |
+| Selling entity | PASS | Store footer and policy page use `Dustin Courageous LLC, DBA Dustin Courageous`. API returned `{"legalName":"Dustin Courageous LLC","tradeName":"Dustin Courageous"}`. Family Settings showed `Paid enrollment is not open yet. Offered by Dustin Courageous LLC, DBA Dustin Courageous.` [Store](store-browser.log) · [Club](club-browser.log) |
+| Three monthly tiers on both candidates | PASS | `Child $9.99 / month`, `Family $19.99 / month`, `Ministry or homeschool $49.00 / month` rendered on both. SHA-256 of `shared/club-membership-tiers.json` on each is `8dabea2fe220203d9d2bc42b9aa1eea6bca44781746a83055c2bf6ab494d0841`. [Store](store-browser.log) · [Settings desktop](screenshots/1440-settings.jpg) · [Settings phone](screenshots/390-settings.jpg) |
+| Gift Box price and shipping | PASS | The Store rendered `$69.99` and `Plus shipping and handling`. The API reports `giftBoxPerBoxCents=null`. Review shows `Gift Box shipping and handling · Pending approval`. DAVID owns the unset `STORE_GIFT_BOX_SHIPPING_PER_BOX_CENTS` field that holds Gift Box checkout. [Review](screenshots/gift-review.jpg) · [Store](store-browser.log) |
+| T-shirt prices | PASS | Store rendered `Kids $19.99` and `Adult $25.00`. [Store](store-browser.log) |
+| Book shipping | PASS | API reports `bookStandardPerBookCents=799` and `bookPriorityPerBookCents=1499`. Store suite also printed `shipping fields follow the book ruling and leave the gift box rate unset` and `shipping quotes distinguish book rates from pending box shipping`. [Store](store-browser.log) · [29 passing Store checks](store-unit.log) |
+| Locked returns text | PASS on both Round 9 candidates | Each insertion and exact quote is below. On the opening GitHub drafts, the Club placements and both legacy mirror sources lacked the locked wording. |
+| Scripture Scramble and Picture Puzzle on navy | PASS | Opened both games using Activities Center. All measured widths showed `linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))`, border `rgb(52, 119, 187)`, and text `rgb(244, 248, 255)`. The candidate diff contains only policy copy and placement changes. The Activities Center and both games retain their approved rendering. [Scramble desktop](screenshots/1440-game-scramble.jpg) · [Scramble phone](screenshots/390-game-scramble.jpg) · [Puzzle desktop](screenshots/1440-game-puzzle.jpg) · [Puzzle phone](screenshots/390-game-puzzle.jpg) |
+| Mobile shell | PASS | Independent Chromium spot check measured 12 surfaces each at 320, 390, and 430 px. At each width: zero document overflows and zero uncaught browser or console errors. [Club log](club-browser.log) |
+| Three authenticated Club placements | PASS on R9-2 code | Club cart, hosted checkout return status, and Orders & Fulfillment showed the exact policy once at each of 1440, 320, 390 and 430 px. [Club log](club-browser.log) · [Cart at 390](screenshots/390-cart.jpg) · [Checkout return status at 390](screenshots/390-hosted-return-status.jpg) · [Orders & Fulfillment at 390](screenshots/390-order-history.jpg) |
+| December 3 checkpoint | PASS | Read back the R9-3 record on GitHub at `f4dd9a085f250ca33582a3c566ebd1e9bc9467b5`. Its date is Thursday, December 3, 2026 at 11:59 p.m. Central. All receipt slots are blank. It specifies the stock and fulfillment hold if confirmation is absent. DAVID owns the order and shipment evidence and physical count. [Checkpoint](https://github.com/eaglevisiondigital/dustincourageous/blob/f4dd9a085f250ca33582a3c566ebd1e9bc9467b5/docs/launch/2026-11-29-round7-book-one-checkpoint.md) |
+| Payment claims and production gate | PASS on reviewed surfaces | Preview API showed `{"mode":"synthetic","live":false}`, the browser confirmed disabled Pay, and the resulting sample order reported HTTP 201 and `chargeCents=0`. The same handler invoked with production context returned `404 {"error":"Store preview unavailable."}`. Club Settings showed paid enrollment closed and the cart had disabled `Checkout coming soon`. [Store](store-browser.log) · [Receipt](screenshots/receipt.jpg) · [Club](club-browser.log) |
+| Draft and production status | PASS | Both GitHub PRs returned `state=open`, `draft=true`, `merged=false`. Production deploy metadata is above. Both Club Netlify configs retain the production skip and failure guards. [PR #2](https://github.com/eaglevisiondigital/dustincourageous/pull/2) · [PR #3](https://github.com/eaglevisiondigital/dustincourageous/pull/3) |
+
+### Returns insertion record
+
+On each opening draft, the legacy page instead read: “Shipping and return details will be published before direct website orders open. Until then, book purchases may be fulfilled through third-party retailers or publishing platforms under their applicable shipping and return policies.” The opening Club check found zero matches at all three authenticated surfaces. R9-2 carried the four-path patch on the Club line and R9-1 carried the legacy mirror change on the Store successor.
+
+Each PASS below means the entire inspected value exactly matched the following text. The Club and Store browser outputs preserve that full line for the corresponding rendered or API placement.
+
+> All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+
+| Location | Result |
+| --- | --- |
+| Club root `shipping-returns.html#direct-order-returns-policy` | PASS, source paragraph exact. |
+| Club legacy `dustin-courageous-netlify/shipping-returns.html#direct-order-returns-policy` | PASS, source paragraph exact after the R9-2 carry. |
+| Club `shared/returns-policy.json` | PASS, parsed string exact. |
+| Club authenticated Family Store cart | PASS, rendered exact. [Desktop](screenshots/1440-cart.jpg) · [Phone](screenshots/390-cart.jpg) |
+| Club authenticated hosted checkout return status | PASS, rendered exact. [Desktop](screenshots/1440-hosted-return-status.jpg) · [Phone](screenshots/390-hosted-return-status.jpg) |
+| Club authenticated Settings Orders & Fulfillment | PASS, rendered exact. [Desktop](screenshots/1440-order-history.jpg) · [Phone](screenshots/390-order-history.jpg) |
+| Store `scripts/store-functions/store-preview/returns-policy.cjs` and GET API `policy.returns` | PASS, exact source and API string. |
+| Store review `#checkout-policy .store-policy-text` | PASS, rendered exact. |
+| Store static policy `#returns-policy` | PASS, rendered exact with JavaScript disabled. |
+| Store POST order `returnsPolicy` | PASS, exact in HTTP 201 order record. |
+| Store receipt `#receipt-policy` | PASS, rendered exact. |
+| Store root `shipping-returns.html#direct-order-returns-policy` | PASS, source exact and rendered exact with JavaScript disabled. |
+| Store legacy `dustin-courageous-netlify/shipping-returns.html#direct-order-returns-policy` | PASS, source paragraph exact after the R9-1 carry. This mirror is outside the Store preview build output. |
