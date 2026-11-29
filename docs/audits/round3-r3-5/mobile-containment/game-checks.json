@@ -1,0 +1,48 @@
+{
+  "1440": {
+    "both_game_panels": [
+      "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+      "rgba(0, 0, 0, 0)",
+      "rgb(52, 119, 187)",
+      "rgb(244, 248, 255)"
+    ],
+    "puzzle_workbench_client_scroll_widths": [
+      920,
+      920
+    ],
+    "puzzle_workbench_horizontal_scroll_verified": false,
+    "puzzle_panel_width": 1147.9375,
+    "puzzle_pieces": 20,
+    "scramble_select": [
+      "none",
+      "rgb(8, 26, 52)",
+      "rgb(52, 119, 187)",
+      "rgb(244, 248, 255)"
+    ],
+    "puzzle_action_verified": "select, swap, show reference, change scene",
+    "scramble_action_verified": "select tile, hint, show verse"
+  },
+  "390": {
+    "both_game_panels": [
+      "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+      "rgba(0, 0, 0, 0)",
+      "rgb(52, 119, 187)",
+      "rgb(244, 248, 255)"
+    ],
+    "puzzle_workbench_client_scroll_widths": [
+      334,
+      640
+    ],
+    "puzzle_workbench_horizontal_scroll_verified": true,
+    "puzzle_panel_width": 366,
+    "puzzle_pieces": 40,
+    "scramble_select": [
+      "none",
+      "rgb(8, 26, 52)",
+      "rgb(52, 119, 187)",
+      "rgb(244, 248, 255)"
+    ],
+    "puzzle_action_verified": "select, swap, show reference, change scene",
+    "scramble_action_verified": "select tile, hint, show verse"
+  }
+}

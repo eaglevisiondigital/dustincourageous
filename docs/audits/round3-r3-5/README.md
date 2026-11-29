@@ -45,3 +45,11 @@ David approved navy for Scripture Scramble and Picture Puzzle. Commit `2694419` 
 [Navy recheck browser styles](navy-recheck/computed-styles.json) were generated with the capture script using `NAVY_RECHECK=1` and the linked screenshot directory as `EVIDENCE_DIR`.
 
 Both games computed the same navy gradient, blue border and light foreground at 1440 and 390 px. The post-ruling desktop renders matched the earlier R3-5 screenshots pixel for pixel on all five KEEP AS IS pages and both additional child Home views. Six of the seven mobile screenshots were also pixel-identical. The mobile Basecamp capture had no size difference and had 261 pixels with minor color variation. The Activities Center launcher matched exactly at both sizes. Both browser runs recorded zero errors or console warnings. The build and all 348 app tests passed on the navy revision.
+
+### Mobile puzzle containment
+
+Commit `e69e734` ports R3-1's game-only sizing fix from `d0c1c4f`. At a 390 px viewport the 40-piece puzzle panel measured 366 px. Its 334 px workbench could scroll to the far edge of the 640 px board. At 1440 px the 20-piece board fit within its 920 px workbench. Both cases passed tile selection and swapping, showing the reference picture, and changing scenes. Scripture Scramble passed tile selection, hint and verse reveal at both widths. The existing document width of 441 px at the 390 px viewport remains outside this game-panel fix. The build and all 348 app tests passed.
+
+- [40-piece puzzle at 390 px](mobile-containment/picture-puzzle-390.png) and [20-piece puzzle at 1440 px](mobile-containment/picture-puzzle-1440.png)
+- [Scripture Scramble at 390 px](mobile-containment/scripture-scramble-390.png) and [at 1440 px](mobile-containment/scripture-scramble-1440.png)
+- [Measured widths, game styles and interactions](mobile-containment/game-checks.json)
