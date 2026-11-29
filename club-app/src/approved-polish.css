@@ -242,6 +242,17 @@
   scrollbar-color: var(--game-border) var(--game-inset);
 }
 
+.dc-approved-skin .dc-approved-featured-detail:has(:is(.dc-scripture-scramble, .dc-picture-puzzle)) {
+  min-width: 0;
+  contain: inline-size;
+}
+
+@media (max-width: 760px) {
+  .dc-approved-skin .dc-approved-featured-detail:has(:is(.dc-scripture-scramble, .dc-picture-puzzle)) {
+    max-width: calc(100vw - 24px);
+  }
+}
+
 .dc-approved-skin :is(.dc-scripture-scramble, .dc-picture-puzzle) :is(.secondary-button:hover, .dc-scramble-tile:hover, .dc-puzzle-scene:hover) {
   background: #123c70;
 }
