@@ -58,19 +58,24 @@ test('the deployment boundary exposes named test tokens only in preview and loca
   }
 });
 
-for (const [sku, initialCents, monthlyCents] of [
-  ['GIFT-BOX', 6999, 0],
-  ['SHIRT-KIDS', 1999, 0],
-  ['SHIRT-ADULT', 2500, 0],
-  ['CLUB-CHILD', 999, 999],
-  ['CLUB-FAMILY', 1999, 1999],
-  ['CLUB-MINISTRY', 4900, 4900],
+for (const [sku, initialCents, monthlyCents, shippingCents, shippingMethod = 'standard', quantity = 1] of [
+  ['BOOK1-PB', 2298, 0, 799],
+  ['BOOK1-HC', 3498, 0, 1499, 'priority'],
+  ['BOOK1-PB', 5996, 0, 2998, 'priority', 2],
+  ['GIFT-BOX', 6999, 0, null],
+  ['SHIRT-KIDS', 1999, 0, null],
+  ['SHIRT-ADULT', 2500, 0, null],
+  ['CLUB-CHILD', 999, 999, null],
+  ['CLUB-FAMILY', 1999, 1999, null],
+  ['CLUB-MINISTRY', 4900, 4900, null],
 ]) {
-  test(`synthetic token → NMI request contract → stored confirmation for ${sku}`, async () => {
+  test(`synthetic token → NMI request contract → stored confirmation for ${sku} × ${quantity} (${shippingMethod})`, async () => {
     const { call, records, requests } = setup();
     const input = cart(sku, testTokens.approved);
     const preview = await (await call(undefined, 'GET')).json();
-    const response = await call({ ...input, paymentToken: preview.payment.testTokens.approved });
+    const response = await call({
+      ...input, items: [{ sku, quantity }], shippingMethod, paymentToken: preview.payment.testTokens.approved,
+    });
     assert.equal(response.status, 201);
     const { order } = await response.json();
     assert.equal(order.items[0].sku, sku);
@@ -78,8 +83,8 @@ for (const [sku, initialCents, monthlyCents] of [
     assert.equal(order.payment.status, 'test_approved');
     assert.equal(order.payment.chargeCents, 0);
     assert.equal(order.payment.simulatedAmountCents, initialCents);
-    assert.equal(order.payment.quoteComplete, Boolean(monthlyCents));
-    if (!monthlyCents) assert.equal(order.shipping.handlingAndShippingCents, null);
+    assert.equal(order.payment.quoteComplete, Boolean(monthlyCents || shippingCents !== null));
+    assert.equal(order.shipping.handlingAndShippingCents, shippingCents);
     assert.equal(order.fulfillment, 'disabled');
     assert.equal(order.returnsPolicy, '[RETURNS_POLICY_TEXT]');
     assert.deepEqual(records.get(order.id).value, { status: 'confirmed', order });
@@ -216,7 +221,7 @@ test('the NMI adapter refuses non-production contexts and requires every configu
   assert.equal(readNmiActivation('production', read).live, true);
 });
 
-test('live adapter contract uses only a stub transport here, rejects synthetic inputs, and never replays uncertainty', async () => {
+test('the live adapter contract uses a stub transport, rejects synthetic inputs and classifies uncertainty', async () => {
   const env = key => ({
     DC_NMI_LIVE: 'true',
     DC_NMI_MERCHANT_ID: 'fixture-merchant',
