@@ -48,6 +48,7 @@ function renderCatalog() {
   for (const [group, options] of grouped) {
     const first = options[0];
     const article = element('article', null, { class: 'store-product', id: fragments[group] });
+    if (group === 'Book One') article.dataset.amazonUrl = '';
     const figure = element('figure', null);
     figure.append(element('img', null, { src: `/assets/images/${first.image}`, alt: first.alt }));
     const content = element('div', null);
