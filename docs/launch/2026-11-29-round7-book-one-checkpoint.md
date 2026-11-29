@@ -1,6 +1,12 @@
 # Book One inventory checkpoint and Q2 intake
 
-Repository `eaglevisiondigital/dustincourageous` · remote `https://github.com/eaglevisiondigital/dustincourageous.git` · branch `round7/r7-5`. Prepared Sunday, November 29, 2026, from the Store preview head `d44f29f45854418e9a706a7696d85b969cc641d6`. Armed for Round 8 on branch `round8/r8-3` from the original checkpoint at `93a572489ca6173c8c4ae00c0f7eddeda729be5d`. Dates and deadlines use Central time.
+Repository `eaglevisiondigital/dustincourageous` · remote `https://github.com/eaglevisiondigital/dustincourageous.git` · branch `round9/r9-3`. Dates and deadlines use Central time.
+
+## Round 9 state verification
+
+Round 8 task `6b0c8828` closed without itemizing the checkpoint in its finish summary. The Round 8 evidence on GitHub establishes it. The R8-3 audit README at `c18dd64b0bfa2436b9ac07eb09dab9a4179643ef` points to this file, armed by `18da2eeabbb06a7bf66c889a607ac0a4bf996699`. The R8-5 intake at `d25028c1215df9510c14fbe79b2cf6ca5bc79992` points to the same canonical record on the R8-3 branch. The copy inherited by R8-5 is the earlier R7-5 version at `93a572489ca6173c8c4ae00c0f7eddeda729be5d`, based on Store preview head `d44f29f45854418e9a706a7696d85b969cc641d6`.
+
+The read-back at the R8-3 head confirmed empty fields for confirmation source, Central date and time received, edition or format, count ordered, count shipped, expected or actual delivery date, physical count, and evidence filing location and reference. It also confirmed the December 3 deadline, the stock and fulfillment flag, the gift-box rate hold, and the merchant/VAR slip rule. Round 9 retains those fields and makes Thursday's two outcomes explicit below.
 
 ## Thursday, December 3 checkpoint
 
@@ -25,6 +31,11 @@ This checkpoint is armed for Thursday, December 3, 2026 at 11:59 p.m. Central. A
 | Date and time checked, Central | |
 | Missing evidence or confirmed shortfall | |
 | Follow-up owner | |
+
+## Thursday readiness
+
+- **Confirmation arrives.** David supplies the 100-copy order and shipment evidence and confirms the physical receipt count. The engineer reconciles the edition and quantities, enters the confirmation source, date and time received, edition, order and shipment counts, delivery date, physical count, and evidence filing location and reference in the table above, then logs the outcome. A verified count of at least 100 by the deadline supports the claim that the books are on hand and clears the inventory hold on fulfillment promises. Checkout activation still follows the separate merchant and gateway sequence.
+- **Confirmation is missing at 11:59 p.m. Central.** The engineer enters **Book One inventory unconfirmed** in the checkpoint log with the time checked, missing evidence, and David as follow-up owner. The outstanding David supply is the 100-copy order and shipment confirmation together with David's physical receipt confirmation. Claims that copies are on hand and fulfillment promises stay closed. Checkout activation follows its own gates. A verified count below 100 is logged as **Book One inventory shortfall**, with the confirmed count and shortage.
 
 ## Q2 intake
 
