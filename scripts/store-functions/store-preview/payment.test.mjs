@@ -43,7 +43,10 @@ function setup({ context = 'deploy-preview', simulate = simulateNmiPayment } = {
   return { call, records, requests };
 }
 
-const cart = (sku, paymentToken) => ({ requestId: randomUUID(), items: [{ sku, quantity: 1 }], paymentToken });
+const cart = (sku, paymentToken) => ({
+  requestId: randomUUID(), items: [{ sku, quantity: 1 }],
+  ...(paymentToken === undefined ? {} : { paymentToken }),
+});
 
 test('the deployment boundary exposes named test tokens only in preview and local development', async () => {
   for (const context of ['deploy-preview', 'dev']) {
@@ -268,7 +271,16 @@ test('the live adapter contract uses a stub transport, rejects synthetic inputs 
   await assert.rejects(gateway.process({ orderId: 'order-1', token: testTokens.approved }), /Synthetic checkout/);
   assert.equal(requests.length, 0);
 
-  const confirmed = await gateway.process({ orderId: 'order-1', token: 'fixture-token', initialCents: 2298, monthlyCents: 0 });
+  for (const sku of ['GIFT-BOX', 'SHIRT-KIDS']) {
+    await assert.rejects(gateway.process({ orderId: 'order-1', token: 'fixture-token', cart: cart(sku) }),
+      /Shipping and handling must be configured/);
+  }
+  const wrongPrice = cart('BOOK1-PB');
+  wrongPrice.items[0].unitCents = 1;
+  await assert.rejects(gateway.process({ orderId: 'order-1', token: 'fixture-token', cart: wrongPrice }), /valid item/);
+  assert.equal(requests.length, 0);
+
+  const confirmed = await gateway.process({ orderId: 'order-1', token: 'fixture-token', cart: cart('BOOK1-PB') });
   assert.deepEqual(confirmed, { status: 'approved', transactionId: 'approved-transaction', subscriptionId: null });
   assert.equal(requests.length, 1);
   const [[url, options]] = requests;
@@ -282,7 +294,7 @@ test('the live adapter contract uses a stub transport, rejects synthetic inputs 
     send: async () => { throw new Error('Fixture transport interrupted'); },
   });
   assert.deepEqual(await uncertain.process({
-    orderId: 'order-2', token: 'fixture-token', initialCents: 999, monthlyCents: 999,
+    orderId: 'order-2', token: 'fixture-token', cart: cart('CLUB-CHILD'),
   }), { status: 'unknown' });
 });
 
@@ -298,7 +310,7 @@ test('the NMI recurring transport sends JSON numbers and preserves both provider
     send: async (url, options) => {
       assert.equal(url, 'https://secure.nmi.com/api/v5/subscriptions');
       const payload = JSON.parse(options.body);
-      assert.equal(payload.amount, 149.94);
+      assert.equal(payload.amount, 79.95);
       assert.equal(payload.plan_amount, 19.99);
       assert.equal(payload.type, 'sale');
       assert.equal(payload.plan_payments, 0);
@@ -309,7 +321,11 @@ test('the NMI recurring transport sends JSON numbers and preserves both provider
     },
   });
   assert.deepEqual(await gateway.process({
-    orderId: 'order-mixed', token: 'fixture-token', initialCents: 14994, monthlyCents: 1999,
+    orderId: 'order-mixed', token: 'fixture-token',
+    cart: {
+      requestId: randomUUID(), shippingMethod: 'priority',
+      items: [{ sku: 'BOOK1-PB', quantity: 2 }, { sku: 'CLUB-FAMILY', quantity: 1 }],
+    },
   }), { status: 'approved', transactionId: 'fixture-transaction', subscriptionId: 'fixture-subscription' });
 });
 
