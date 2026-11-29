@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
+import { mountNmiHostedFields } from '../../store-preview/nmi-hosted-fields.mjs';
 import { handleStorePreview, readPreviewPolicy } from './index.mjs';
 import { createLiveNmiGateway, makeNmiPaymentRequest, readNmiActivation, simulateNmiPayment, testTokens } from './nmi.mjs';
 
@@ -321,4 +322,48 @@ test('the monthly plan preserves the intended billing day across a short first m
   });
   assert.equal(body.day_of_month, 31);
   assert.equal(body.start_date, '20270228');
+});
+
+test('hosted fields honor the server activation result and forward only one token at a time', async () => {
+  let mounted;
+  let release;
+  const firstResult = new Promise(resolve => { release = resolve; });
+  const tokens = [];
+  const container = {};
+  const widget = { destroy() {} };
+  const dependencies = {
+    container,
+    mountPaymentComponent(target, options) {
+      assert.equal(target, container);
+      mounted = options;
+      return widget;
+    },
+    async submitToken(token) {
+      tokens.push(token);
+      if (token === 'decline-fixture') return { state: 'declined' };
+      if (token === 'unknown-fixture') throw new Error('Fixture network failure');
+      return firstResult;
+    },
+  };
+  assert.equal(mountNmiHostedFields({ ...dependencies, payment: { live: false } }), null);
+  assert.equal(mountNmiHostedFields({ ...dependencies, payment: { live: true } }), null);
+  assert.equal(mounted, undefined);
+  const mount = () => mountNmiHostedFields({
+    ...dependencies, payment: { live: true, tokenizationKey: 'fixture-public-key' },
+  });
+  assert.equal(mount(), widget);
+  assert.equal(mounted.tokenizationKey, 'fixture-public-key');
+  assert.deepEqual(mounted.paymentMethods, ['card']);
+  assert.match(await mounted.onPay(), /could not be completed/);
+  assert.match(await mounted.onPay({ token: 'decline-fixture' }), /declined/);
+  const first = mounted.onPay({ token: 'fixture-token', lookupData: { card: { cardholderName: 'Fixture' } } });
+  assert.match(await mounted.onPay({ token: 'duplicate-fixture' }), /already processing/);
+  assert.deepEqual(tokens, ['decline-fixture', 'fixture-token']);
+  release({ state: 'confirmed' });
+  assert.equal(await first, true);
+  assert.equal(await mounted.onPay({ token: 'after-confirmation-fixture' }), true);
+  assert.equal(mount(), widget);
+  assert.match(await mounted.onPay({ token: 'unknown-fixture' }), /Check its status/);
+  assert.match(await mounted.onPay({ token: 'after-uncertainty-fixture' }), /Check its status/);
+  assert.deepEqual(tokens, ['decline-fixture', 'fixture-token', 'unknown-fixture']);
 });
