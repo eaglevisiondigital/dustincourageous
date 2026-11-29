@@ -1,3 +1,4 @@
+import clubMembershipTiers from '../../../shared/club-membership-tiers.json' with { type: 'json' };
 import returnsPolicy from './returns-policy.cjs';
 import { bookShippingMethods, quoteShipping, readShippingConfig } from './shipping.mjs';
 
@@ -10,9 +11,9 @@ const book = {
 };
 const membership = {
   group: 'Adventure Club',
+  name: 'Adventure Club',
   image: 'adventure-club-approved.png',
   alt: 'Dustin Courageous Adventure Club artwork',
-  interval: 'month',
 };
 const shirt = {
   group: 'T-shirts',
@@ -39,9 +40,7 @@ export const catalog = [
       'Premium DC Gift Box with an inside message',
     ],
   },
-  { ...membership, sku: 'CLUB-CHILD', name: 'Adventure Club', option: 'Child', cents: 999 },
-  { ...membership, sku: 'CLUB-FAMILY', name: 'Adventure Club', option: 'Family', cents: 1999 },
-  { ...membership, sku: 'CLUB-MINISTRY', name: 'Adventure Club', option: 'Ministry or homeschool', cents: 4900 },
+  ...clubMembershipTiers.map(tier => ({ ...membership, ...tier })),
   { ...shirt, sku: 'SHIRT-KIDS', option: 'Kids', cents: 1999 },
   { ...shirt, sku: 'SHIRT-ADULT', option: 'Adult', cents: 2500 },
 ];
