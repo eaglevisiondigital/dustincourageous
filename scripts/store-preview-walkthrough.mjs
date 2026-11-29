@@ -45,7 +45,10 @@ for (const [sku, [merchandiseCents, monthlyCents]] of Object.entries(expected)) 
   assert.equal(await page.locator('#cart-count').textContent(), '1');
   const group = option.locator('xpath=ancestor::article');
   if (sku === 'GIFT-BOX') {
-    assert.match(await group.innerText(), /Signed hardcover Book One/);
+    const contents = await group.innerText();
+    assert.match(contents, /Signed hardcover Book One, personally signed by Dave Fowler/);
+    assert.match(contents, /Official Dustin Courageous autograph/);
+    assert.match(contents, /Premium DC Gift Box with an inside message/);
   }
   await group.scrollIntoViewIfNeeded();
   const catalogShot = `${sku}-1-catalog.png`;
