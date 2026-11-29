@@ -94,9 +94,9 @@ for (const [sku, initialCents, monthlyCents, shippingCents, shippingMethod = 'st
     const sent = requests[0].body;
     assert.deepEqual(sent.payment_details, { payment_token: testTokens.approved });
     assert.equal(sent.order_details.order_id, order.id);
-    assert.equal(sent.amount, (initialCents / 100).toFixed(2));
+    assert.equal(sent.amount, initialCents / 100);
     if (monthlyCents) {
-      assert.equal(sent.plan_amount, (monthlyCents / 100).toFixed(2));
+      assert.equal(sent.plan_amount, monthlyCents / 100);
       assert.equal(sent.type, 'sale');
       assert.equal(sent.plan_payments, 0);
       assert.equal(sent.month_frequency, 1);
@@ -132,8 +132,8 @@ test('a partial mixed quote includes configured shipping and separates the recur
   assert.equal(order.subscription.monthlyCents, 1999);
   assert.equal(order.subscription.clubAccess, 'disabled');
   assert.equal(requests[0].path, '/subscriptions');
-  assert.equal(requests[0].body.amount, '149.94');
-  assert.equal(requests[0].body.plan_amount, '19.99');
+  assert.equal(requests[0].body.amount, 149.94);
+  assert.equal(requests[0].body.plan_amount, 19.99);
 });
 
 test('system error and decline stop confirmation, order creation and opt-in to Club access', async () => {
@@ -285,6 +285,33 @@ test('the live adapter contract uses a stub transport, rejects synthetic inputs 
   assert.deepEqual(await uncertain.process({
     orderId: 'order-2', token: 'fixture-token', initialCents: 999, monthlyCents: 999,
   }), { status: 'unknown' });
+});
+
+test('the NMI recurring transport sends JSON numbers and preserves both provider references', async () => {
+  const env = key => ({
+    DC_NMI_LIVE: 'true',
+    DC_NMI_MERCHANT_ID: 'fixture-merchant',
+    DC_NMI_PRIVATE_API_KEY: 'fixture-private-key',
+    DC_NMI_PUBLIC_TOKENIZATION_KEY: 'fixture-public-key',
+  })[key];
+  const gateway = createLiveNmiGateway({
+    context: 'production', env,
+    send: async (url, options) => {
+      assert.equal(url, 'https://secure.nmi.com/api/v5/subscriptions');
+      const payload = JSON.parse(options.body);
+      assert.equal(payload.amount, 149.94);
+      assert.equal(payload.plan_amount, 19.99);
+      assert.equal(payload.type, 'sale');
+      assert.equal(payload.plan_payments, 0);
+      assert.equal(payload.order_details.order_id, 'order-mixed');
+      return Response.json({
+        object: 'subscription', response: '1', id: 'fixture-subscription', transaction_id: 'fixture-transaction',
+      });
+    },
+  });
+  assert.deepEqual(await gateway.process({
+    orderId: 'order-mixed', token: 'fixture-token', initialCents: 14994, monthlyCents: 1999,
+  }), { status: 'approved', transactionId: 'fixture-transaction', subscriptionId: 'fixture-subscription' });
 });
 
 test('the monthly plan preserves the intended billing day across a short first month', () => {
