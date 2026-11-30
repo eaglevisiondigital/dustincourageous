@@ -1,5 +1,9 @@
 # Verified build state
 
+## November 30 Round 15 Store and Club completeness
+
+The current marketing deployment is `main` at `57b37be` with no available functions. The site cannot take a payment. The Club draft at `ade4bb8` displays one shared tier component in signup and Family Settings. The Store draft at `e880e9d` carries the navy Book One and Book Two preview treatment and update-link wording. The R15-4 evidence records 348/348 Club tests, 28/28 Store tests, eight synthetic order saves and identical replays, and the exact local browser, price, content and policy findings. David's signed-in walkthrough and the separate merge decision remain held. [R15-4 completeness](docs/audits/round15-r15-4/README.md)
+
 ## November 29 Round 9 Club candidate
 
 [Round 9 Club and Store evidence](docs/audits/round9-r9-2/README.md) records

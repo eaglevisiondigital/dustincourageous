@@ -1,0 +1,161 @@
+{
+  "prayers": [
+    {
+      "surface": "Bible Basecamp / Devotionals",
+      "title": "No Fear Here: 3-Day Alpha / Choose Faith",
+      "opening": "Dear God, thank You that You are with me. I choose to trust You and Your Word instead of fear. Help me wa",
+      "exact_opening": true
+    },
+    {
+      "surface": "Bible Basecamp / Devotionals",
+      "title": "No Fear Here: 3-Day Alpha / Fear Does Not Come From God",
+      "opening": "Dear God, thank You that You have given me power, love, and a sound mind. I receive what You have given m",
+      "exact_opening": true
+    },
+    {
+      "surface": "Bible Basecamp / Devotionals",
+      "title": "No Fear Here: 3-Day Alpha / The Greater One Is In You",
+      "opening": "Dear God, thank You that You are with me and that the Greater One lives in me. Help me remember that I am",
+      "exact_opening": true
+    },
+    {
+      "surface": "Bible Basecamp / Prayer (includes linked My Books prayer)",
+      "title": "Choose Faith Prayer",
+      "opening": "Dear God, thank You that You are with me. I choose to trust Your Word instead of fear today. Help me be c",
+      "exact_opening": true
+    },
+    {
+      "surface": "Family Hub / Faith at Home",
+      "title": "Choose Faith Together",
+      "opening": "Dear God, thank You for giving our family power, love, and a sound mind. Help us choose faith and trust Y",
+      "exact_opening": true
+    }
+  ],
+  "corpus": [
+    {
+      "surface": "Activities / Club content",
+      "records": 1,
+      "occult_horror_hits": [],
+      "fear_devil_review": []
+    },
+    {
+      "surface": "Basecamp devotionals",
+      "records": 3,
+      "occult_horror_hits": [],
+      "fear_devil_review": [
+        {
+          "title": "Fear Does Not Come From God",
+          "excerpt": "Fear Does Not Come From God A short Alpha devotional journey testing the Advent"
+        },
+        {
+          "title": "Choose Faith",
+          "excerpt": "fear does not get the final word. You can choose to trust God. Dear God, thank "
+        }
+      ]
+    },
+    {
+      "surface": "Basecamp identity",
+      "records": 1,
+      "occult_horror_hits": [],
+      "fear_devil_review": []
+    },
+    {
+      "surface": "Basecamp power verses",
+      "records": 1,
+      "occult_horror_hits": [],
+      "fear_devil_review": [
+        {
+          "title": "God Gave Me Power, Love, and a Sound Mind",
+          "excerpt": "Fear does not get to tell you who you are. God has already put His power, love,"
+        }
+      ]
+    },
+    {
+      "surface": "Basecamp prayer / My Books",
+      "records": 1,
+      "occult_horror_hits": [],
+      "fear_devil_review": [
+        {
+          "title": "Choose Faith Prayer",
+          "excerpt": "fear today. Help me be courageous and do what is right. In Jesus' name, amen."
+        }
+      ]
+    },
+    {
+      "surface": "Courage Challenge steps",
+      "records": 3,
+      "occult_horror_hits": [],
+      "fear_devil_review": []
+    },
+    {
+      "surface": "Courage Challenges",
+      "records": 1,
+      "occult_horror_hits": [],
+      "fear_devil_review": [
+        {
+          "title": "Alpha Demo: Choose Faith",
+          "excerpt": "fear tries to speak. Complete each step, then finish the challenge to test XP, "
+        }
+      ]
+    },
+    {
+      "surface": "Family Hub Faith at Home",
+      "records": 1,
+      "occult_horror_hits": [],
+      "fear_devil_review": [
+        {
+          "title": "Choose Faith Together",
+          "excerpt": "fear tries to tell us what to do? What does 2 Timothy 1:7 say God has given us "
+        }
+      ]
+    }
+  ],
+  "scriptures": [
+    {
+      "reference": "1 John 4:4",
+      "translation": "KJV",
+      "verse_text": "Ye are of God, little children, and have overcome them: because greater is he that is in you, than he that is in the world."
+    },
+    {
+      "reference": "2 Timothy 1:7",
+      "translation": "KJV",
+      "verse_text": "For God hath not given us the spirit of fear; but of power, and of love, and of a sound mind."
+    }
+  ],
+  "search": [
+    {
+      "published_records": 12,
+      "devil_name_hits": 0,
+      "occult_horror_hits": 0,
+      "fear_context_hits": 7
+    }
+  ],
+  "links": [
+    {
+      "surface": "Active Club membership plan",
+      "title": "Adventure Club Free",
+      "content": "free",
+      "opening": "0 / 0"
+    },
+    {
+      "surface": "Active Club membership plan",
+      "title": "Adventure Club Premium",
+      "content": "premium",
+      "opening": ""
+    },
+    {
+      "surface": "Linked My Books prayer",
+      "title": "The No-Fear Secret™",
+      "content": "Choose Faith Prayer",
+      "opening": "Dear God, thank You that You are with me. I choose to trust Your Word instead of fear today. Help me be c"
+    }
+  ],
+  "production": {
+    "current_deploy": "6aa23a457443fc00089deafe",
+    "state": "ready",
+    "context": "production",
+    "branch": "main",
+    "commit_ref": "57b37be469569b909095172de0cd5bc392a755b8",
+    "available_functions": []
+  }
+}

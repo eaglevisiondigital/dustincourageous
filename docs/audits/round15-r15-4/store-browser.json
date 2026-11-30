@@ -1,0 +1,58 @@
+{
+  "heading": "Preview checkout uses sample orders. Payments are disabled.",
+  "seller": "Dustin Courageous LLC, DBA Dustin Courageous",
+  "skus": {
+    "BOOK1-PB": {
+      "label": "Paperback\n$14.99",
+      "price": "$14.99"
+    },
+    "BOOK1-HC": {
+      "label": "Hardcover\n$19.99",
+      "price": "$19.99"
+    },
+    "GIFT-BOX": {
+      "label": "No-Fear Gift Box\n$69.99",
+      "price": "$69.99"
+    },
+    "SHIRT-KIDS": {
+      "label": "Kids\n$19.99",
+      "price": "$19.99"
+    },
+    "SHIRT-ADULT": {
+      "label": "Adult\n$25.00",
+      "price": "$25.00"
+    },
+    "CLUB-CHILD": {
+      "label": "Child\n$9.99 / month",
+      "price": "$9.99 / month"
+    },
+    "CLUB-FAMILY": {
+      "label": "Family\n$19.99 / month",
+      "price": "$19.99 / month"
+    },
+    "CLUB-MINISTRY": {
+      "label": "Ministry or homeschool\n$49.00 / month",
+      "price": "$49.00 / month"
+    }
+  },
+  "giftCatalog": "Plus shipping and handling",
+  "amazonUrl": "",
+  "giftCheckout": "Gift Box shipping and handling · Pending approval",
+  "checkoutPolicy": "All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.",
+  "checkoutMessaging": [
+    "Checkout uses sample contact details and a sample address for physical items.",
+    "Live payment step is gated."
+  ],
+  "receiptTitle": "Payment is disabled",
+  "receiptRecord": "Synthetic order <test id> recorded. Actual amount charged $0.00.",
+  "receiptPolicy": "All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.",
+  "payDisabled": true,
+  "bookShippingOptions": [
+    "Standard book shipping · $7.99 per book",
+    "Priority book shipping · $14.99 per book"
+  ],
+  "policyPage": "All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.",
+  "policySeller": "Dustin Courageous LLC, DBA Dustin Courageous",
+  "primaryMarketingPolicy": "All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.",
+  "primaryMarketingOrderState": "Direct website orders are currently closed. The following policy applies to future direct website orders. Book purchases through third-party retailers or publishing platforms follow their applicable shipping and return policies."
+}
