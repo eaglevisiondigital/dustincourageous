@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
-import { writeFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { parseCart } from '../../../scripts/store-functions/store-preview/store.mjs';
 
@@ -37,8 +37,9 @@ export async function verifyStoreConvergence({
     const id = `${sandbox ? 'SANDBOX' : 'TEST'}-${requestId}`;
     const cart = parseCart({ requestId, items, shippingMethod: 'standard' });
     const record = { status: 'processing', items: cart.items, shipping: { selection: 'priority' } };
+    const claim = path.join(sandboxLedger, `${id}.claim.json`);
     if (sandbox) {
-      await writeFile(path.join(sandboxLedger, `${id}.claim.json`), JSON.stringify(record));
+      await writeFile(claim, JSON.stringify(record));
     } else {
       env.delete('DC_NMI_SANDBOX_ENABLED');
       syntheticRecords.set(id, { value: { ...record, status: 'payment_gated' }, etag: 'historic-fixture' });
@@ -62,6 +63,8 @@ export async function verifyStoreConvergence({
     assert.deepEqual(response.request().postDataJSON(), { requestId, items, shippingMethod: 'priority', priorPriorityMode: mode });
     await page.locator('#check-priority-attempt:enabled').waitFor();
     if (sandbox) {
+      assert.deepEqual(JSON.parse(await readFile(claim, 'utf8')), record);
+      await assert.rejects(readFile(path.join(sandboxLedger, `${id}.result.json`)), { code: 'ENOENT' });
       assert.equal(await page.locator('#replace-priority-attempt').isVisible(), false);
       assert.match(await page.locator('#prior-priority-status').innerText(), /Keep this checkout reference for reconciliation/);
       const stored = await page.evaluate(() => JSON.parse(sessionStorage.getItem('dc-store-preview-cart')));
@@ -70,6 +73,7 @@ export async function verifyStoreConvergence({
       assert.equal(stored.checkoutNeedsReview, true);
       if (evidenceDirectory) await page.locator('#prior-priority-attempt').screenshot({ path: path.join(evidenceDirectory, 'legacy-sandbox-review-held.png') });
     } else {
+      assert.deepEqual(syntheticRecords.get(id), { value: { ...record, status: 'payment_gated' }, etag: 'historic-fixture' });
       await page.locator('#replace-priority-attempt').click();
       const stored = await page.evaluate(() => JSON.parse(sessionStorage.getItem('dc-store-preview-cart')));
       assert.equal(stored.requestId, undefined);

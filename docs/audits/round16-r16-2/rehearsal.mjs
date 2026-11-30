@@ -628,6 +628,8 @@ try {
   await verifyStoreConvergence({
     context, endpoint, env, evidenceDirectory, gatewayCalls, origin, recordedIds, sandboxLedger, submit, syntheticRecords,
   });
+  assert.equal(blockedServerRequests, 0);
+  assert.ok([...blockedBrowserHosts].every(host => host === 'fonts.googleapis.com'));
   console.log(`Browser external asset requests aborted (${[...blockedBrowserHosts].join(', ') || 'none'}); browser provider requests=0; external server requests=0`);
   console.log('LOOPBACK REHEARSAL PASS: 5 account-path variants; 3 sandbox shipping holds with separate synthetic receipts; 3 linked fixture renewals; decline/failure/duplicate covered; actual NMI calls=0');
 } finally {

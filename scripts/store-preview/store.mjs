@@ -483,10 +483,10 @@ try {
       const bookQuantity = countBookItems([...cart].map(([sku, quantity]) => ({ sku, quantity })));
       if (bookQuantity === 1) {
         shippingMethod = 'priority';
-      } else if (currentRequestId && cart.size > 0) {
+      } else if (currentRequestId && bookQuantity > 1) {
         shippingMethod = 'priority';
         priorPriorityAttempt = true;
-      } else {
+      } else if (!checkoutNeedsReview) {
         saveCart();
       }
     }

@@ -40,7 +40,7 @@ export async function handleStorePreview(request, { deployContext, openStore, po
       }
       // Validate identity without applying the new shipping rule to a historic record.
       const savedCart = parseCart({ ...cartPayload, shippingMethod: 'standard' });
-      if (countBookItems(savedCart.items) === 1) return json({ error: 'Invalid saved priority checkout lookup.' }, 400);
+      if (countBookItems(savedCart.items) <= 1) return json({ error: 'Invalid saved priority checkout lookup.' }, 400);
       if (priorPriorityMode !== payment.mode) return json({ state: 'unavailable' }, 409);
       try {
         const state = await readPriorPriorityAttempt(openStore(payment.mode), savedCart, payment.mode);

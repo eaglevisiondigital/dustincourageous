@@ -155,6 +155,7 @@ test('saved unsupported priority lookup is read-only and cart-bound', async () =
   assert.equal((await call({ ...input, clientTotalCents: 1 })).status, 400);
   assert.equal((await call({ ...input, shippingMethod: 'standard' })).status, 400);
   assert.equal((await call({ ...input, items: [{ sku: 'BOOK1-PB', quantity: 1 }] })).status, 400);
+  assert.equal((await call({ ...input, items: [{ sku: 'GIFT-BOX', quantity: 1 }] })).status, 400);
   assert.deepEqual(records.get(order.id), { value: { status: 'confirmed', order: previous }, etag: 'historic' });
   assert.equal(requests.length, 0);
 });
