@@ -1,0 +1,109 @@
+$ git remote get-url origin
+https://github.com/eaglevisiondigital/dustincourageous.git
+exit=0
+
+$ git ls-remote origin refs/heads/main refs/pull/2/head refs/pull/3/head refs/heads/build/adventure-club-app 'refs/heads/*r17*' 'refs/heads/*round17*' refs/heads/r16-5
+29301138b40644a9f38973048834c656b497b1a9	refs/heads/build/adventure-club-app
+57b37be469569b909095172de0cd5bc392a755b8	refs/heads/main
+ad81037f701d3c5c2ba9e2e58591423212f36d88	refs/heads/r16-5
+bebe6bb813fde23782d4a65fdfd5a8c3221a82a0	refs/heads/r17-1
+dd7febaac3d5f3e185cc13a98ad42a519a31922e	refs/heads/r17-2
+0112948b6f390a7e965661c83fb1c3f9a3139e08	refs/heads/r17-3
+4d47e126de6df60f2c0a93f63bbaed18cab6dbd3	refs/heads/r17-4
+581319df9270037e56058382c48ff8331e705046	refs/heads/r17-5
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2	refs/pull/2/head
+e880e9da5fc385eea378bc6c108d10d1fad89d20	refs/pull/3/head
+exit=0
+
+$ git rev-parse bebe6bb813fde23782d4a65fdfd5a8c3221a82a0:docs/launch/2026-11-30-round17-foundation.md
+8ba716c43df885e5617847d944925effcc0d956f
+exit=0
+
+$ git rev-parse bebe6bb813fde23782d4a65fdfd5a8c3221a82a0:docs/audits/round17-r17-1/gate-crosswalk.md
+85837433b1300ca5f906e361d6adf8380165b57e
+exit=0
+
+$ git rev-parse dd7febaac3d5f3e185cc13a98ad42a519a31922e:docs/audits/round17-r17-2/README.md
+f2651a7a3b6bd7891590ae47c0ba98e1f63a7558
+exit=0
+
+$ git rev-parse 0112948b6f390a7e965661c83fb1c3f9a3139e08:docs/launch/2026-11-30-round17-nmi-activation.md
+2484d5febe3c905a136f4e5e6f2aabeedf0bd1f0
+exit=0
+
+$ git rev-parse 0112948b6f390a7e965661c83fb1c3f9a3139e08:docs/launch/2026-11-30-round17-activation-input-pack.md
+d036c969635e8cea2f562d06f6e82f376b97245a
+exit=0
+
+$ git rev-parse 4d47e126de6df60f2c0a93f63bbaed18cab6dbd3:docs/audits/round17-r17-4/README.md
+80d3ab9488ea2faae86c2e6dd38bed58a46543f4
+exit=0
+
+$ git rev-parse 581319df9270037e56058382c48ff8331e705046:docs/launch/2026-11-30-round17-launch-gate-inventory.md
+cbdf202578140fa3c0203769c443a52559a2ca35
+exit=0
+
+$ git rev-parse 581319df9270037e56058382c48ff8331e705046:docs/audits/round17-r17-5/README.md
+abcdc36101cb1603967ee920195ce218118e3cf1
+exit=0
+
+$ git rev-parse 41448a4257ec6515f2d4c721b769134fa607720f:docs/launch/2026-11-29-round7-book-one-checkpoint.md
+f9f9fe4a318406472d889b71ae617ff2560abaad
+exit=0
+
+$ git rev-parse 0112948b6f390a7e965661c83fb1c3f9a3139e08:docs/audits/round17-r17-3/loopback-rehearsal.log
+6f51a0aed13ea3c80df09d2c0526b43dbd8e8aa2
+exit=0
+
+$ git rev-parse dd7febaac3d5f3e185cc13a98ad42a519a31922e:docs/audits/round17-r17-2/rehearsal.log
+a60e0103f621a75b1f99de425605490944f8fe4d
+exit=0
+
+$ parse crosswalk columns 2/4/5 and inventory columns 1/2/3; match by unique exact gate name, then compare verdict and owner
+R16 unique rows=72; R17 unique rows=72; R16-only=0; R17-only=0; changed=0
+{('NOT READY', 'MERCHANT SIDE'): 8, ('NOT READY', 'DAVID'): 25, ('NOT READY', 'ENGINEER'): 11, ('READY', 'ENGINEER'): 27, ('READY', 'DAVID'): 1}
+ownerless=0
+
+$ python -c "import os; print('DC_NMI_SANDBOX_MERCHANT_ID', 'PRESENT' if os.environ.get('DC_NMI_SANDBOX_MERCHANT_ID') else 'ABSENT')"
+DC_NMI_SANDBOX_MERCHANT_ID ABSENT
+$ python -c "import os; print('DC_NMI_SANDBOX_PRIVATE_API_KEY', 'PRESENT' if os.environ.get('DC_NMI_SANDBOX_PRIVATE_API_KEY') else 'ABSENT')"
+DC_NMI_SANDBOX_PRIVATE_API_KEY ABSENT
+$ python -c "import os; print('DC_NMI_SANDBOX_PUBLIC_TOKENIZATION_KEY', 'PRESENT' if os.environ.get('DC_NMI_SANDBOX_PUBLIC_TOKENIZATION_KEY') else 'ABSENT')"
+DC_NMI_SANDBOX_PUBLIC_TOKENIZATION_KEY ABSENT
+$ python -c "import os; print('STORE_GIFT_BOX_SHIPPING_PER_BOX_CENTS', 'PRESENT' if os.environ.get('STORE_GIFT_BOX_SHIPPING_PER_BOX_CENTS') else 'ABSENT')"
+STORE_GIFT_BOX_SHIPPING_PER_BOX_CENTS ABSENT
+$ python -c "import os; print('STORE_SHIPPING_METHOD', 'PRESENT' if os.environ.get('STORE_SHIPPING_METHOD') else 'ABSENT')"
+STORE_SHIPPING_METHOD ABSENT
+$ python -c "import os; print('STORE_SHIPPING_HANDLING_CENTS', 'PRESENT' if os.environ.get('STORE_SHIPPING_HANDLING_CENTS') else 'ABSENT')"
+STORE_SHIPPING_HANDLING_CENTS ABSENT
+$ rg --files --hidden --no-ignore /workspace/attachments /workspace/library-files /workspace/shared/downloads /workspace/scratch
+/workspace/attachments/63f7a29b-5ea4-4d84-b4ce-4d808d3fd91a/engineer-bundle-dustin-round18-20261130.md
+exit=0
+
+$ git grep -n -F 'article.dataset.amazonUrl = '"'"''"'"'' origin/pr3 -- scripts/store-preview/store.mjs
+origin/pr3:scripts/store-preview/store.mjs:51:    if (group === 'Book One') article.dataset.amazonUrl = '';
+exit=0
+
+$ git grep -IliE 'https?://([^/"[:space:]]*\.)?(amazon\.[a-z.]+|amzn\.(to|com))(/|$)|asin[[:space:]":=]*B0[A-Z0-9]{8}' origin/main origin/pr2 origin/pr3 origin/r17-1 origin/r17-2 origin/r17-3 origin/r17-4 origin/r17-5 -- '*.html' 'scripts/**' 'docs/**/*.md' ':(exclude)*lock*'
+
+exit=1
+
+Amazon pattern hits=0
+$ git grep -n -E 'DC_NMI_SANDBOX_(MERCHANT_ID|PRIVATE_API_KEY|PUBLIC_TOKENIZATION_KEY)' 0112948 -- scripts/store-functions/store-preview/nmi.mjs
+0112948:scripts/store-functions/store-preview/nmi.mjs:31:    const merchantId = env('DC_NMI_SANDBOX_MERCHANT_ID')?.trim();
+0112948:scripts/store-functions/store-preview/nmi.mjs:32:    const privateKey = env('DC_NMI_SANDBOX_PRIVATE_API_KEY')?.trim();
+0112948:scripts/store-functions/store-preview/nmi.mjs:33:    const tokenizationKey = env('DC_NMI_SANDBOX_PUBLIC_TOKENIZATION_KEY')?.trim();
+exit=0
+
+$ compare bytes from git show 8cc2e58:docs/launch/2026-11-30-round16-activation-input-pack.md and git show 0112948:docs/launch/2026-11-30-round17-activation-input-pack.md
+equal=true sha256=ad87f18d95d3d5c6ebeba4a75c18d66707af576bb9a38993ac149ca5432bda96; R17 pack supplements=0; retirements=0
+
+GitHub fetch_pr(repo_full_name=eaglevisiondigital/dustincourageous, pr_number=2 / 3) selected response fields
+{"number":2,"state":"open","draft":true,"merged":false,"head_sha":"ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2"}
+{"number":3,"state":"open","draft":true,"merged":false,"head_sha":"e880e9da5fc385eea378bc6c108d10d1fad89d20"}
+
+Netlify get_deploy_for_site, selected by round lead: project ef2fca5e-08b2-4c3d-960e-e5c2c4fad6be, deploy 6aa23a457443fc00089deafe
+{"id":"6aa23a457443fc00089deafe","state":"ready","commit_ref":"57b37be469569b909095172de0cd5bc392a755b8","branch":"main","title":"Update paperback pricing sitewide to $14.99","context":"production","available_functions":[]}
+
+Direct request to https://chatgpt.com/codex/tasks/6b0dd298-f5f4-83e9-a94e-75d65a56400b
+HTTPError HTTP Error 403: Forbidden
