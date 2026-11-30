@@ -178,6 +178,7 @@ function renderCart(message = '') {
   const shipping = receipt?.shipping ?? quoteShipping(linesToQuote, policy.shipping, shippingMethod);
   select('shipping-options').hidden = ![...cart.keys()].some(sku => sku.startsWith('BOOK1-'));
   select('book-shipping').value = shippingMethod;
+  select('book-shipping').disabled = saving || checkoutNeedsReview;
   if (shipping.status !== 'not_applicable') {
     addTotal('Shipping and handling', shipping.handlingAndShippingCents === null
       ? 'Pending approval'
@@ -206,6 +207,11 @@ function renderCart(message = '') {
   }
 }
 
+function sandboxReviewMessage() {
+  const reference = currentRequestId ? ` (SANDBOX-${currentRequestId})` : '';
+  return `This sandbox test needs review. Keep this checkout ID${reference} for review before resubmitting.`;
+}
+
 function updateSandboxFields(shipping) {
   const sandbox = ['sandbox', 'sandbox_unavailable'].includes(payment?.mode);
   select('sandbox-payment').hidden = !sandbox;
@@ -222,7 +228,7 @@ function updateSandboxFields(shipping) {
 
   const status = select('sandbox-payment-status');
   if (checkoutNeedsReview) {
-    status.textContent = 'This sandbox test needs review. Keep this checkout and check its status before resubmitting.';
+    status.textContent = sandboxReviewMessage();
   } else if (payment.mode === 'sandbox_unavailable') {
     status.textContent = 'Sandbox checkout is unavailable until the authorized test configuration is provided.';
   } else if (shipping.status === 'pending_approval') {
@@ -243,6 +249,7 @@ function updateSandboxFields(shipping) {
 }
 
 select('book-shipping').addEventListener('change', event => {
+  if (saving || checkoutNeedsReview) return;
   shippingMethod = event.target.value;
   currentRequestId = undefined;
   saveCart();
@@ -339,6 +346,7 @@ async function submitCheckout(paymentToken, sandbox) {
     if (sandbox) {
       checkoutNeedsReview = true;
       saveCart();
+      select('sandbox-payment-status').textContent = sandboxReviewMessage();
     }
     select('cart-status').textContent = error.message || 'The test order could not be confirmed.';
     return { state: 'unknown' };
