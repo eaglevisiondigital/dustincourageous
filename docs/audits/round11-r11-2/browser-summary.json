@@ -1,0 +1,774 @@
+{
+  "desktop": {
+    "games": {
+      "game-scramble": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(244, 248, 255)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "game-puzzle": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(244, 248, 255)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      }
+    },
+    "gameInteractions": {
+      "scramble": {
+        "tile": true,
+        "hint": true,
+        "reveal": true
+      },
+      "puzzle": {
+        "pieces": 40,
+        "swapped": true,
+        "reveal": true,
+        "workbench": {
+          "width": 920,
+          "scrollWidth": 920,
+          "reachableOffset": 0
+        }
+      }
+    },
+    "geometry": {
+      "family-overview": {
+        "width": 1440,
+        "scrollWidth": 1440
+      },
+      "family-progress-grid": {
+        "width": 1440,
+        "scrollWidth": 1440
+      },
+      "child-detail-progress": {
+        "width": 1440,
+        "scrollWidth": 1440
+      },
+      "child-detail-rewards": {
+        "width": 1440,
+        "scrollWidth": 1440
+      },
+      "child-detail-notifications": {
+        "width": 1440,
+        "scrollWidth": 1440
+      },
+      "child-detail-reading": {
+        "width": 1440,
+        "scrollWidth": 1440
+      },
+      "membership-access": {
+        "width": 1440,
+        "scrollWidth": 1440
+      },
+      "membership-privacy": {
+        "width": 1440,
+        "scrollWidth": 1440
+      },
+      "membership-referral-support": {
+        "width": 1440,
+        "scrollWidth": 1440
+      },
+      "membership-settings": {
+        "width": 1440,
+        "scrollWidth": 1440
+      },
+      "membership-order-history": {
+        "width": 1440,
+        "scrollWidth": 1440
+      },
+      "membership-plan": {
+        "width": 1440,
+        "scrollWidth": 1440
+      },
+      "settings-notifications": {
+        "width": 1440,
+        "scrollWidth": 1440
+      },
+      "settings-household": {
+        "width": 1440,
+        "scrollWidth": 1440
+      },
+      "settings-pin": {
+        "width": 1440,
+        "scrollWidth": 1440
+      },
+      "family-activities": {
+        "width": 1440,
+        "scrollWidth": 1440
+      },
+      "family-faith": {
+        "width": 1440,
+        "scrollWidth": 1440
+      },
+      "family-groups": {
+        "width": 1440,
+        "scrollWidth": 1440
+      },
+      "family-events": {
+        "width": 1440,
+        "scrollWidth": 1440
+      },
+      "family-store": {
+        "width": 1440,
+        "scrollWidth": 1440
+      },
+      "family-store-catalog": {
+        "width": 1440,
+        "scrollWidth": 1440
+      },
+      "family-store-cart": {
+        "width": 1440,
+        "scrollWidth": 1440
+      },
+      "kid-home": {
+        "width": 1440,
+        "scrollWidth": 1440
+      },
+      "kid-personal-comet": {
+        "width": 1440,
+        "scrollWidth": 1440
+      },
+      "kid-personal-nova": {
+        "width": 1440,
+        "scrollWidth": 1440
+      },
+      "kid-bible": {
+        "width": 1440,
+        "scrollWidth": 1440
+      },
+      "kid-books": {
+        "width": 1440,
+        "scrollWidth": 1440
+      },
+      "kid-book-steps": {
+        "width": 1440,
+        "scrollWidth": 1440
+      },
+      "kid-trophies": {
+        "width": 1440,
+        "scrollWidth": 1440
+      },
+      "kid-activities": {
+        "width": 1440,
+        "scrollWidth": 1440
+      },
+      "game-scramble": {
+        "width": 1440,
+        "scrollWidth": 1440
+      },
+      "game-puzzle": {
+        "width": 1440,
+        "scrollWidth": 1440
+      },
+      "game-puzzle-40": {
+        "width": 1440,
+        "scrollWidth": 1440
+      },
+      "activity-missions": {
+        "width": 1440,
+        "scrollWidth": 1440
+      },
+      "activity-missions-shield": {
+        "width": 1440,
+        "scrollWidth": 1440
+      },
+      "activity-coloring": {
+        "width": 1440,
+        "scrollWidth": 1440
+      },
+      "activity-coloring-shield": {
+        "width": 1440,
+        "scrollWidth": 1440
+      },
+      "activity-coloring-studio": {
+        "width": 1440,
+        "scrollWidth": 1440
+      }
+    },
+    "errors": [],
+    "consoleErrors": []
+  },
+  "phone-320": {
+    "games": {
+      "game-scramble": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(244, 248, 255)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "game-puzzle": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(244, 248, 255)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      }
+    },
+    "gameInteractions": {
+      "scramble": {
+        "tile": true,
+        "hint": true,
+        "reveal": true
+      },
+      "puzzle": {
+        "pieces": 40,
+        "swapped": true,
+        "reveal": true,
+        "workbench": {
+          "width": 264,
+          "scrollWidth": 640,
+          "reachableOffset": 376
+        }
+      }
+    },
+    "geometry": {
+      "family-overview": {
+        "width": 320,
+        "scrollWidth": 320
+      },
+      "family-progress-grid": {
+        "width": 320,
+        "scrollWidth": 320
+      },
+      "child-detail-progress": {
+        "width": 320,
+        "scrollWidth": 320
+      },
+      "child-detail-rewards": {
+        "width": 320,
+        "scrollWidth": 320
+      },
+      "child-detail-notifications": {
+        "width": 320,
+        "scrollWidth": 320
+      },
+      "child-detail-reading": {
+        "width": 320,
+        "scrollWidth": 320
+      },
+      "membership-access": {
+        "width": 320,
+        "scrollWidth": 320
+      },
+      "membership-privacy": {
+        "width": 320,
+        "scrollWidth": 320
+      },
+      "membership-referral-support": {
+        "width": 320,
+        "scrollWidth": 320
+      },
+      "membership-settings": {
+        "width": 320,
+        "scrollWidth": 320
+      },
+      "membership-order-history": {
+        "width": 320,
+        "scrollWidth": 320
+      },
+      "membership-plan": {
+        "width": 320,
+        "scrollWidth": 320
+      },
+      "settings-notifications": {
+        "width": 320,
+        "scrollWidth": 320
+      },
+      "settings-household": {
+        "width": 320,
+        "scrollWidth": 320
+      },
+      "settings-pin": {
+        "width": 320,
+        "scrollWidth": 320
+      },
+      "family-activities": {
+        "width": 320,
+        "scrollWidth": 320
+      },
+      "family-faith": {
+        "width": 320,
+        "scrollWidth": 320
+      },
+      "family-groups": {
+        "width": 320,
+        "scrollWidth": 320
+      },
+      "family-events": {
+        "width": 320,
+        "scrollWidth": 320
+      },
+      "family-store": {
+        "width": 320,
+        "scrollWidth": 320
+      },
+      "family-store-catalog": {
+        "width": 320,
+        "scrollWidth": 320
+      },
+      "family-store-cart": {
+        "width": 320,
+        "scrollWidth": 320
+      },
+      "kid-home": {
+        "width": 320,
+        "scrollWidth": 320
+      },
+      "kid-personal-comet": {
+        "width": 320,
+        "scrollWidth": 320
+      },
+      "kid-personal-nova": {
+        "width": 320,
+        "scrollWidth": 320
+      },
+      "kid-bible": {
+        "width": 320,
+        "scrollWidth": 320
+      },
+      "kid-books": {
+        "width": 320,
+        "scrollWidth": 320
+      },
+      "kid-book-steps": {
+        "width": 320,
+        "scrollWidth": 320
+      },
+      "kid-trophies": {
+        "width": 320,
+        "scrollWidth": 320
+      },
+      "kid-activities": {
+        "width": 320,
+        "scrollWidth": 320
+      },
+      "game-scramble": {
+        "width": 320,
+        "scrollWidth": 320
+      },
+      "game-puzzle": {
+        "width": 320,
+        "scrollWidth": 320
+      },
+      "game-puzzle-40": {
+        "width": 320,
+        "scrollWidth": 320
+      },
+      "activity-missions": {
+        "width": 320,
+        "scrollWidth": 320
+      },
+      "activity-missions-shield": {
+        "width": 320,
+        "scrollWidth": 320
+      },
+      "activity-coloring": {
+        "width": 320,
+        "scrollWidth": 320
+      },
+      "activity-coloring-shield": {
+        "width": 320,
+        "scrollWidth": 320
+      },
+      "activity-coloring-studio": {
+        "width": 320,
+        "scrollWidth": 320
+      }
+    },
+    "errors": [],
+    "consoleErrors": []
+  },
+  "phone-390": {
+    "games": {
+      "game-scramble": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(244, 248, 255)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "game-puzzle": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(244, 248, 255)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      }
+    },
+    "gameInteractions": {
+      "scramble": {
+        "tile": true,
+        "hint": true,
+        "reveal": true
+      },
+      "puzzle": {
+        "pieces": 40,
+        "swapped": true,
+        "reveal": true,
+        "workbench": {
+          "width": 334,
+          "scrollWidth": 640,
+          "reachableOffset": 306
+        }
+      }
+    },
+    "geometry": {
+      "family-overview": {
+        "width": 390,
+        "scrollWidth": 390
+      },
+      "family-progress-grid": {
+        "width": 390,
+        "scrollWidth": 390
+      },
+      "child-detail-progress": {
+        "width": 390,
+        "scrollWidth": 390
+      },
+      "child-detail-rewards": {
+        "width": 390,
+        "scrollWidth": 390
+      },
+      "child-detail-notifications": {
+        "width": 390,
+        "scrollWidth": 390
+      },
+      "child-detail-reading": {
+        "width": 390,
+        "scrollWidth": 390
+      },
+      "membership-access": {
+        "width": 390,
+        "scrollWidth": 390
+      },
+      "membership-privacy": {
+        "width": 390,
+        "scrollWidth": 390
+      },
+      "membership-referral-support": {
+        "width": 390,
+        "scrollWidth": 390
+      },
+      "membership-settings": {
+        "width": 390,
+        "scrollWidth": 390
+      },
+      "membership-order-history": {
+        "width": 390,
+        "scrollWidth": 390
+      },
+      "membership-plan": {
+        "width": 390,
+        "scrollWidth": 390
+      },
+      "settings-notifications": {
+        "width": 390,
+        "scrollWidth": 390
+      },
+      "settings-household": {
+        "width": 390,
+        "scrollWidth": 390
+      },
+      "settings-pin": {
+        "width": 390,
+        "scrollWidth": 390
+      },
+      "family-activities": {
+        "width": 390,
+        "scrollWidth": 390
+      },
+      "family-faith": {
+        "width": 390,
+        "scrollWidth": 390
+      },
+      "family-groups": {
+        "width": 390,
+        "scrollWidth": 390
+      },
+      "family-events": {
+        "width": 390,
+        "scrollWidth": 390
+      },
+      "family-store": {
+        "width": 390,
+        "scrollWidth": 390
+      },
+      "family-store-catalog": {
+        "width": 390,
+        "scrollWidth": 390
+      },
+      "family-store-cart": {
+        "width": 390,
+        "scrollWidth": 390
+      },
+      "kid-home": {
+        "width": 390,
+        "scrollWidth": 390
+      },
+      "kid-personal-comet": {
+        "width": 390,
+        "scrollWidth": 390
+      },
+      "kid-personal-nova": {
+        "width": 390,
+        "scrollWidth": 390
+      },
+      "kid-bible": {
+        "width": 390,
+        "scrollWidth": 390
+      },
+      "kid-books": {
+        "width": 390,
+        "scrollWidth": 390
+      },
+      "kid-book-steps": {
+        "width": 390,
+        "scrollWidth": 390
+      },
+      "kid-trophies": {
+        "width": 390,
+        "scrollWidth": 390
+      },
+      "kid-activities": {
+        "width": 390,
+        "scrollWidth": 390
+      },
+      "game-scramble": {
+        "width": 390,
+        "scrollWidth": 390
+      },
+      "game-puzzle": {
+        "width": 390,
+        "scrollWidth": 390
+      },
+      "game-puzzle-40": {
+        "width": 390,
+        "scrollWidth": 390
+      },
+      "activity-missions": {
+        "width": 390,
+        "scrollWidth": 390
+      },
+      "activity-missions-shield": {
+        "width": 390,
+        "scrollWidth": 390
+      },
+      "activity-coloring": {
+        "width": 390,
+        "scrollWidth": 390
+      },
+      "activity-coloring-shield": {
+        "width": 390,
+        "scrollWidth": 390
+      },
+      "activity-coloring-studio": {
+        "width": 390,
+        "scrollWidth": 390
+      }
+    },
+    "errors": [],
+    "consoleErrors": []
+  },
+  "phone-430": {
+    "games": {
+      "game-scramble": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(244, 248, 255)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      },
+      "game-puzzle": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(244, 248, 255)",
+        "mixBlendMode": "normal",
+        "clipPath": "none"
+      }
+    },
+    "gameInteractions": {
+      "scramble": {
+        "tile": true,
+        "hint": true,
+        "reveal": true
+      },
+      "puzzle": {
+        "pieces": 40,
+        "swapped": true,
+        "reveal": true,
+        "workbench": {
+          "width": 374,
+          "scrollWidth": 640,
+          "reachableOffset": 266
+        }
+      }
+    },
+    "geometry": {
+      "family-overview": {
+        "width": 430,
+        "scrollWidth": 430
+      },
+      "family-progress-grid": {
+        "width": 430,
+        "scrollWidth": 430
+      },
+      "child-detail-progress": {
+        "width": 430,
+        "scrollWidth": 430
+      },
+      "child-detail-rewards": {
+        "width": 430,
+        "scrollWidth": 430
+      },
+      "child-detail-notifications": {
+        "width": 430,
+        "scrollWidth": 430
+      },
+      "child-detail-reading": {
+        "width": 430,
+        "scrollWidth": 430
+      },
+      "membership-access": {
+        "width": 430,
+        "scrollWidth": 430
+      },
+      "membership-privacy": {
+        "width": 430,
+        "scrollWidth": 430
+      },
+      "membership-referral-support": {
+        "width": 430,
+        "scrollWidth": 430
+      },
+      "membership-settings": {
+        "width": 430,
+        "scrollWidth": 430
+      },
+      "membership-order-history": {
+        "width": 430,
+        "scrollWidth": 430
+      },
+      "membership-plan": {
+        "width": 430,
+        "scrollWidth": 430
+      },
+      "settings-notifications": {
+        "width": 430,
+        "scrollWidth": 430
+      },
+      "settings-household": {
+        "width": 430,
+        "scrollWidth": 430
+      },
+      "settings-pin": {
+        "width": 430,
+        "scrollWidth": 430
+      },
+      "family-activities": {
+        "width": 430,
+        "scrollWidth": 430
+      },
+      "family-faith": {
+        "width": 430,
+        "scrollWidth": 430
+      },
+      "family-groups": {
+        "width": 430,
+        "scrollWidth": 430
+      },
+      "family-events": {
+        "width": 430,
+        "scrollWidth": 430
+      },
+      "family-store": {
+        "width": 430,
+        "scrollWidth": 430
+      },
+      "family-store-catalog": {
+        "width": 430,
+        "scrollWidth": 430
+      },
+      "family-store-cart": {
+        "width": 430,
+        "scrollWidth": 430
+      },
+      "kid-home": {
+        "width": 430,
+        "scrollWidth": 430
+      },
+      "kid-personal-comet": {
+        "width": 430,
+        "scrollWidth": 430
+      },
+      "kid-personal-nova": {
+        "width": 430,
+        "scrollWidth": 430
+      },
+      "kid-bible": {
+        "width": 430,
+        "scrollWidth": 430
+      },
+      "kid-books": {
+        "width": 430,
+        "scrollWidth": 430
+      },
+      "kid-book-steps": {
+        "width": 430,
+        "scrollWidth": 430
+      },
+      "kid-trophies": {
+        "width": 430,
+        "scrollWidth": 430
+      },
+      "kid-activities": {
+        "width": 430,
+        "scrollWidth": 430
+      },
+      "game-scramble": {
+        "width": 430,
+        "scrollWidth": 430
+      },
+      "game-puzzle": {
+        "width": 430,
+        "scrollWidth": 430
+      },
+      "game-puzzle-40": {
+        "width": 430,
+        "scrollWidth": 430
+      },
+      "activity-missions": {
+        "width": 430,
+        "scrollWidth": 430
+      },
+      "activity-missions-shield": {
+        "width": 430,
+        "scrollWidth": 430
+      },
+      "activity-coloring": {
+        "width": 430,
+        "scrollWidth": 430
+      },
+      "activity-coloring-shield": {
+        "width": 430,
+        "scrollWidth": 430
+      },
+      "activity-coloring-studio": {
+        "width": 430,
+        "scrollWidth": 430
+      }
+    },
+    "errors": [],
+    "consoleErrors": []
+  }
+}

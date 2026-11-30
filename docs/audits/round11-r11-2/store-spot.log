@@ -1,0 +1,16 @@
+shipping-returns.html | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+dustin-courageous-netlify/shipping-returns.html | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+scripts/store-functions/store-preview/returns-policy.cjs | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+store-preview-dist/store-preview/policy.html | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+GET /api/store-preview policy.returns | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+Shipping | {"bookStandardPerBookCents":799,"bookPriorityPerBookCents":1499,"giftBoxPerBoxCents":null,"other":null}
+Store 1440px | Child | $9.99 / month
+Store 1440px | Family | $19.99 / month
+Store 1440px | Ministry or homeschool | $49.00 / month
+Store 1440px seller | Dustin Courageous LLC, DBA Dustin Courageous
+Store checkout review | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+Store gated receipt | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+Store 390px | Child | $9.99 / month
+Store 390px | Family | $19.99 / month
+Store 390px | Ministry or homeschool | $49.00 / month
+Store 390px seller | Dustin Courageous LLC, DBA Dustin Courageous

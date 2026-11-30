@@ -1,0 +1,40 @@
+Public ECR retry and official mirror fallback
+Error response from daemon: Get "https://public.ecr.aws/v2/": Forbidden
+Status: Downloaded newer image for ghcr.io/supabase/gotrue:v2.197.0
+Status: Downloaded newer image for ghcr.io/supabase/postgrest:v16.3
+Status: Downloaded newer image for ghcr.io/supabase/kong:2.8.1
+Status: Downloaded newer image for ghcr.io/supabase/storage-api:v1.77.0
+Status: Downloaded newer image for ghcr.io/supabase/postgres:17.6.1.171
+
+Executed isolated recovery
+Supabase CLI isolated project dc-recovery-isolated
+2.118.0
+Generated 121 tables, 25 views, 219 functions; SHA256 5f6b856a914919fff2d7462edda0f21f6f1453a0ac374541b4ef4336eeb986b5
+Deterministic bootstrap git diff exited 0.
+PASS: full application catalog and effective ACL comparison (PostgreSQL 17.6; Supabase platform)
+PASS: RLS, guarded helpers, private tables, anonymous RPCs and isolated schedule invariants
+Running guardian_pin_security_regression.sql
+Running guardian_rpc_security_regression.sql
+Running book_adventure_security_regression.sql
+Running admin_launch_security_regression.sql
+Running deployed_household_rls_regression.sql
+Running household_onboarding_regression.sql
+Running guardian_decision_regression.sql
+Running digital_book_reader_regression.sql
+Running reading_privacy_regression.sql
+Running digital_book_launch_gate_regression.sql
+Running client_privilege_regression.sql
+Running checkout_creation_regression.sql
+Running payment_checkout_lock_regression.sql
+Running provider_handoff_regression.sql
+PASS: full application catalog and effective ACL comparison (PostgreSQL 17.6; Supabase platform)
+PASS: RLS, guarded helpers, private tables, anonymous RPCs and isolated schedule invariants
+PASS: isolated restoration, 14 SQL suites, PIN/checkout/handoff concurrency and post-test catalog verification
+PASS: 94 Auth/PostgREST checks; synthetic data remains only in disposable container for teardown
+PASS: full application catalog and effective ACL comparison (PostgreSQL 17.6; Supabase platform)
+PASS: RLS, guarded helpers, private tables, anonymous RPCs and isolated schedule invariants
+Catalog, security invariants and paused schedule verification passed
+
+Isolated teardown
+{"project_id_filter":"dc-recovery-isolated","backup":false,"message":"Stopped supabase local development setup."}
+Remaining dc-recovery-isolated containers: 0
