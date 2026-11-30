@@ -386,7 +386,7 @@
 .dc-approved-skin .kid-adventure-hero > img.dc-approved-hero-art {
   width: 63%;
   object-fit: cover;
-  object-position: center;
+  object-position: var(--dc-hero-art-anchor);
   filter: none;
   opacity: 1;
 }
@@ -467,10 +467,10 @@
   }
   .dc-approved-skin .kid-adventure-hero > img.dc-approved-hero-art {
     width: 100%;
-    height: 260px;
+    height: clamp(150px, 52vw, 220px);
     top: 0;
     right: 0;
-    object-position: center top;
+    object-position: right top;
   }
   .dc-approved-skin .kid-hero-motto img.dc-approved-motto {
     width: min(245px, 100%);

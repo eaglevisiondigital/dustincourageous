@@ -39,7 +39,7 @@
 }
 .dc-approved-skin .dc-approved-activities-hero-art {
   position:absolute; z-index:1; height:100%;width:67%;top:0;right:0;
-  object-fit:cover;object-position:center;
+  object-fit:cover;object-position:var(--dc-hero-art-anchor);
 }
 .dc-approved-skin .dc-approved-activity-menu {margin-top:0;}
 .dc-approved-skin .dc-approved-activity-heading {
@@ -192,7 +192,7 @@
 @media(max-width:700px){
   .dc-approved-skin .dc-approved-activities-hero {min-height:440px;}
   .dc-approved-skin .dc-approved-activities-hero-art{
-    width:100%;height:260px;top:0;right:0;object-position:center;
+    width:100%;height:clamp(125px,39vw,180px);top:0;right:0;object-position:right top;
   }
   .dc-approved-skin .dc-approved-activities-hero-copy{
     width:100%;min-height:440px;justify-content:flex-end;

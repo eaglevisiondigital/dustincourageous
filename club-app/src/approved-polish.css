@@ -828,7 +828,7 @@
   inset:0;
   pointer-events:none;
   opacity:.8;
-  background:url('/assets/approved-ui/home-hero-art.webp') right center/auto 116% no-repeat;
+  background:url('/assets/approved-ui/home-hero-art.webp') var(--dc-hero-art-anchor)/auto 100% no-repeat;
   -webkit-mask-image:linear-gradient(90deg,transparent 0%,transparent 35%,rgba(0,0,0,.20) 53%,#000 82%);
   mask-image:linear-gradient(90deg,transparent 0%,transparent 35%,rgba(0,0,0,.20) 53%,#000 82%);
 }
@@ -842,6 +842,12 @@
 .dc-approved-skin .bookshelf-hero,
 .dc-approved-skin .trophy-hero {
   scroll-margin-top:110px;
+}
+@media(min-width:761px){
+  /* Leave the right edge of the artwork clear of the live status mark. */
+  .dc-approved-skin :is(.bible-hero, .bookshelf-hero, .trophy-hero) {
+    padding-inline-end:clamp(110px,12vw,170px);
+  }
 }
 .dc-approved-skin .prayer-card:only-child {
   padding:clamp(20px,2.5vw,31px);
@@ -874,12 +880,15 @@
   outline-offset:2px;
 }
 @media(max-width:760px){
+  .dc-approved-skin :is(.bible-hero, .bookshelf-hero, .trophy-hero) > :first-child {
+    max-inline-size:calc(100% - var(--dc-hero-sign-clearance));
+  }
   .dc-approved-skin .bible-hero::before,
   .dc-approved-skin .bookshelf-hero::before,
   .dc-approved-skin .trophy-hero::before{
-    background-position:right center;
-    background-size:auto 100%;
-    opacity:.44;
+    background-position:right bottom;
+    background-size:auto 85%;
+    opacity:.64;
     -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.17) 34%,#000 100%);
     mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.17) 34%,#000 100%);
   }
