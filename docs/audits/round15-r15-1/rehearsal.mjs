@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { once } from 'node:events';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { Readable } from 'node:stream';
+import { setTimeout } from 'node:timers/promises';
 import { pathToFileURL } from 'node:url';
 import storePreview from '../../../scripts/store-functions/store-preview/index.mjs';
 
@@ -22,8 +24,10 @@ const tokens = {
 };
 globalThis.Netlify = { env: { get: key => env.get(key) } };
 
-const records = new Map();
-const evidenceDirectory = process.env.STORE_REHEARSAL_EVIDENCE_DIR;
+const syntheticRecords = new Map();
+const worktree = process.cwd();
+const evidenceDirectory = process.env.STORE_REHEARSAL_EVIDENCE_DIR
+  ? path.resolve(process.env.STORE_REHEARSAL_EVIDENCE_DIR) : undefined;
 const schedules = new Map();
 const renewals = new Map();
 const gatewayCalls = [];
@@ -32,6 +36,9 @@ const blockedBrowserHosts = new Set();
 let version = 0;
 let heldDispatch;
 const root = path.resolve('store-preview-dist');
+const rehearsalDirectory = await mkdtemp(path.join(tmpdir(), 'dustin-r15-checkout-'));
+const sandboxLedger = path.join(rehearsalDirectory, '.netlify', 'store-sandbox-orders');
+process.chdir(rehearsalDirectory);
 const mediaTypes = {
   '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript', '.css': 'text/css',
   '.json': 'application/json', '.jpeg': 'image/jpeg', '.jpg': 'image/jpeg', '.png': 'image/png',
@@ -44,6 +51,30 @@ function readAsRequest(incoming, url) {
   });
 }
 
+async function readLedgerFile(id, kind) {
+  try {
+    return JSON.parse(await readFile(path.join(sandboxLedger, `${id}.${kind}.json`), 'utf8'));
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+  }
+}
+
+async function recorded(id) {
+  if (id.startsWith('TEST-')) return syntheticRecords.get(id)?.value;
+  return await readLedgerFile(id, 'result') ?? await readLedgerFile(id, 'claim');
+}
+
+async function recordedIds() {
+  let files = [];
+  try {
+    files = await readdir(sandboxLedger);
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+  }
+  return [...files.filter(name => name.endsWith('.claim.json')).map(name => name.slice(0, -11)),
+    ...syntheticRecords.keys()];
+}
+
 async function route(request, pathname) {
   if (pathname === '/api/store-preview') {
     return storePreview(request, {});
@@ -54,16 +85,16 @@ async function route(request, pathname) {
     assert.match(id, /^(SANDBOX|TEST)-[0-9a-f-]+$/);
     if (request.method === 'PUT') {
       const value = await request.json();
-      const existing = records.get(id);
+      const existing = syntheticRecords.get(id);
       const match = request.headers.get('if-match');
       if ((existing && request.headers.get('if-none-match') === '*') || (match && match !== existing?.etag)) {
         return new Response(null, { status: 412 });
       }
       const etag = `"${++version}"`;
-      records.set(id, { value, etag });
+      syntheticRecords.set(id, { value, etag });
       return new Response(null, { status: 200, headers: { etag } });
     }
-    const existing = records.get(id);
+    const existing = syntheticRecords.get(id);
     return existing ? Response.json(existing.value, { headers: { etag: existing.etag } })
       : new Response(null, { status: 404 });
   }
@@ -94,7 +125,8 @@ async function route(request, pathname) {
     assert.equal(body.type, 'sale');
     assert.equal(body.month_frequency, 1);
     assert.equal(body.plan_payments, 0);
-    assert.equal(body.plan_amount, body.amount);
+    assert.equal(body.amount, heldDispatch?.mixedFirstAmount ?? body.plan_amount);
+    if (heldDispatch?.mixedFirstAmount) assert.equal(body.plan_amount, 19.99);
     assert.match(body.start_date, /^\d{8}$/);
     if (outcome === 'unlinked') {
       return Response.json({ response: '1', id: transactionId, transaction_id: transactionId });
@@ -102,7 +134,8 @@ async function route(request, pathname) {
     const subscriptionId = `fixture-sub-${orderId}`;
     assert.ok(!schedules.has(subscriptionId));
     schedules.set(subscriptionId, { transactionId, orderId, startsOn: body.start_date, amount: body.plan_amount });
-    if (heldDispatch?.orderId === orderId) {
+    if (heldDispatch && (!heldDispatch.orderId || heldDispatch.orderId === orderId)) {
+      heldDispatch.orderId = orderId;
       heldDispatch.started.resolve();
       await heldDispatch.finished.promise;
     }
@@ -203,7 +236,7 @@ try {
   assert.equal(unavailable.status, 503);
   assert.equal(unavailable.body.code, 'sandbox_configuration_missing');
   assert.equal(gatewayCalls.length, 0);
-  assert.equal(records.size, 0);
+  assert.equal((await recordedIds()).length, 0);
   console.log('Default caller without deploy metadata, no account inputs: catalog=200 sandbox_unavailable; checkout=503 sandbox_configuration_missing; adapter=0; records=0');
 
   env.set('DC_NMI_SANDBOX_MERCHANT_ID', fixtureMarkers.merchant);
@@ -215,7 +248,7 @@ try {
     assert.equal(hold.body.code, 'sandbox_shipping_unset');
   }
   assert.equal(gatewayCalls.length, 0);
-  assert.equal(records.size, 0);
+  assert.equal((await recordedIds()).length, 0);
   console.log('Default merchandise quotes: GIFT-BOX, SHIRT-KIDS, SHIRT-ADULT each 422 sandbox_shipping_unset; adapter=0; records=0');
   const configured = await (await fetch(endpoint)).json();
   assert.equal(configured.policy.shipping.giftBoxPerBoxCents, null);
@@ -293,7 +326,7 @@ try {
     assert.equal(response.status, 422);
     assert.equal(response.body.code, 'sandbox_shipping_unset');
     assert.equal(gatewayCalls.length, 0);
-    assert.equal(records.size, 0);
+    assert.equal((await recordedIds()).length, 0);
     console.log(`${sku}: cart=1; review=visible; sandbox quote hold; default caller POST=422 sandbox_shipping_unset; token widget=absent; adapter=0; records=0; receipt=absent`);
     if (evidenceDirectory && sku === 'GIFT-BOX') {
       await page.locator('#cart').screenshot({ path: path.join(evidenceDirectory, 'gift-box-shipping-hold.png') });
@@ -314,7 +347,8 @@ try {
     assert.equal(order.payment.chargeCents, 0);
     assert.equal(order.payment.simulatedAmountCents, cents);
     assert.equal(order.subscription?.monthlyCents ?? 0, monthlyCents);
-    assert.deepEqual(records.get(order.id).value.order, order);
+    const saved = await recorded(order.id);
+    assert.deepEqual(saved.order, order);
     const [dispatch] = gatewayCalls.filter(call => call.orderId === order.id);
     assert.equal(dispatch.amount, cents / 100);
     assert.equal(dispatch.action, monthlyCents ? '/subscriptions' : '/payments/sale');
@@ -330,7 +364,7 @@ try {
       await page.locator('#receipt').screenshot({ path: path.join(evidenceDirectory, `${sku.toLowerCase()}-fixture-receipt.png`) });
     }
     if (monthlyCents) {
-      const { id, nextBillingDate, clubAccess } = records.get(order.id).value.order.subscription;
+      const { id, nextBillingDate, clubAccess } = saved.order.subscription;
       assert.equal(clubAccess, 'disabled');
       assert.notEqual(id, order.payment.reference);
       assert.match(await page.locator('#receipt-subscription').innerText(), /Club access disabled/);
@@ -366,7 +400,7 @@ try {
     assert.equal(invalid.body.order, undefined);
   }
   assert.equal(gatewayCalls.length, cases.length);
-  assert.equal(records.size, cases.length);
+  assert.equal((await recordedIds()).length, cases.length);
   console.log(`Client-price validation: total=400 "${topLevel.body.error}"; line=400 "${lineLevel.body.error}"; adapter added=0; records added=0`);
   console.log('Both pricing validation requests used separate checkout IDs and omitted card and token data');
 
@@ -384,8 +418,9 @@ try {
     assert.equal(await page.locator('#receipt').isVisible(), false);
     assert.match(await page.locator('#cart-status').innerText(), message);
     const id = `SANDBOX-${response.request().postDataJSON().requestId}`;
-    assert.equal(records.get(id).value.order, undefined);
-    assert.equal(records.get(id).value.subscription, undefined);
+    const saved = await recorded(id);
+    assert.equal(saved.order, undefined);
+    assert.equal(saved.subscription, undefined);
     const replay = await submit(response.request().postDataJSON());
     assert.equal(replay.status, expectedStatus);
     assert.equal(gatewayCalls.filter(call => call.orderId === id).length, 1);
@@ -423,7 +458,7 @@ try {
   assert.equal(gatewayCalls.filter(call => call.orderId === first.id).length, 1);
   assert.equal([...schedules.values()].filter(schedule => schedule.orderId === first.id).length, 1);
   assert.equal(schedules.size, 4);
-  assert.equal(records.size, 8);
+  assert.equal((await recordedIds()).length, 8);
   assert.equal(gatewayCalls.length, 8);
   console.log('Concurrent Club duplicate: 201 confirmed + 409 processing; replay 200 same order/subscription; one adapter dispatch, one order, one subscription');
 
@@ -433,11 +468,72 @@ try {
   assert.equal(incomplete.status, 409);
   assert.equal(incomplete.body.code, 'test_payment_unknown');
   assert.equal(incomplete.body.order, undefined);
-  assert.equal(records.get(unlinkedId).value.order, undefined);
+  assert.equal((await recorded(unlinkedId)).order, undefined);
   assert.deepEqual(await submit(unlinked), incomplete);
   assert.equal(gatewayCalls.filter(call => call.orderId === unlinkedId).length, 1);
   assert.equal(schedules.size, 4);
   console.log('Overlapping first-charge and subscription references: HTTP 409 test_payment_unknown; no confirmation or access; same ID replay one dispatch');
+
+  await review('CLUB-FAMILY', 'priority', 'BOOK1-PB');
+  heldDispatch = { mixedFirstAmount: 49.97, started: Promise.withResolvers(), finished: Promise.withResolvers() };
+  let interrupted;
+  try {
+    await page.evaluate(value => { window.fixtureToken = value; }, tokens.approved);
+    const request = page.waitForRequest(candidate => candidate.url() === endpoint && candidate.method() === 'POST');
+    const response = page.waitForResponse(candidate => candidate.url() === endpoint && candidate.request().method() === 'POST');
+    await page.getByRole('button', { name: 'Run sandbox test' }).click();
+    interrupted = (await request).postDataJSON();
+    const boundary = await Promise.race([
+      heldDispatch.started.promise.then(() => 'provider fixture pending'),
+      response.then(result => `checkout ended early with HTTP ${result.status()}`),
+    ]);
+    assert.equal(boundary, 'provider fixture pending');
+    assert.equal(heldDispatch.orderId, `SANDBOX-${interrupted.requestId}`);
+
+    await page.reload();
+    await page.locator('#store-layout').waitFor({ state: 'visible' });
+    assert.equal(await page.locator('#checkout').isVisible(), true,
+      'An interrupted checkout must reload directly into held review.');
+    assert.ok((await page.locator('#sandbox-payment-status').innerText()).includes(heldDispatch.orderId));
+    assert.equal(await page.locator('#edit-cart').isDisabled(), true);
+    assert.equal(await page.getByLabel('Book shipping').isDisabled(), true);
+    assert.equal(await page.getByLabel('Book shipping').inputValue(), 'priority');
+    assert.equal(await page.getByRole('button', { name: 'Run sandbox test' }).count(), 0);
+    assert.equal(await page.locator('.store-option button:not([disabled])').count(), 0);
+    assert.equal(await page.locator('#cart-count').innerText(), '2');
+  } finally {
+    heldDispatch.finished.resolve();
+  }
+  for (let attempt = 0; attempt < 40 && (await recorded(heldDispatch.orderId))?.status !== 'confirmed'; attempt++) {
+    await setTimeout(25);
+  }
+  const interruptedReplay = await submit(interrupted);
+  assert.equal(interruptedReplay.status, 200);
+  assert.equal(interruptedReplay.body.order.id, heldDispatch.orderId);
+  assert.equal(interruptedReplay.body.order.shipping.selection, 'priority');
+  assert.equal(gatewayCalls.filter(call => call.orderId === heldDispatch.orderId).length, 1);
+  assert.equal(schedules.size, 5);
+  await page.evaluate(() => sessionStorage.clear());
+  console.log('Reload while provider result was pending: held original checkout ID and cart; edit, add, shipping and token controls unavailable; same-ID replay HTTP 200; one dispatch');
+
+  await review('BOOK1-PB');
+  await page.evaluate(value => {
+    window.fixtureToken = value;
+    Storage.prototype.setItem = () => { throw new Error('Fixture storage blocked'); };
+  }, tokens.approved);
+  const beforeStorageFailure = gatewayCalls.length;
+  const blockedStorageRequests = [];
+  const captureRequest = request => {
+    if (request.url() === endpoint && request.method() === 'POST') blockedStorageRequests.push(request);
+  };
+  page.on('request', captureRequest);
+  await page.getByRole('button', { name: 'Run sandbox test' }).click();
+  await page.getByText('Sandbox checkout needs browser storage to keep its review ID.').waitFor();
+  page.off('request', captureRequest);
+  assert.equal(blockedStorageRequests.length, 0);
+  assert.equal(gatewayCalls.length, beforeStorageFailure);
+  await page.evaluate(() => sessionStorage.clear());
+  console.log('Browser storage unavailable: buyer sees hold message; checkout POST=0; adapter calls=0');
 
   env.delete('DC_NMI_SANDBOX_ENABLED');
   for (const [sku, merchandiseCents] of heldMerchandise) {
@@ -458,21 +554,25 @@ try {
     assert.equal(order.fulfillment, 'disabled');
     await page.getByRole('heading', { name: 'Synthetic payment test complete' }).waitFor();
     assert.match(await page.locator('#receipt-payment').innerText(), /Shipping and handling pending/);
-    assert.deepEqual(records.get(order.id).value.order, order);
-    assert.equal(gatewayCalls.length, 9);
+    assert.deepEqual((await recorded(order.id)).order, order);
+    assert.equal(gatewayCalls.length, 10);
     console.log(`${sku} separate synthetic mode: cart+review=visible; default caller POST=201; adapter=synthetic sale token; record=synthetic_confirmed; merchandise cents=${merchandiseCents}; shipping=unset; quote incomplete; synthetic receipt=visible; charge=0; fulfillment=disabled; account adapter=0`);
   }
-  assert.equal(records.size, 12);
+  const ids = await recordedIds();
+  assert.equal(ids.length, 13);
   assert.deepEqual(pageErrors, []);
   assert.equal(blockedServerRequests, 0);
   assert.ok([...blockedBrowserHosts].every(host => host === 'fonts.googleapis.com'));
   if (evidenceDirectory) {
-    const outcomes = [...records].map(([id, { value }]) => ({
-      id, outcome: value.status,
-      order: value.order ? {
-        items: value.order.items, status: value.order.status, shipping: value.order.shipping,
-        payment: value.order.payment, subscription: value.order.subscription, fulfillment: value.order.fulfillment,
-      } : null,
+    const outcomes = await Promise.all(ids.sort().map(async id => {
+      const value = await recorded(id);
+      return {
+        id, outcome: value.status,
+        order: value.order ? {
+          items: value.order.items, status: value.order.status, shipping: value.order.shipping,
+          payment: value.order.payment, subscription: value.order.subscription, fulfillment: value.order.fulfillment,
+        } : null,
+      };
     }));
     await writeFile(path.join(evidenceDirectory, 'fixture-records.json'), `${JSON.stringify({
       revision: revision.commit, outcomes, dispatches: gatewayCalls, renewals: [...renewals.values()], actualNmiCalls: 0,
@@ -485,4 +585,6 @@ try {
   server.closeAllConnections();
   await new Promise(resolve => server.close(resolve));
   globalThis.fetch = originalFetch;
+  process.chdir(worktree);
+  await rm(rehearsalDirectory, { recursive: true, force: true });
 }
