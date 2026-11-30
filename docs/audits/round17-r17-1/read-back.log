@@ -1,0 +1,164 @@
+$ git ls-remote origin refs/heads/main refs/heads/build/adventure-club-app refs/heads/r16-\* refs/heads/codex/r16-\* \*round16\* refs/pull/2/head refs/pull/3/head
+29301138b40644a9f38973048834c656b497b1a9	refs/heads/build/adventure-club-app
+57b37be469569b909095172de0cd5bc392a755b8	refs/heads/main
+8cc2e58742d5f4a82d6e6027be0fc9fe9177fd3a	refs/heads/r16-1
+75b0dec049b709110b9ef3a6bc900a7aeea9dae8	refs/heads/r16-2
+6ffeb688c446b28bf91e27d33d014b217aa427cb	refs/heads/r16-3
+41448a4257ec6515f2d4c721b769134fa607720f	refs/heads/r16-4
+ad81037f701d3c5c2ba9e2e58591423212f36d88	refs/heads/r16-5
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2	refs/pull/2/head
+e880e9da5fc385eea378bc6c108d10d1fad89d20	refs/pull/3/head
+$ git for-each-ref --format=%\(objectname\)\ %\(refname\) --contains ad81037 refs/remotes/origin
+ad81037f701d3c5c2ba9e2e58591423212f36d88 refs/remotes/origin/r16-5
+$ git log -1 --format=%H origin/r16-1 -- docs/launch/2026-11-30-round16-foundation.md
+e590e46cc3fc53014aa67d61d3f713db237a3a97
+$ git log -1 --format=%H origin/r16-3 -- docs/audits/round16-r16-3/book-one-page-count.md
+c173cde6e382ff7629c90d8f401264c82b672dbd
+$ git log -1 --format=%H origin/r16-4 -- docs/launch/2026-11-29-round7-book-one-checkpoint.md
+41448a4257ec6515f2d4c721b769134fa607720f
+$ git log -1 --format=%H origin/handoff/02-club-merge-readiness -- docs/audits/round6-r6-2/DAVID_TEST.md
+0ac70289d27ecbb013d2ef2df1eb68b4bfcc85e3
+$ git show origin/handoff/02-club-merge-readiness:docs/audits/round6-r6-2/DAVID_TEST.md | sha256sum
+ca45430595337d301280be0d871410b6fe1eb5a52cdbf14d18d3a6160fb44e7b  -
+
+$ python3 presence only: bool(os.environ.get(field)) for the named fields
+DC_NMI_SANDBOX_MERCHANT_ID ABSENT
+DC_NMI_SANDBOX_PRIVATE_API_KEY ABSENT
+DC_NMI_SANDBOX_PUBLIC_TOKENIZATION_KEY ABSENT
+DC_NMI_SANDBOX_ENABLED ABSENT
+DC_NMI_MERCHANT_ID ABSENT
+DC_NMI_PRIVATE_API_KEY ABSENT
+DC_NMI_PUBLIC_TOKENIZATION_KEY ABSENT
+DC_NMI_LIVE ABSENT
+STORE_GIFT_BOX_SHIPPING_PER_BOX_CENTS ABSENT
+STORE_SHIPPING_METHOD ABSENT
+STORE_SHIPPING_HANDLING_CENTS ABSENT
+
+Inventory and pack comparisons
+$ python3 /workspace/work/r17-1-sources/reconcile.py docs/audits/round17-r17-1/gate-crosswalk.md
+Round 15: 66 (24 READY / 42 NOT READY)
+Round 16: 72 (28 READY / 44 NOT READY)
+66 + 2 split children + 4 additions = 72; no retired, merged, ownerless, verdict or owner changes
+Round 16 NOT READY owners: ENGINEER=11 DAVID=25 MERCHANT SIDE=8
+$ python3 compare committed pack and final David list by field, owner, destination, and landing
+20/20 fields, owners, destinations and landing states match. Additional entries: 0.
+
+Configuration field names and source locations. The output prints matching field names only.
+$ git grep -n -o -E DC_NMI_\(SANDBOX_\[A-Z_\]+\|LIVE\|MERCHANT_ID\|PRIVATE_API_KEY\|PUBLIC_TOKENIZATION_KEY\)\|NETLIFY_DEV\|STORE_GIFT_BOX_SHIPPING_PER_BOX_CENTS\|STORE_SHIPPING_METHOD\|STORE_SHIPPING_HANDLING_CENTS origin/work/dustin-store-preview -- scripts/store-functions scripts/store-preview club-app/src club-app/.env.example supabase :\!\*test.mjs
+origin/work/dustin-store-preview:scripts/store-functions/store-preview/nmi.mjs:15:DC_NMI_LIVE
+origin/work/dustin-store-preview:scripts/store-functions/store-preview/nmi.mjs:17:DC_NMI_MERCHANT_ID
+origin/work/dustin-store-preview:scripts/store-functions/store-preview/nmi.mjs:18:DC_NMI_PRIVATE_API_KEY
+origin/work/dustin-store-preview:scripts/store-functions/store-preview/nmi.mjs:19:DC_NMI_PUBLIC_TOKENIZATION_KEY
+origin/work/dustin-store-preview:scripts/store-functions/store-preview/shipping.mjs:13:STORE_SHIPPING_METHOD
+origin/work/dustin-store-preview:scripts/store-functions/store-preview/shipping.mjs:14:STORE_SHIPPING_HANDLING_CENTS
+origin/work/dustin-store-preview:scripts/store-functions/store-preview/shipping.mjs:18:STORE_GIFT_BOX_SHIPPING_PER_BOX_CENTS
+exit=0
+$ git grep -n -o -E DC_NMI_\(SANDBOX_\[A-Z_\]+\|LIVE\|MERCHANT_ID\|PRIVATE_API_KEY\|PUBLIC_TOKENIZATION_KEY\)\|NETLIFY_DEV\|STORE_GIFT_BOX_SHIPPING_PER_BOX_CENTS\|STORE_SHIPPING_METHOD\|STORE_SHIPPING_HANDLING_CENTS origin/handoff/02-club-merge-readiness -- scripts/store-functions scripts/store-preview club-app/src club-app/.env.example supabase :\!\*test.mjs
+exit=1
+$ git grep -n -o -E DC_NMI_\(SANDBOX_\[A-Z_\]+\|LIVE\|MERCHANT_ID\|PRIVATE_API_KEY\|PUBLIC_TOKENIZATION_KEY\)\|NETLIFY_DEV\|STORE_GIFT_BOX_SHIPPING_PER_BOX_CENTS\|STORE_SHIPPING_METHOD\|STORE_SHIPPING_HANDLING_CENTS origin/r16-1 -- scripts/store-functions scripts/store-preview club-app/src club-app/.env.example supabase :\!\*test.mjs
+origin/r16-1:scripts/store-functions/store-preview/index.mjs:83:NETLIFY_DEV
+origin/r16-1:scripts/store-functions/store-preview/index.mjs:84:NETLIFY_DEV
+origin/r16-1:scripts/store-functions/store-preview/nmi.mjs:16:DC_NMI_LIVE
+origin/r16-1:scripts/store-functions/store-preview/nmi.mjs:18:DC_NMI_MERCHANT_ID
+origin/r16-1:scripts/store-functions/store-preview/nmi.mjs:19:DC_NMI_PRIVATE_API_KEY
+origin/r16-1:scripts/store-functions/store-preview/nmi.mjs:20:DC_NMI_PUBLIC_TOKENIZATION_KEY
+origin/r16-1:scripts/store-functions/store-preview/nmi.mjs:30:DC_NMI_SANDBOX_ENABLED
+origin/r16-1:scripts/store-functions/store-preview/nmi.mjs:31:DC_NMI_SANDBOX_MERCHANT_ID
+origin/r16-1:scripts/store-functions/store-preview/nmi.mjs:32:DC_NMI_SANDBOX_PRIVATE_API_KEY
+origin/r16-1:scripts/store-functions/store-preview/nmi.mjs:33:DC_NMI_SANDBOX_PUBLIC_TOKENIZATION_KEY
+origin/r16-1:scripts/store-functions/store-preview/shipping.mjs:13:STORE_SHIPPING_METHOD
+origin/r16-1:scripts/store-functions/store-preview/shipping.mjs:14:STORE_SHIPPING_HANDLING_CENTS
+origin/r16-1:scripts/store-functions/store-preview/shipping.mjs:18:STORE_GIFT_BOX_SHIPPING_PER_BOX_CENTS
+exit=0
+$ git grep -n -o -E DC_NMI_\(SANDBOX_\[A-Z_\]+\|LIVE\|MERCHANT_ID\|PRIVATE_API_KEY\|PUBLIC_TOKENIZATION_KEY\)\|NETLIFY_DEV\|STORE_GIFT_BOX_SHIPPING_PER_BOX_CENTS\|STORE_SHIPPING_METHOD\|STORE_SHIPPING_HANDLING_CENTS origin/r16-2 -- scripts/store-functions scripts/store-preview club-app/src club-app/.env.example supabase :\!\*test.mjs
+origin/r16-2:scripts/store-functions/store-preview/index.mjs:83:NETLIFY_DEV
+origin/r16-2:scripts/store-functions/store-preview/index.mjs:84:NETLIFY_DEV
+origin/r16-2:scripts/store-functions/store-preview/nmi.mjs:16:DC_NMI_LIVE
+origin/r16-2:scripts/store-functions/store-preview/nmi.mjs:18:DC_NMI_MERCHANT_ID
+origin/r16-2:scripts/store-functions/store-preview/nmi.mjs:19:DC_NMI_PRIVATE_API_KEY
+origin/r16-2:scripts/store-functions/store-preview/nmi.mjs:20:DC_NMI_PUBLIC_TOKENIZATION_KEY
+origin/r16-2:scripts/store-functions/store-preview/nmi.mjs:30:DC_NMI_SANDBOX_ENABLED
+origin/r16-2:scripts/store-functions/store-preview/nmi.mjs:31:DC_NMI_SANDBOX_MERCHANT_ID
+origin/r16-2:scripts/store-functions/store-preview/nmi.mjs:32:DC_NMI_SANDBOX_PRIVATE_API_KEY
+origin/r16-2:scripts/store-functions/store-preview/nmi.mjs:33:DC_NMI_SANDBOX_PUBLIC_TOKENIZATION_KEY
+origin/r16-2:scripts/store-functions/store-preview/shipping.mjs:13:STORE_SHIPPING_METHOD
+origin/r16-2:scripts/store-functions/store-preview/shipping.mjs:14:STORE_SHIPPING_HANDLING_CENTS
+origin/r16-2:scripts/store-functions/store-preview/shipping.mjs:18:STORE_GIFT_BOX_SHIPPING_PER_BOX_CENTS
+exit=0
+$ git grep -n -o -E DC_NMI_\(SANDBOX_\[A-Z_\]+\|LIVE\|MERCHANT_ID\|PRIVATE_API_KEY\|PUBLIC_TOKENIZATION_KEY\)\|NETLIFY_DEV\|STORE_GIFT_BOX_SHIPPING_PER_BOX_CENTS\|STORE_SHIPPING_METHOD\|STORE_SHIPPING_HANDLING_CENTS origin/r16-3 -- scripts/store-functions scripts/store-preview club-app/src club-app/.env.example supabase :\!\*test.mjs
+origin/r16-3:scripts/store-functions/store-preview/nmi.mjs:15:DC_NMI_LIVE
+origin/r16-3:scripts/store-functions/store-preview/nmi.mjs:17:DC_NMI_MERCHANT_ID
+origin/r16-3:scripts/store-functions/store-preview/nmi.mjs:18:DC_NMI_PRIVATE_API_KEY
+origin/r16-3:scripts/store-functions/store-preview/nmi.mjs:19:DC_NMI_PUBLIC_TOKENIZATION_KEY
+origin/r16-3:scripts/store-functions/store-preview/shipping.mjs:13:STORE_SHIPPING_METHOD
+origin/r16-3:scripts/store-functions/store-preview/shipping.mjs:14:STORE_SHIPPING_HANDLING_CENTS
+origin/r16-3:scripts/store-functions/store-preview/shipping.mjs:18:STORE_GIFT_BOX_SHIPPING_PER_BOX_CENTS
+exit=0
+$ git grep -n -o -E DC_NMI_\(SANDBOX_\[A-Z_\]+\|LIVE\|MERCHANT_ID\|PRIVATE_API_KEY\|PUBLIC_TOKENIZATION_KEY\)\|NETLIFY_DEV\|STORE_GIFT_BOX_SHIPPING_PER_BOX_CENTS\|STORE_SHIPPING_METHOD\|STORE_SHIPPING_HANDLING_CENTS origin/r16-4 -- scripts/store-functions scripts/store-preview club-app/src club-app/.env.example supabase :\!\*test.mjs
+exit=1
+$ git grep -n -o -E DC_NMI_\(SANDBOX_\[A-Z_\]+\|LIVE\|MERCHANT_ID\|PRIVATE_API_KEY\|PUBLIC_TOKENIZATION_KEY\)\|NETLIFY_DEV\|STORE_GIFT_BOX_SHIPPING_PER_BOX_CENTS\|STORE_SHIPPING_METHOD\|STORE_SHIPPING_HANDLING_CENTS origin/r16-5 -- scripts/store-functions scripts/store-preview club-app/src club-app/.env.example supabase :\!\*test.mjs
+exit=1
+$ git grep -n -F createLiveNmiGateway origin/r16-1 -- scripts :\!\*test.mjs
+origin/r16-1:scripts/store-functions/store-preview/nmi.mjs:125:export function createLiveNmiGateway({ context, env, send = fetch }) {
+$ git grep -n -o -E sandbox.nmi.com/api/v5\|/payments/sale\|/subscriptions\|payment_details\|payment_token\|order_details\|order_id\|transaction_id origin/r16-1 -- scripts/store-functions/store-preview/nmi.mjs
+origin/r16-1:scripts/store-functions/store-preview/nmi.mjs:5:sandbox.nmi.com/api/v5
+origin/r16-1:scripts/store-functions/store-preview/nmi.mjs:74:payment_details
+origin/r16-1:scripts/store-functions/store-preview/nmi.mjs:74:payment_token
+origin/r16-1:scripts/store-functions/store-preview/nmi.mjs:75:order_details
+origin/r16-1:scripts/store-functions/store-preview/nmi.mjs:75:order_id
+origin/r16-1:scripts/store-functions/store-preview/nmi.mjs:78:/payments/sale
+origin/r16-1:scripts/store-functions/store-preview/nmi.mjs:82:/subscriptions
+origin/r16-1:scripts/store-functions/store-preview/nmi.mjs:102:transaction_id
+origin/r16-1:scripts/store-functions/store-preview/nmi.mjs:114:payment_details
+origin/r16-1:scripts/store-functions/store-preview/nmi.mjs:114:payment_token
+origin/r16-1:scripts/store-functions/store-preview/nmi.mjs:119:order_details
+origin/r16-1:scripts/store-functions/store-preview/nmi.mjs:119:order_id
+origin/r16-1:scripts/store-functions/store-preview/nmi.mjs:120:/subscriptions
+origin/r16-1:scripts/store-functions/store-preview/nmi.mjs:121:transaction_id
+origin/r16-1:scripts/store-functions/store-preview/nmi.mjs:174:/subscriptions
+origin/r16-1:scripts/store-functions/store-preview/nmi.mjs:189:payment_details
+origin/r16-1:scripts/store-functions/store-preview/nmi.mjs:189:payment_token
+$ git grep -n -o -E payment\\.tokenizationKey\|paymentToken origin/r16-1 -- scripts/store-preview/store.mjs
+origin/r16-1:scripts/store-preview/store.mjs:104:paymentToken
+origin/r16-1:scripts/store-preview/store.mjs:286:paymentToken
+origin/r16-1:scripts/store-preview/store.mjs:310:paymentToken
+origin/r16-1:scripts/store-preview/store.mjs:310:paymentToken
+origin/r16-1:scripts/store-preview/store.mjs:409:paymentToken
+
+Ancestry for guard, Store and legacy mirror landings.
+$ git merge-base --is-ancestor b195709 origin/r16-1
+exit=0
+$ git merge-base --is-ancestor 613a87a origin/r16-1
+exit=0
+$ git merge-base --is-ancestor 803bb1e origin/r16-2
+exit=0
+$ git merge-base --is-ancestor dd61e66 origin/r16-2
+exit=0
+$ git merge-base --is-ancestor e033feb origin/r16-3
+exit=0
+$ git merge-base --is-ancestor e6aa017a origin/r16-3
+exit=0
+$ git merge-base --is-ancestor 0fa583e origin/r16-3
+exit=0
+$ git merge-base --is-ancestor 02c1418 origin/work/dustin-store-preview
+exit=0
+$ git merge-base --is-ancestor c06b8f6 origin/handoff/02-club-merge-readiness
+exit=0
+$ git merge-base --is-ancestor 803bb1e origin/work/dustin-store-preview
+exit=1
+$ git merge-base --is-ancestor dd61e66 origin/work/dustin-store-preview
+exit=1
+$ git merge-base --is-ancestor e033feb origin/work/dustin-store-preview
+exit=1
+$ git merge-base --is-ancestor e6aa017a origin/work/dustin-store-preview
+exit=1
+$ git merge-base --is-ancestor 0fa583e origin/work/dustin-store-preview
+exit=1
+
+Listing and intake read-back
+$ rg --files --hidden --no-ignore /workspace/attachments /workspace/library-files /workspace/shared
+/workspace/attachments/44c63ef4-da79-4750-92ae-7c4d609bbbe0/engineer-bundle-dustin-round17-20261130.md
+$ git grep -IlinE https\?://\(\[\^/\"\[:space:\]\]\*\\.\)\?\(amazon\\.\[a-z.\]+\|amzn\\.\(to\|com\)\)\(/\|\$\)\|asin\[\[:space:\]\":=\]\*B0\[A-Z0-9\]\{8\} origin/main origin/handoff/02-club-merge-readiness origin/work/dustin-store-preview origin/r16-1 origin/r16-2 origin/r16-3 origin/r16-4 origin/r16-5 -- \*.html scripts/\*\* docs/\*\*/\*.md :\(exclude\)\*lock\*
+exit=1 (no matching tracked text)
+$ git grep -n -F article.dataset.amazonUrl\ =\ \'\' origin/work/dustin-store-preview -- scripts/store-preview/store.mjs
+origin/work/dustin-store-preview:scripts/store-preview/store.mjs:51:    if (group === 'Book One') article.dataset.amazonUrl = '';
