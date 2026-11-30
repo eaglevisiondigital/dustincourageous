@@ -16,6 +16,7 @@ let checkoutNeedsReview = false;
 let cart = new Map();
 let currentRequestId;
 let shippingMethod = 'standard';
+let priorPriorityAttempt = false;
 let reviewing = false;
 let saving = false;
 let receipt = null;
@@ -86,7 +87,7 @@ function renderCatalog() {
 }
 
 function addProduct(product) {
-  if (saving || checkoutNeedsReview) return;
+  if (saving || checkoutNeedsReview || priorPriorityAttempt) return;
   const quantity = cart.get(product.sku) ?? 0;
   if (quantity >= (product.interval ? 1 : 20)) {
     select('cart-status').textContent = `${optionName(product)} is already at its test-order limit.`;
@@ -131,10 +132,14 @@ function renderCart(message = '') {
   items.replaceChildren();
   totals.replaceChildren();
   select('cart-count').textContent = [...cart.values()].reduce((sum, quantity) => sum + quantity, 0);
-  select('review').hidden = reviewing || Boolean(receipt);
+  select('prior-priority-attempt').hidden = !priorPriorityAttempt;
+  select('prior-priority-reference').textContent = priorPriorityAttempt ? `Saved test order reference: ${checkoutNeedsReview ? 'SANDBOX' : 'TEST'}-${currentRequestId}` : '';
+  select('replace-priority-attempt').hidden = checkoutNeedsReview;
+  for (const control of document.querySelectorAll('.store-option button')) control.disabled = checkoutNeedsReview || priorPriorityAttempt;
+  select('review').hidden = reviewing || Boolean(receipt) || priorPriorityAttempt;
   select('edit-cart').disabled = checkoutNeedsReview;
   select('review').disabled = cart.size === 0;
-  select('checkout').hidden = !reviewing;
+  select('checkout').hidden = !reviewing || priorPriorityAttempt;
   select('receipt').hidden = !receipt;
   select('cart-status').textContent = message;
 
@@ -153,7 +158,7 @@ function renderCart(message = '') {
     const title = optionName(product);
     const line = element('li', null, { class: 'store-cart-line' });
     line.append(element('span', title));
-    if (!reviewing && !receipt && !product.interval) {
+    if (!reviewing && !receipt && !priorPriorityAttempt && !product.interval) {
       const input = element('input', null, { type: 'number', min: '1', max: '20', value: quantity, 'aria-label': `Quantity of ${title}` });
       input.addEventListener('change', () => {
         if (!input.checkValidity() || !Number.isInteger(input.valueAsNumber)) {
@@ -168,7 +173,7 @@ function renderCart(message = '') {
     } else if (quantity > 1) {
       line.append(element('span', `× ${quantity}`));
     }
-    if (!reviewing && !receipt) {
+    if (!reviewing && !receipt && !priorPriorityAttempt) {
       line.append(button('Remove', `Remove ${title}`, 'return-link', () => {
         cart.delete(sku);
         updateCart(`${title} removed.`);
@@ -181,6 +186,7 @@ function renderCart(message = '') {
 
   }
   items.append(lines);
+  if (priorPriorityAttempt) return;
 
   const breakdown = element('ul', null, { class: 'store-totals' });
   if (merchandise) addTotal('Merchandise', money(merchandise));
@@ -271,6 +277,7 @@ select('book-shipping').addEventListener('change', event => {
 });
 
 select('review').addEventListener('click', () => {
+  if (priorPriorityAttempt) return;
   reviewing = true;
   renderCart();
   select('checkout-title').focus();
@@ -289,13 +296,21 @@ select('start-over').addEventListener('click', () => {
   document.querySelector('.store-option button').focus();
 });
 
+select('replace-priority-attempt').addEventListener('click', () => {
+  if (checkoutNeedsReview) return;
+  priorPriorityAttempt = false;
+  shippingMethod = 'standard';
+  updateCart('New test cart ready with standard shipping.');
+  select('review').focus();
+});
+
 select('checkout').addEventListener('submit', event => {
   event.preventDefault();
   if (payment?.mode === 'synthetic') void submitCheckout(select('payment-token').value, false);
 });
 
 async function submitCheckout(paymentToken, sandbox) {
-  if (saving || checkoutNeedsReview || !reviewing || cart.size === 0) return { state: 'unknown' };
+  if (saving || checkoutNeedsReview || priorPriorityAttempt || !reviewing || cart.size === 0) return { state: 'unknown' };
   saving = true;
   currentRequestId ??= crypto.randomUUID();
   if (sandbox) checkoutNeedsReview = true;
@@ -425,8 +440,10 @@ try {
       const bookQuantity = countBookItems([...cart].map(([sku, quantity]) => ({ sku, quantity })));
       if (bookQuantity === 1) {
         shippingMethod = 'priority';
+      } else if (currentRequestId && cart.size > 0) {
+        shippingMethod = 'priority';
+        priorPriorityAttempt = true;
       } else {
-        currentRequestId = undefined;
         saveCart();
       }
     }
