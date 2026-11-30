@@ -22,7 +22,8 @@ const responseForAttempt = {
 function cartMatches(record, draft) {
   const previous = record.order ?? record;
   return JSON.stringify(previous.items) === JSON.stringify(draft.items)
-    && (previous.shipping?.selection ?? 'standard') === (draft.shipping?.selection ?? 'standard');
+    && (previous.shipping?.selection ?? 'standard') === (draft.shipping?.selection ?? 'standard')
+    && (previous.shipping?.giftBoxSelection ?? 'standard') === (draft.shipping?.giftBoxSelection ?? 'standard');
 }
 
 function checkoutResult(record, draft, modified) {
@@ -41,7 +42,10 @@ export async function readPriorPriorityAttempt(store, cart, mode) {
   const prefix = mode === 'sandbox' ? 'SANDBOX' : 'TEST';
   const record = await store.get(`${prefix}-${cart.requestId}`, { type: 'json', consistency: 'strong' });
   if (!record) return 'missing';
-  if (!cartMatches(record, { items: cart.items, shipping: { selection: 'priority' } })) return 'mismatch';
+  const { items, giftBoxShippingMethod } = cart;
+  if (!cartMatches(record, { items, shipping: { selection: 'priority', giftBoxSelection: giftBoxShippingMethod } })) {
+    return 'mismatch';
+  }
 
   switch (record.status) {
     case 'payment_gated':
@@ -72,8 +76,10 @@ export async function recordTestPayment(store, draft, token, gateway, mode) {
   });
 
   // Claim the same key as the gated checkout before processing any payment.
-  // Persist only the cart and shipping selection until the gateway confirms.
-  const processing = { status: 'processing', items: draft.items, shipping: { selection: draft.shipping.selection } };
+  // Persist only the cart and shipping selections until the gateway confirms.
+  const { selection, giftBoxSelection } = draft.shipping;
+  const shipping = { selection, ...(giftBoxSelection && { giftBoxSelection }) };
+  const processing = { status: 'processing', items: draft.items, shipping };
   const claim = await store.setJSON(draft.id, processing, { onlyIfNew: true });
   if (!claim.modified) {
     const recorded = await store.get(draft.id, { type: 'json', consistency: 'strong' });

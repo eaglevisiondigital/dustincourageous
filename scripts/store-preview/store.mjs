@@ -1,5 +1,5 @@
 import { mountNmiHostedFields } from './nmi-hosted-fields.mjs';
-import { bookShippingMethods, countBookItems, quoteShipping } from './shipping.mjs';
+import { bookShippingMethods, countBookItems, giftBoxShippingMethods, quoteShipping } from './shipping.mjs';
 
 const select = id => document.getElementById(id);
 const endpoint = '/api/store-preview';
@@ -16,6 +16,7 @@ let checkoutNeedsReview = false;
 let cart = new Map();
 let currentRequestId;
 let shippingMethod = 'standard';
+let giftBoxShippingMethod = 'standard';
 let priorPriorityAttempt = false;
 let canReplacePriorityAttempt = false;
 let reviewing = false;
@@ -65,10 +66,8 @@ function renderCatalog() {
       const contents = element('ul', null);
       for (const item of first.contents) contents.append(element('li', item));
       content.append(contents);
-      const shippingNote = policy.shipping.giftBoxPerBoxCents === null
-        ? 'Plus shipping and handling. The shipping rate is pending approval.'
-        : 'Plus shipping and handling.';
-      content.append(element('p', shippingNote));
+      const { standard, priority, overnight } = policy.shipping.giftBoxPerBoxCents;
+      content.append(element('p', `Shipping and handling per box: standard ${money(standard)}, priority ${money(priority)}, overnight ${money(overnight)}.`));
     }
 
     const list = element('ul', null, { class: 'store-options' });
@@ -106,7 +105,7 @@ function addProduct(product) {
 function saveCart() {
   try {
     sessionStorage.setItem(key, JSON.stringify({
-      items: [...cart], requestId: currentRequestId, shippingMethod,
+      items: [...cart], requestId: currentRequestId, shippingMethod, giftBoxShippingMethod,
       paymentToken: select('payment-token').value, checkoutNeedsReview,
     }));
     return true;
@@ -121,6 +120,7 @@ function updateCart(message) {
     shippingMethod = 'standard';
     if (bookQuantity > 1) message += ' Priority shipping is available for one book. Standard shipping was selected.';
   }
+  if (!cart.has('GIFT-BOX')) giftBoxShippingMethod = 'standard';
   reviewing = false;
   receipt = null;
   saveCart();
@@ -194,12 +194,15 @@ function renderCart(message = '') {
   if (monthly) addTotal('Monthly membership', `${money(monthly)} / month`);
   const linesToQuote = [...cart].map(([sku, quantity]) => ({ sku, quantity }));
   const bookQuantity = countBookItems(linesToQuote);
-  const shipping = receipt?.shipping ?? quoteShipping(linesToQuote, policy.shipping, shippingMethod);
+  const shipping = receipt?.shipping ?? quoteShipping(linesToQuote, policy.shipping, shippingMethod, giftBoxShippingMethod);
   select('shipping-options').hidden = bookQuantity === 0;
   const shippingSelect = select('book-shipping');
   shippingSelect.querySelector('[value="priority"]').disabled = bookQuantity !== 1;
   shippingSelect.value = shippingMethod;
   shippingSelect.disabled = saving || checkoutNeedsReview;
+  select('gift-box-shipping-options').hidden = !cart.has('GIFT-BOX');
+  select('gift-box-shipping').value = giftBoxShippingMethod;
+  select('gift-box-shipping').disabled = saving || checkoutNeedsReview;
   if (shipping.status !== 'not_applicable') {
     addTotal('Shipping and handling', shipping.handlingAndShippingCents === null
       ? 'Pending approval'
@@ -277,6 +280,14 @@ select('book-shipping').addEventListener('change', event => {
   renderCart('Book shipping updated.');
 });
 
+select('gift-box-shipping').addEventListener('change', event => {
+  if (saving || checkoutNeedsReview) return;
+  giftBoxShippingMethod = event.target.value;
+  currentRequestId = undefined;
+  saveCart();
+  renderCart('Gift Box shipping updated.');
+});
+
 select('review').addEventListener('click', () => {
   if (priorPriorityAttempt) return;
   reviewing = true;
@@ -313,6 +324,7 @@ select('check-priority-attempt').addEventListener('click', async event => {
         requestId: currentRequestId,
         items: [...cart].map(([sku, quantity]) => ({ sku, quantity })),
         shippingMethod,
+        ...(cart.has('GIFT-BOX') && { giftBoxShippingMethod }),
         priorPriorityMode: checkoutNeedsReview ? 'sandbox' : 'synthetic',
       }),
     });
@@ -365,7 +377,7 @@ async function submitCheckout(paymentToken, sandbox) {
     select('cart-status').textContent = 'Sandbox checkout needs browser storage to keep its review ID.';
     return { state: 'unknown' };
   }
-  const controls = document.querySelectorAll('#edit-cart, #save-synthetic, #payment-token, #book-shipping, .store-option button');
+  const controls = document.querySelectorAll('#edit-cart, #save-synthetic, #payment-token, #book-shipping, #gift-box-shipping, .store-option button');
   for (const control of controls) control.disabled = true;
   select('cart-status').textContent = sandbox ? 'Submitting sandbox test…' : 'Saving synthetic order…';
   try {
@@ -376,6 +388,7 @@ async function submitCheckout(paymentToken, sandbox) {
         requestId: currentRequestId,
         items: [...cart].map(([sku, quantity]) => ({ sku, quantity })),
         shippingMethod,
+        ...(cart.has('GIFT-BOX') && { giftBoxShippingMethod }),
         ...(paymentToken ? { paymentToken } : {}),
       }),
     });
@@ -454,6 +467,10 @@ try {
     element('option', `${bookShippingMethods.standard} · ${money(policy.shipping.bookStandardPerBookCents)} per book`, { value: 'standard' }),
     element('option', `${bookShippingMethods.priority} · ${money(policy.shipping.bookPriorityPerBookCents)} for one book`, { value: 'priority' }),
   );
+  for (const [value, label] of Object.entries(giftBoxShippingMethods)) {
+    const rate = policy.shipping.giftBoxPerBoxCents[value];
+    select('gift-box-shipping').append(element('option', `${label} · ${money(rate)} per box`, { value }));
+  }
   if (data.payment?.mode === 'synthetic' && data.payment.live === false && data.payment.testTokens) {
     const outcomeLabels = { approved: 'Simulate approval', declined: 'Simulate decline', failed: 'Simulate a gateway failure' };
     for (const [outcome, token] of Object.entries(data.payment.testTokens)) {
@@ -470,6 +487,9 @@ try {
       return product && Number.isInteger(quantity) && quantity >= 1 && quantity <= (product.interval ? 1 : 20);
     });
     cart = new Map(valid);
+    if (cart.has('GIFT-BOX') && Object.hasOwn(giftBoxShippingMethods, stored.giftBoxShippingMethod)) {
+      giftBoxShippingMethod = stored.giftBoxShippingMethod;
+    }
     currentRequestId = stored.requestId;
     if (currentRequestId && cart.size > 0 && stored.checkoutNeedsReview === true) {
       checkoutNeedsReview = true;

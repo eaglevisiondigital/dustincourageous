@@ -70,7 +70,7 @@ for (const [sku, initialCents, monthlyCents, shippingCents, shippingMethod = 'st
   ['BOOK1-PB', 2298, 0, 799],
   ['BOOK1-HC', 3498, 0, 1499, 'priority'],
   ['BOOK1-PB', 4596, 0, 1598, 'standard', 2],
-  ['GIFT-BOX', 6999, 0, null],
+  ['GIFT-BOX', 8499, 0, 1500],
   ['SHIRT-KIDS', 1999, 0, null],
   ['SHIRT-ADULT', 2500, 0, null],
   ['CLUB-CHILD', 999, 999, null],
@@ -166,7 +166,7 @@ test('a partial mixed quote includes configured shipping and separates the recur
     requestId: randomUUID(),
     items: [
       { sku: 'BOOK1-PB', quantity: 2 },
-      { sku: 'GIFT-BOX', quantity: 1 },
+      { sku: 'SHIRT-KIDS', quantity: 1 },
       { sku: 'CLUB-FAMILY', quantity: 1 },
     ],
     shippingMethod: 'standard',
@@ -179,11 +179,11 @@ test('a partial mixed quote includes configured shipping and separates the recur
   assert.deepEqual(order.shipping.components.map(({ cents }) => cents), [1598, null]);
   assert.equal(order.payment.quoteComplete, false);
   assert.equal(order.payment.chargeCents, 0);
-  assert.equal(order.payment.simulatedAmountCents, 13594);
+  assert.equal(order.payment.simulatedAmountCents, 8594);
   assert.equal(order.subscription.monthlyCents, 1999);
   assert.equal(order.subscription.clubAccess, 'disabled');
   assert.equal(requests[0].path, '/subscriptions');
-  assert.equal(requests[0].body.amount, 135.94);
+  assert.equal(requests[0].body.amount, 85.94);
   assert.equal(requests[0].body.plan_amount, 19.99);
 });
 
@@ -332,10 +332,8 @@ test('the live adapter contract uses a stub transport, rejects synthetic inputs 
   await assert.rejects(gateway.process({ orderId: 'order-1', token: testTokens.approved }), /Synthetic checkout/);
   assert.equal(requests.length, 0);
 
-  for (const sku of ['GIFT-BOX', 'SHIRT-KIDS']) {
-    await assert.rejects(gateway.process({ orderId: 'order-1', token: 'fixture-token', cart: cart(sku) }),
-      /Shipping and handling must be configured/);
-  }
+  await assert.rejects(gateway.process({ orderId: 'order-1', token: 'fixture-token', cart: cart('SHIRT-KIDS') }),
+    /Shipping and handling must be configured/);
   const wrongPrice = cart('BOOK1-PB');
   wrongPrice.items[0].unitCents = 1;
   await assert.rejects(gateway.process({ orderId: 'order-1', token: 'fixture-token', cart: wrongPrice }), /valid item/);
@@ -521,7 +519,7 @@ test('the normal checkout route uses the authenticated adapter only with explici
 
   const token = randomUUID();
   const input = cart('CLUB-FAMILY', token);
-  for (const sku of ['GIFT-BOX', 'SHIRT-KIDS', 'SHIRT-ADULT']) {
+  for (const sku of ['SHIRT-KIDS', 'SHIRT-ADULT']) {
     const blocked = await call(cart(sku, token));
     assert.equal(blocked.status, 422);
     assert.equal((await blocked.json()).code, 'sandbox_shipping_unset');
@@ -532,10 +530,10 @@ test('the normal checkout route uses the authenticated adapter only with explici
   assert.equal((await call({ ...input, initialCents: 1 })).status, 400);
   assert.equal(records.size, 0);
   assert.equal(dispatch.mock.callCount(), 0);
-  t.diagnostic('Unset Gift Box and both shirt quotes: HTTP 422. Invalid token and client price: HTTP 400. Outbound dispatches: 0.');
+  t.diagnostic('Unset shirt quotes: HTTP 422. Invalid token and client price: HTTP 400. Test dispatches: 0.');
 
   for (const [sku, amount, monthly] of [
-    ['BOOK1-PB', 22.98], ['BOOK1-HC', 27.98],
+    ['BOOK1-PB', 22.98], ['BOOK1-HC', 27.98], ['GIFT-BOX', 84.99],
     ['CLUB-CHILD', 9.99, 9.99], ['CLUB-FAMILY', 19.99, 19.99], ['CLUB-MINISTRY', 49, 49],
   ]) {
     const checkout = cart(sku, randomUUID());

@@ -3,6 +3,14 @@ export const bookShippingMethods = {
   priority: 'Priority book shipping',
 };
 
+export const giftBoxShippingMethods = {
+  standard: 'Standard Gift Box shipping and handling',
+  priority: 'Priority Gift Box shipping and handling',
+  overnight: 'Overnight Gift Box shipping and handling',
+};
+
+const giftBoxPerBoxCents = Object.freeze({ standard: 1500, priority: 2299, overnight: 4500 });
+
 function centsFromConfig(value) {
   if (!/^\d+$/.test(value ?? '')) return null;
   const cents = Number(value);
@@ -15,7 +23,7 @@ export function readShippingConfig(env) {
   return {
     bookStandardPerBookCents: 799,
     bookPriorityPerBookCents: 1499,
-    giftBoxPerBoxCents: centsFromConfig(env('STORE_GIFT_BOX_SHIPPING_PER_BOX_CENTS')?.trim()),
+    giftBoxPerBoxCents,
     other: otherMethod && otherCents !== null ? { method: otherMethod, cents: otherCents } : null,
   };
 }
@@ -30,7 +38,7 @@ export function checkBookShippingQuantity(selection, bookQuantity) {
   }
 }
 
-export function quoteShipping(items, config, selection = 'standard') {
+export function quoteShipping(items, config, selection = 'standard', giftBoxSelection = 'standard') {
   const components = [];
   const bookQuantity = countBookItems(items);
   checkBookShippingQuantity(selection, bookQuantity);
@@ -43,8 +51,10 @@ export function quoteShipping(items, config, selection = 'standard') {
 
   const boxQuantity = items.find(item => item.sku === 'GIFT-BOX')?.quantity;
   if (boxQuantity) {
-    const rate = config.giftBoxPerBoxCents;
-    components.push({ method: 'Gift Box shipping and handling', cents: rate === null ? null : rate * boxQuantity });
+    components.push({
+      method: giftBoxShippingMethods[giftBoxSelection],
+      cents: config.giftBoxPerBoxCents[giftBoxSelection] * boxQuantity,
+    });
   }
   if (items.some(item => item.sku.startsWith('SHIRT-'))) {
     components.push({ method: config.other?.method ?? 'T-shirt shipping and handling', cents: config.other?.cents ?? null });
