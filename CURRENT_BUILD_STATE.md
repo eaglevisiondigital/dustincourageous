@@ -1,5 +1,14 @@
 # Verified build state
 
+## November 29 Round 12 Book One inventory checkpoint
+
+The [canonical checkpoint](docs/launch/2026-11-29-round7-book-one-checkpoint.md)
+is standing verified-armed for 11:59 p.m. Central on Thursday, December 3.
+Book One Q2 evidence is still outstanding and the physical count is blank.
+The deadline gates stock claims and dependent fulfillment promises.
+Checkout activation follows its own gates. The gift box shipping quote holds
+at unset `STORE_GIFT_BOX_SHIPPING_PER_BOX_CENTS`.
+
 ## November 29 Round 7 Club candidate
 
 [Round 7 Club evidence](docs/audits/round7-r7-3/README.md) records the shared

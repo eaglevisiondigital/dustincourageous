@@ -1,6 +1,92 @@
 # Book One inventory checkpoint and Q2 intake
 
-Repository `eaglevisiondigital/dustincourageous` · remote `https://github.com/eaglevisiondigital/dustincourageous.git` · branch `round11/r11-3`. Dates and deadlines use Central time.
+Repository `eaglevisiondigital/dustincourageous` · remote `https://github.com/eaglevisiondigital/dustincourageous.git` · branch `round12/r12-3`. Dates and deadlines use Central time.
+
+## Round 12 checkpoint verification
+
+**STANDING VERIFIED-ARMED.** The active intake and checkpoint log remain under [Thursday, December 3 checkpoint](#thursday-december-3-checkpoint) in this file. The checkpoint is at 11:59 p.m. Central on Thursday, December 3, 2026. The engineer owns that check and records its outcome manually in the checkpoint log.
+
+The Round 11 close excerpt from task `6b0cdbb9` in the bundle omits the checkpoint verdict, path, SHA and field read-back. The original task transcript was unavailable. GitHub read-back resolves the omission. The Round 11 version of this file says “**VERIFIED-ARMED.**” and “**Book One items not found. Physical count blank.**” R11-1's foundation also identifies the same canonical file at the Round 10 commit `dccf732907f09fe5b402eaf8379a25bf2eb80511`, with the flag, scope, gift-box hold and merchant/VAR slip rule. [Round 11 checkpoint][r12-r11-checkpoint] · [R11-1 foundation][r12-r11-foundation]
+
+```text
+$ git ls-remote --heads origin refs/heads/round11/r11-3 refs/heads/work/dustin-store-preview
+24bebec8d06ba6a219f8f4b33890420a8c30dd3e	refs/heads/round11/r11-3
+02c141852c5d71665feffe0e977dd1546efb9b42	refs/heads/work/dustin-store-preview
+```
+
+| Canonical field read back | State at the Round 11 head | State at the Round 12 close |
+| --- | --- | --- |
+| Confirmation source | Blank | Blank, awaiting David's order and shipment evidence and physical receipt confirmation |
+| Confirmation date and time received, Central | Blank | Blank, awaiting receipt |
+| Edition or format | Blank | Blank, awaiting evidence for the supplied edition |
+| Count ordered | Blank | Blank, awaiting order evidence |
+| Count shipped | Blank | Blank, awaiting shipment evidence |
+| Expected or actual delivery date | Blank | Blank, awaiting supplied delivery evidence |
+| Count physically confirmed | Blank | Blank, awaiting David's physical count |
+| Evidence filing location and reference | Blank | Blank, awaiting filed evidence |
+| Status or flag | Blank | Blank, awaiting recorded checkpoint outcome |
+| Date and time checked, Central | Blank | Blank, awaiting the checkpoint check |
+| Missing evidence or confirmed shortfall | Blank | Blank, awaiting the checkpoint check |
+| Follow-up owner | Blank | Blank in the log. David owns the outstanding evidence and confirmed count. |
+
+**Book One items not found. Physical count blank.** The Round 12 intake check found the engineer bundle. The inline references show the Club and Family Hub, and no Q2 evidence was supplied. The three entries remain with David as available: the Book One ASIN/Amazon URL, KDP Bookshelf screenshots, and 100-copy order and shipment confirmation. A blank physical count is the standing state until David confirms the count in hand. The Store catalog source also has the Amazon URL empty for Book One on the reviewed Store head.
+
+```text
+$ rg --files --hidden /workspace/attachments /workspace/library-files /workspace/shared/downloads /workspace/scratch | xargs -r -n 1 basename | sort
+engineer-bundle-dustin-round12-20261129.md
+$ git grep -n -F "article.dataset.amazonUrl = ''" 02c1418 -- scripts/store-preview/store.mjs
+02c1418:scripts/store-preview/store.mjs:51:    if (group === 'Book One') article.dataset.amazonUrl = '';
+$ TZ=America/Chicago date --date='2026-12-03 23:59:00' '+%A, %B %d, %Y %I:%M %p %Z'
+Thursday, December 03, 2026 11:59 PM CST
+```
+
+The checkpoint field and deadline assertions returned:
+
+```text
+PASS Round 11 canonical checkpoint: 8 intake fields and 4 log fields present, all blank
+PASS Round 11 checkpoint: deadline, unconfirmed flag, shortfall flag, and stock/fulfillment-only effect
+PASS Round 12 canonical checkpoint: 8 intake fields and 4 log fields present, all blank
+PASS Round 12 checkpoint: deadline, unconfirmed flag, shortfall flag, and stock/fulfillment-only effect
+PASS Round 12 canonical intake and checkpoint log match the Round 11 definitions
+```
+
+### Thursday outcomes
+
+- **Evidence and confirmation arrive.** David supplies the order and shipment evidence and confirms the physical count. The engineer reconciles the Book One edition and quantities and files the evidence. The engineer records the confirmation source, Central date and time received, edition or format, order count, shipment count, expected or actual delivery date, count physically confirmed, and evidence filing location and reference in the canonical intake fields, then records the outcome in the checkpoint log. An order, shipment, or delivery estimate supports its own stage. A verified physical count of at least 100 supports the on-hand claim and clears the inventory hold on dependent fulfillment promises.
+- **Evidence or physical confirmation is missing at the deadline.** The engineer records **Book One inventory unconfirmed**, date and time checked in Central time, the missing evidence or count, and David as follow-up owner. If the confirmed physical count is below 100, record the count and shortage as **Book One inventory shortfall**. David supplies the outstanding 100-copy order and shipment confirmation and physical receipt confirmation. The stock claim and dependent fulfillment promises stay gated until verified.
+
+The Dec 3 flag gates stock claims and dependent fulfillment promises only. Checkout activation follows the separate merchant/VAR, secure credential entry, test-mode proof and live-switch sequence, with David's live-switch word last.
+
+### Shipping and launch timing read-back
+
+The focused Node assertion check imported the shipping module from Store PR #3 head `02c141852c5d71665feffe0e977dd1546efb9b42` and used an empty configuration.
+
+```text
+PASS STORE_GIFT_BOX_SHIPPING_PER_BOX_CENTS unset -> giftBoxPerBoxCents=null
+PASS gift-box-only cart -> box=null; total=null; status=pending_approval
+PASS standard mixed cart -> book=799; box=null; total=null; status=pending_approval
+PASS priority mixed cart -> book=1499; box=null; total=null; status=pending_approval
+PASS book-only quotes -> standard 2 books=1598; priority 1 book=1499
+```
+
+Store `npm test` on the same tree returned:
+
+```text
+✔ shipping fields follow the book ruling and leave the gift box rate unset (0.1674ms)
+✔ shipping quotes distinguish book rates from pending box shipping (1.182501ms)
+ℹ tests 28
+ℹ pass 28
+ℹ fail 0
+```
+
+David owns the unset `STORE_GIFT_BOX_SHIPPING_PER_BOX_CENTS` rate. Gift-box checkout holds at the shipping quote. A mixed cart keeps the $7.99 per book standard or $14.99 one-book priority component separately and leaves its shipping total pending until the box rate is set.
+
+If merchant and VAR setup slips past Wednesday, December 2, the rest of the week's gated Store evidence, draft Club testing support, intake of delivered Q2 evidence, and refreshed launch records proceed. Live payment activation carries forward.
+
+Round 12 completed the field-by-field read-back, Q2 intake scan, deadline check, shipping runtime assertions, and Thursday procedure read-back. The existing intake and log meet the armed standard.
+
+[r12-r11-checkpoint]: https://github.com/eaglevisiondigital/dustincourageous/blob/24bebec8d06ba6a219f8f4b33890420a8c30dd3e/docs/launch/2026-11-29-round7-book-one-checkpoint.md
+[r12-r11-foundation]: https://github.com/eaglevisiondigital/dustincourageous/blob/ad78566640e138f39024a417f14883fa6b38c4cb/docs/launch/2026-11-29-round11-foundation.md#december-3-checkpoint-state
 
 ## Round 11 checkpoint verification
 
