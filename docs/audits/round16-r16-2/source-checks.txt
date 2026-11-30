@@ -1,0 +1,7 @@
+$ git diff --exit-code e880e9d HEAD -- shared/club-membership-tiers.json scripts/store-functions/store-preview/store.mjs scripts/store-functions/store-preview/shipping.mjs
+exit 0, no differences
+$ git show -s --format=%h:%s 803bb1e dd61e66
+803bb1e:Persist atomic local sandbox checkout claims [skip netlify]
+dd61e66:Preserve the sandbox checkout hold across an interrupted reload [skip netlify]
+$ git grep -in "independent.*payment review" origin/r15-1 origin/r15-2 origin/r15-3 origin/r15-4 origin/r15-5 -- docs
+origin/r15-1:docs/audits/round15-r15-1/stock-cli-concurrency.txt:1:Independent R15-1 payment review · loopback and in-memory fixtures · zero NMI calls

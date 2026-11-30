@@ -1,0 +1,2 @@
+$ node scripts/build-store-preview.cjs
+{"commit":"45a80a66da774b13a181be818a4e0f2afcb821d7"}
