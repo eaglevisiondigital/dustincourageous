@@ -1,0 +1,34 @@
+$ git ls-remote origin refs/heads/r19-1 refs/heads/r19-2 refs/heads/r19-3 refs/pull/3/head
+990e3a3a11f78385afe91f93753078b9be3dd040	refs/heads/r19-1
+cc1d440dbe3445906eab5993a59615f86ed8e4cf	refs/heads/r19-2
+0893f472c00676721d2b8f9b868d70037eadfb57	refs/heads/r19-3
+e880e9da5fc385eea378bc6c108d10d1fad89d20	refs/pull/3/head
+
+$ git archive 91f4362 > <scratch tar>; git get-tar-commit-id < <scratch tar>
+91f436295b71418cff4cf538303a59e437826777
+$ git merge-base --is-ancestor e880e9d 91f436295b71418cff4cf538303a59e437826777
+exit=0
+$ git merge-base --is-ancestor b195709 91f436295b71418cff4cf538303a59e437826777
+exit=0
+$ git merge-base --is-ancestor 613a87a 91f436295b71418cff4cf538303a59e437826777
+exit=0
+$ git merge-base --is-ancestor 65f1199 91f436295b71418cff4cf538303a59e437826777
+exit=0
+$ git merge-base --is-ancestor 73c6092 91f436295b71418cff4cf538303a59e437826777
+exit=0
+$ git merge-base --is-ancestor 011737c 91f436295b71418cff4cf538303a59e437826777
+exit=0
+$ git diff --exit-code 91f4362 origin/r19-2 -- . ":(exclude)docs"
+exit=0; no executable tree differences
+
+$ cmp docs/launch/2026-11-30-round19-activation-input-pack.md docs/launch/2026-11-30-round20-activation-input-pack.md
+exit=0; no output
+$ sha256sum docs/launch/2026-11-30-round{19,20}-activation-input-pack.md
+743e67c91f2a702022b5d93802bb4655663c9dfab0f7cf989539f7588f9f7e2d  docs/launch/2026-11-30-round19-activation-input-pack.md
+743e67c91f2a702022b5d93802bb4655663c9dfab0f7cf989539f7588f9f7e2d  docs/launch/2026-11-30-round20-activation-input-pack.md
+
+$ diff -u docs/audits/round19-r19-3/successor-loopback.log docs/audits/round20-r20-3/successor-loopback.log
+exit=0; all 34 lines match
+
+$ node -e <summarize masked browser/Function records>
+{"recordCount":15,"localDispatches":13,"linkedRenewals":3,"duplicateStatuses":[201,409,409,409,409,409,409,409],"replay":200,"actualNmiCalls":0}
