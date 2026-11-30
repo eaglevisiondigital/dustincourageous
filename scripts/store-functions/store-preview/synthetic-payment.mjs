@@ -37,6 +37,24 @@ function checkoutResult(record, draft, modified) {
   return responseForAttempt[record.status] ?? responseForAttempt.unknown;
 }
 
+export async function readPriorPriorityAttempt(store, cart, mode) {
+  const prefix = mode === 'sandbox' ? 'SANDBOX' : 'TEST';
+  const record = await store.get(`${prefix}-${cart.requestId}`, { type: 'json', consistency: 'strong' });
+  if (!record) return 'missing';
+  if (!cartMatches(record, { items: cart.items, shipping: { selection: 'priority' } })) return 'mismatch';
+
+  switch (record.status) {
+    case 'payment_gated':
+    case 'confirmed':
+    case 'processing':
+    case 'declined':
+    case 'failed':
+      return record.status;
+    default:
+      return 'unknown';
+  }
+}
+
 export async function recordGatedCheckout(store, draft) {
   const { modified } = await store.setJSON(draft.id, draft, { onlyIfNew: true });
   const recorded = await store.get(draft.id, { type: 'json', consistency: 'strong' });

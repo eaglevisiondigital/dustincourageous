@@ -135,6 +135,30 @@ test('multi-book priority is rejected before storage or synthetic dispatch', asy
   }
 });
 
+test('saved unsupported priority lookup is read-only and cart-bound', async () => {
+  const { call, records, requests } = setup();
+  const requestId = randomUUID();
+  const input = {
+    requestId, items: [{ sku: 'BOOK1-PB', quantity: 2 }],
+    shippingMethod: 'priority', priorPriorityMode: 'synthetic',
+  };
+  assert.deepEqual(await (await call(input)).json(), { state: 'missing' });
+  assert.equal(records.size, 0);
+
+  const { order } = await (await call({ requestId, items: input.items, shippingMethod: 'standard' })).json();
+  const previous = { ...order, shipping: { ...order.shipping, selection: 'priority' } };
+  records.set(order.id, { value: { status: 'confirmed', order: previous }, etag: 'historic' });
+  assert.deepEqual(await (await call(input)).json(), { state: 'confirmed' });
+  assert.deepEqual(await (await call({ ...input, items: [{ sku: 'BOOK1-PB', quantity: 3 }] })).json(), { state: 'mismatch' });
+  assert.equal((await call({ ...input, priorPriorityMode: 'sandbox' })).status, 409);
+  assert.equal((await call({ ...input, paymentToken: testTokens.approved })).status, 400);
+  assert.equal((await call({ ...input, clientTotalCents: 1 })).status, 400);
+  assert.equal((await call({ ...input, shippingMethod: 'standard' })).status, 400);
+  assert.equal((await call({ ...input, items: [{ sku: 'BOOK1-PB', quantity: 1 }] })).status, 400);
+  assert.deepEqual(records.get(order.id), { value: { status: 'confirmed', order: previous }, etag: 'historic' });
+  assert.equal(requests.length, 0);
+});
+
 test('a partial mixed quote includes configured shipping and separates the recurring amount', async () => {
   const { call, requests } = setup();
   const response = await call({

@@ -2,8 +2,9 @@ import { getDeployStore, getStore } from '@netlify/blobs';
 import { resolve } from 'node:path';
 import { openSandboxLedger } from './local-sandbox-ledger.mjs';
 import { createPreviewNmiGateway, isNmiToken, previewPaymentGate } from './nmi.mjs';
+import { countBookItems } from './shipping.mjs';
 import { catalog, makeOrder, merchant, parseCart, readPolicy } from './store.mjs';
-import { recordGatedCheckout, recordTestPayment } from './synthetic-payment.mjs';
+import { readPriorPriorityAttempt, recordGatedCheckout, recordTestPayment } from './synthetic-payment.mjs';
 
 const responseHeaders = { 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow' };
 const json = (body, status = 200) => Response.json(body, { status, headers: responseHeaders });
@@ -32,7 +33,22 @@ export async function handleStorePreview(request, { deployContext, openStore, po
   let cart;
   let paymentToken;
   try {
-    const { paymentToken: token, ...cartPayload } = JSON.parse(payload);
+    const { paymentToken: token, priorPriorityMode, ...cartPayload } = JSON.parse(payload);
+    if (priorPriorityMode !== undefined) {
+      if (!['sandbox', 'synthetic'].includes(priorPriorityMode) || token !== undefined || cartPayload.shippingMethod !== 'priority') {
+        return json({ error: 'Invalid saved priority checkout lookup.' }, 400);
+      }
+      // Validate identity without applying the new shipping rule to a historic record.
+      const savedCart = parseCart({ ...cartPayload, shippingMethod: 'standard' });
+      if (countBookItems(savedCart.items) === 1) return json({ error: 'Invalid saved priority checkout lookup.' }, 400);
+      if (priorPriorityMode !== payment.mode) return json({ state: 'unavailable' }, 409);
+      try {
+        const state = await readPriorPriorityAttempt(openStore(payment.mode), savedCart, payment.mode);
+        return json({ state });
+      } catch {
+        return json({ state: 'unavailable' }, 503);
+      }
+    }
     cart = parseCart(cartPayload);
     paymentToken = token;
   } catch (error) {

@@ -17,6 +17,7 @@ let cart = new Map();
 let currentRequestId;
 let shippingMethod = 'standard';
 let priorPriorityAttempt = false;
+let canReplacePriorityAttempt = false;
 let reviewing = false;
 let saving = false;
 let receipt = null;
@@ -134,7 +135,7 @@ function renderCart(message = '') {
   select('cart-count').textContent = [...cart.values()].reduce((sum, quantity) => sum + quantity, 0);
   select('prior-priority-attempt').hidden = !priorPriorityAttempt;
   select('prior-priority-reference').textContent = priorPriorityAttempt ? `Saved test order reference: ${checkoutNeedsReview ? 'SANDBOX' : 'TEST'}-${currentRequestId}` : '';
-  select('replace-priority-attempt').hidden = checkoutNeedsReview;
+  select('replace-priority-attempt').hidden = !canReplacePriorityAttempt;
   for (const control of document.querySelectorAll('.store-option button')) control.disabled = checkoutNeedsReview || priorPriorityAttempt;
   select('review').hidden = reviewing || Boolean(receipt) || priorPriorityAttempt;
   select('edit-cart').disabled = checkoutNeedsReview;
@@ -296,8 +297,50 @@ select('start-over').addEventListener('click', () => {
   document.querySelector('.store-option button').focus();
 });
 
+select('check-priority-attempt').addEventListener('click', async event => {
+  if (!priorPriorityAttempt) return;
+  const control = event.currentTarget;
+  control.disabled = true;
+  const status = select('prior-priority-status');
+  status.textContent = 'Checking the saved test order…';
+  canReplacePriorityAttempt = false;
+  select('replace-priority-attempt').hidden = true;
+  try {
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        requestId: currentRequestId,
+        items: [...cart].map(([sku, quantity]) => ({ sku, quantity })),
+        shippingMethod,
+        priorPriorityMode: checkoutNeedsReview ? 'sandbox' : 'synthetic',
+      }),
+    });
+    const { state } = await response.json();
+    const messages = {
+      confirmed: 'The local ledger confirms this test order.',
+      payment_gated: 'The local ledger has a saved test order with payment disabled.',
+      missing: 'The local ledger has no matching test order.',
+      processing: 'The saved test order is still marked as processing.',
+      declined: 'The local ledger marks this test order declined.',
+      failed: 'The local ledger marks this test order failed.',
+    };
+    status.textContent = response.ok && Object.hasOwn(messages, state)
+      ? messages[state] : 'The saved test order could not be verified.';
+    if (checkoutNeedsReview) status.textContent += ' Keep this checkout reference for reconciliation.';
+    canReplacePriorityAttempt = response.ok && !checkoutNeedsReview
+      && ['confirmed', 'payment_gated', 'missing', 'declined', 'failed'].includes(state);
+    select('replace-priority-attempt').hidden = !canReplacePriorityAttempt;
+  } catch {
+    status.textContent = 'The saved test order could not be checked. Keep this checkout reference for reconciliation.';
+  } finally {
+    control.disabled = false;
+  }
+});
+
 select('replace-priority-attempt').addEventListener('click', () => {
-  if (checkoutNeedsReview) return;
+  if (!canReplacePriorityAttempt || checkoutNeedsReview) return;
+  canReplacePriorityAttempt = false;
   priorPriorityAttempt = false;
   shippingMethod = 'standard';
   updateCart('New test cart ready with standard shipping.');

@@ -34,9 +34,11 @@
         <div id="cart-items"></div>
         <div id="totals"></div>
         <section id="prior-priority-attempt" hidden>
-          <p>Check the result of your saved test order before starting a new one. Priority shipping is now available for one book.</p>
+          <p>Priority shipping is now available for one book. Check the status of your saved test order.</p>
           <p id="prior-priority-reference"></p>
-          <button class="button" id="replace-priority-attempt" type="button">Start a new test order with standard shipping</button>
+          <p id="prior-priority-status" role="status"></p>
+          <button class="button" id="check-priority-attempt" type="button">Check saved test order</button>
+          <button class="button" id="replace-priority-attempt" type="button" hidden>Start a new test order with standard shipping</button>
         </section>
         <button class="button" id="review" type="button" disabled>Review test order</button>
         <form id="checkout" hidden>

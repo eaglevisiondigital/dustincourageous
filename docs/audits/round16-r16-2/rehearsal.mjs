@@ -9,6 +9,7 @@ import { Readable } from 'node:stream';
 import { setTimeout } from 'node:timers/promises';
 import { pathToFileURL } from 'node:url';
 import storePreview from '../../../scripts/store-functions/store-preview/index.mjs';
+import { verifyStoreConvergence } from '../round17-r17-2/store-convergence.mjs';
 
 const { chromium } = await import(process.env.STORE_REHEARSAL_PLAYWRIGHT
   ? pathToFileURL(process.env.STORE_REHEARSAL_PLAYWRIGHT).href : 'playwright');
@@ -155,6 +156,12 @@ async function route(request, pathname) {
   }
   const filename = path.resolve(root, `.${pathname}`, pathname.endsWith('/') ? 'index.html' : '');
   assert.ok(filename.startsWith(`${root}${path.sep}`));
+  if (pathname.startsWith('/dustin-courageous-netlify/')) {
+    const source = path.resolve(worktree, `.${pathname}`);
+    assert.ok(source.startsWith(path.join(worktree, 'dustin-courageous-netlify') + path.sep));
+    const data = await readFile(source);
+    return new Response(data, { headers: { 'content-type': mediaTypes[path.extname(source)] ?? 'application/octet-stream' } });
+  }
   const data = await readFile(filename);
   return new Response(data, { headers: { 'content-type': mediaTypes[path.extname(filename)] ?? 'application/octet-stream' } });
 }
@@ -618,6 +625,9 @@ try {
       revision: revision.commit, outcomes, dispatches: gatewayCalls, renewals: [...renewals.values()], actualNmiCalls: 0,
     }, null, 2)}\n`);
   }
+  await verifyStoreConvergence({
+    context, endpoint, env, evidenceDirectory, gatewayCalls, origin, recordedIds, sandboxLedger, submit, syntheticRecords,
+  });
   console.log(`Browser external asset requests aborted (${[...blockedBrowserHosts].join(', ') || 'none'}); browser provider requests=0; external server requests=0`);
   console.log('LOOPBACK REHEARSAL PASS: 5 account-path variants; 3 sandbox shipping holds with separate synthetic receipts; 3 linked fixture renewals; decline/failure/duplicate covered; actual NMI calls=0');
 } finally {
