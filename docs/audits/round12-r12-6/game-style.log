@@ -1,0 +1,6 @@
+PASS desktop | game-scramble | linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57)) | text rgb(244, 248, 255) | border rgb(52, 119, 187)
+PASS desktop | game-puzzle | linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57)) | text rgb(244, 248, 255) | border rgb(52, 119, 187)
+PASS phone-390 | game-scramble | linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57)) | text rgb(244, 248, 255) | border rgb(52, 119, 187)
+PASS phone-390 | game-puzzle | linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57)) | text rgb(244, 248, 255) | border rgb(52, 119, 187)
+PASS desktop interaction checks | {"puzzle": {"pieces": 40, "reveal": true, "swapped": true, "workbench": {"reachableOffset": 0, "scrollWidth": 920, "width": 920}}, "scramble": {"hint": true, "reveal": true, "tile": true}}
+PASS phone-390 interaction checks | {"puzzle": {"pieces": 40, "reveal": true, "swapped": true, "workbench": {"reachableOffset": 306, "scrollWidth": 640, "width": 334}}, "scramble": {"hint": true, "reveal": true, "tile": true}}
