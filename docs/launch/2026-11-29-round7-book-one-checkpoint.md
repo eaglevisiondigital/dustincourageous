@@ -6,7 +6,7 @@ Repository `eaglevisiondigital/dustincourageous` · remote `https://github.com/e
 
 **STANDING VERIFIED-ARMED** for Thursday, December 3, 2026 at 11:59 p.m. Central. The [canonical intake and checkpoint log](#thursday-december-3-checkpoint) below is the record for delivery evidence and the deadline outcome. The Round 16 work refreshed the field-by-field read-back, listing search, Store shipping checks, and mid-round intake instructions.
 
-[Round 15's committed checkpoint][r16-r15] reads “**STANDING VERIFIED-ARMED** for Thursday, December 3, 2026 at 11:59 p.m. Central” and “**Book One items not found. Physical count blank.**” It explicitly says “Round 15 entered zero Q2 records.” Round 15 task `6b0dba57-6624-83ea-8d9e-6b4820143002` is **NOT ESTABLISHED** as a source for original task-final wording. The Round 16 bundle reproduces a finish summary that omits the itemized checkpoint. The [Round 16 foundation][r16-foundation] independently recovered the committed Round 15 results. The [Round 13][r16-r13], [Round 14][r16-r14], and [Round 15][r16-r15] versions all use this same file.
+[Round 15's committed checkpoint][r16-r15] reads “**STANDING VERIFIED-ARMED** for Thursday, December 3, 2026 at 11:59 p.m. Central” and “**Book One items not found. Physical count blank.**” It explicitly says “Round 15 entered zero Q2 records.” Round 15 task `6b0dba57-6624-83ea-8d9e-6b4820143002` is **NOT ESTABLISHED** as a source for original task-final wording. The Round 16 bundle reproduces a finish summary that omits the itemized checkpoint. The [Round 16 foundation][r16-foundation] independently recovered the committed Round 15 results and records “**Q2 · No Round 15 arrival recorded.**” The [Round 13][r16-r13], [Round 14][r16-r14], and [Round 15][r16-r15] versions all use this same file.
 
 The starting heads were read from GitHub with `git ls-remote origin refs/heads/main refs/pull/2/head refs/pull/3/head refs/heads/build/adventure-club-app`:
 
@@ -63,7 +63,7 @@ $ rg --files --hidden --no-ignore /workspace/attachments /workspace/library-file
 
 ### Amazon and KDP listing
 
-The committed source record describes the “Official submitted print master.” The Club reader documentation describes the interior as “submitted for final publication.” The prior Q2 record says “**Book One listing verification** — Awaiting Q2” and “The KDP 39-page master print-config flag remains open.” September 30 is the marketing Books page date for Book One. The production homepage also contains the August 31 date. Public orderability and current KDP publication and print acceptance are unestablished. The [R16-3 page-count disposition][r16-page-count] distinguishes the submitted print interior from the 40-image digital reader that includes the separate front cover. [Submitted master][r16-master] · [Reader documentation][r16-reader] · [Prior Q2 record][r15-q2-r3] · [Production Books][r16-main-books] · [Production homepage][r16-main-home]
+The committed source record describes the “Official submitted print master.” The Club reader documentation describes the interior as “submitted for final publication.” The prior Q2 record says “**Book One listing verification** — Awaiting Q2” and “The KDP 39-page master print-config flag remains open.” September 30 is the marketing Books page date for Book One. The production homepage also contains the August 31 date. Public orderability and current KDP publication and print acceptance are unestablished. The [R16-3 page-count disposition][r16-page-count] verifies 39 interior print pages and 40 reader images including the separate front cover. [Submitted master][r16-master] · [Reader documentation][r16-reader] · [Prior Q2 record][r15-q2-r3] · [Production Books][r16-main-books] · [Production homepage][r16-main-home]
 
 - **NAMED RECORD GAP — DAVID, listing identity and public URL.** Supply the Book One ASIN and matching Amazon product URL for the intended edition.
 - **NAMED RECORD GAP — DAVID, publication and public orderability.** Supply edition-specific KDP Bookshelf screenshots showing publication status and listing identity, with the matching public listing for orderability.
@@ -130,8 +130,8 @@ $ npm --cache /workspace/work/r16-4-evidence/npm-cache test
 [r16-r13]: https://github.com/eaglevisiondigital/dustincourageous/blob/0f4252de1bd44b0fa347da6c6b6028624d1c2731/docs/launch/2026-11-29-round7-book-one-checkpoint.md
 [r16-r14]: https://github.com/eaglevisiondigital/dustincourageous/blob/75b015e04e3043c81acbf5e473fd52e54ab6b533/docs/launch/2026-11-29-round7-book-one-checkpoint.md
 [r16-r15]: https://github.com/eaglevisiondigital/dustincourageous/blob/5e5b97b9be7e69abe10f1c9f922bed505a4d9ad0/docs/launch/2026-11-29-round7-book-one-checkpoint.md
-[r16-foundation]: https://github.com/eaglevisiondigital/dustincourageous/tree/r16-1
-[r16-page-count]: https://github.com/eaglevisiondigital/dustincourageous/blob/r16-3/docs/audits/round16-r16-3/book-one-page-count.md
+[r16-foundation]: https://github.com/eaglevisiondigital/dustincourageous/blob/e590e46cc3fc53014aa67d61d3f713db237a3a97/docs/launch/2026-11-30-round16-foundation.md
+[r16-page-count]: https://github.com/eaglevisiondigital/dustincourageous/blob/c173cde6e382ff7629c90d8f401264c82b672dbd/docs/audits/round16-r16-3/book-one-page-count.md
 [r16-master]: https://github.com/eaglevisiondigital/dustincourageous/blob/2840e83ab26a2fc80cf62675dc9af32c7cc2f838/docs/book1/DIGITAL_EDITION_V04_SOURCE_PREPARATION.md#L5-L11
 [r16-reader]: https://github.com/eaglevisiondigital/dustincourageous/blob/ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2/club-app/DIGITAL_BOOK_READER.md#L138-L145
 [r16-main-books]: https://github.com/eaglevisiondigital/dustincourageous/blob/57b37be469569b909095172de0cd5bc392a755b8/books.html#L7
