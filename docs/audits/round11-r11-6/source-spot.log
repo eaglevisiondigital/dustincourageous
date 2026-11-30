@@ -1,0 +1,9 @@
+PASS Club shipping-returns.html | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS Club dustin-courageous-netlify/shipping-returns.html | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS Store shipping-returns.html | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS Store dustin-courageous-netlify/shipping-returns.html | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS Club shared/returns-policy.json | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS Store scripts/store-functions/store-preview/returns-policy.cjs | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS byte-identical shared/club-membership-tiers.json | sha256=8dabea2fe220203d9d2bc42b9aa1eea6bca44781746a83055c2bf6ab494d0841
+PASS Club production holds | both netlify.toml files have ignore=exit 0 and command=exit 1
+PASS Marketing production source | 57b37be netlify.toml command=node scripts/social-preview.cjs publish=.
