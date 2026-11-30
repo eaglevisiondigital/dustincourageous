@@ -1,0 +1,119 @@
+$ git remote -v
+origin	https://github.com/eaglevisiondigital/dustincourageous.git (fetch)
+origin	https://github.com/eaglevisiondigital/dustincourageous.git (push)
+
+$ git ls-remote origin refs/heads/main refs/heads/build/adventure-club-app refs/pull/2/head refs/pull/3/head 'refs/heads/r19*'
+29301138b40644a9f38973048834c656b497b1a9	refs/heads/build/adventure-club-app
+57b37be469569b909095172de0cd5bc392a755b8	refs/heads/main
+990e3a3a11f78385afe91f93753078b9be3dd040	refs/heads/r19-1
+cc1d440dbe3445906eab5993a59615f86ed8e4cf	refs/heads/r19-2
+0893f472c00676721d2b8f9b868d70037eadfb57	refs/heads/r19-3
+fbf897ad2059dfae6d65bd1c9ec70886c818145e	refs/heads/r19-4
+42060ec77c690fad94ac727251ef7b265e2ca3c9	refs/heads/r19-5
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2	refs/pull/2/head
+e880e9da5fc385eea378bc6c108d10d1fad89d20	refs/pull/3/head
+
+$ git rev-parse --is-shallow-repository; git rev-list origin/r19-1
+false
+
+$ git ls-remote origin refs/heads/round12/r12-*; exact membership against git rev-list origin/r19-1
+refs/heads/round12/r12-1 395c828687d418b8b60dcbc665f1fe67617bcb68 ancestor=false
+refs/heads/round12/r12-2 fc454fb537e6d876bfde0e8fe5054ddc40dab484 ancestor=false
+refs/heads/round12/r12-3 746f87dcc8c3488f3ee0f885d88743152bbcd709 ancestor=false
+refs/heads/round12/r12-4 45f9df2a7b62c5223cbbdb31dd24f638b6b5ce1f ancestor=false
+refs/heads/round12/r12-5 87c3af83bae675e4e68006dbaa48e3f9ed809826 ancestor=false
+refs/heads/round12/r12-6 5eb4b73c5745034d8eadd646e906b0a8b5b829fd ancestor=false
+
+$ python docs/audits/round20-r20-1/compare-gates.py
+Round 15: 20 sitting rows + 38 launch rows + 8 production activation rows = 66 unique; READY=24; NOT READY=42
+Round 16: 72 unique; READY=28; NOT READY=44; ENGINEER=11; DAVID=25; MERCHANT SIDE=8
+Round 17: 72 unique; READY=28; NOT READY=44; ENGINEER=11; DAVID=25; MERCHANT SIDE=8
+Round 18: 72 unique; READY=28; NOT READY=44; ENGINEER=11; DAVID=25; MERCHANT SIDE=8
+Round 19: 72 unique; READY=29; NOT READY=43; ENGINEER=12; DAVID=23; MERCHANT SIDE=8
+R15→R16: 66 original names mapped; 2 split parents; 4 additions; 0 retired; 0 merged; 0 mapped verdict or owner changes
+R16→R17→R18: exact name/verdict/owner records identical
+R19-1 established baseline vs R19-5: 72 exact names match; baseline-only=0; R19-5-only=0; ownerless=0
+Gift Box shipping and handling rate: NOT READY / DAVID → NOT READY / ENGINEER
+Gift Box isolated test quote: NOT READY / DAVID → READY / DAVID
+Other R18→R19 movements: verdict=0; owner=0; name=0
+
+$ git show <git-ref>:<pack-path> | sha256sum
+Round 16: ad87f18d95d3d5c6ebeba4a75c18d66707af576bb9a38993ac149ca5432bda96  -
+Round 17: ad87f18d95d3d5c6ebeba4a75c18d66707af576bb9a38993ac149ca5432bda96  -
+Round 18: ad87f18d95d3d5c6ebeba4a75c18d66707af576bb9a38993ac149ca5432bda96  -
+Round 19: 743e67c91f2a702022b5d93802bb4655663c9dfab0f7cf989539f7588f9f7e2d  -
+
+$ git show origin/r19-3:docs/audits/round19-r19-3/pack-comparison.log
+Source SHA-256 ad87f18d95d3d5c6ebeba4a75c18d66707af576bb9a38993ac149ca5432bda96
+Reissue SHA-256 743e67c91f2a702022b5d93802bb4655663c9dfab0f7cf989539f7588f9f7e2d
+Exact entry names and order matched in A/B/C (5/10/5).
+19 of 20 payment rows byte-identical. Only GIFT-BOX changed for the November 30 ruling. All 20 row names and landing states retained.
+All 10 one-pass step labels matched in order (0, 1, 2, 3, 4, 5, 6a, 6b, 6c, 7).
+
+$ rg --files --hidden /workspace/attachments (output reduced to attachment basename)
+engineer-bundle-dustin-round20-20261130.md
+
+$ sha256sum /workspace/attachments/*/engineer-bundle-dustin-round20-20261130.md
+2591eadd639da367dc60699b0b214e011b2dd342f2d81eaaaa37d4379a96d576  engineer-bundle-dustin-round20-20261130.md
+
+$ python (process field and local destination presence only)
+DC_NMI_SANDBOX_ENABLED=ABSENT
+DC_NMI_SANDBOX_MERCHANT_ID=ABSENT
+DC_NMI_SANDBOX_PRIVATE_API_KEY=ABSENT
+DC_NMI_SANDBOX_PUBLIC_TOKENIZATION_KEY=ABSENT
+DC_NMI_MERCHANT_ID=ABSENT
+DC_NMI_PRIVATE_API_KEY=ABSENT
+DC_NMI_PUBLIC_TOKENIZATION_KEY=ABSENT
+DC_NMI_LIVE=ABSENT
+STORE_SHIPPING_METHOD=ABSENT
+STORE_SHIPPING_HANDLING_CENTS=ABSENT
+.env=ABSENT
+.env.local=ABSENT
+.netlify/state.json=ABSENT
+
+$ git grep -I -l -i -E <Amazon product URL or populated ASIN> <ref> -- "*.html" "*.md" "*.js" "*.mjs" "*.cjs" "*.json"
+Expression: https?://([[:alnum:]-]+\.)?amazon\.[[:alnum:].]+/(dp|gp/product)/[[:alnum:]]+|https?://amzn\.(to|eu)/[[:alnum:]]+|asin[[:space:][:punct:]]{0,4}[:=][[:space:][:punct:]]{0,4}[[:alnum:]]{10}([^[:alnum:]]|$)
+origin/main: files=0; exit=1
+origin/pr-2: files=0; exit=1
+origin/pr-3: files=0; exit=1
+origin/build/adventure-club-app: files=0; exit=1
+origin/r19-1: files=0; exit=1
+origin/r19-2: files=0; exit=1
+origin/r19-3: files=0; exit=1
+origin/r19-4: files=0; exit=1
+origin/r19-5: files=0; exit=1
+
+$ git grep -n -F 'article.dataset.amazonUrl =' origin/pr-3 -- scripts/store-preview/store.mjs
+origin/pr-3:scripts/store-preview/store.mjs:51:    if (group === 'Book One') article.dataset.amazonUrl = '';
+
+$ git show --format=%H%n%s --name-only 011737c
+011737c9ccaf0559687e4482db03993a7dc9b92e
+Configure the ruled Gift Box shipping methods [skip netlify]
+
+dustin-courageous-netlify/gift-box.html
+gift-box.html
+scripts/store-functions/store-preview/payment.test.mjs
+scripts/store-functions/store-preview/shipping.mjs
+scripts/store-functions/store-preview/store.mjs
+scripts/store-functions/store-preview/store.test.mjs
+scripts/store-functions/store-preview/synthetic-payment.mjs
+scripts/store-payment-walkthrough.mjs
+scripts/store-preview-walkthrough.mjs
+scripts/store-preview/index.html
+scripts/store-preview/store.mjs
+
+$ git show 011737c:scripts/store-functions/store-preview/shipping.mjs | nl -ba | rg "giftBoxPerBoxCents"
+    12	const giftBoxPerBoxCents = Object.freeze({ standard: 1500, priority: 2299, overnight: 4500 });
+    26	    giftBoxPerBoxCents,
+    56	      cents: config.giftBoxPerBoxCents[giftBoxSelection] * boxQuantity,
+
+GitHub connector fetch_pr response excerpts
+{"number":2,"state":"open","draft":true,"merged":false,"head":"handoff/02-club-merge-readiness","head_sha":"ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2","base":"build/adventure-club-app","base_sha":"29301138b40644a9f38973048834c656b497b1a9","merged_at":null}
+{"number":3,"state":"open","draft":true,"merged":false,"head":"work/dustin-store-preview","head_sha":"e880e9da5fc385eea378bc6c108d10d1fad89d20","base":"main","base_sha":"57b37be469569b909095172de0cd5bc392a755b8","merged_at":null}
+
+Netlify connector get_deploy response excerpt for deploy 6aa23a457443fc00089deafe
+{"state":"ready","commit_ref":"57b37be469569b909095172de0cd5bc392a755b8","branch":"main","context":"production","available_functions":[]}
+
+$ python /workspace/work/r20-1-verify.py (exact source excerpt and source-path checks)
+PASS exact substring match for 7 committed quotation sections
+PASS foundation local source paths and immutable GitHub blob paths exist
