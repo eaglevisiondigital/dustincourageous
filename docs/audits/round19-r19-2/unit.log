@@ -1,0 +1,62 @@
+
+> dustin-courageous-store-preview@1.0.0 test
+> node --test scripts/store-functions/store-preview/*.test.mjs
+
+✔ concurrent sandbox checkouts claim and confirm one order on disk (76.480296ms)
+✔ a persisted sandbox claim prevents a new dispatch after interruption (33.119624ms)
+✔ fresh operator processes inspect local original claims and results without exposing or changing records (607.901005ms)
+✔ the deployment boundary exposes named test tokens only in preview and local development (83.730085ms)
+✔ synthetic token → NMI request contract → stored confirmation for BOOK1-PB × 1 (standard) (6.183635ms)
+✔ synthetic token → NMI request contract → stored confirmation for BOOK1-HC × 1 (priority) (2.627858ms)
+✔ synthetic token → NMI request contract → stored confirmation for BOOK1-PB × 2 (standard) (1.87656ms)
+✔ synthetic token → NMI request contract → stored confirmation for GIFT-BOX × 1 (standard) (1.527948ms)
+✔ synthetic token → NMI request contract → stored confirmation for SHIRT-KIDS × 1 (standard) (4.107613ms)
+✔ synthetic token → NMI request contract → stored confirmation for SHIRT-ADULT × 1 (standard) (1.87779ms)
+✔ synthetic token → NMI request contract → stored confirmation for CLUB-CHILD × 1 (standard) (5.243654ms)
+✔ synthetic token → NMI request contract → stored confirmation for CLUB-FAMILY × 1 (standard) (3.092816ms)
+✔ synthetic token → NMI request contract → stored confirmation for CLUB-MINISTRY × 1 (standard) (9.799652ms)
+✔ multi-book priority is rejected before storage or synthetic dispatch (16.90322ms)
+✔ saved unsupported priority lookup is read-only and cart-bound (4.47568ms)
+✔ a partial mixed quote includes configured shipping and separates the recurring amount (1.765618ms)
+✔ system error and decline stop confirmation, order creation and opt-in to Club access (3.980766ms)
+✔ only one concurrent payment can dispatch and a completed checkout replays the same order and subscription (3.264367ms)
+✔ an uncertain provider outcome is durable and cannot dispatch again (1.603846ms)
+✔ a stored gated checkout cannot be upgraded and malformed payment tokens never claim an order (2.730459ms)
+✔ preview rejects buyer-supplied prices before any order claim or payment dispatch (0.953724ms)
+✔ the checkout API returns the exact locked policy (0.45168ms)
+✔ the NMI adapter refuses non-production contexts and requires every configuration value (0.441949ms)
+✔ the live adapter contract uses a stub transport, rejects synthetic inputs and classifies uncertainty (5.82568ms)
+✔ the NMI recurring transport sends JSON numbers and preserves both provider references (0.727197ms)
+✔ the monthly plan preserves the intended billing day across a short first month (0.238932ms)
+✔ hosted fields honor the server activation result and forward only one token at a time (0.939142ms)
+✔ the normal checkout route uses the authenticated adapter only with explicitly enabled local sandbox configuration (81.024972ms)
+ℹ Local gate without keys: catalog HTTP 200 sandbox_unavailable, submit HTTP 503 sandbox_configuration_missing
+ℹ Client-supplied price without keys: HTTP 400, no ledger entry or outbound dispatch
+ℹ Unset shirt quotes: HTTP 422. Invalid token and client price: HTTP 400. Test dispatches: 0.
+ℹ BOOK1-PB: HTTP 201/200, test amount 22.98, one dispatch, one-time sale
+ℹ BOOK1-HC: HTTP 201/200, test amount 27.98, one dispatch, one-time sale
+ℹ GIFT-BOX: HTTP 201/200, test amount 84.99, one dispatch, one-time sale
+ℹ CLUB-CHILD: HTTP 201/200, test amount 9.99, one dispatch, monthly 9.99 scheduled 20261230
+ℹ CLUB-FAMILY: HTTP 201/200, test amount 19.99, one dispatch, monthly 19.99 scheduled 20261230
+ℹ CLUB-MINISTRY: HTTP 201/200, test amount 49, one dispatch, monthly 49 scheduled 20261230
+ℹ Provider code 2: HTTP 402 test_payment_declined, no order or subscription, one dispatch across replay
+ℹ Provider code 3: HTTP 409 test_payment_unknown, no order or subscription, one dispatch across replay
+✔ every product or variant persists as a synthetic USD order at the payment gate (97.122847ms)
+✔ ordinary production and branch contexts cannot open preview order storage (2.944148ms)
+✔ concurrent retries use one persisted order and an altered cart cannot overwrite it (18.772909ms)
+✔ spoofed pricing, buyer data, duplicate items and multiple membership tiers are rejected (2.031011ms)
+✔ shipping fields follow the separate book and Gift Box rulings (0.385326ms)
+✔ shipping quotes apply separately selected book and Gift Box rates (11.117627ms)
+✔ Gift Box quotes and checkout identity preserve each ruled method and existing records (5.383296ms)
+ℹ standard: one box 1500 cents, two boxes 3000 cents, merchandise 13998 cents, first HTTP 201, same-method replay HTTP 200, changed method HTTP 409
+ℹ priority: one box 2299 cents, two boxes 4598 cents, merchandise 13998 cents, first HTTP 201, same-method replay HTTP 200, changed method HTTP 409
+ℹ overnight: one box 4500 cents, two boxes 9000 cents, merchandise 13998 cents, first HTTP 201, same-method replay HTTP 200, changed method HTTP 409
+ℹ Historic order without Gift Box method: replay HTTP 200, original receipt and previously pending shipping preserved
+ℹ tests 35
+ℹ suites 0
+ℹ pass 35
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 798.593377

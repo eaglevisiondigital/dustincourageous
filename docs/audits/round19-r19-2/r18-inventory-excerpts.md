@@ -1,0 +1,20 @@
+# R18-5 engineer-owned inventory excerpts
+
+These are the 11 selected rows with their original verdict, owner and evidence cells. The link definitions below resolve to the records cited by R18-5.
+
+| Gate | R18 verdict | R18 owner | R18-5 evidence |
+| --- | --- | --- | --- |
+| Sitting C · Original order and subscription linkage | NOT READY | ENGINEER | DIAGNOSED-AND-OWNED by ENGINEER. Capture genuine first-charge order and subscription correlations and reconcile them to the authorized provider lookup after the relevant A/B/C rows land. [R18-2 per-gate evidence][gates] |
+| Draft Store multi-book priority hold | NOT READY | ENGINEER | DIAGNOSED-AND-OWNED by ENGINEER. The combined candidate rejects the case, but exact PR #3 returned HTTP 201 and 2,998 cents. Land the correction on the draft in an authorized landing and verify rejection again. [R18-2 per-gate evidence][gates] · [Exact-draft fixture][store] |
+| Draft Store standalone pricing and pending-rate labels | NOT READY | ENGINEER | DIAGNOSED-AND-OWNED by ENGINEER. The combined candidate passes. Authorized draft landing and a new standalone and checkout parity check remain. [R18-2 per-gate evidence][gates] · [Exact-draft fixture][store] |
+| Draft Store marketing homepage containment | NOT READY | ENGINEER | DIAGNOSED-AND-OWNED by ENGINEER. The combined candidate passes at 390/390. Exact PR #3 is 390/434. Authorized landing and exact-draft measurement remain. [R18-2 per-gate evidence][gates] · [Exact-draft fixture][store] |
+| Production marketing copy and honesty | NOT READY | ENGINEER | DIAGNOSED-AND-OWNED by ENGINEER. Both draft corrections stand. Current production main retains “Pre-Order Now” in 25 tracked pages. An authorized copy release and deployed read-back are still due. [R18-2 per-gate evidence][gates] |
+| Reviewed guard landing on draft PR #3 | NOT READY | ENGINEER | DIAGNOSED-AND-OWNED by ENGINEER. Both checkout protections are integrated on the isolated candidate. Exact PR #3 lacks the landings. Land on the draft in a separately authorized change and retry exact-draft tests. [R18-2 per-gate evidence][gates] |
+| Production and closed-session reconciliation | NOT READY | ENGINEER | DIAGNOSED-AND-OWNED by ENGINEER. The operator-side local recovery utility is implemented. Durable production order and attempt storage, authenticated buyer recovery and authoritative provider lookup verification still need engineering. [R18-2 per-gate evidence][gates] |
+| Guarded Store production runtime and secret destination | NOT READY | ENGINEER | DIAGNOSED-AND-OWNED by ENGINEER. Implement the guarded Store and Club buyer caller and approved Functions secret route. Integrate paid-state recovery, provider reconciliation, fulfillment, entitlement and renewal events. [R18-2 per-gate evidence][gates] |
+| Authorized provider test-mode proof | NOT READY | ENGINEER | DIAGNOSED-AND-OWNED by ENGINEER. Run each authorized case through the ordinary runtime as the relevant A/B/C inputs and independent quotes land, then reconcile provider-side results. [R18-2 per-gate evidence][gates] |
+| Post-credential sandbox reconciliation | NOT READY | ENGINEER | DIAGNOSED-AND-OWNED by ENGINEER. Compare storefront, isolated Functions, ledger and independently retrieved authorized provider evidence for each applicable scenario, then terminate the isolated credential session. [R18-2 per-gate evidence][gates] |
+| Post-credential production verification | NOT READY | ENGINEER | DIAGNOSED-AND-OWNED by ENGINEER. After the guarded production runtime and entry are ready, verify field presence by name, durable recovery, provider reconciliation, paid fulfillment, entitlement and renewal safeguards. [R18-2 per-gate evidence][gates] |
+
+[gates]: https://github.com/eaglevisiondigital/dustincourageous/blob/4636f1f3d23b796f868d012dc1cad20495de1179/docs/audits/round18-r18-2/README.md
+[store]: https://github.com/eaglevisiondigital/dustincourageous/blob/98640bb863ef32da12eef18a230a658d2426870f/docs/audits/round18-r18-5/store-spot.log

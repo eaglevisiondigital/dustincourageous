@@ -1,0 +1,108 @@
+--- a/rehearsal.mjs
++++ b/rehearsal.mjs
+@@ -238,0 +239,3 @@
++  ['GIFT-BOX', 'standard', 8499, 1500, 0, 'standard'],
++  ['GIFT-BOX', 'standard', 9298, 2299, 0, 'priority'],
++  ['GIFT-BOX', 'standard', 11499, 4500, 0, 'overnight'],
+@@ -266 +269 @@
+-  for (const sku of ['GIFT-BOX', 'SHIRT-KIDS', 'SHIRT-ADULT']) {
++  for (const sku of ['SHIRT-KIDS', 'SHIRT-ADULT']) {
+@@ -273 +276 @@
+-  console.log('Default merchandise quotes: GIFT-BOX, SHIRT-KIDS, SHIRT-ADULT each 422 sandbox_shipping_unset; adapter=0; records=0');
++  console.log('Default shirt quotes: SHIRT-KIDS and SHIRT-ADULT each 422 sandbox_shipping_unset; adapter=0; records=0');
+@@ -275 +278,3 @@
+-  assert.equal(configured.policy.shipping.giftBoxPerBoxCents, null);
++  const ruledRates = { standard: 1500, priority: 2299, overnight: 4500 };
++  assert.deepEqual(configured.policy.shipping.giftBoxPerBoxCents, ruledRates);
++  console.log(`Store policy GET ${JSON.stringify(configured.policy.shipping.giftBoxPerBoxCents)}`);
+@@ -324 +329 @@
+-  async function review(sku, shippingMethod = 'standard', companionSku) {
++  async function review(sku, shippingMethod = 'standard', companionSku, giftBoxMethod) {
+@@ -331,0 +337 @@
++    if (giftBoxMethod) await page.getByLabel('Gift Box shipping').selectOption(giftBoxMethod);
+@@ -341 +347 @@
+-  const heldMerchandise = [['GIFT-BOX', 6999], ['SHIRT-KIDS', 1999], ['SHIRT-ADULT', 2500]];
++  const heldMerchandise = [['SHIRT-KIDS', 1999], ['SHIRT-ADULT', 2500]];
+@@ -352,3 +357,0 @@
+-    if (evidenceDirectory && sku === 'GIFT-BOX') {
+-      await page.locator('#cart').screenshot({ path: path.join(evidenceDirectory, 'gift-box-shipping-hold.png') });
+-    }
+@@ -358,2 +361,12 @@
+-  for (const [sku, shipping, cents, shippingCents, monthlyCents] of cases) {
+-    await review(sku, shipping);
++  for (const [sku, shipping, cents, shippingCents, monthlyCents, giftBoxMethod] of cases) {
++    await review(sku, shipping, undefined, giftBoxMethod);
++    if (giftBoxMethod) {
++      const policyText = await page.locator('#checkout-policy').innerText();
++      const shippingLabel = `${giftBoxMethod[0].toUpperCase()}${giftBoxMethod.slice(1)} Gift Box shipping and handling`;
++      const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(shippingCents / 100);
++      assert.ok(policyText.includes(`${shippingLabel} · ${dollars}`));
++      assert.equal(await page.getByLabel('Gift Box shipping').inputValue(), giftBoxMethod);
++      assert.equal(await page.getByLabel('Book shipping').isVisible(), false);
++      assert.equal(await page.locator('[data-sku="GIFT-BOX"] strong').innerText(), '$69.99');
++      if (evidenceDirectory) await page.locator('#cart').screenshot({ path: path.join(evidenceDirectory, `gift-box-${giftBoxMethod}-review.png`) });
++    }
+@@ -372,0 +386 @@
++    if (giftBoxMethod) assert.equal(saved.order.shipping.giftBoxSelection, giftBoxMethod);
+@@ -383 +397,8 @@
+-    console.log(`${sku}: cart=1; review=visible; gate=sandbox; default caller POST=201; adapter=${dispatch.action} auth+token only; server cents=${cents}; shipping cents=${shippingCents ?? 'n/a'}; record=sandbox_confirmed; receipt=visible; charge=0; fulfillment=disabled; replay=200 same order one dispatch`);
++    if (giftBoxMethod) {
++      const changed = await submit({ ...response.request().postDataJSON(), giftBoxShippingMethod: giftBoxMethod === 'standard' ? 'priority' : 'standard' });
++      assert.equal(changed.status, 409);
++      assert.equal(gatewayCalls.filter(call => call.orderId === order.id).length, 1);
++      assert.deepEqual((await recorded(order.id)).order, order);
++      console.log(`Gift Box ${giftBoxMethod}: original receipt and one dispatch preserved after changed method HTTP ${changed.status}`);
++    }
++    console.log(`${sku}${giftBoxMethod ? ` ${giftBoxMethod}` : ''}: cart=1; review=visible; gate=sandbox; default caller POST=201; adapter=${dispatch.action} auth+token only; server cents=${cents}; shipping cents=${shippingCents ?? 'n/a'}; record=sandbox_confirmed; receipt=visible; charge=0; fulfillment=disabled; replay=200 same order one dispatch`);
+@@ -492,2 +513,2 @@
+-  assert.equal((await recordedIds()).length, 8);
+-  assert.equal(gatewayCalls.length, 8);
++  assert.equal((await recordedIds()).length, cases.length + 3);
++  assert.equal(gatewayCalls.length, cases.length + 3);
+@@ -572,0 +594 @@
++  const callsBeforeSynthetic = gatewayCalls.length;
+@@ -592 +614 @@
+-    assert.equal(gatewayCalls.length, 10);
++    assert.equal(gatewayCalls.length, callsBeforeSynthetic);
+@@ -611 +633 @@
+-  assert.equal(ids.length, 15);
++  assert.equal(ids.length, cases.length + 9);
+@@ -656 +678 @@
+-  console.log('LOOPBACK REHEARSAL PASS: 5 account-path variants; 3 sandbox shipping holds with separate synthetic receipts; 3 linked fixture renewals; decline/failure/duplicate covered; actual NMI calls=0');
++  console.log('LOOPBACK REHEARSAL PASS: 8 loopback gateway cases; 2 shirt quote holds with separate synthetic receipts; 3 linked fixture renewals; decline/failure/duplicate covered; actual NMI calls=0');
+--- a/store-convergence.mjs
++++ b/store-convergence.mjs
+@@ -106 +106 @@
+-    const gift = '$69.99 plus shipping and handling. The shipping rate is pending approval. Website ordering is not open yet.';
++    const gift = '$69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.';
+@@ -115,0 +116,30 @@
++  // Keep the book and Gift Box delivery selections independent in one new order.
++  await page.evaluate(() => sessionStorage.clear());
++  await page.goto(`${origin}/store-preview/`);
++  for (const sku of ['BOOK1-HC', 'GIFT-BOX']) await page.locator(`[data-sku="${sku}"] button`).click();
++  await page.getByRole('button', { name: 'Review test order' }).click();
++  await page.getByLabel('Book shipping').selectOption('priority');
++  await page.getByLabel('Gift Box shipping').selectOption('overnight');
++  assert.match(await page.locator('#checkout-policy').innerText(), /Priority book shipping · \$14\.99/);
++  assert.match(await page.locator('#checkout-policy').innerText(), /Overnight Gift Box shipping and handling · \$45\.00/);
++  assert.match(await page.locator('#totals').innerText(), /\$59\.99/);
++  assert.match(await page.locator('#totals').innerText(), /\$149\.97/);
++  for (const width of [320, 390]) {
++    await page.setViewportSize({ width, height: 820 });
++    const geometry = await page.evaluate(() => ({ viewport: innerWidth, document: document.documentElement.scrollWidth }));
++    console.log(`Mixed-cart shipping review containment: viewport/document ${geometry.viewport}/${geometry.document}`);
++    assert.deepEqual(geometry, { viewport: width, document: width });
++  }
++  if (evidenceDirectory) await page.locator('#cart').screenshot({ path: path.join(evidenceDirectory, 'mixed-cart-review-390.png') });
++  const mixedReceipt = page.waitForResponse(response => response.url() === endpoint && response.request().method() === 'POST');
++  await page.getByRole('button', { name: 'Save synthetic order' }).click();
++  const mixed = await mixedReceipt;
++  assert.equal(mixed.status(), 201);
++  const { order } = await mixed.json();
++  assert.equal(order.shipping.selection, 'priority');
++  assert.equal(order.shipping.giftBoxSelection, 'overnight');
++  assert.equal(order.shipping.handlingAndShippingCents, 5999);
++  assert.equal(order.totals.merchandiseCents, 8998);
++  assert.deepEqual(syntheticRecords.get(order.id).value, order);
++  assert.equal(order.payment.chargeCents, 0);
++  console.log(`Mixed Book One hardcover + Gift Box fixture: viewport/document 390/390; book priority 1499 + Gift Box overnight 4500 = ${order.shipping.handlingAndShippingCents} shipping cents; merchandise ${order.totals.merchandiseCents}; subtotal ${order.shipping.handlingAndShippingCents + order.totals.merchandiseCents}; HTTP ${mixed.status()} original record saved; charge=${order.payment.chargeCents}`);

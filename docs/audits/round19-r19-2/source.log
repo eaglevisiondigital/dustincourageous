@@ -1,0 +1,114 @@
+$ node --version
+v24.22.3
+
+$ chromium --version
+Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)
+
+$ git remote get-url origin
+https://github.com/eaglevisiondigital/dustincourageous.git
+
+$ git ls-remote origin refs/heads/main refs/pull/2/head refs/pull/3/head refs/heads/r18-1 refs/heads/r18-2 refs/heads/r18-3 refs/heads/r18-5
+57b37be469569b909095172de0cd5bc392a755b8	refs/heads/main
+bc8c173405ca0898ebd6962bb0e918310b10b3ff	refs/heads/r18-1
+4636f1f3d23b796f868d012dc1cad20495de1179	refs/heads/r18-2
+13d3f8e86ef30eadf7f983f2d244b5749624347c	refs/heads/r18-3
+98640bb863ef32da12eef18a230a658d2426870f	refs/heads/r18-5
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2	refs/pull/2/head
+e880e9da5fc385eea378bc6c108d10d1fad89d20	refs/pull/3/head
+
+$ git rev-parse HEAD
+011737c9ccaf0559687e4482db03993a7dc9b92e
+
+$ git merge-base --is-ancestor e880e9d HEAD
+exit=0
+
+$ git merge-base --is-ancestor 803bb1e HEAD
+exit=1
+
+$ git merge-base --is-ancestor dd61e66 HEAD
+exit=1
+
+$ git merge-base --is-ancestor b195709 HEAD
+exit=0
+
+$ git merge-base --is-ancestor 613a87a HEAD
+exit=0
+
+$ git merge-base --is-ancestor 0112948 HEAD
+exit=0
+
+$ git merge-base --is-ancestor 65f1199 HEAD
+exit=0
+
+$ git merge-base --is-ancestor 73c6092 HEAD
+exit=0
+
+$ git merge-base --is-ancestor 4636f1f HEAD
+exit=0
+
+$ git log --format=%h\ %s --ancestry-path origin/pr/3..HEAD
+011737c Configure the ruled Gift Box shipping methods [skip netlify]
+4636f1f Record all eleven engineer gate dispositions and current isolated evidence [skip netlify]
+73c6092 Read original isolated checkout status after the browser session closes [skip netlify]
+65f1199 Carry reviewed Store shipping and checkout recovery onto the isolated activation candidate [skip netlify]
+0112948 Record Round 17 activation rehearsal and carry the David pack [skip netlify]
+8879240 Rehearse eight overlapping Club checkout requests [skip netlify]
+8cc2e58 Reissue the activation pack and prove the isolated checkout rehearsal [skip netlify]
+e590e46 Establish the Round 16 handoff foundation [skip netlify]
+613a87a Preserve the sandbox checkout hold across an interrupted reload [skip netlify]
+b195709 Persist atomic local sandbox checkout claims [skip netlify]
+741e980 Add a read-only isolated Store preflight [skip netlify]
+3682fcc Hold ambiguous recurring payment reference matches [skip netlify]
+2cae9bb Harden the sandbox caller and rehearse linked renewals [skip netlify]
+c36f132 Carry the existing local sandbox checkout onto the Store successor [skip netlify]
+
+$ git grep -n createLiveNmiGateway for non-test runtime modules
+scripts/store-functions/store-preview/nmi.mjs:125:export function createLiveNmiGateway({ context, env, send = fetch }) {
+
+$ git grep -l "Pre-Order Now" origin/main -- "*.html" | wc -l
+25
+
+$ git grep -l "Pre-Order Now" HEAD -- "*.html" | wc -l
+0
+
+$ git show origin/main:netlify.toml
+[build]
+  command = "node scripts/social-preview.cjs"
+  publish = "."
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/dc-shield-favicon-v23-1*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/dc-shield-apple-touch-v23-1.png"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/site.webmanifest"
+  [headers.values]
+    Cache-Control = "no-cache, no-store, must-revalidate"
+
+$ git diff --check 4636f1f..HEAD
+exit=0
+
+$ git ls-remote --heads origin refs/heads/round12/r12-* and git rev-list HEAD (SHA intersection count only)
+excluded refs=6; candidate ancestry matches=0
+
+$ git rev-parse HEAD after mobile review fit fix
+91f436295b71418cff4cf538303a59e437826777
+
+$ git merge-base --is-ancestor b195709 origin/pr/3
+exit=1
+
+$ git merge-base --is-ancestor 613a87a origin/pr/3
+exit=1

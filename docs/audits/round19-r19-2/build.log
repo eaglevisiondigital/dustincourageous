@@ -1,0 +1,17 @@
+$ npm ci --ignore-scripts --no-audit --no-fund --cache /workspace/work/r19-2-npm-cache
+npm warn deprecated @opentelemetry/sdk-trace-node@2.12.0: Use @opentelemetry/sdk-trace package
+npm warn deprecated @opentelemetry/sdk-trace-base@2.12.0: Use @opentelemetry/sdk-trace package
+
+added 52 packages in 1s
+
+$ node scripts/build-store-preview.cjs
+exit=0
+
+$ cat store-preview-dist/store-preview/revision.json
+{"commit":"011737c9ccaf0559687e4482db03993a7dc9b92e"}
+
+$ node scripts/build-store-preview.cjs after mobile review fit fix
+exit=0
+
+$ cat store-preview-dist/store-preview/revision.json
+{"commit":"91f436295b71418cff4cf538303a59e437826777"}
