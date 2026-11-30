@@ -1,0 +1,6 @@
+netlify-cli/27.20.1 linux-x64 node-v24.22.3
+Loaded function store-preview
+Sandbox preflight: loopback; HTTP 200; revision=91f436295b71418cff4cf538303a59e437826777; payment.mode=sandbox_unavailable; payment.live=false; public component field=ABSENT; no POST or provider calls
+Sandbox preflight rejected the revision, gate, or payment field set.
+Configured mode assertion exit=1
+After shutdown, 127.0.0.1:48893 accepts connections = False

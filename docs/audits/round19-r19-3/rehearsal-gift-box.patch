@@ -1,0 +1,70 @@
+--- a/docs/audits/round15-r15-1/rehearsal.mjs
++++ b/docs/audits/round15-r15-1/rehearsal.mjs
+@@ -223,0 +224,5 @@
++const giftBoxCases = [
++  ['GIFT-BOX', 'standard', 8499, 1500, 0],
++  ['GIFT-BOX', 'priority', 9298, 2299, 0],
++  ['GIFT-BOX', 'overnight', 11499, 4500, 0],
++];
+@@ -224,0 +230 @@
++  ...giftBoxCases,
+@@ -254 +260 @@
+-  for (const sku of ['GIFT-BOX', 'SHIRT-KIDS', 'SHIRT-ADULT']) {
++  for (const sku of ['SHIRT-KIDS', 'SHIRT-ADULT']) {
+@@ -261 +267 @@
+-  console.log('Default merchandise quotes: GIFT-BOX, SHIRT-KIDS, SHIRT-ADULT each 422 sandbox_shipping_unset; adapter=0; records=0');
++  console.log('Default merchandise quotes: SHIRT-KIDS and SHIRT-ADULT each 422 sandbox_shipping_unset; adapter=0; records=0');
+@@ -263 +269,4 @@
+-  assert.equal(configured.policy.shipping.giftBoxPerBoxCents, null);
++  assert.deepEqual(configured.policy.shipping.giftBoxPerBoxCents, {
++    standard: 1500, priority: 2299, overnight: 4500,
++  });
++  console.log('Configured Gift Box policy (cents per box): standard=1500; priority=2299; overnight=4500');
+@@ -319 +328,5 @@
+-    if (shippingMethod === 'priority') await page.getByLabel('Book shipping').selectOption('priority');
++    if (sku === 'GIFT-BOX') {
++      await page.getByLabel('Gift Box shipping').selectOption(shippingMethod);
++    } else if (shippingMethod === 'priority') {
++      await page.getByLabel('Book shipping').selectOption('priority');
++    }
+@@ -329 +342 @@
+-  const heldMerchandise = [['GIFT-BOX', 6999], ['SHIRT-KIDS', 1999], ['SHIRT-ADULT', 2500]];
++  const heldMerchandise = [['SHIRT-KIDS', 1999], ['SHIRT-ADULT', 2500]];
+@@ -340,3 +352,0 @@
+-    if (evidenceDirectory && sku === 'GIFT-BOX') {
+-      await page.locator('#cart').screenshot({ path: path.join(evidenceDirectory, 'gift-box-shipping-hold.png') });
+-    }
+@@ -348,0 +359,5 @@
++    if (sku === 'GIFT-BOX') {
++      const label = shipping[0].toUpperCase() + shipping.slice(1);
++      const price = (shippingCents / 100).toFixed(2);
++      assert.ok(await page.getByText(`${label} Gift Box shipping and handling · $${price}`, { exact: true }).isVisible());
++    }
+@@ -354,0 +370,4 @@
++    if (sku === 'GIFT-BOX') {
++      assert.equal(order.shipping.giftBoxSelection, shipping);
++      assert.equal(response.request().postDataJSON().giftBoxShippingMethod, shipping);
++    }
+@@ -371,2 +390,3 @@
+-    console.log(`${sku}: cart=1; review=visible; gate=sandbox; default caller POST=201; adapter=${dispatch.action} auth+token only; server cents=${cents}; shipping cents=${shippingCents ?? 'n/a'}; record=sandbox_confirmed; receipt=visible; charge=0; fulfillment=disabled; replay=200 same order one dispatch`);
+-    if (evidenceDirectory && ['BOOK1-PB', 'CLUB-FAMILY'].includes(sku)) {
++    console.log(`${sku}${sku === 'GIFT-BOX' ? ` ${shipping}` : ''}: cart=1; review=visible; gate=sandbox; default caller POST=201; adapter=${dispatch.action} auth+token only; server cents=${cents}; shipping cents=${shippingCents ?? 'n/a'}; record=sandbox_confirmed; receipt=visible; charge=0; fulfillment=disabled; replay=200 same order one dispatch`);
++    if (evidenceDirectory && ['BOOK1-PB', 'CLUB-FAMILY', 'GIFT-BOX'].includes(sku)) {
++      const filename = sku === 'GIFT-BOX' ? `${sku.toLowerCase()}-${shipping}` : sku.toLowerCase();
+@@ -374 +394 @@
+-        path: path.join(evidenceDirectory, `${sku.toLowerCase()}-fixture-receipt.png`),
++        path: path.join(evidenceDirectory, `${filename}-fixture-receipt.png`),
+@@ -483,2 +503,2 @@
+-  assert.equal((await recordedIds()).length, 8);
+-  assert.equal(gatewayCalls.length, 8);
++  assert.equal((await recordedIds()).length, cases.length + 3);
++  assert.equal(gatewayCalls.length, cases.length + 3);
+@@ -580 +600 @@
+-    assert.equal(gatewayCalls.length, 10);
++    assert.equal(gatewayCalls.length, cases.length + 5);
+@@ -584 +604 @@
+-  assert.equal(ids.length, 13);
++  assert.equal(ids.length, cases.length + 5 + heldMerchandise.length);
+@@ -611 +631 @@
+-  console.log('LOOPBACK REHEARSAL PASS: 5 account-path variants; 3 sandbox shipping holds with separate synthetic receipts; 3 linked fixture renewals; decline/failure/duplicate covered; actual NMI calls=0');
++  console.log(`LOOPBACK REHEARSAL PASS: ${cases.length} account-path cases including ${giftBoxCases.length} Gift Box shipping rates; ${heldMerchandise.length} shirt shipping holds with separate synthetic receipts; 3 linked fixture renewals; decline/failure/duplicate covered; actual NMI calls=0`);

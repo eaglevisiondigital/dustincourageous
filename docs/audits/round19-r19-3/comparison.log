@@ -1,0 +1,26 @@
+Refs at time of testing (git ls-remote origin)
+57b37be469569b909095172de0cd5bc392a755b8	refs/heads/main
+4636f1f3d23b796f868d012dc1cad20495de1179	refs/heads/r18-2
+13d3f8e86ef30eadf7f983f2d244b5749624347c	refs/heads/r18-3
+e880e9da5fc385eea378bc6c108d10d1fad89d20	refs/pull/3/head
+Runtime source and config are identical on R18-3 and its carried executable pin (git diff --exit-code): exit 0
+git merge-base --is-ancestor e880e9d 91f4362: exit 0
+git merge-base --is-ancestor 0112948 91f4362: exit 0
+git merge-base --is-ancestor b195709 91f4362: exit 0
+git merge-base --is-ancestor 613a87a 91f4362: exit 0
+git merge-base --is-ancestor 65f1199 91f4362: exit 0
+git merge-base --is-ancestor 4636f1f 91f4362: exit 0
+git merge-base --is-ancestor 011737c 91f4362: exit 0
+R19-2 tested runtime 91f436295b71418cff4cf538303a59e437826777 Keep shipping review within the phone viewport [skip netlify]
+ .../store-functions/store-preview/payment.test.mjs | 20 +++----
+ scripts/store-functions/store-preview/shipping.mjs | 18 ++++--
+ scripts/store-functions/store-preview/store.mjs    | 14 +++--
+ .../store-functions/store-preview/store.test.mjs   | 70 ++++++++++++++++++----
+ .../store-preview/synthetic-payment.mjs            | 14 +++--
+ scripts/store-preview/index.html                   |  4 ++
+ scripts/store-preview/store.css                    |  2 +-
+ scripts/store-preview/store.mjs                    | 36 ++++++++---
+ 8 files changed, 135 insertions(+), 43 deletions(-)
+R18 vs R19 carried activation harness: 31/31 outcome lines byte-identical after SHA header.
+R18 combined vs R19 successor harness: all unchanged case and safety lines byte-identical. Only Gift Box, grouping and aggregate output vary.
+Masked fixture records: 15 outcomes; 13 local dispatches; 3 linked renewals; duplicate statuses 201/409/409/409/409/409/409/409; replay 200; NMI calls 0.
