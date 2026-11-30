@@ -1,0 +1,5 @@
+$ git archive 0fa583e02c2ba841ecbe088e983a7b55a384e3b0
+$ node scripts/social-preview.cjs && node scripts/build-store-preview.cjs
+[site-update] Paperback price set to $14.99 across 25 HTML pages.
+[social-preview] Approved 1200x630 artwork connected to 25 HTML pages.
+{"commit":"0fa583e02c2ba841ecbe088e983a7b55a384e3b0"}

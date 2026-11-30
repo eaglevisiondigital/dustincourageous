@@ -1,0 +1,20 @@
+phone-320 PASS signup-tiers Child $9.99 / month
+desktop PASS signup-tiers Child $9.99 / month
+phone-390 PASS signup-tiers Child $9.99 / month
+phone-430 PASS signup-tiers Child $9.99 / month
+desktop PASS signup-tiers Family $19.99 / month
+phone-320 PASS signup-tiers Family $19.99 / month
+phone-390 PASS signup-tiers Family $19.99 / month
+phone-430 PASS signup-tiers Family $19.99 / month
+phone-320 PASS signup-tiers Ministry or homeschool $49.00 / month
+phone-390 PASS signup-tiers Ministry or homeschool $49.00 / month
+desktop PASS signup-tiers Ministry or homeschool $49.00 / month
+phone-430 PASS signup-tiers Ministry or homeschool $49.00 / month
+phone-430 PASS synthetic adult sign-in; Walker Family loaded
+phone-320 PASS synthetic adult sign-in; Walker Family loaded
+phone-390 PASS synthetic adult sign-in; Walker Family loaded
+desktop PASS synthetic adult sign-in; Walker Family loaded
+phone-430 PASS two-page synthetic reader opened and saved both pages; modal rect and scroll {"start":0,"end":154,"limit":154,"width":392,"content":392,"viewport":430,"document":430}
+phone-320 PASS two-page synthetic reader opened and saved both pages; modal rect and scroll {"start":0,"end":262,"limit":262,"width":282,"content":282,"viewport":320,"document":320}
+phone-390 PASS two-page synthetic reader opened and saved both pages; modal rect and scroll {"start":0,"end":222,"limit":222,"width":352,"content":352,"viewport":390,"document":390}
+desktop PASS two-page synthetic reader opened and saved both pages; modal rect and scroll {"start":0,"end":241,"limit":241,"width":1094,"content":1094,"viewport":1440,"document":1440}

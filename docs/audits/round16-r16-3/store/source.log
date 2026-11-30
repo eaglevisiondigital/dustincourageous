@@ -1,0 +1,67 @@
+$ python /workspace/work/r16-3-store-close/r16-source.py
+$ git grep -IlinE all sales final|damaged.{0,40}defective|wrong item|replaced or refunded|returnsPolicy|returns-policy|shipping and return details will be published 0fa583e02c2ba841ecbe088e983a7b55a384e3b0 -- :!docs
+exit 0
+0fa583e02c2ba841ecbe088e983a7b55a384e3b0:dustin-courageous-netlify/shipping-returns.html
+0fa583e02c2ba841ecbe088e983a7b55a384e3b0:scripts/build-store-preview.cjs
+0fa583e02c2ba841ecbe088e983a7b55a384e3b0:scripts/store-functions/store-preview/payment.test.mjs
+0fa583e02c2ba841ecbe088e983a7b55a384e3b0:scripts/store-functions/store-preview/returns-policy.cjs
+0fa583e02c2ba841ecbe088e983a7b55a384e3b0:scripts/store-functions/store-preview/store.mjs
+0fa583e02c2ba841ecbe088e983a7b55a384e3b0:scripts/store-functions/store-preview/store.test.mjs
+0fa583e02c2ba841ecbe088e983a7b55a384e3b0:scripts/store-payment-walkthrough.mjs
+0fa583e02c2ba841ecbe088e983a7b55a384e3b0:scripts/store-preview-walkthrough.mjs
+0fa583e02c2ba841ecbe088e983a7b55a384e3b0:scripts/store-preview/policy.html
+0fa583e02c2ba841ecbe088e983a7b55a384e3b0:scripts/store-preview/store.mjs
+0fa583e02c2ba841ecbe088e983a7b55a384e3b0:shipping-returns.html
+$ git show 0fa583e02c2ba841ecbe088e983a7b55a384e3b0:shipping-returns.html, extract p#direct-order-returns-policy
+All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+$ git show 0fa583e02c2ba841ecbe088e983a7b55a384e3b0:dustin-courageous-netlify/shipping-returns.html, extract p#direct-order-returns-policy
+All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+$ git show 0fa583e02c2ba841ecbe088e983a7b55a384e3b0:scripts/store-functions/store-preview/returns-policy.cjs
+module.exports = 'All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.';
+$ git show 02c1418^:dustin-courageous-netlify/shipping-returns.html
+Shipping and return details will be published before direct website orders open. Until then, book purchases may be fulfilled through third-party retailers or publishing platforms under their applicable shipping and return policies.
+$ git show 02c1418:dustin-courageous-netlify/shipping-returns.html
+All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+$ git show e880e9da5fc385eea378bc6c108d10d1fad89d20:index.html then git show 0fa583e02c2ba841ecbe088e983a7b55a384e3b0:index.html
+BEFORE $12.99
+AFTER  $14.99
+$ git show e880e9da5fc385eea378bc6c108d10d1fad89d20:books.html then git show 0fa583e02c2ba841ecbe088e983a7b55a384e3b0:books.html
+BEFORE $12.99
+AFTER  $14.99
+$ git show e880e9da5fc385eea378bc6c108d10d1fad89d20:gift-box.html then git show 0fa583e02c2ba841ecbe088e983a7b55a384e3b0:gift-box.html
+BEFORE Final package pricing and ordering will be announced before the fall launch.
+AFTER  $69.99 plus shipping and handling. The shipping rate is pending approval. Website ordering is not open yet.
+$ git show e880e9da5fc385eea378bc6c108d10d1fad89d20:gear.html then git show 0fa583e02c2ba841ecbe088e983a7b55a384e3b0:gear.html
+BEFORE Retail price and ordering link will be added once production is finalized.
+AFTER  Kids’ sizes are $19.99. Adult sizes are $25.00. Website ordering is not open yet.
+books.html: The No-Fear Secret™ · September 30, 2026
+books.html: Little Kids Can Do BIG Things Miracle™ · October 30, 2026
+$ git show e880e9da5fc385eea378bc6c108d10d1fad89d20:dustin-courageous-netlify/index.html then git show 0fa583e02c2ba841ecbe088e983a7b55a384e3b0:dustin-courageous-netlify/index.html
+BEFORE $12.99
+AFTER  $14.99
+$ git show e880e9da5fc385eea378bc6c108d10d1fad89d20:dustin-courageous-netlify/books.html then git show 0fa583e02c2ba841ecbe088e983a7b55a384e3b0:dustin-courageous-netlify/books.html
+BEFORE $12.99
+AFTER  $14.99
+$ git show e880e9da5fc385eea378bc6c108d10d1fad89d20:dustin-courageous-netlify/gift-box.html then git show 0fa583e02c2ba841ecbe088e983a7b55a384e3b0:dustin-courageous-netlify/gift-box.html
+BEFORE Final package pricing and ordering will be announced before the fall launch.
+AFTER  $69.99 plus shipping and handling. The shipping rate is pending approval. Website ordering is not open yet.
+$ git show e880e9da5fc385eea378bc6c108d10d1fad89d20:dustin-courageous-netlify/gear.html then git show 0fa583e02c2ba841ecbe088e983a7b55a384e3b0:dustin-courageous-netlify/gear.html
+BEFORE Retail price and ordering link will be added once production is finalized.
+AFTER  Kids’ sizes are $19.99. Adult sizes are $25.00. Website ordering is not open yet.
+dustin-courageous-netlify/books.html: The No-Fear Secret™ · September 30, 2026
+dustin-courageous-netlify/books.html: Little Kids Can Do BIG Things Miracle™ · October 30, 2026
+$ git grep -IliE Dear (Jesus|God),|occult|witchcraft|sorcery|horror|haunted|jump scare|scare for fun|nightmare 0fa583e02c2ba841ecbe088e983a7b55a384e3b0 -- books.html dustin-courageous-netlify/books.html
+exit 1
+(no matches)
+$ git grep -IliE in stock|\bon hand\b|ships? within|deliver(y|s)? (by|within|on) 0fa583e02c2ba841ecbe088e983a7b55a384e3b0 -- index.html books.html gift-box.html gear.html dustin-courageous-netlify/index.html dustin-courageous-netlify/books.html dustin-courageous-netlify/gift-box.html dustin-courageous-netlify/gear.html scripts/store-preview
+exit 1
+(no matches)
+$ git show origin/main:index.html, match exact archived call-to-action labels
+Pre-Order Now
+Pre-Order Book #1
+Shop Books
+$ git show e880e9da5fc385eea378bc6c108d10d1fad89d20:scripts/store-preview/store.mjs, exact old selector copy expression
+select('book-shipping').append(element('option', `${label} · ${money(cents)} per book`, { value: method }));
+element('option', `${bookShippingMethods.priority} · ${money(policy.shipping.bookPriorityPerBookCents)} for one book`, { value: 'priority' }),
+$ git diff --exit-code e880e9da5fc385eea378bc6c108d10d1fad89d20 0fa583e02c2ba841ecbe088e983a7b55a384e3b0 -- scripts/store-functions/store-preview/nmi.mjs scripts/store-functions/store-preview/synthetic-payment.mjs netlify.toml
+exit 0, no output

@@ -1,0 +1,240 @@
+phone-390 PASS signup-tiers Child $9.99 / month
+desktop PASS signup-tiers Child $9.99 / month
+phone-320 PASS signup-tiers Child $9.99 / month
+phone-390 PASS signup-tiers Family $19.99 / month
+phone-320 PASS signup-tiers Family $19.99 / month
+desktop PASS signup-tiers Family $19.99 / month
+phone-430 PASS signup-tiers Child $9.99 / month
+phone-320 PASS signup-tiers Ministry or homeschool $49.00 / month
+desktop PASS signup-tiers Ministry or homeschool $49.00 / month
+phone-390 PASS signup-tiers Ministry or homeschool $49.00 / month
+phone-430 PASS signup-tiers Family $19.99 / month
+phone-430 PASS signup-tiers Ministry or homeschool $49.00 / month
+phone-320 PASS synthetic adult sign-in; Walker Family loaded
+phone-430 PASS synthetic adult sign-in; Walker Family loaded
+phone-390 PASS synthetic adult sign-in; Walker Family loaded
+desktop PASS synthetic adult sign-in; Walker Family loaded
+desktop family-overview {"start":0,"end":2860,"limit":2860,"viewport":1440,"document":1440}
+phone-320 family-overview {"start":0,"end":6295,"limit":6295,"viewport":320,"document":320}
+phone-430 family-overview {"start":0,"end":5447,"limit":5447,"viewport":430,"document":430}
+desktop family-progress-grid {"start":0,"end":2860,"limit":2860,"viewport":1440,"document":1440}
+phone-320 family-progress-grid {"start":0,"end":6295,"limit":6295,"viewport":320,"document":320}
+phone-430 family-progress-grid {"start":0,"end":5447,"limit":5447,"viewport":430,"document":430}
+desktop child-detail-progress {"start":0,"end":2860,"limit":2860,"viewport":1440,"document":1440}
+phone-390 family-overview {"start":0,"end":5751,"limit":5751,"viewport":390,"document":390}
+desktop child-detail-rewards {"start":0,"end":2860,"limit":2860,"viewport":1440,"document":1440}
+phone-430 child-detail-progress {"start":0,"end":5447,"limit":5447,"viewport":430,"document":430}
+phone-320 child-detail-progress {"start":0,"end":6295,"limit":6295,"viewport":320,"document":320}
+desktop child-detail-notifications {"start":0,"end":2860,"limit":2860,"viewport":1440,"document":1440}
+desktop child-detail-reading {"start":0,"end":2860,"limit":2860,"viewport":1440,"document":1440}
+phone-430 child-detail-rewards {"start":0,"end":5447,"limit":5447,"viewport":430,"document":430}
+phone-320 child-detail-rewards {"start":0,"end":6295,"limit":6295,"viewport":320,"document":320}
+phone-390 family-progress-grid {"start":0,"end":5751,"limit":5751,"viewport":390,"document":390}
+phone-430 child-detail-notifications {"start":0,"end":5447,"limit":5447,"viewport":430,"document":430}
+phone-320 child-detail-notifications {"start":0,"end":6295,"limit":6295,"viewport":320,"document":320}
+phone-390 child-detail-progress {"start":0,"end":5751,"limit":5751,"viewport":390,"document":390}
+phone-430 child-detail-reading {"start":0,"end":5447,"limit":5447,"viewport":430,"document":430}
+phone-390 child-detail-rewards {"start":0,"end":5751,"limit":5751,"viewport":390,"document":390}
+phone-320 child-detail-reading {"start":0,"end":6295,"limit":6295,"viewport":320,"document":320}
+desktop membership-access {"start":0,"end":2737,"limit":2737,"viewport":1440,"document":1440}
+phone-390 child-detail-notifications {"start":0,"end":5751,"limit":5751,"viewport":390,"document":390}
+desktop membership-privacy {"start":0,"end":2737,"limit":2737,"viewport":1440,"document":1440}
+phone-390 child-detail-reading {"start":0,"end":5751,"limit":5751,"viewport":390,"document":390}
+desktop membership-referral-support {"start":0,"end":2737,"limit":2737,"viewport":1440,"document":1440}
+phone-320 membership-access {"start":0,"end":4946,"limit":4946,"viewport":320,"document":320}
+phone-430 membership-access {"start":0,"end":4108,"limit":4108,"viewport":430,"document":430}
+desktop membership-settings {"start":0,"end":2737,"limit":2737,"viewport":1440,"document":1440}
+desktop PASS membership-tiers Child $9.99 / month
+desktop PASS membership-tiers Family $19.99 / month
+desktop PASS membership-tiers Ministry or homeschool $49.00 / month
+phone-320 membership-privacy {"start":0,"end":4946,"limit":4946,"viewport":320,"document":320}
+phone-430 membership-privacy {"start":0,"end":4108,"limit":4108,"viewport":430,"document":430}
+phone-320 membership-referral-support {"start":0,"end":4946,"limit":4946,"viewport":320,"document":320}
+phone-390 membership-access {"start":0,"end":4300,"limit":4300,"viewport":390,"document":390}
+desktop membership-order-history {"start":0,"end":2737,"limit":2737,"viewport":1440,"document":1440}
+phone-430 membership-referral-support {"start":0,"end":4108,"limit":4108,"viewport":430,"document":430}
+phone-320 membership-settings {"start":0,"end":4946,"limit":4946,"viewport":320,"document":320}
+phone-320 PASS membership-tiers Child $9.99 / month
+phone-320 PASS membership-tiers Family $19.99 / month
+phone-320 PASS membership-tiers Ministry or homeschool $49.00 / month
+phone-390 membership-privacy {"start":0,"end":4300,"limit":4300,"viewport":390,"document":390}
+desktop PASS policy .order-history-card All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+phone-430 membership-settings {"start":0,"end":4108,"limit":4108,"viewport":430,"document":430}
+phone-430 PASS membership-tiers Child $9.99 / month
+desktop membership-plan {"start":0,"end":2737,"limit":2737,"viewport":1440,"document":1440}
+phone-430 PASS membership-tiers Family $19.99 / month
+phone-430 PASS membership-tiers Ministry or homeschool $49.00 / month
+phone-320 membership-order-history {"start":0,"end":4946,"limit":4946,"viewport":320,"document":320}
+phone-390 membership-referral-support {"start":0,"end":4300,"limit":4300,"viewport":390,"document":390}
+phone-320 PASS policy .order-history-card All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+phone-430 membership-order-history {"start":0,"end":4108,"limit":4108,"viewport":430,"document":430}
+phone-390 membership-settings {"start":0,"end":4300,"limit":4300,"viewport":390,"document":390}
+phone-320 membership-plan {"start":0,"end":4946,"limit":4946,"viewport":320,"document":320}
+desktop settings-notifications {"start":0,"end":2322,"limit":2322,"viewport":1440,"document":1440}
+phone-390 PASS membership-tiers Child $9.99 / month
+phone-430 PASS policy .order-history-card All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+phone-390 PASS membership-tiers Family $19.99 / month
+phone-390 PASS membership-tiers Ministry or homeschool $49.00 / month
+phone-430 membership-plan {"start":0,"end":4108,"limit":4108,"viewport":430,"document":430}
+desktop settings-household {"start":0,"end":2561,"limit":2561,"viewport":1440,"document":1440}
+phone-320 settings-notifications {"start":0,"end":4345,"limit":4345,"viewport":320,"document":320}
+phone-390 membership-order-history {"start":0,"end":4300,"limit":4300,"viewport":390,"document":390}
+phone-430 settings-notifications {"start":0,"end":3692,"limit":3692,"viewport":430,"document":430}
+desktop settings-pin {"start":0,"end":1995,"limit":1995,"viewport":1440,"document":1440}
+phone-320 settings-household {"start":0,"end":4704,"limit":4704,"viewport":320,"document":320}
+phone-390 PASS policy .order-history-card All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+phone-430 settings-household {"start":0,"end":4029,"limit":4029,"viewport":430,"document":430}
+phone-390 membership-plan {"start":0,"end":4300,"limit":4300,"viewport":390,"document":390}
+phone-320 settings-pin {"start":0,"end":3696,"limit":3696,"viewport":320,"document":320}
+phone-430 settings-pin {"start":0,"end":3135,"limit":3135,"viewport":430,"document":430}
+phone-390 settings-notifications {"start":0,"end":3844,"limit":3844,"viewport":390,"document":390}
+desktop family-activities {"start":0,"end":867,"limit":867,"viewport":1440,"document":1440}
+desktop family-faith {"start":0,"end":867,"limit":867,"viewport":1440,"document":1440}
+phone-390 settings-household {"start":0,"end":4195,"limit":4195,"viewport":390,"document":390}
+phone-320 family-activities {"start":0,"end":2171,"limit":2171,"viewport":320,"document":320}
+phone-390 settings-pin {"start":0,"end":3275,"limit":3275,"viewport":390,"document":390}
+phone-430 family-activities {"start":0,"end":1655,"limit":1655,"viewport":430,"document":430}
+phone-320 family-faith {"start":0,"end":2171,"limit":2171,"viewport":320,"document":320}
+phone-430 family-faith {"start":0,"end":1655,"limit":1655,"viewport":430,"document":430}
+desktop family-groups {"start":0,"end":4,"limit":4,"viewport":1440,"document":1440}
+phone-390 family-activities {"start":0,"end":1724,"limit":1724,"viewport":390,"document":390}
+phone-320 family-groups {"start":0,"end":185,"limit":185,"viewport":320,"document":320}
+phone-390 family-faith {"start":0,"end":1724,"limit":1724,"viewport":390,"document":390}
+phone-430 family-groups {"start":0,"end":107,"limit":107,"viewport":430,"document":430}
+desktop family-events {"start":0,"end":4,"limit":4,"viewport":1440,"document":1440}
+phone-320 family-events {"start":0,"end":88,"limit":88,"viewport":320,"document":320}
+phone-430 family-events {"start":0,"end":37,"limit":37,"viewport":430,"document":430}
+phone-390 family-groups {"start":0,"end":107,"limit":107,"viewport":390,"document":390}
+desktop family-store {"start":0,"end":86,"limit":86,"viewport":1440,"document":1440}
+desktop family-store-catalog {"start":0,"end":86,"limit":86,"viewport":1440,"document":1440}
+desktop family-store-cart {"start":0,"end":349,"limit":349,"viewport":1440,"document":1440}
+desktop PASS policy .store-cart All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+desktop PASS Club checkout is disabled Checkout coming soon
+phone-320 family-store {"start":0,"end":872,"limit":872,"viewport":320,"document":320}
+phone-430 family-store {"start":0,"end":805,"limit":805,"viewport":430,"document":430}
+phone-390 family-events {"start":0,"end":37,"limit":37,"viewport":390,"document":390}
+phone-320 family-store-catalog {"start":0,"end":872,"limit":872,"viewport":320,"document":320}
+phone-430 family-store-catalog {"start":0,"end":805,"limit":805,"viewport":430,"document":430}
+phone-320 family-store-cart {"start":0,"end":1603,"limit":1603,"viewport":320,"document":320}
+phone-320 PASS policy .store-cart All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+phone-320 PASS Club checkout is disabled Checkout coming soon
+phone-430 family-store-cart {"start":0,"end":1436,"limit":1436,"viewport":430,"document":430}
+phone-430 PASS policy .store-cart All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+desktop PASS Sally View Adventure, then Lock Kid View
+phone-430 PASS Club checkout is disabled Checkout coming soon
+desktop kid-home {"start":0,"end":819,"limit":819,"viewport":1440,"document":1440}
+desktop kid-personal-comet {"start":0,"end":819,"limit":819,"viewport":1440,"document":1440}
+phone-320 PASS Sally View Adventure, then Lock Kid View
+phone-390 family-store {"start":0,"end":780,"limit":780,"viewport":390,"document":390}
+phone-390 family-store-catalog {"start":0,"end":780,"limit":780,"viewport":390,"document":390}
+phone-320 kid-home {"start":0,"end":2384,"limit":2384,"viewport":320,"document":320}
+phone-390 family-store-cart {"start":0,"end":1411,"limit":1411,"viewport":390,"document":390}
+phone-430 PASS Sally View Adventure, then Lock Kid View
+phone-320 kid-personal-comet {"start":0,"end":2424,"limit":2424,"viewport":320,"document":320}
+desktop kid-personal-nova {"start":0,"end":819,"limit":819,"viewport":1440,"document":1440}
+phone-430 kid-home {"start":0,"end":2147,"limit":2147,"viewport":430,"document":430}
+phone-390 PASS policy .store-cart All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+phone-390 PASS Club checkout is disabled Checkout coming soon
+phone-320 kid-personal-nova {"start":0,"end":2384,"limit":2384,"viewport":320,"document":320}
+phone-430 kid-personal-comet {"start":0,"end":2147,"limit":2147,"viewport":430,"document":430}
+phone-430 kid-personal-nova {"start":0,"end":2147,"limit":2147,"viewport":430,"document":430}
+phone-390 PASS Sally View Adventure, then Lock Kid View
+phone-320 kid-bible {"start":0,"end":963,"limit":963,"viewport":320,"document":320}
+phone-320 PASS KJV For God hath not given us the spirit of fear; but of power, and of love, and of a sound mind.
+phone-390 kid-home {"start":0,"end":2270,"limit":2270,"viewport":390,"document":390}
+desktop kid-bible {"start":0,"end":58,"limit":58,"viewport":1440,"document":1440}
+phone-320 bible-memory {"start":0,"end":673,"limit":673,"viewport":320,"document":320}
+phone-320 bible-devotionals {"start":0,"end":340,"limit":340,"viewport":320,"document":320}
+desktop PASS KJV For God hath not given us the spirit of fear; but of power, and of love, and of a sound mind.
+desktop bible-memory {"start":0,"end":0,"limit":0,"viewport":1440,"document":1440}
+phone-320 bible-who-i-am {"start":0,"end":340,"limit":340,"viewport":320,"document":320}
+desktop bible-devotionals {"start":0,"end":0,"limit":0,"viewport":1440,"document":1440}
+phone-320 bible-prayer {"start":0,"end":340,"limit":340,"viewport":320,"document":320}
+phone-390 kid-personal-comet {"start":0,"end":2270,"limit":2270,"viewport":390,"document":390}
+desktop bible-who-i-am {"start":0,"end":0,"limit":0,"viewport":1440,"document":1440}
+desktop bible-prayer {"start":0,"end":0,"limit":0,"viewport":1440,"document":1440}
+phone-390 kid-personal-nova {"start":0,"end":2270,"limit":2270,"viewport":390,"document":390}
+phone-430 kid-bible {"start":0,"end":732,"limit":732,"viewport":430,"document":430}
+phone-430 PASS KJV For God hath not given us the spirit of fear; but of power, and of love, and of a sound mind.
+phone-430 bible-memory {"start":0,"end":526,"limit":526,"viewport":430,"document":430}
+phone-430 bible-devotionals {"start":0,"end":335,"limit":335,"viewport":430,"document":430}
+phone-430 bible-who-i-am {"start":0,"end":335,"limit":335,"viewport":430,"document":430}
+phone-320 kid-books {"start":0,"end":2810,"limit":2810,"viewport":320,"document":320}
+phone-320 PASS seven Book Adventure steps
+desktop kid-books {"start":0,"end":807,"limit":807,"viewport":1440,"document":1440}
+phone-430 bible-prayer {"start":0,"end":335,"limit":335,"viewport":430,"document":430}
+desktop PASS seven Book Adventure steps
+phone-390 kid-bible {"start":0,"end":812,"limit":812,"viewport":390,"document":390}
+phone-320 kid-trophies {"start":0,"end":2005,"limit":2005,"viewport":320,"document":320}
+phone-390 PASS KJV For God hath not given us the spirit of fear; but of power, and of love, and of a sound mind.
+phone-390 bible-memory {"start":0,"end":526,"limit":526,"viewport":390,"document":390}
+phone-390 bible-devotionals {"start":0,"end":335,"limit":335,"viewport":390,"document":390}
+phone-390 bible-who-i-am {"start":0,"end":335,"limit":335,"viewport":390,"document":390}
+phone-320 kid-activities {"start":0,"end":3823,"limit":3823,"viewport":320,"document":320}
+phone-430 kid-books {"start":0,"end":2319,"limit":2319,"viewport":430,"document":430}
+phone-430 PASS seven Book Adventure steps
+phone-390 bible-prayer {"start":0,"end":335,"limit":335,"viewport":390,"document":390}
+phone-320 game-scramble {"start":0,"end":3823,"limit":3823,"viewport":320,"document":320}
+desktop kid-trophies {"start":0,"end":773,"limit":773,"viewport":1440,"document":1440}
+phone-320 PASS Scripture Scramble tile, hint and verse; theme linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))
+phone-430 kid-trophies {"start":0,"end":1739,"limit":1739,"viewport":430,"document":430}
+phone-320 game-puzzle {"start":0,"end":3534,"limit":3534,"viewport":320,"document":320}
+phone-390 kid-books {"start":0,"end":2518,"limit":2518,"viewport":390,"document":390}
+phone-390 PASS seven Book Adventure steps
+desktop kid-activities {"start":0,"end":1226,"limit":1226,"viewport":1440,"document":1440}
+phone-320 game-puzzle-40 {"start":0,"end":3790,"limit":3790,"viewport":320,"document":320}
+desktop game-scramble {"start":0,"end":1226,"limit":1226,"viewport":1440,"document":1440}
+phone-320 PASS Picture Puzzle 40 pieces; selected 2 pieces to swap; theme linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))
+phone-320 activity-missions {"start":0,"end":4399,"limit":4399,"viewport":320,"document":320}
+desktop PASS Scripture Scramble tile, hint and verse; theme linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))
+phone-430 kid-activities {"start":0,"end":3517,"limit":3517,"viewport":430,"document":430}
+phone-320 activity-missions-shield {"start":0,"end":4399,"limit":4399,"viewport":320,"document":320}
+phone-430 game-scramble {"start":0,"end":3517,"limit":3517,"viewport":430,"document":430}
+phone-390 kid-trophies {"start":0,"end":1868,"limit":1868,"viewport":390,"document":390}
+phone-320 activity-coloring {"start":0,"end":4470,"limit":4470,"viewport":320,"document":320}
+desktop game-puzzle {"start":0,"end":1532,"limit":1532,"viewport":1440,"document":1440}
+phone-430 PASS Scripture Scramble tile, hint and verse; theme linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))
+phone-320 activity-coloring-shield {"start":0,"end":4470,"limit":4470,"viewport":320,"document":320}
+phone-320 activity-coloring-studio {"start":0,"end":5719,"limit":5719,"viewport":320,"document":320}
+phone-430 game-puzzle {"start":0,"end":3452,"limit":3452,"viewport":430,"document":430}
+desktop game-puzzle-40 {"start":0,"end":1560,"limit":1560,"viewport":1440,"document":1440}
+desktop PASS Picture Puzzle 40 pieces; selected 2 pieces to swap; theme linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))
+phone-430 game-puzzle-40 {"start":0,"end":3633,"limit":3633,"viewport":430,"document":430}
+desktop activity-missions {"start":0,"end":1340,"limit":1340,"viewport":1440,"document":1440}
+desktop activity-missions-shield {"start":0,"end":1340,"limit":1340,"viewport":1440,"document":1440}
+phone-390 kid-activities {"start":0,"end":3521,"limit":3521,"viewport":390,"document":390}
+phone-430 PASS Picture Puzzle 40 pieces; selected 2 pieces to swap; theme linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))
+phone-430 activity-missions {"start":0,"end":3842,"limit":3842,"viewport":430,"document":430}
+desktop activity-coloring {"start":0,"end":1370,"limit":1370,"viewport":1440,"document":1440}
+phone-390 game-scramble {"start":0,"end":3521,"limit":3521,"viewport":390,"document":390}
+desktop activity-coloring-shield {"start":0,"end":1370,"limit":1370,"viewport":1440,"document":1440}
+phone-430 activity-missions-shield {"start":0,"end":3842,"limit":3842,"viewport":430,"document":430}
+phone-390 PASS Scripture Scramble tile, hint and verse; theme linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))
+phone-430 activity-coloring {"start":0,"end":3815,"limit":3815,"viewport":430,"document":430}
+phone-430 activity-coloring-shield {"start":0,"end":3815,"limit":3815,"viewport":430,"document":430}
+phone-320 PASS locked Kid View and synthetic PIN unlock restored Family Hub
+desktop activity-coloring-studio {"start":0,"end":2544,"limit":2544,"viewport":1440,"document":1440}
+phone-390 game-puzzle {"start":0,"end":3455,"limit":3455,"viewport":390,"document":390}
+phone-430 activity-coloring-studio {"start":0,"end":4903,"limit":4903,"viewport":430,"document":430}
+phone-320 PASS policy .store-return-status All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+desktop PASS locked Kid View and synthetic PIN unlock restored Family Hub
+phone-390 game-puzzle-40 {"start":0,"end":3656,"limit":3656,"viewport":390,"document":390}
+phone-430 PASS locked Kid View and synthetic PIN unlock restored Family Hub
+phone-390 PASS Picture Puzzle 40 pieces; selected 2 pieces to swap; theme linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))
+phone-320 club-return-status {"start":0,"end":1921,"limit":1921,"viewport":320,"document":320}
+phone-320 42 measured; zero document overflow, uncaught browser errors or console errors
+phone-390 activity-missions {"start":0,"end":3902,"limit":3902,"viewport":390,"document":390}
+phone-390 activity-missions-shield {"start":0,"end":3902,"limit":3902,"viewport":390,"document":390}
+desktop PASS policy .store-return-status All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+phone-390 activity-coloring {"start":0,"end":3805,"limit":3805,"viewport":390,"document":390}
+desktop club-return-status {"start":0,"end":547,"limit":547,"viewport":1440,"document":1440}
+phone-390 activity-coloring-shield {"start":0,"end":3805,"limit":3805,"viewport":390,"document":390}
+desktop 42 measured; zero document overflow, uncaught browser errors or console errors
+phone-430 PASS policy .store-return-status All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+phone-390 activity-coloring-studio {"start":0,"end":4894,"limit":4894,"viewport":390,"document":390}
+phone-430 club-return-status {"start":0,"end":1706,"limit":1706,"viewport":430,"document":430}
+phone-430 42 measured; zero document overflow, uncaught browser errors or console errors
+phone-390 PASS locked Kid View and synthetic PIN unlock restored Family Hub
+phone-390 PASS policy .store-return-status All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+phone-390 club-return-status {"start":0,"end":1681,"limit":1681,"viewport":390,"document":390}
+phone-390 42 measured; zero document overflow, uncaught browser errors or console errors

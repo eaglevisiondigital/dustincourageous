@@ -1,0 +1,6 @@
+$ node r16-quotes.mjs
+e880e9d BOOK1-PB ×2 priority: {"status":"configured","method":"Priority book shipping","handlingAndShippingCents":2998,"components":[{"method":"Priority book shipping","cents":2998}]}
+0fa583e BOOK1-PB ×2 priority: rejected, no quote
+0fa583e BOOK1-HC ×1 priority: {"status":"configured","method":"Priority book shipping","handlingAndShippingCents":1499,"components":[{"method":"Priority book shipping","cents":1499}]}
+0fa583e BOOK1-HC ×1 standard: {"status":"configured","method":"Standard book shipping","handlingAndShippingCents":799,"components":[{"method":"Standard book shipping","cents":799}]}
+0fa583e BOOK1-PB ×2 standard: {"status":"configured","method":"Standard book shipping","handlingAndShippingCents":1598,"components":[{"method":"Standard book shipping","cents":1598}]}

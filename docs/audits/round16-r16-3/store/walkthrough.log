@@ -1,0 +1,51 @@
+$ STORE_PREVIEW_URL=http://127.0.0.1:3466 STORE_PREVIEW_COMMIT=0fa583e02c2ba841ecbe088e983a7b55a384e3b0 STORE_PREVIEW_CHROMIUM=/usr/bin/chromium node scripts/store-preview-walkthrough.mjs
+[
+  {
+    "sku": "BOOK1-PB",
+    "id": "TEST-2f19f6ad-015f-42b1-89cc-61441d88dff9",
+    "status": 201,
+    "retryStatus": 200
+  },
+  {
+    "sku": "BOOK1-HC",
+    "id": "TEST-54e128e7-4af1-43d5-8bae-db05aa2f904f",
+    "status": 201,
+    "retryStatus": 200
+  },
+  {
+    "sku": "GIFT-BOX",
+    "id": "TEST-ce92fafd-9d19-499f-9f79-05678a3705b6",
+    "status": 201,
+    "retryStatus": 200
+  },
+  {
+    "sku": "CLUB-CHILD",
+    "id": "TEST-ad1eab50-8d86-4bc1-b761-746c0fd59142",
+    "status": 201,
+    "retryStatus": 200
+  },
+  {
+    "sku": "CLUB-FAMILY",
+    "id": "TEST-8fc72ec4-f59e-4313-a32f-21c090e81ea3",
+    "status": 201,
+    "retryStatus": 200
+  },
+  {
+    "sku": "CLUB-MINISTRY",
+    "id": "TEST-c297a0ae-5bca-4d3c-bedd-88c7a7677b9a",
+    "status": 201,
+    "retryStatus": 200
+  },
+  {
+    "sku": "SHIRT-KIDS",
+    "id": "TEST-0370bc8a-f92e-4c91-af9b-af0dc2bfee5d",
+    "status": 201,
+    "retryStatus": 200
+  },
+  {
+    "sku": "SHIRT-ADULT",
+    "id": "TEST-d580d895-3d21-40ee-aef7-6107ed5d4987",
+    "status": 201,
+    "retryStatus": 200
+  }
+]

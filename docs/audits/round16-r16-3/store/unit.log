@@ -1,0 +1,47 @@
+$ npm test
+
+> dustin-courageous-store-preview@1.0.0 test
+> node --test scripts/store-functions/store-preview/*.test.mjs
+
+✔ the deployment boundary exposes named test tokens only in preview and local development (37.696406ms)
+✔ synthetic token → NMI request contract → stored confirmation for BOOK1-PB × 1 (standard) (5.732946ms)
+✔ synthetic token → NMI request contract → stored confirmation for BOOK1-HC × 1 (priority) (2.616733ms)
+✔ synthetic token → NMI request contract → stored confirmation for BOOK1-PB × 2 (standard) (1.27802ms)
+✔ synthetic token → NMI request contract → stored confirmation for GIFT-BOX × 1 (standard) (1.615308ms)
+✔ synthetic token → NMI request contract → stored confirmation for SHIRT-KIDS × 1 (standard) (1.332082ms)
+✔ synthetic token → NMI request contract → stored confirmation for SHIRT-ADULT × 1 (standard) (3.73915ms)
+✔ synthetic token → NMI request contract → stored confirmation for CLUB-CHILD × 1 (standard) (1.362248ms)
+✔ synthetic token → NMI request contract → stored confirmation for CLUB-FAMILY × 1 (standard) (1.143448ms)
+✔ synthetic token → NMI request contract → stored confirmation for CLUB-MINISTRY × 1 (standard) (1.339373ms)
+✔ multi-book priority is rejected before storage or synthetic dispatch (7.214924ms)
+✔ a partial mixed quote includes configured shipping and separates the recurring amount (0.973563ms)
+✔ system error and decline stop confirmation, order creation and opt-in to Club access (1.416369ms)
+✔ only one concurrent payment can dispatch and a completed checkout replays the same order and subscription (1.456709ms)
+✔ an uncertain provider outcome is durable and cannot dispatch again (0.927664ms)
+✔ a stored gated checkout cannot be upgraded and malformed payment tokens never claim an order (1.321036ms)
+✔ preview rejects buyer-supplied prices before any order claim or payment dispatch (0.482776ms)
+✔ the checkout API returns the exact locked policy (0.257878ms)
+✔ the NMI adapter refuses non-production contexts and requires every configuration value (0.211478ms)
+✔ the live adapter contract uses a stub transport, rejects synthetic inputs and classifies uncertainty (1.178862ms)
+✔ the NMI recurring transport sends JSON numbers and preserves both provider references (0.395154ms)
+✔ the monthly plan preserves the intended billing day across a short first month (0.139991ms)
+✔ hosted fields honor the server activation result and forward only one token at a time (0.394844ms)
+✔ every product or variant persists as a synthetic USD order at the payment gate (32.817623ms)
+✔ ordinary production and branch contexts cannot open preview order storage (0.881335ms)
+✔ concurrent retries use one persisted order and an altered cart cannot overwrite it (7.249395ms)
+✔ spoofed pricing, buyer data, duplicate items and multiple membership tiers are rejected (1.094305ms)
+✔ shipping fields follow the book ruling and leave the gift box rate unset (0.195214ms)
+✔ shipping quotes distinguish book rates from pending box shipping (5.470332ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 186.691711
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

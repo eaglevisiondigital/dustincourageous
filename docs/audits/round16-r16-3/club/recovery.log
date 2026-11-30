@@ -1,0 +1,42 @@
+Exact PR #2 isolated local rerun. Supabase CLI 2.118.0, fixed disposable project name and loopback ports.
+The workspace home override was SUPABASE_HOME under the tools work directory.
+The first image-alias selection returned 'denied'. The official Supabase GHCR images and upstream Kong with the same pinned tags were pulled and tagged for the isolated launcher.
+First wrapper output: psql: error: connection to server on socket "/var/run/postgresql/.s.PGSQL.5432" failed: No such file or directory.
+The downloaded PostgreSQL image exposes the socket under /run/postgresql. Only the disposable container received a /var/run/postgresql symlink.
+$ docker exec supabase_db_dc-recovery-isolated pg_isready -h /var/run/postgresql
+/var/run/postgresql:5432 - accepting connections
+$ curl -fsS -o /dev/null -w ... http://127.0.0.1:55431/auth/v1/health
+isolated Auth health 200
+Final run, selected exact output. Disposable keys, fixture IDs and personal data omitted.
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2
+2.118.0
+$ python3 supabase/recovery/generate.py
+Generated 121 tables, 25 views, 219 functions; SHA256 5f6b856a914919fff2d7462edda0f21f6f1453a0ac374541b4ef4336eeb986b5
+bootstrap diff exit 0
+$ python3 supabase/recovery/run.py --supabase --port 55432
+PASS: full application catalog and effective ACL comparison (PostgreSQL 17.6; Supabase platform)
+Running guardian_pin_security_regression.sql
+Running guardian_rpc_security_regression.sql
+Running book_adventure_security_regression.sql
+Running admin_launch_security_regression.sql
+Running deployed_household_rls_regression.sql
+Running household_onboarding_regression.sql
+Running guardian_decision_regression.sql
+Running digital_book_reader_regression.sql
+Running reading_privacy_regression.sql
+Running digital_book_launch_gate_regression.sql
+Running client_privilege_regression.sql
+Running checkout_creation_regression.sql
+Running payment_checkout_lock_regression.sql
+Running provider_handoff_regression.sql
+PASS: full application catalog and effective ACL comparison (PostgreSQL 17.6; Supabase platform)
+PASS: isolated restoration, 14 SQL suites, PIN/checkout/handoff concurrency and post-test catalog verification
+RESTORE=0
+$ python3 supabase/tests/client_http_regression.py
+PASS: 94 Auth/PostgREST checks; synthetic data remains only in disposable container for teardown
+AUTH_POSTGREST=0
+$ python3 supabase/recovery/run.py --supabase --port 55432 --verify-only
+PASS: full application catalog and effective ACL comparison (PostgreSQL 17.6; Supabase platform)
+Catalog, security invariants and paused schedule verification passed
+VERIFY=0
+STOP=0
