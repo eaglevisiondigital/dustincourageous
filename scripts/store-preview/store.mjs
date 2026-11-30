@@ -70,7 +70,9 @@ function renderCatalog() {
       const item = element('li', null, { class: 'store-option', 'data-sku': option.sku });
       const info = element('span', option.option ?? option.name);
       info.append(element('strong', `${money(option.cents)}${option.interval ? ' / month' : ''}`));
-      item.append(info, button('Add', `Add ${optionName(option)}`, 'button small', () => addProduct(option)));
+      const add = button('Add', `Add ${optionName(option)}`, 'button small', () => addProduct(option));
+      add.disabled = checkoutNeedsReview;
+      item.append(info, add);
       list.append(item);
     }
     content.append(list);
@@ -101,8 +103,9 @@ function saveCart() {
       items: [...cart], requestId: currentRequestId, shippingMethod,
       paymentToken: select('payment-token').value, checkoutNeedsReview,
     }));
+    return true;
   }
-  catch { /* Cart remains available during this page visit. */ }
+  catch { return false; }
 }
 
 function updateCart(message) {
@@ -213,7 +216,7 @@ function sandboxReviewMessage() {
 }
 
 function updateSandboxFields(shipping) {
-  const sandbox = ['sandbox', 'sandbox_unavailable'].includes(payment?.mode);
+  const sandbox = checkoutNeedsReview || ['sandbox', 'sandbox_unavailable'].includes(payment?.mode);
   select('sandbox-payment').hidden = !sandbox;
   select('save-synthetic').hidden = sandbox;
   if (!sandbox) return;
@@ -284,7 +287,15 @@ async function submitCheckout(paymentToken, sandbox) {
   if (saving || checkoutNeedsReview || !reviewing || cart.size === 0) return { state: 'unknown' };
   saving = true;
   currentRequestId ??= crypto.randomUUID();
-  saveCart();
+  if (sandbox) checkoutNeedsReview = true;
+  const cartSaved = saveCart();
+  if (sandbox && !cartSaved) {
+    saving = false;
+    checkoutNeedsReview = false;
+    currentRequestId = undefined;
+    select('cart-status').textContent = 'Sandbox checkout needs browser storage to keep its review ID.';
+    return { state: 'unknown' };
+  }
   const controls = document.querySelectorAll('#edit-cart, #save-synthetic, #payment-token, #book-shipping, .store-option button');
   for (const control of controls) control.disabled = true;
   select('cart-status').textContent = sandbox ? 'Submitting sandbox test…' : 'Saving synthetic order…';
@@ -301,8 +312,9 @@ async function submitCheckout(paymentToken, sandbox) {
     });
     const result = await response.json();
     if (!response.ok) {
-      if (['test_payment_declined', 'test_payment_failed'].includes(result.code)) {
+      if (result.code === 'test_payment_declined' || (!sandbox && result.code === 'test_payment_failed')) {
         currentRequestId = undefined;
+        checkoutNeedsReview = false;
         saveCart();
       }
       if (sandbox && result.code === 'test_payment_declined') {
@@ -339,6 +351,7 @@ async function submitCheckout(paymentToken, sandbox) {
     select('receipt-policy').hidden = !receipt.returnsPolicy;
     try { sessionStorage.removeItem(key); }
     catch { /* The receipt still reflects the recorded order. */ }
+    checkoutNeedsReview = false;
     renderCart();
     select('receipt-title').focus();
     return { state: 'confirmed' };
@@ -389,7 +402,7 @@ try {
     });
     cart = new Map(valid);
     currentRequestId = stored.requestId;
-    if (payment?.mode === 'sandbox' && cart.size > 0 && stored.checkoutNeedsReview === true) {
+    if (currentRequestId && cart.size > 0 && stored.checkoutNeedsReview === true) {
       checkoutNeedsReview = true;
       reviewing = true;
     }
