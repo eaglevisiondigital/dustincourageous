@@ -3,19 +3,19 @@ import { makeNmiPaymentRequest } from './nmi.mjs';
 const responseForAttempt = {
   processing: {
     status: 409, code: 'test_payment_pending',
-    error: 'This synthetic checkout is still processing. Retry with the same checkout.',
+    error: 'This test checkout is still processing. Retry with the same checkout.',
   },
   declined: {
     status: 402, code: 'test_payment_declined',
-    error: 'The synthetic payment was declined. No test order was confirmed.',
+    error: 'The test payment was declined. No test order was confirmed.',
   },
   failed: {
     status: 503, code: 'test_payment_failed',
-    error: 'The synthetic payment failed. No test order was confirmed.',
+    error: 'The test payment failed. No test order was confirmed.',
   },
   unknown: {
     status: 409, code: 'test_payment_unknown',
-    error: 'The synthetic result needs review. Keep this checkout ID and check again.',
+    error: 'The test result needs review. Keep this checkout ID and check again.',
   },
 };
 
@@ -44,7 +44,7 @@ export async function recordGatedCheckout(store, draft) {
   return checkoutResult(recorded, draft, modified);
 }
 
-export async function recordSyntheticPayment(store, draft, token, gateway) {
+export async function recordTestPayment(store, draft, token, gateway, mode) {
   const { merchandiseCents, monthlyCents } = draft.totals;
   const quoteComplete = draft.shipping.status !== 'pending_approval';
   const knownShippingCents = draft.shipping.components.reduce((total, component) => total + (component.cents ?? 0), 0);
@@ -54,7 +54,7 @@ export async function recordSyntheticPayment(store, draft, token, gateway) {
   });
 
   // Claim the same key as the gated checkout before processing any payment.
-  // Persist only the cart and shipping selection until the fixture confirms.
+  // Persist only the cart and shipping selection until the gateway confirms.
   const processing = { status: 'processing', items: draft.items, shipping: { selection: draft.shipping.selection } };
   const claim = await store.setJSON(draft.id, processing, { onlyIfNew: true });
   if (!claim.modified) {
@@ -74,7 +74,7 @@ export async function recordSyntheticPayment(store, draft, token, gateway) {
   let outcome = { ...processing, status: result.status };
   if (result.status === 'approved') {
     const subscription = result.subscriptionId ? {
-      id: result.subscriptionId, status: 'synthetic_active', monthlyCents, interval: 'month',
+      id: result.subscriptionId, status: `${mode}_active`, monthlyCents, interval: 'month',
       nextBillingDate: request.body.start_date.replace(/^(\d{4})(\d{2})(\d{2})$/, '$1-$2-$3'),
       clubAccess: 'disabled',
     } : null;
@@ -82,9 +82,9 @@ export async function recordSyntheticPayment(store, draft, token, gateway) {
       status: 'confirmed',
       order: {
         ...draft,
-        status: 'synthetic_confirmed',
+        status: `${mode}_confirmed`,
         payment: {
-          mode: 'synthetic', status: 'test_approved', chargeCents: 0,
+          mode, status: 'test_approved', chargeCents: 0,
           simulatedAmountCents, quoteComplete, reference: result.transactionId,
         },
         subscription,

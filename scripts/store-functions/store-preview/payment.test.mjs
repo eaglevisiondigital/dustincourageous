@@ -2,14 +2,17 @@ import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import test from 'node:test';
 import { mountNmiHostedFields } from '../../store-preview/nmi-hosted-fields.mjs';
-import { handleStorePreview } from './index.mjs';
+import storePreview, { handleStorePreview } from './index.mjs';
 import { readPolicy } from './store.mjs';
 import { createLiveNmiGateway, makeNmiPaymentRequest, readNmiActivation, simulateNmiPayment, testTokens } from './nmi.mjs';
 
 const expectedReturnsPolicy = 'All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.';
 const endpoint = 'https://deploy-preview.example.test/api/store-preview';
 
-function setup({ context = 'deploy-preview', simulate = simulateNmiPayment } = {}) {
+function setup({
+  context = 'deploy-preview', simulate = simulateNmiPayment,
+  checkoutUrl = endpoint, shipping = {},
+} = {}) {
   const records = new Map();
   const requests = [];
   let sequence = 0;
@@ -27,14 +30,14 @@ function setup({ context = 'deploy-preview', simulate = simulateNmiPayment } = {
       return structuredClone(records.get(key)?.value ?? null);
     },
   };
-  const call = (payload, method = 'POST') => handleStorePreview(new Request(endpoint, {
+  const call = (payload, method = 'POST') => handleStorePreview(new Request(checkoutUrl, {
     method,
     body: payload === undefined ? undefined : JSON.stringify(payload),
-    headers: { 'content-type': 'application/json', origin: new URL(endpoint).origin },
+    headers: { 'content-type': 'application/json', origin: new URL(checkoutUrl).origin },
   }), {
     deployContext: context,
     openStore: () => store,
-    policy: readPolicy(() => undefined),
+    policy: readPolicy(key => shipping[key]),
     simulate: async request => {
       requests.push(request);
       return simulate(request);
@@ -376,6 +379,9 @@ test('hosted fields honor the server activation result and forward only one toke
   };
   assert.equal(mountNmiHostedFields({ ...dependencies, payment: { live: false } }), null);
   assert.equal(mountNmiHostedFields({ ...dependencies, payment: { live: true } }), null);
+  assert.equal(mountNmiHostedFields({
+    ...dependencies, payment: { live: false, mode: 'synthetic', tokenizationKey: 'preview-key' },
+  }), null);
   assert.equal(mounted, undefined);
   const mount = () => mountNmiHostedFields({
     ...dependencies, payment: { live: true, tokenizationKey: 'fixture-public-key' },
@@ -395,4 +401,148 @@ test('hosted fields honor the server activation result and forward only one toke
   assert.match(await mounted.onPay({ token: 'unknown-fixture' }), /Check its status/);
   assert.match(await mounted.onPay({ token: 'after-uncertainty-fixture' }), /Check its status/);
   assert.deepEqual(tokens, ['decline-fixture', 'fixture-token', 'unknown-fixture']);
+  assert.equal(mountNmiHostedFields({
+    ...dependencies, payment: { live: false, mode: 'sandbox', tokenizationKey: 'sandbox-public-key' },
+  }), widget);
+  assert.equal(mounted.tokenizationKey, 'sandbox-public-key');
+  assert.equal(mounted.payButtonText, 'Run sandbox test');
+});
+
+test('the normal checkout route uses the authenticated adapter only with explicitly enabled local sandbox configuration', async t => {
+  const env = { DC_NMI_SANDBOX_ENABLED: 'true' };
+  Object.defineProperty(globalThis, 'Netlify', {
+    value: { env: { get: name => env[name] } }, configurable: true,
+  });
+  t.after(() => delete globalThis.Netlify);
+
+  const checkoutUrl = 'http://127.0.0.1/api/store-preview';
+  const { call, records, requests } = setup({ context: 'dev', checkoutUrl });
+
+  let providerResult = '1';
+  const dispatch = t.mock.method(globalThis, 'fetch', async (url, options) => {
+    assert.match(url, /^https:\/\/sandbox\.nmi\.com\/api\/v5\/(payments\/sale|subscriptions)$/);
+    assert.equal(options.headers.authorization, env.DC_NMI_SANDBOX_PRIVATE_API_KEY);
+    const recurring = url.endsWith('/subscriptions');
+    return Response.json({
+      response: providerResult,
+      id: recurring ? 'stub-subscription' : 'stub-transaction',
+      ...(recurring ? { transaction_id: 'stub-initial-transaction' } : {}),
+    });
+  });
+
+  const unavailable = await call(undefined, 'GET');
+  assert.equal(unavailable.status, 200);
+  const gatedCatalog = await unavailable.json();
+  assert.equal(gatedCatalog.catalog.length, 8);
+  assert.deepEqual(gatedCatalog.payment, { live: false, mode: 'sandbox_unavailable' });
+  const unavailableSubmit = await call(cart('CLUB-FAMILY'));
+  const blocked = await unavailableSubmit.json();
+  assert.equal(unavailableSubmit.status, 503);
+  assert.equal(blocked.code, 'sandbox_configuration_missing');
+  const invalidPrice = await call({ ...cart('CLUB-FAMILY'), initialCents: 1 });
+  assert.equal(invalidPrice.status, 400);
+  assert.deepEqual(await invalidPrice.json(), { error: 'Send a preview request ID and a nonempty cart.' });
+  assert.equal(records.size, 0);
+  assert.equal(dispatch.mock.callCount(), 0);
+
+  const cliRequest = new Request(checkoutUrl);
+  const missingContext = { deploy: { context: '' } };
+  assert.equal((await storePreview(cliRequest, missingContext)).status, 404);
+  env.NETLIFY_DEV = 'true';
+  const devCatalog = await storePreview(cliRequest, missingContext);
+  assert.equal(devCatalog.status, 200);
+  assert.equal((await devCatalog.json()).payment.mode, 'sandbox_unavailable');
+  assert.equal((await storePreview(cliRequest, { deploy: { context: 'production' } })).status, 404);
+  t.diagnostic(`Local gate without keys: catalog HTTP ${unavailable.status} ${gatedCatalog.payment.mode}, submit HTTP ${unavailableSubmit.status} ${blocked.code}`);
+  t.diagnostic(`Client-supplied price without keys: HTTP ${invalidPrice.status}, no ledger entry or outbound dispatch`);
+
+  Object.assign(env, {
+    // In-memory stubs are used only by this test, which intercepts all fetch calls.
+    DC_NMI_SANDBOX_MERCHANT_ID: 'stub-sandbox-merchant',
+    DC_NMI_SANDBOX_PUBLIC_TOKENIZATION_KEY: 'stub-sandbox-public-key',
+    DC_NMI_SANDBOX_PRIVATE_API_KEY: 'stub-sandbox-private-key',
+  });
+  const configured = await (await call(undefined, 'GET')).json();
+  assert.deepEqual(configured.payment, {
+    mode: 'sandbox', live: false, tokenizationKey: env.DC_NMI_SANDBOX_PUBLIC_TOKENIZATION_KEY,
+  });
+  assert.equal(JSON.stringify(configured).includes(env.DC_NMI_SANDBOX_PRIVATE_API_KEY), false);
+  for (const context of ['deploy-preview', 'production']) {
+    const elsewhere = setup({ context, checkoutUrl });
+    const response = await elsewhere.call(undefined, 'GET');
+    if (context === 'production') assert.equal(response.status, 404);
+    else assert.equal((await response.json()).payment.mode, 'synthetic');
+  }
+  const nonLocal = setup({ context: 'dev' });
+  assert.equal((await (await nonLocal.call(undefined, 'GET')).json()).payment.mode, 'synthetic');
+
+  const token = randomUUID();
+  const input = cart('CLUB-FAMILY', token);
+  for (const sku of ['GIFT-BOX', 'SHIRT-KIDS', 'SHIRT-ADULT']) {
+    const blocked = await call(cart(sku, token));
+    assert.equal(blocked.status, 422);
+    assert.equal((await blocked.json()).code, 'sandbox_shipping_unset');
+  }
+  assert.equal((await call({ ...input, paymentToken: testTokens.approved })).status, 400);
+  assert.equal((await call({ ...input, paymentToken: '4111111111111111' })).status, 400);
+  assert.equal((await call({ ...input, items: [{ sku: 'CLUB-FAMILY', quantity: 1, unitCents: 1 }] })).status, 400);
+  assert.equal((await call({ ...input, initialCents: 1 })).status, 400);
+  assert.equal(records.size, 0);
+  assert.equal(dispatch.mock.callCount(), 0);
+  t.diagnostic('Unset Gift Box and both shirt quotes: HTTP 422. Invalid token and client price: HTTP 400. Outbound dispatches: 0.');
+
+  for (const [sku, amount, monthly] of [
+    ['BOOK1-PB', 22.98], ['BOOK1-HC', 27.98],
+    ['CLUB-CHILD', 9.99, 9.99], ['CLUB-FAMILY', 19.99, 19.99], ['CLUB-MINISTRY', 49, 49],
+  ]) {
+    const checkout = cart(sku, randomUUID());
+    const { paymentToken, ...quote } = checkout;
+    assert.equal((await call(quote)).status, 200);
+    const count = dispatch.mock.callCount();
+    const first = await call(checkout);
+    const replay = await call(checkout);
+    assert.equal(first.status, 201);
+    assert.equal(replay.status, 200);
+    const approved = await first.json();
+    assert.deepEqual(await replay.json(), approved);
+    assert.equal(approved.order.status, 'sandbox_confirmed');
+    assert.equal(approved.order.fulfillment, 'disabled');
+    assert.equal(approved.order.payment.chargeCents, 0);
+    const persisted = records.get(approved.order.id).value;
+    assert.deepEqual(persisted.order, approved.order);
+    assert.equal(JSON.stringify(persisted).includes(paymentToken), false);
+    assert.equal(approved.order.subscription?.clubAccess, monthly ? 'disabled' : undefined);
+    assert.equal(dispatch.mock.callCount(), count + 1);
+    const [url, options] = dispatch.mock.calls.at(-1).arguments;
+    const body = JSON.parse(options.body);
+    assert.equal(new URL(url).pathname, monthly ? '/api/v5/subscriptions' : '/api/v5/payments/sale');
+    assert.equal(body.amount, amount);
+    assert.equal(body.plan_amount, monthly);
+    assert.deepEqual(body.payment_details, { payment_token: paymentToken });
+    if (monthly) assert.ok(body.start_date);
+    t.diagnostic(`${sku}: HTTP ${first.status}/${replay.status}, test amount ${body.amount}, one dispatch, ${monthly ? `monthly ${body.plan_amount} scheduled ${body.start_date}` : 'one-time sale'}`);
+  }
+
+  for (const [providerCode, status, code] of [
+    ['2', 402, 'test_payment_declined'],
+    ['3', 409, 'test_payment_unknown'],
+  ]) {
+    providerResult = providerCode;
+    const checkout = cart('CLUB-FAMILY', randomUUID());
+    const count = dispatch.mock.callCount();
+    for (let iteration = 0; iteration < 2; iteration += 1) {
+      const response = await call(checkout);
+      const result = await response.json();
+      assert.equal(response.status, status);
+      assert.equal(result.code, code);
+      assert.match(result.error, /No test order was confirmed|needs review/);
+      assert.equal(result.order, undefined);
+    }
+    const stored = records.get(`SANDBOX-${checkout.requestId}`).value;
+    assert.equal(stored.order, undefined);
+    assert.equal(stored.subscription, undefined);
+    assert.equal(dispatch.mock.callCount(), count + 1);
+    t.diagnostic(`Provider code ${providerCode}: HTTP ${status} ${code}, no order or subscription, one dispatch across replay`);
+  }
+  assert.equal(requests.length, 0);
 });

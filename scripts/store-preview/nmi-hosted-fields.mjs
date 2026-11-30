@@ -1,7 +1,9 @@
 // The caller passes the public payment state returned by the server's activation gate.
 // The mount function is mountNmiPayments from @nmipayments/nmi-pay.
 export function mountNmiHostedFields({ container, payment, mountPaymentComponent, submitToken }) {
-  if (payment?.live !== true || typeof payment.tokenizationKey !== 'string' || !payment.tokenizationKey.trim()) {
+  const sandbox = payment?.live === false && payment.mode === 'sandbox';
+  if ((!sandbox && payment?.live !== true) || typeof payment.tokenizationKey !== 'string'
+    || !payment.tokenizationKey.trim()) {
     return null;
   }
 
@@ -10,6 +12,7 @@ export function mountNmiHostedFields({ container, payment, mountPaymentComponent
   return mountPaymentComponent(container, {
     tokenizationKey: payment.tokenizationKey,
     paymentMethods: ['card'],
+    ...(sandbox ? { payButtonText: 'Run sandbox test' } : {}),
     async onPay({ token } = {}) {
       if (state === 'submitting') return 'This checkout is already processing.';
       if (state === 'confirmed') return true;
