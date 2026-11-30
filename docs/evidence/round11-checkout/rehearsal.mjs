@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { once } from 'node:events';
-import { readFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import path from 'node:path';
 import { Readable } from 'node:stream';
@@ -18,6 +18,7 @@ const tokens = { approved: randomUUID(), declined: randomUUID(), failed: randomU
 globalThis.Netlify = { env: { get: key => env.get(key) } };
 
 const records = new Map();
+const evidenceDirectory = process.env.STORE_REHEARSAL_EVIDENCE_DIR;
 const schedules = new Map();
 const renewals = new Map();
 const gatewayCalls = [];
@@ -181,6 +182,7 @@ const cases = [
 let browser;
 try {
   const revision = await (await fetch(`${origin}/store-preview/revision.json`)).json();
+  if (evidenceDirectory) await mkdir(evidenceDirectory, { recursive: true });
   console.log(`LOOPBACK REHEARSAL commit=${revision.commit}`);
   for (const name of ['production', 'branch-deploy']) {
     const response = await storePreview(new Request(endpoint), { deploy: { context: name } });
@@ -285,6 +287,9 @@ try {
     assert.equal(gatewayCalls.length, 0);
     assert.equal(records.size, 0);
     console.log(`${sku}: cart=1; review=visible; sandbox quote hold; default caller POST=422 sandbox_shipping_unset; token widget=absent; adapter=0; records=0; receipt=absent`);
+    if (evidenceDirectory && sku === 'GIFT-BOX') {
+      await page.locator('#cart').screenshot({ path: path.join(evidenceDirectory, 'gift-box-shipping-hold.png') });
+    }
     await page.evaluate(() => sessionStorage.clear());
   }
 
@@ -313,6 +318,9 @@ try {
     assert.deepEqual(replay.body.order, order);
     assert.equal(gatewayCalls.filter(call => call.orderId === order.id).length, 1);
     console.log(`${sku}: cart=1; review=visible; gate=sandbox; default caller POST=201; adapter=${dispatch.action} auth+token only; server cents=${cents}; shipping cents=${shippingCents ?? 'n/a'}; record=sandbox_confirmed; receipt=visible; charge=0; fulfillment=disabled; replay=200 same order one dispatch`);
+    if (evidenceDirectory && ['BOOK1-PB', 'CLUB-FAMILY'].includes(sku)) {
+      await page.locator('#receipt').screenshot({ path: path.join(evidenceDirectory, `${sku.toLowerCase()}-fixture-receipt.png`) });
+    }
     if (monthlyCents) {
       const { id, nextBillingDate, clubAccess } = records.get(order.id).value.order.subscription;
       assert.equal(clubAccess, 'disabled');
@@ -431,6 +439,18 @@ try {
   assert.deepEqual(pageErrors, []);
   assert.equal(blockedServerRequests, 0);
   assert.ok([...blockedBrowserHosts].every(host => host === 'fonts.googleapis.com'));
+  if (evidenceDirectory) {
+    const outcomes = [...records].map(([id, { value }]) => ({
+      id, outcome: value.status,
+      order: value.order ? {
+        items: value.order.items, status: value.order.status, shipping: value.order.shipping,
+        payment: value.order.payment, subscription: value.order.subscription, fulfillment: value.order.fulfillment,
+      } : null,
+    }));
+    await writeFile(path.join(evidenceDirectory, 'fixture-records.json'), `${JSON.stringify({
+      revision: revision.commit, outcomes, dispatches: gatewayCalls, renewals: [...renewals.values()], actualNmiCalls: 0,
+    }, null, 2)}\n`);
+  }
   console.log(`Browser external asset requests aborted (${[...blockedBrowserHosts].join(', ') || 'none'}); browser provider requests=0; external server requests=0`);
   console.log('LOOPBACK REHEARSAL PASS: 5 account-path variants; 3 sandbox shipping holds with separate synthetic receipts; 3 linked fixture renewals; decline/failure/duplicate covered; actual NMI calls=0');
 } finally {

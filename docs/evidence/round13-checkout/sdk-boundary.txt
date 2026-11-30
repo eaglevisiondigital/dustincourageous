@@ -1,0 +1,6 @@
+Pinned component version=1.1.1
+https://secure.nmi.com/token/api/create
+https://secure.nmi.com/token/api/lookup
+https://secure.nmi.com/token/inline.php
+sandbox.nmi.com absent from component: true
+PaymentWidgetProps has host, endpoint or environment setting: false
