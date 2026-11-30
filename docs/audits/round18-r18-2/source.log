@@ -1,0 +1,82 @@
+$ git ls-remote origin refs/heads/main refs/heads/r17-2 refs/heads/r17-3 refs/heads/r17-5 refs/pull/3/head
+57b37be469569b909095172de0cd5bc392a755b8	refs/heads/main
+dd7febaac3d5f3e185cc13a98ad42a519a31922e	refs/heads/r17-2
+0112948b6f390a7e965661c83fb1c3f9a3139e08	refs/heads/r17-3
+581319df9270037e56058382c48ff8331e705046	refs/heads/r17-5
+e880e9da5fc385eea378bc6c108d10d1fad89d20	refs/pull/3/head
+
+exit=0
+
+$ git rev-parse HEAD
+73c6092f3f7653df9400dda06f174fb9b1f4c350
+
+exit=0
+
+$ git rev-list --parents -n 1 65f1199
+65f11997b673cb4373e5b76c77a06fcc4ef70062 0112948b6f390a7e965661c83fb1c3f9a3139e08
+
+exit=0
+
+$ git diff --exit-code dd7feba 65f1199 -- scripts package.json package-lock.json netlify.toml
+(no matches)
+exit=0
+
+$ git grep -l Pre-Order Now origin/main -- *.html
+origin/main:about.html
+origin/main:adventure-club.html
+origin/main:books.html
+origin/main:contact.html
+origin/main:dustin-courageous-netlify/about.html
+origin/main:dustin-courageous-netlify/adventure-club.html
+origin/main:dustin-courageous-netlify/books.html
+origin/main:dustin-courageous-netlify/contact.html
+origin/main:dustin-courageous-netlify/gear.html
+origin/main:dustin-courageous-netlify/gift-box.html
+origin/main:dustin-courageous-netlify/index.html
+origin/main:dustin-courageous-netlify/meet-dustin.html
+origin/main:dustin-courageous-netlify/parents.html
+origin/main:dustin-courageous-netlify/privacy.html
+origin/main:dustin-courageous-netlify/shipping-returns.html
+origin/main:dustin-courageous-netlify/terms.html
+origin/main:gear.html
+origin/main:gift-box.html
+origin/main:index.html
+origin/main:meet-dustin.html
+origin/main:parents-updated.html
+origin/main:parents.html
+origin/main:privacy.html
+origin/main:shipping-returns.html
+origin/main:terms.html
+
+exit=0
+
+origin/main matching HTML files=25
+
+$ git grep -l Pre-Order Now HEAD -- *.html
+(no matches)
+exit=1
+
+HEAD matching HTML files=0
+
+$ git grep -n createLiveNmiGateway HEAD -- scripts :!*.test.mjs
+HEAD:scripts/store-functions/store-preview/nmi.mjs:125:export function createLiveNmiGateway({ context, env, send = fetch }) {
+
+exit=0
+
+$ git ls-tree --name-only HEAD scripts/store-functions/store-preview/local-sandbox-ledger.mjs
+scripts/store-functions/store-preview/local-sandbox-ledger.mjs
+
+exit=0
+
+$ git grep -n createLiveNmiGateway origin/pr3 -- scripts :!*.test.mjs
+origin/pr3:scripts/store-functions/store-preview/nmi.mjs:105:export function createLiveNmiGateway({ context, env, send = fetch }) {
+
+exit=0
+
+$ git ls-tree --name-only origin/pr3 scripts/store-functions/store-preview/local-sandbox-ledger.mjs
+(no matches)
+exit=0
+
+Independent R17 inventory row parse
+
+NOT READY ENGINEER rows=11
