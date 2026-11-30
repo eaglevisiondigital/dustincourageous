@@ -1,0 +1,13 @@
+Resolver: @netlify/config@25.7.0 (offline)
+PR #2: ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2
+main: 57b37be469569b909095172de0cd5bc392a755b8
+{"directory":"club-auto","context":"production","configPath":"club-app/netlify.toml","publish":"club-app/dist","command":"exit 1","spa":true,"ignore":"exit 0","guardExit":[0,1]}
+{"directory":"club-auto","context":"deploy-preview","configPath":"club-app/netlify.toml","publish":"club-app/dist","command":"npm run build","spa":true}
+{"directory":"club-auto","context":"branch-deploy","configPath":"club-app/netlify.toml","publish":"club-app/dist","command":"npm run build","spa":true}
+{"directory":"club-root-fallback","context":"production","configPath":"netlify.toml","publish":"club-app/dist","command":"exit 1","spa":true,"ignore":"exit 0","guardExit":[0,1]}
+{"directory":"club-root-fallback","context":"deploy-preview","configPath":"netlify.toml","publish":"club-app/dist","command":"npm ci --ignore-scripts && npm run build","spa":true}
+{"directory":"club-root-fallback","context":"branch-deploy","configPath":"netlify.toml","publish":"club-app/dist","command":"npm ci --ignore-scripts && npm run build","spa":true}
+{"directory":"marketing","context":"production","configPath":"netlify.toml","publish":".","command":"node scripts/social-preview.cjs"}
+{"directory":"marketing","context":"deploy-preview","configPath":"netlify.toml","publish":".","command":"node scripts/social-preview.cjs"}
+{"directory":"marketing","context":"branch-deploy","configPath":"netlify.toml","publish":".","command":"node scripts/social-preview.cjs"}
+PASS both Club production discovery paths preserve the marketing deploy; preview/branch retain Club SPA; main publishes marketing root.
