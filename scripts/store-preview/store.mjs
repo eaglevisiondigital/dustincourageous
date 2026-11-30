@@ -57,7 +57,11 @@ function renderCatalog() {
     if (first.contents) {
       const contents = element('ul', null);
       for (const item of first.contents) contents.append(element('li', item));
-      content.append(contents, element('p', 'Plus shipping and handling'));
+      content.append(contents);
+      const shippingNote = policy.shipping.giftBoxPerBoxCents === null
+        ? 'Plus shipping and handling. The shipping rate is pending approval.'
+        : 'Plus shipping and handling.';
+      content.append(element('p', shippingNote));
     }
 
     const list = element('ul', null, { class: 'store-options' });
