@@ -14,7 +14,12 @@ const env = new Map([['NETLIFY_DEV', 'true'], ['DC_NMI_SANDBOX_ENABLED', 'true']
 const fixtureMarkers = {
   merchant: randomUUID(), private: randomUUID(), public: randomUUID(), blob: randomUUID(),
 };
-const tokens = { approved: randomUUID(), declined: randomUUID(), failed: randomUUID() };
+const tokens = {
+  approved: randomUUID(),
+  declined: randomUUID(),
+  failed: randomUUID(),
+  unlinked: randomUUID(),
+};
 globalThis.Netlify = { env: { get: key => env.get(key) } };
 
 const records = new Map();
@@ -91,6 +96,9 @@ async function route(request, pathname) {
     assert.equal(body.plan_payments, 0);
     assert.equal(body.plan_amount, body.amount);
     assert.match(body.start_date, /^\d{8}$/);
+    if (outcome === 'unlinked') {
+      return Response.json({ response: '1', id: transactionId, transaction_id: transactionId });
+    }
     const subscriptionId = `fixture-sub-${orderId}`;
     assert.ok(!schedules.has(subscriptionId));
     schedules.set(subscriptionId, { transactionId, orderId, startsOn: body.start_date, amount: body.plan_amount });
@@ -347,10 +355,12 @@ try {
   assert.equal(renewals.size, 3);
   console.log('All three Club tiers: persisted order, first transaction, subscription and renewal references matched; first transaction, subscription and renewal references are distinct');
 
-  const original = makePayload('BOOK1-PB');
-  delete original.paymentToken;
-  const topLevel = await submit({ ...original, initialCents: 1 });
-  const lineLevel = await submit({ ...original, items: [{ ...original.items[0], unitCents: 1 }] });
+  const totalPrice = makePayload('BOOK1-PB');
+  const linePrice = makePayload('BOOK1-PB');
+  delete totalPrice.paymentToken;
+  delete linePrice.paymentToken;
+  const topLevel = await submit({ ...totalPrice, initialCents: 1 });
+  const lineLevel = await submit({ ...linePrice, items: [{ ...linePrice.items[0], unitCents: 1 }] });
   for (const invalid of [topLevel, lineLevel]) {
     assert.equal(invalid.status, 400);
     assert.equal(invalid.body.order, undefined);
@@ -358,7 +368,7 @@ try {
   assert.equal(gatewayCalls.length, cases.length);
   assert.equal(records.size, cases.length);
   console.log(`Client-price validation: total=400 "${topLevel.body.error}"; line=400 "${lineLevel.body.error}"; adapter added=0; records added=0`);
-  console.log('Both pricing validation requests omitted card and token data');
+  console.log('Both pricing validation requests used separate checkout IDs and omitted card and token data');
 
   for (const [key, expectedStatus, expectedCode, message] of [
     ['declined', 402, 'test_payment_declined', /No test order was confirmed/],
@@ -417,6 +427,18 @@ try {
   assert.equal(gatewayCalls.length, 8);
   console.log('Concurrent Club duplicate: 201 confirmed + 409 processing; replay 200 same order/subscription; one adapter dispatch, one order, one subscription');
 
+  const unlinked = makePayload('CLUB-FAMILY', 'standard', tokens.unlinked);
+  const unlinkedId = `SANDBOX-${unlinked.requestId}`;
+  const incomplete = await submit(unlinked);
+  assert.equal(incomplete.status, 409);
+  assert.equal(incomplete.body.code, 'test_payment_unknown');
+  assert.equal(incomplete.body.order, undefined);
+  assert.equal(records.get(unlinkedId).value.order, undefined);
+  assert.deepEqual(await submit(unlinked), incomplete);
+  assert.equal(gatewayCalls.filter(call => call.orderId === unlinkedId).length, 1);
+  assert.equal(schedules.size, 4);
+  console.log('Overlapping first-charge and subscription references: HTTP 409 test_payment_unknown; no confirmation or access; same ID replay one dispatch');
+
   env.delete('DC_NMI_SANDBOX_ENABLED');
   for (const [sku, merchandiseCents] of heldMerchandise) {
     await review(sku);
@@ -437,10 +459,10 @@ try {
     await page.getByRole('heading', { name: 'Synthetic payment test complete' }).waitFor();
     assert.match(await page.locator('#receipt-payment').innerText(), /Shipping and handling pending/);
     assert.deepEqual(records.get(order.id).value.order, order);
-    assert.equal(gatewayCalls.length, 8);
+    assert.equal(gatewayCalls.length, 9);
     console.log(`${sku} separate synthetic mode: cart+review=visible; default caller POST=201; adapter=synthetic sale token; record=synthetic_confirmed; merchandise cents=${merchandiseCents}; shipping=unset; quote incomplete; synthetic receipt=visible; charge=0; fulfillment=disabled; account adapter=0`);
   }
-  assert.equal(records.size, 11);
+  assert.equal(records.size, 12);
   assert.deepEqual(pageErrors, []);
   assert.equal(blockedServerRequests, 0);
   assert.ok([...blockedBrowserHosts].every(host => host === 'fonts.googleapis.com'));

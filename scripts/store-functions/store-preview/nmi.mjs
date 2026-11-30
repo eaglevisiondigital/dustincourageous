@@ -100,9 +100,13 @@ export function interpretNmiPaymentResponse(body, recurring) {
   if (String(body?.response) !== '1') return { status: 'unknown' };
 
   const transactionId = recurring ? body.transaction_id : body.id;
-  if (!validReference(transactionId) || (recurring && !validReference(body.id))) return { status: 'unknown' };
+  const subscriptionId = recurring ? body.id : null;
+  if (!validReference(transactionId) ||
+      (recurring && (!validReference(subscriptionId) || subscriptionId === transactionId))) {
+    return { status: 'unknown' };
+  }
 
-  return { status: 'approved', transactionId, subscriptionId: recurring ? body.id : null };
+  return { status: 'approved', transactionId, subscriptionId };
 }
 
 export function simulateNmiPayment({ path, body }) {
