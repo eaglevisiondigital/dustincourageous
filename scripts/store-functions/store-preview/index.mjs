@@ -1,4 +1,6 @@
 import { getDeployStore, getStore } from '@netlify/blobs';
+import { resolve } from 'node:path';
+import { openSandboxLedger } from './local-sandbox-ledger.mjs';
 import { createPreviewNmiGateway, isNmiToken, previewPaymentGate } from './nmi.mjs';
 import { catalog, makeOrder, merchant, parseCart, readPolicy } from './store.mjs';
 import { recordGatedCheckout, recordTestPayment } from './synthetic-payment.mjs';
@@ -63,7 +65,7 @@ export async function handleStorePreview(request, { deployContext, openStore, po
         return json({ code: 'sandbox_shipping_unset', error: 'Configure test shipping and handling before submitting this sandbox checkout.' }, 422);
       }
     }
-    const store = openStore();
+    const store = openStore(payment.mode);
     const result = paymentToken === undefined
       ? await recordGatedCheckout(store, draft)
       : await recordTestPayment(store, draft, paymentToken, gateway ?? createPreviewNmiGateway({
@@ -83,9 +85,13 @@ export default function storePreview(request, context) {
   const deployContext = context?.deploy?.context || (cliDev ? 'dev' : undefined);
   return handleStorePreview(request, {
     deployContext,
-    // The CLI emulator has isolated local storage but does not have a deployed ID.
-    openStore: () => cliDev && deployContext === 'dev'
-      ? getStore('local-store-test-orders') : getDeployStore('synthetic-store-orders'),
+    openStore(mode) {
+      // The local Blobs emulator checks existence and writes separately. Real
+      // sandbox dispatch needs an atomic claim shared by all Function processes.
+      if (mode === 'sandbox') return openSandboxLedger(resolve('.netlify', 'store-sandbox-orders'));
+      return cliDev && deployContext === 'dev'
+        ? getStore('local-store-test-orders') : getDeployStore('synthetic-store-orders');
+    },
     policy: readPolicy(env),
   });
 }
