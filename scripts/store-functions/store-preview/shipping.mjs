@@ -4,9 +4,9 @@ export const bookShippingMethods = {
 };
 
 export const giftBoxShippingMethods = {
-  standard: 'Standard Gift Box shipping and handling',
-  priority: 'Priority Gift Box shipping and handling',
-  overnight: 'Overnight Gift Box shipping and handling',
+  standard: 'Standard',
+  priority: 'Priority',
+  overnight: 'Overnight',
 };
 
 const giftBoxPerBoxCents = Object.freeze({ standard: 1500, priority: 2299, overnight: 4500 });
@@ -52,7 +52,7 @@ export function quoteShipping(items, config, selection = 'standard', giftBoxSele
   const boxQuantity = items.find(item => item.sku === 'GIFT-BOX')?.quantity;
   if (boxQuantity) {
     components.push({
-      method: giftBoxShippingMethods[giftBoxSelection],
+      method: `${giftBoxShippingMethods[giftBoxSelection]} Gift Box shipping and handling`,
       cents: config.giftBoxPerBoxCents[giftBoxSelection] * boxQuantity,
     });
   }
