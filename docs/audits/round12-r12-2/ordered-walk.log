@@ -1,0 +1,23 @@
+Club head 0ac70289d27ecbb013d2ef2df1eb68b4bfcc85e3
+desktop PASS 1 | Exact-PR-checkout Vite fallback HTTP 200 http://127.0.0.1:5185
+desktop PASS 2 | Fixture form submitted to Auth token endpoint, HTTP 200; Family Hub → Sally → View Adventure → Unlock Family Hub visible
+desktop PASS 3.1 | Hey, Sally! | Continue Adventure | Power Verse | 4 activity tiles | 5 stats | More Courage Challenges | 1 John 4:4
+desktop PASS 3.2 | Truth for Sally | 2 Timothy 1:7 KJV | For God hath not given us the spirit of fear; but of power, and of love, and of a sound mind. | four application cards | practice and +75 XP memorized actions
+desktop PASS 3.3 | Read The No-Fear Secret™ / +150 XP / Mark book complete | God Gave Me Power, Love, and a Sound Mind / +75 XP / Go to Bible | No Fear Here: 3-Day Alpha / +105 XP / Go to Bible | The Greater One Is In Me / Complete | Choose Faith Prayer / +25 XP / I prayed this | Alpha Demo: Choose Faith / +100 XP / Open Challenge | Book #1 Coloring Sheets / +25 XP / Open Activities
+desktop PASS 3.4 | Scripture Scramble | Courage Missions | Picture Puzzle | Coloring Headquarters | 3 difficulties | 3 puzzle sizes
+desktop PASS 3.5 | Medium, one tile placed | Keep going! Put every tile in your verse before checking. | linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57)) | rgb(52, 119, 187) | rgb(244, 248, 255)
+desktop PASS 3.6 | 40 pieces, first two swapped | {"panel":920,"board":920,"scroll":0,"document":1440} | linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57)) | rgb(52, 119, 187) | rgb(244, 248, 255)
+desktop PASS 3.7 | Courage Starter | Weekly Stars | Permanent Badges | Active Streak Badges | Weekly Streaks | Lifetime Achievements | Next Badges
+desktop PASS 3.8 | Fixture PIN RPC HTTP 200 | Family Overview | Walker Family | Sally progress | Unlocked Rewards | Notifications | parent header
+desktop PASS 4 | Child $9.99 / month | Family $19.99 / month | Ministry or homeschool $49.00 / month | Paid enrollment is not open yet. Offered by Dustin Courageous LLC, DBA Dustin Courageous. | Cart and Orders & fulfillment | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded. | Checkout disabled
+phone-390 PASS 1 | Exact-PR-checkout Vite fallback HTTP 200 http://127.0.0.1:5185
+phone-390 PASS 2 | Fixture form submitted to Auth token endpoint, HTTP 200; Family Hub → Sally → View Adventure → Unlock Family Hub visible
+phone-390 PASS 3.1 | Hey, Sally! | Continue Adventure | Power Verse | 4 activity tiles | 5 stats | More Courage Challenges | 1 John 4:4
+phone-390 PASS 3.2 | Truth for Sally | 2 Timothy 1:7 KJV | For God hath not given us the spirit of fear; but of power, and of love, and of a sound mind. | four application cards | practice and +75 XP memorized actions
+phone-390 PASS 3.3 | Read The No-Fear Secret™ / +150 XP / Mark book complete | God Gave Me Power, Love, and a Sound Mind / +75 XP / Go to Bible | No Fear Here: 3-Day Alpha / +105 XP / Go to Bible | The Greater One Is In Me / Complete | Choose Faith Prayer / +25 XP / I prayed this | Alpha Demo: Choose Faith / +100 XP / Open Challenge | Book #1 Coloring Sheets / +25 XP / Open Activities
+phone-390 PASS 3.4 | Scripture Scramble | Courage Missions | Picture Puzzle | Coloring Headquarters | 3 difficulties | 3 puzzle sizes
+phone-390 PASS 3.5 | Medium, one tile placed | Keep going! Put every tile in your verse before checking. | linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57)) | rgb(52, 119, 187) | rgb(244, 248, 255)
+phone-390 PASS 3.6 | 40 pieces, first two swapped | {"panel":334,"board":640,"scroll":306,"document":390} | linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57)) | rgb(52, 119, 187) | rgb(244, 248, 255)
+phone-390 PASS 3.7 | Courage Starter | Weekly Stars | Permanent Badges | Active Streak Badges | Weekly Streaks | Lifetime Achievements | Next Badges
+phone-390 PASS 3.8 | Fixture PIN RPC HTTP 200 | Family Overview | Walker Family | Sally progress | Unlocked Rewards | Notifications | parent header
+phone-390 PASS 4 | Child $9.99 / month | Family $19.99 / month | Ministry or homeschool $49.00 / month | Paid enrollment is not open yet. Offered by Dustin Courageous LLC, DBA Dustin Courageous. | Cart and Orders & fulfillment | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded. | Checkout disabled

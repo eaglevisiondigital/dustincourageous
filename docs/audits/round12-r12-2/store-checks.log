@@ -1,0 +1,103 @@
+Store head 02c141852c5d71665feffe0e977dd1546efb9b42
+npm warn deprecated @opentelemetry/sdk-trace-node@2.12.0: Use @opentelemetry/sdk-trace package
+npm warn deprecated @opentelemetry/sdk-trace-base@2.12.0: Use @opentelemetry/sdk-trace package
+
+added 48 packages in 2s
+[site-update] Paperback price set to $14.99 across 25 HTML pages.
+[social-preview] Approved 1200x630 artwork connected to 25 HTML pages.
+Store preview revision {"commit":"02c141852c5d71665feffe0e977dd1546efb9b42"}
+
+> dustin-courageous-store-preview@1.0.0 test
+> node --test scripts/store-functions/store-preview/*.test.mjs
+
+✔ the deployment boundary exposes named test tokens only in preview and local development (43.36108ms)
+✔ synthetic token → NMI request contract → stored confirmation for BOOK1-PB × 1 (standard) (3.797768ms)
+✔ synthetic token → NMI request contract → stored confirmation for BOOK1-HC × 1 (priority) (1.971587ms)
+✔ synthetic token → NMI request contract → stored confirmation for BOOK1-PB × 2 (priority) (1.269841ms)
+✔ synthetic token → NMI request contract → stored confirmation for GIFT-BOX × 1 (standard) (3.22228ms)
+✔ synthetic token → NMI request contract → stored confirmation for SHIRT-KIDS × 1 (standard) (1.015953ms)
+✔ synthetic token → NMI request contract → stored confirmation for SHIRT-ADULT × 1 (standard) (0.905119ms)
+✔ synthetic token → NMI request contract → stored confirmation for CLUB-CHILD × 1 (standard) (2.533804ms)
+✔ synthetic token → NMI request contract → stored confirmation for CLUB-FAMILY × 1 (standard) (1.392744ms)
+✔ synthetic token → NMI request contract → stored confirmation for CLUB-MINISTRY × 1 (standard) (1.595637ms)
+✔ a partial mixed quote includes configured shipping and separates the recurring amount (7.546942ms)
+✔ system error and decline stop confirmation, order creation and opt-in to Club access (2.620404ms)
+✔ only one concurrent payment can dispatch and a completed checkout replays the same order and subscription (2.608305ms)
+✔ an uncertain provider outcome is durable and cannot dispatch again (52.760102ms)
+✔ a stored gated checkout cannot be upgraded and malformed payment tokens never claim an order (3.998977ms)
+✔ preview rejects buyer-supplied prices before any order claim or payment dispatch (0.957286ms)
+✔ the checkout API returns the exact locked policy (0.231364ms)
+✔ the NMI adapter refuses non-production contexts and requires every configuration value (0.498642ms)
+✔ the live adapter contract uses a stub transport, rejects synthetic inputs and classifies uncertainty (1.101791ms)
+✔ the NMI recurring transport sends JSON numbers and preserves both provider references (0.603669ms)
+✔ the monthly plan preserves the intended billing day across a short first month (0.079097ms)
+✔ hosted fields honor the server activation result and forward only one token at a time (0.434728ms)
+✔ every product or variant persists as a synthetic USD order at the payment gate (178.709306ms)
+✔ ordinary production and branch contexts cannot open preview order storage (6.221186ms)
+✔ concurrent retries use one persisted order and an altered cart cannot overwrite it (13.484056ms)
+✔ spoofed pricing, buyer data, duplicate items and multiple membership tiers are rejected (2.125917ms)
+✔ shipping fields follow the book ruling and leave the gift box rate unset (0.384804ms)
+✔ shipping quotes distinguish book rates from pending box shipping (2.668885ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 712.342867
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+[
+  {
+    "sku": "BOOK1-PB",
+    "id": "TEST-ee7e0365-f8e0-4ba2-8bc5-ead255fa94e0",
+    "status": 201,
+    "retryStatus": 200
+  },
+  {
+    "sku": "BOOK1-HC",
+    "id": "TEST-326d8198-3b5d-4455-90ea-67726d2004e1",
+    "status": 201,
+    "retryStatus": 200
+  },
+  {
+    "sku": "GIFT-BOX",
+    "id": "TEST-a5668171-8bb3-4955-b57f-38557e0a6363",
+    "status": 201,
+    "retryStatus": 200
+  },
+  {
+    "sku": "CLUB-CHILD",
+    "id": "TEST-139793ca-d37f-4a01-8c6c-f8625cbc88e7",
+    "status": 201,
+    "retryStatus": 200
+  },
+  {
+    "sku": "CLUB-FAMILY",
+    "id": "TEST-252babcf-3889-4592-bedf-747e08f3e3bf",
+    "status": 201,
+    "retryStatus": 200
+  },
+  {
+    "sku": "CLUB-MINISTRY",
+    "id": "TEST-fc847259-4130-46ed-af93-3f08a1835b21",
+    "status": 201,
+    "retryStatus": 200
+  },
+  {
+    "sku": "SHIRT-KIDS",
+    "id": "TEST-4bf365f3-cb27-4dc0-ab23-f54e9075b216",
+    "status": 201,
+    "retryStatus": 200
+  },
+  {
+    "sku": "SHIRT-ADULT",
+    "id": "TEST-5ae25a51-1cbb-422b-acbe-372d2f39423a",
+    "status": 201,
+    "retryStatus": 200
+  }
+]

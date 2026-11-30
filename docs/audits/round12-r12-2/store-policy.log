@@ -1,0 +1,22 @@
+PASS scripts/store-functions/store-preview/returns-policy.cjs:1 | runtime policy source | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS GET /api/store-preview | policy.returns | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS shipping | {"bookStandardPerBookCents":799,"bookPriorityPerBookCents":1499,"giftBoxPerBoxCents":null,"other":null}
+PASS 1440 Store tiers | Child | $9.99 / month
+PASS 1440 Store tiers | Family | $19.99 / month
+PASS 1440 Store tiers | Ministry or homeschool | $49.00 / month
+PASS Checkout review #checkout-policy .store-policy-text | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS Gated receipt #receipt-policy | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS Built /store-preview/policy.html #returns-policy | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS Root shipping-returns.html:7 #direct-order-returns-policy | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS Legacy mirror dustin-courageous-netlify/shipping-returns.html:6 #direct-order-returns-policy | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS 390 Store tiers | Child | $9.99 / month
+PASS 390 Store tiers | Family | $19.99 / month
+PASS 390 Store tiers | Ministry or homeschool | $49.00 / month
+PASS Persisted BOOK1-HC-order.json | returnsPolicy | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS Persisted BOOK1-PB-order.json | returnsPolicy | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS Persisted CLUB-CHILD-order.json | returnsPolicy | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS Persisted CLUB-FAMILY-order.json | returnsPolicy | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS Persisted CLUB-MINISTRY-order.json | returnsPolicy | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS Persisted GIFT-BOX-order.json | returnsPolicy | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS Persisted SHIRT-ADULT-order.json | returnsPolicy | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS Persisted SHIRT-KIDS-order.json | returnsPolicy | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.

@@ -1,0 +1,24 @@
+Round 12 exact-head GitHub Actions restore: 0ac70289d27ecbb013d2ef2df1eb68b4bfcc85e3
+https://github.com/eaglevisiondigital/dustincourageous/actions/runs/46347314422/job/141612560469
+GitHub workflow job read-back: status completed, conclusion success.
+Recovery source generation, CLI setup, isolated startup, database restore, Auth/PostgREST, final schema verification and teardown all report conclusion success.
+
+Generated 121 tables, 25 views, 219 functions; SHA256 5f6b856a914919fff2d7462edda0f21f6f1453a0ac374541b4ef4336eeb986b5
+Running guardian_pin_security_regression.sql
+Running guardian_rpc_security_regression.sql
+Running book_adventure_security_regression.sql
+Running admin_launch_security_regression.sql
+Running deployed_household_rls_regression.sql
+Running household_onboarding_regression.sql
+Running guardian_decision_regression.sql
+Running digital_book_reader_regression.sql
+Running reading_privacy_regression.sql
+Running digital_book_launch_gate_regression.sql
+Running client_privilege_regression.sql
+Running checkout_creation_regression.sql
+Running payment_checkout_lock_regression.sql
+Running provider_handoff_regression.sql
+PASS: isolated restoration, 14 SQL suites, PIN/checkout/handoff concurrency and post-test catalog verification
+PASS: 94 Auth/PostgREST checks; synthetic data remains only in disposable container for teardown
+Catalog, security invariants and paused schedule verification passed
+Stopped supabase local development setup.

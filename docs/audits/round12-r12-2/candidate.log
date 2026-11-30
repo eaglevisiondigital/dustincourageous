@@ -1,0 +1,8 @@
+Fetched refs/pull/2/head from origin. Candidate SHA
+0ac70289d27ecbb013d2ef2df1eb68b4bfcc85e3
+Package read-back SHA256
+ca45430595337d301280be0d871410b6fe1eb5a52cdbf14d18d3a6160fb44e7b  -
+Candidate diff from 4a99cb6
+ docs/audits/round6-r6-2/DAVID_TEST.md | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+Runtime tree diff status = 0

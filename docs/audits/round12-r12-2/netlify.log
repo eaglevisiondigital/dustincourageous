@@ -1,0 +1,12 @@
+{"name":"Club automatically discovered at configured base","context":"production","configPath":"club-app/netlify.toml","publish":"club-app/dist","command":"exit 1","ignore":"exit 0","spa":true,"guard":[0,1]}
+{"name":"Club automatically discovered at configured base","context":"deploy-preview","configPath":"club-app/netlify.toml","publish":"club-app/dist","command":"npm run build","spa":true}
+{"name":"Club automatically discovered at configured base","context":"branch-deploy","configPath":"club-app/netlify.toml","publish":"club-app/dist","command":"npm run build","spa":true}
+{"name":"Club package explicit","context":"production","configPath":"club-app/netlify.toml","publish":"club-app/dist","command":"exit 1","ignore":"exit 0","spa":true,"guard":[0,1]}
+{"name":"Club package explicit","context":"deploy-preview","configPath":"club-app/netlify.toml","publish":"club-app/dist","command":"npm run build","spa":true}
+{"name":"Club package explicit","context":"branch-deploy","configPath":"club-app/netlify.toml","publish":"club-app/dist","command":"npm run build","spa":true}
+{"name":"Club isolated root fallback","context":"production","configPath":"netlify.toml","publish":"club-app/dist","command":"exit 1","ignore":"exit 0","spa":true,"guard":[0,1]}
+{"name":"Club isolated root fallback","context":"deploy-preview","configPath":"netlify.toml","publish":"club-app/dist","command":"npm ci --ignore-scripts && npm run build","spa":true}
+{"name":"Club isolated root fallback","context":"branch-deploy","configPath":"netlify.toml","publish":"club-app/dist","command":"npm ci --ignore-scripts && npm run build","spa":true}
+{"name":"Marketing main","context":"production","configPath":"netlify.toml","publish":".","command":"node scripts/social-preview.cjs"}
+{"name":"Marketing main","context":"deploy-preview","configPath":"netlify.toml","publish":".","command":"node scripts/social-preview.cjs"}
+{"name":"Marketing main","context":"branch-deploy","configPath":"netlify.toml","publish":".","command":"node scripts/social-preview.cjs"}

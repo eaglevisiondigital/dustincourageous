@@ -1,0 +1,66 @@
+dustin-courageous-netlify/shipping-returns.html:6:    </div></header><main><section class="page-hero"><div class="container"><h1 class="display">Shipping & Returns</h1></div></section><section class="section"><div class="container" style="max-width:850px"><p>Direct website orders are currently closed. The following policy applies to future direct website orders. Book purchases through third-party retailers or publishing platforms follow their applicable shipping and return policies.</p><p id="direct-order-returns-policy">All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.</p><p>For questions, email <a href="mailto:info@dustincourageous.com">info@dustincourageous.com</a>.</p></div></section></main><footer class="site-footer"><div class="container">
+scripts/build-store-preview.cjs:26:fs.writeFileSync(policyPage, policyTemplate.replace('<!-- Returns policy is inserted by the preview build. -->', () => policyText));
+scripts/store-functions/store-preview/payment.test.mjs:9:const expectedReturnsPolicy = 'All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.';
+scripts/store-functions/store-preview/returns-policy.cjs:1:module.exports = 'All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.';
+scripts/store-payment-walkthrough.mjs:25:const expectedReturnsPolicy = 'All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.';
+scripts/store-preview-walkthrough.mjs:47:const expectedReturnsPolicy = 'All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.';
+scripts/store-preview/policy.html:7:  <title>Returns Policy | Dustin Courageous Store Preview</title>
+scripts/store-preview/policy.html:23:      <h1 class="display">Returns policy</h1>
+scripts/store-preview/policy.html:24:      <p id="returns-policy" class="store-policy-text"><!-- Returns policy is inserted by the preview build. --></p>
+shipping-returns.html:7:    </div></header><main><section class="page-hero"><div class="container"><h1 class="display">Shipping & Returns</h1></div></section><section class="section"><div class="container" style="max-width:850px"><p>Direct website orders are currently closed. The following policy applies to future direct website orders. Book purchases through third-party retailers or publishing platforms follow their applicable shipping and return policies.</p><p id="direct-order-returns-policy">All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.</p><p>For questions, email <a href="mailto:info@dustincourageous.com">info@dustincourageous.com</a>.</p></div></section></main><footer class="site-footer"><div class="container">
+scripts/build-store-preview.cjs:4:const returnsPolicy = require('./store-functions/store-preview/returns-policy.cjs');
+scripts/build-store-preview.cjs:24:const policyText = returnsPolicy.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+scripts/store-functions/store-preview/store.mjs:2:import returnsPolicy from './returns-policy.cjs';
+scripts/store-functions/store-preview/store.mjs:57:    returns: returnsPolicy,
+scripts/store-functions/store-preview/store.mjs:122:    returnsPolicy: policy.returns,
+scripts/store-payment-walkthrough.mjs:80:    assert.equal(order.returnsPolicy, expectedReturnsPolicy);
+scripts/store-payment-walkthrough.mjs:127:  assert.equal(await page.locator('#returns-policy').innerText(), expectedReturnsPolicy);
+scripts/store-payment-walkthrough.mjs:132:    assert.equal(await staticPolicyPage.locator('#returns-policy').innerText(), expectedReturnsPolicy);
+scripts/store-payment-walkthrough.mjs:136:  await page.screenshot({ path: path.join(output, 'returns-policy-page.png'), animations: 'disabled' });
+scripts/store-payment-walkthrough.mjs:140:    commit, cases: records, policyPage: 'returns-policy-page.png',
+scripts/store-preview-walkthrough.mjs:102:  assert.equal(order.returnsPolicy, expectedReturnsPolicy);
+scripts/store-preview/policy.html:24:      <p id="returns-policy" class="store-policy-text"><!-- Returns policy is inserted by the preview build. --></p>
+scripts/store-preview/store.mjs:187:  policySummary.append(element('p', policy.returns, { class: 'store-policy-text' }));
+scripts/store-preview/store.mjs:273:    select('receipt-policy').textContent = receipt.returnsPolicy ?? '';
+scripts/store-preview/store.mjs:274:    select('receipt-policy').hidden = !receipt.returnsPolicy;
+HEAD:docs/evidence/round4-store/BOOK1-HC-order.json
+HEAD:docs/evidence/round4-store/BOOK1-PB-order.json
+HEAD:docs/evidence/round4-store/CLUB-CHILD-order.json
+HEAD:docs/evidence/round4-store/CLUB-FAMILY-order.json
+HEAD:docs/evidence/round4-store/CLUB-MINISTRY-order.json
+HEAD:docs/evidence/round4-store/GIFT-BOX-order.json
+HEAD:docs/evidence/round4-store/SHIRT-ADULT-order.json
+HEAD:docs/evidence/round4-store/SHIRT-KIDS-order.json
+HEAD:docs/evidence/round5-store/BOOK1-HC-order.json
+HEAD:docs/evidence/round5-store/BOOK1-PB-order.json
+HEAD:docs/evidence/round5-store/CLUB-CHILD-order.json
+HEAD:docs/evidence/round5-store/CLUB-FAMILY-order.json
+HEAD:docs/evidence/round5-store/CLUB-MINISTRY-order.json
+HEAD:docs/evidence/round5-store/GIFT-BOX-order.json
+HEAD:docs/evidence/round5-store/SHIRT-ADULT-order.json
+HEAD:docs/evidence/round5-store/SHIRT-KIDS-order.json
+HEAD:docs/evidence/round6-store/BOOK1-HC-order.json
+HEAD:docs/evidence/round6-store/BOOK1-PB-order.json
+HEAD:docs/evidence/round6-store/CLUB-CHILD-order.json
+HEAD:docs/evidence/round6-store/CLUB-FAMILY-order.json
+HEAD:docs/evidence/round6-store/CLUB-MINISTRY-order.json
+HEAD:docs/evidence/round6-store/GIFT-BOX-order.json
+HEAD:docs/evidence/round6-store/SHIRT-ADULT-order.json
+HEAD:docs/evidence/round6-store/SHIRT-KIDS-order.json
+HEAD:docs/evidence/round6-store/policy-and-slot.txt
+HEAD:docs/evidence/round7-checkout/BOOK1-HC-order.json
+HEAD:docs/evidence/round7-checkout/BOOK1-PB-order.json
+HEAD:docs/evidence/round7-checkout/CLUB-CHILD-order.json
+HEAD:docs/evidence/round7-checkout/CLUB-FAMILY-order.json
+HEAD:docs/evidence/round7-checkout/CLUB-MINISTRY-order.json
+HEAD:docs/evidence/round7-checkout/GIFT-BOX-order.json
+HEAD:docs/evidence/round7-checkout/SHIRT-ADULT-order.json
+HEAD:docs/evidence/round7-checkout/SHIRT-KIDS-order.json
+HEAD:dustin-courageous-netlify/shipping-returns.html
+HEAD:scripts/build-store-preview.cjs
+HEAD:scripts/store-functions/store-preview/payment.test.mjs
+HEAD:scripts/store-functions/store-preview/returns-policy.cjs
+HEAD:scripts/store-payment-walkthrough.mjs
+HEAD:scripts/store-preview-walkthrough.mjs
+HEAD:scripts/store-preview/policy.html
+HEAD:shipping-returns.html
