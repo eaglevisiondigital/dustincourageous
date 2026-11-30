@@ -1,0 +1,3 @@
+$ node <masked fixture record read-back>
+Initial operator assertion compared decimal dollars × 100 directly: actual 1998.9999999999998, expected 1999. Binary floating-point multiplication caused the diagnostic mismatch. Compare the fixture's decimal dollars to the ledger's integer cents / 100, as the checkout rehearsal does.
+REHEARSAL evidence read-back: 13 outcomes, 10 loopback dispatches, 3 linked renewal records, duplicates=201/409×7 then 200, one duplicate dispatch/order/subscription, actual NMI calls=0

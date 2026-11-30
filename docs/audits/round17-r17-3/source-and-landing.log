@@ -1,0 +1,27 @@
+$ git remote get-url origin
+https://github.com/eaglevisiondigital/dustincourageous.git
+$ git ls-remote origin refs/heads/r16-1 refs/heads/r16-2 refs/heads/r16-5 refs/pull/2/head refs/pull/3/head
+8cc2e58742d5f4a82d6e6027be0fc9fe9177fd3a	refs/heads/r16-1
+75b0dec049b709110b9ef3a6bc900a7aeea9dae8	refs/heads/r16-2
+ad81037f701d3c5c2ba9e2e58591423212f36d88	refs/heads/r16-5
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2	refs/pull/2/head
+e880e9da5fc385eea378bc6c108d10d1fad89d20	refs/pull/3/head
+$ git rev-parse HEAD
+88792404e4b3b5ccd74430bd374d2e2915993d2c
+$ git merge-base --is-ancestor e880e9d HEAD
+exit=0
+$ git diff --exit-code 613a87a..HEAD -- scripts netlify.toml package.json package-lock.json
+exit=0; no code differences
+$ node <presence-only checkout process field check>
+DC_NMI_SANDBOX_MERCHANT_ID: ABSENT
+DC_NMI_SANDBOX_PRIVATE_API_KEY: ABSENT
+DC_NMI_SANDBOX_PUBLIC_TOKENIZATION_KEY: ABSENT
+STORE_GIFT_BOX_SHIPPING_PER_BOX_CENTS: ABSENT
+STORE_SHIPPING_METHOD: ABSENT
+STORE_SHIPPING_HANDLING_CENTS: ABSENT
+$ find <Round 17 attachment directory> -maxdepth 1 -type f -printf "%f\n"
+engineer-bundle-dustin-round17-20261130.md
+$ git grep -n createLiveNmiGateway HEAD -- scripts ":!*.test.mjs"
+HEAD:scripts/store-functions/store-preview/nmi.mjs:125:export function createLiveNmiGateway({ context, env, send = fetch }) {
+$ cmp docs/launch/2026-11-30-round16-activation-input-pack.md docs/launch/2026-11-30-round17-activation-input-pack.md
+exit=0; all 20 rows, landing statuses and one-pass script carried byte for byte

@@ -1,0 +1,3 @@
+$ node <local read-only preflight fixture helper> 88792404e4b3b5ccd74430bd374d2e2915993d2c
+Sandbox preflight: loopback; HTTP 200; revision=88792404e4b3b5ccd74430bd374d2e2915993d2c; payment.mode=sandbox; payment.live=false; public component field=PRESENT; no POST or provider calls
+REHEARSAL · Read-only configured output fixture: exact GET count=2; fixture marker omitted; no POST or provider calls.

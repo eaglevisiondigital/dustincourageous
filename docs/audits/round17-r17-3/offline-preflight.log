@@ -1,0 +1,17 @@
+$ netlify --version
+netlify-cli/27.20.1 linux-x64 node-v24.22.3
+$ COMMIT_REF=88792404e4b3b5ccd74430bd374d2e2915993d2c node scripts/build-store-preview.cjs
+Store build exit=0
+$ netlify dev --offline --internal-disable-edge-functions --port 48893 (disposable archive; genuine account fields absent)
+⬥ Loaded function store-preview
+$ node scripts/store-sandbox-preflight.mjs 88792404e4b3b5ccd74430bd374d2e2915993d2c sandbox_unavailable
+Sandbox preflight: loopback; HTTP 200; revision=88792404e4b3b5ccd74430bd374d2e2915993d2c; payment.mode=sandbox_unavailable; payment.live=false; public component field=ABSENT; no POST or provider calls
+Exit=0
+$ node scripts/store-sandbox-preflight.mjs 88792404e4b3b5ccd74430bd374d2e2915993d2c sandbox
+Sandbox preflight rejected the revision, gate, or payment field set.
+Expected rejection exit=1
+$ ss -ltn ( sport = :48893 )
+State  Recv-Q Send-Q Local Address:Port  Peer Address:Port
+LISTEN 0      0                  *:48893            *:*
+$ ss -ltn ( sport = :48893 ) after shutdown
+State Recv-Q Send-Q Local Address:Port Peer Address:Port
