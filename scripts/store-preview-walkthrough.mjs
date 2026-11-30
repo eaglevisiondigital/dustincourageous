@@ -36,7 +36,7 @@ const { catalog, merchant, policy } = await catalogResponse.json();
 assert.deepEqual(merchant, { legalName: 'Dustin Courageous LLC', tradeName: 'Dustin Courageous' });
 assert.equal(policy.shipping.bookStandardPerBookCents, 799);
 assert.equal(policy.shipping.bookPriorityPerBookCents, 1499);
-assert.equal(policy.shipping.giftBoxPerBoxCents, null);
+assert.deepEqual(policy.shipping.giftBoxPerBoxCents, { standard: 1500, priority: 2299, overnight: 4500 });
 
 const browser = await chromium.launch({ executablePath });
 const context = await browser.newContext({ viewport: { width: 1440, height: 1040 } });
@@ -95,16 +95,15 @@ for (const [sku, [merchandiseCents, monthlyCents]] of Object.entries(expected)) 
   assert.equal(order.synthetic, true);
   assert.equal(order.status, 'payment_gated');
   assert.equal(order.fulfillment, 'disabled');
-  const book = sku.startsWith('BOOK1-');
-  assert.equal(order.shipping.status, book ? 'configured' : merchandiseCents ? 'pending_approval' : 'not_applicable');
+  const shippingCents = { 'BOOK1-HC': 1499, 'BOOK1-PB': 799, 'GIFT-BOX': 1500 }[sku] ?? null;
+  assert.equal(order.shipping.status, shippingCents ? 'configured' : merchandiseCents ? 'pending_approval' : 'not_applicable');
   assert.deepEqual(order.payment, { status: 'disabled', chargeCents: 0 });
   assert.deepEqual(order.totals, { merchandiseCents, monthlyCents });
   assert.equal(order.returnsPolicy, expectedReturnsPolicy);
-  const shippingCents = sku === 'BOOK1-HC' ? 1499 : sku === 'BOOK1-PB' ? 799 : null;
   assert.equal(order.shipping.handlingAndShippingCents, shippingCents);
   if (sku === 'GIFT-BOX') {
-    assert.deepEqual(order.shipping.components, [{ method: 'Gift Box shipping and handling', cents: null }]);
-    assert.match(checkout, /shipping and handling.{0,25}pending/is);
+    assert.deepEqual(order.shipping.components, [{ method: 'Standard Gift Box shipping and handling', cents: 1500 }]);
+    assert.match(checkout, /Standard Gift Box shipping and handling · \$15\.00/);
   }
 
   await page.getByRole('heading', { name: 'Payment is disabled' }).waitFor();

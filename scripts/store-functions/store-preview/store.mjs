@@ -1,6 +1,6 @@
 import clubMembershipTiers from '../../../shared/club-membership-tiers.json' with { type: 'json' };
 import returnsPolicy from './returns-policy.cjs';
-import { bookShippingMethods, quoteShipping, readShippingConfig } from './shipping.mjs';
+import { bookShippingMethods, checkBookShippingQuantity, countBookItems, giftBoxShippingMethods, quoteShipping, readShippingConfig } from './shipping.mjs';
 
 const book = {
   group: 'Book One',
@@ -60,7 +60,7 @@ export function readPolicy(env) {
 
 export function parseCart(payload) {
   if (!payload || typeof payload !== 'object' || typeof payload.requestId !== 'string' || !requestIdFormat.test(payload.requestId) ||
-    Object.keys(payload).some(key => !['requestId', 'items', 'shippingMethod'].includes(key)) ||
+    Object.keys(payload).some(key => !['requestId', 'items', 'shippingMethod', 'giftBoxShippingMethod'].includes(key)) ||
     !Array.isArray(payload.items) || payload.items.length < 1 || payload.items.length > catalog.length) {
     throw new Error('Send a preview request ID and a nonempty cart.');
   }
@@ -84,15 +84,20 @@ export function parseCart(payload) {
     throw new Error('Choose one Adventure Club tier per test order.');
   }
   const shippingMethod = payload.shippingMethod === undefined ? 'standard' : payload.shippingMethod;
-  if (typeof shippingMethod !== 'string' || !Object.hasOwn(bookShippingMethods, shippingMethod) ||
-      (shippingMethod === 'priority' && !items.some(item => item.sku.startsWith('BOOK1-')))) {
+  if (typeof shippingMethod !== 'string' || !Object.hasOwn(bookShippingMethods, shippingMethod)) {
     throw new Error('Choose a supported book shipping method.');
   }
-  return { requestId: payload.requestId.toLowerCase(), items, shippingMethod };
+  checkBookShippingQuantity(shippingMethod, countBookItems(items));
+  const giftBoxShippingMethod = payload.giftBoxShippingMethod === undefined ? 'standard' : payload.giftBoxShippingMethod;
+  if (typeof giftBoxShippingMethod !== 'string' || !Object.hasOwn(giftBoxShippingMethods, giftBoxShippingMethod)
+      || (giftBoxShippingMethod !== 'standard' && !seen.has('GIFT-BOX'))) {
+    throw new Error('Choose a supported Gift Box shipping method.');
+  }
+  return { requestId: payload.requestId.toLowerCase(), items, shippingMethod, giftBoxShippingMethod };
 }
 
 export function priceCart(cart, shippingConfig) {
-  const shipping = quoteShipping(cart.items, shippingConfig, cart.shippingMethod);
+  const shipping = quoteShipping(cart.items, shippingConfig, cart.shippingMethod, cart.giftBoxShippingMethod);
   const merchandiseCents = cart.items.filter(item => !item.interval)
     .reduce((total, item) => total + item.unitCents * item.quantity, 0);
   const monthlyCents = cart.items.filter(item => item.interval)
@@ -117,6 +122,7 @@ export function makeOrder(cart, policy) {
     shipping: {
       ...shipping,
       selection: cart.shippingMethod,
+      ...(cart.items.some(item => item.sku === 'GIFT-BOX') && { giftBoxSelection: cart.giftBoxShippingMethod }),
       address: requiresShipping ? syntheticAddress : null,
     },
     returnsPolicy: policy.returns,

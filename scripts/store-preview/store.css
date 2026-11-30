@@ -131,7 +131,7 @@
   outline-offset: 3px;
 }
 @media (max-width: 760px) {
-  .store-layout { grid-template-columns: 1fr; }
+  .store-layout { grid-template-columns: minmax(0, 1fr); }
   .store-cart { position: static; }
 }
 @media (max-width: 460px) {

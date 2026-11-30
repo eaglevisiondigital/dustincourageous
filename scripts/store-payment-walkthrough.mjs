@@ -8,7 +8,7 @@ const local = /^http:\/\/127\.0\.0\.1:\d+$/.test(origin ?? '');
 if (!local) assert.match(origin ?? '', /^https:\/\/deploy-preview-\d+--dustincourageous\.netlify\.app$/);
 assert.match(commit ?? '', /^[a-f0-9]{40}$/);
 const configuredFixtureShipping = local && process.env.STORE_PREVIEW_FIXTURE_SHIPPING === 'true';
-const giftBoxShipping = configuredFixtureShipping ? 1234 : null;
+const giftBoxShipping = 1500;
 const shirtShipping = configuredFixtureShipping ? 456 : null;
 const revision = await fetch(`${origin}/store-preview/revision.json`, { signal: AbortSignal.timeout(5000) });
 assert.equal((await revision.json()).commit, commit);

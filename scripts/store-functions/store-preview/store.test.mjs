@@ -56,9 +56,9 @@ test('every product or variant persists as a synthetic USD order at the payment 
     assert.equal(order.synthetic, true);
     assert.deepEqual(order.payment, { status: 'disabled', chargeCents: 0 });
     assert.deepEqual(order.totals, { merchandiseCents, monthlyCents });
-    const book = sku.startsWith('BOOK1-');
-    assert.equal(order.shipping.status, book ? 'configured' : merchandiseCents ? 'pending_approval' : 'not_applicable');
-    assert.equal(order.shipping.handlingAndShippingCents, book ? 799 : null);
+    const shippingCents = sku.startsWith('BOOK1-') ? 799 : sku === 'GIFT-BOX' ? 1500 : null;
+    assert.equal(order.shipping.status, shippingCents ? 'configured' : merchandiseCents ? 'pending_approval' : 'not_applicable');
+    assert.equal(order.shipping.handlingAndShippingCents, shippingCents);
     assert.equal(order.returnsPolicy, pendingPolicy.returns);
   }
   assert.equal(records.size, 8);
@@ -99,35 +99,41 @@ test('spoofed pricing, buyer data, duplicate items and multiple membership tiers
   assert.equal(records.size, 0);
 });
 
-test('shipping fields follow the book ruling and leave the gift box rate unset', () => {
+test('shipping fields follow the separate book and Gift Box rulings', () => {
   assert.deepEqual(pendingPolicy.shipping, {
     bookStandardPerBookCents: 799,
     bookPriorityPerBookCents: 1499,
-    giftBoxPerBoxCents: null,
+    giftBoxPerBoxCents: { standard: 1500, priority: 2299, overnight: 4500 },
     other: null,
   });
   assert.deepEqual(readPolicy(key => ({ STORE_SHIPPING_METHOD: 'Fixture' })[key]), pendingPolicy);
+  assert.deepEqual(readPolicy(key => ({ STORE_GIFT_BOX_SHIPPING_PER_BOX_CENTS: '456' })[key]), pendingPolicy);
   assert.deepEqual(readPolicy(key => ({
     STORE_SHIPPING_METHOD: 'Fixture',
     STORE_SHIPPING_HANDLING_CENTS: '123',
-    STORE_GIFT_BOX_SHIPPING_PER_BOX_CENTS: '456',
   })[key]), {
-    shipping: { ...pendingPolicy.shipping, giftBoxPerBoxCents: 456, other: { method: 'Fixture', cents: 123 } },
+    shipping: { ...pendingPolicy.shipping, other: { method: 'Fixture', cents: 123 } },
     returns: pendingPolicy.returns,
   });
 });
 
-test('shipping quotes distinguish book rates from pending box shipping', async () => {
-  const { request } = fixture();
+test('shipping quotes apply separately selected book and Gift Box rates', async () => {
+  const { records, request } = fixture();
   const payload = {
     requestId: randomUUID(),
     items: [{ sku: 'BOOK1-PB', quantity: 1 }, { sku: 'BOOK1-HC', quantity: 2 }],
-    shippingMethod: 'priority',
   };
-  const priority = await request(payload);
+  const multiBookPriority = await request({ ...payload, shippingMethod: 'priority' });
+  assert.equal(multiBookPriority.status, 400);
+  assert.equal(records.size, 0);
+  const standard = await request(payload);
+  assert.equal(standard.status, 201);
+  assert.equal((await standard.json()).order.shipping.handlingAndShippingCents, 2397);
+  const oneBook = { requestId: randomUUID(), items: [{ sku: 'BOOK1-HC', quantity: 1 }] };
+  const priority = await request({ ...oneBook, shippingMethod: 'priority' });
   assert.equal(priority.status, 201);
-  assert.equal((await priority.json()).order.shipping.handlingAndShippingCents, 4497);
-  assert.equal((await request({ ...payload, shippingMethod: 'standard' })).status, 409);
+  assert.equal((await priority.json()).order.shipping.handlingAndShippingCents, 1499);
+  assert.equal((await request({ ...oneBook, shippingMethod: 'standard' })).status, 409);
   assert.equal((await request({ ...payload, shippingMethod: null })).status, 400);
   assert.equal((await request({ ...payload, shippingMethod: 'toString' })).status, 400);
   const mixed = await request({
@@ -135,13 +141,61 @@ test('shipping quotes distinguish book rates from pending box shipping', async (
   });
   assert.equal(mixed.status, 201);
   const { order } = await mixed.json();
-  assert.equal(order.shipping.status, 'pending_approval');
-  assert.equal(order.shipping.handlingAndShippingCents, null);
+  assert.equal(order.shipping.status, 'configured');
+  assert.equal(order.shipping.handlingAndShippingCents, 3897);
   assert.deepEqual(order.shipping.components, [
     { method: 'Standard book shipping', cents: 2397 },
-    { method: 'Gift Box shipping and handling', cents: null },
+    { method: 'Standard Gift Box shipping and handling', cents: 1500 },
   ]);
+  const distinctMethods = await request({
+    requestId: randomUUID(), items: [...oneBook.items, { sku: 'GIFT-BOX', quantity: 1 }],
+    shippingMethod: 'priority', giftBoxShippingMethod: 'overnight',
+  });
+  assert.equal(distinctMethods.status, 201);
+  const { order: mixedOrder } = await distinctMethods.json();
+  assert.deepEqual(mixedOrder.shipping.components, [
+    { method: 'Priority book shipping', cents: 1499 },
+    { method: 'Overnight Gift Box shipping and handling', cents: 4500 },
+  ]);
+  assert.equal(mixedOrder.shipping.handlingAndShippingCents, 5999);
+  assert.equal(mixedOrder.totals.merchandiseCents, 8998);
   assert.equal((await request({
-    ...payload, requestId: randomUUID(), items: [{ sku: 'GIFT-BOX', quantity: 1 }],
+    ...payload, requestId: randomUUID(), items: [{ sku: 'GIFT-BOX', quantity: 1 }], shippingMethod: 'priority',
   })).status, 400);
+});
+
+test('Gift Box quotes and checkout identity preserve each ruled method and existing records', async t => {
+  const { records, request } = fixture();
+  for (const [giftBoxShippingMethod, cents] of [['standard', 1500], ['priority', 2299], ['overnight', 4500]]) {
+    const payload = { requestId: randomUUID(), items: [{ sku: 'GIFT-BOX', quantity: 2 }], giftBoxShippingMethod };
+    const response = await request(payload);
+    assert.equal(response.status, 201);
+    const { order } = await response.json();
+    assert.equal(order.shipping.giftBoxSelection, giftBoxShippingMethod);
+    assert.equal(order.shipping.handlingAndShippingCents, cents * 2);
+    assert.equal(order.totals.merchandiseCents, 13998);
+    assert.deepEqual(records.get(order.id), order);
+    const replay = await request(payload);
+    assert.equal(replay.status, 200);
+    assert.deepEqual((await replay.json()).order, order);
+    const different = giftBoxShippingMethod === 'standard' ? 'priority' : 'standard';
+    const changed = await request({ ...payload, giftBoxShippingMethod: different });
+    assert.equal(changed.status, 409);
+    t.diagnostic(`${giftBoxShippingMethod}: one box ${cents} cents, two boxes ${order.shipping.handlingAndShippingCents} cents, merchandise ${order.totals.merchandiseCents} cents, first HTTP ${response.status}, same-method replay HTTP ${replay.status}, changed method HTTP ${changed.status}`);
+  }
+
+  const payload = { requestId: randomUUID(), items: [{ sku: 'GIFT-BOX', quantity: 1 }] };
+  const { order } = await (await request(payload)).json();
+  delete order.shipping.giftBoxSelection;
+  const historic = order.shipping.components[0];
+  historic.method = 'Gift Box shipping and handling';
+  historic.cents = null;
+  order.shipping.status = 'pending_approval';
+  order.shipping.method = historic.method;
+  order.shipping.handlingAndShippingCents = null;
+  records.set(order.id, order);
+  const historicReplay = await request(payload);
+  assert.equal(historicReplay.status, 200);
+  assert.deepEqual((await historicReplay.json()).order, order);
+  t.diagnostic(`Historic order without Gift Box method: replay HTTP ${historicReplay.status}, original receipt and previously pending shipping preserved`);
 });
