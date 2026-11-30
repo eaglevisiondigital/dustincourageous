@@ -2,6 +2,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 const returnsPolicy = require('./store-functions/store-preview/returns-policy.cjs');
+const { readShippingConfig } = require('./store-functions/store-preview/shipping.mjs');
 
 const root = path.resolve(__dirname, '..');
 const output = path.join(root, 'store-preview-dist');
@@ -29,6 +30,17 @@ fs.copyFileSync(path.join(__dirname, 'store-functions', 'store-preview', 'shippi
 
 const commit = process.env.COMMIT_REF ?? execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim();
 fs.writeFileSync(path.join(output, 'store-preview', 'revision.json'), JSON.stringify({ commit }));
+
+const booksPage = path.join(output, 'books.html');
+const bookShipping = readShippingConfig(() => undefined);
+const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+const standard = dollars.format(bookShipping.bookStandardPerBookCents / 100);
+const priority = dollars.format(bookShipping.bookPriorityPerBookCents / 100);
+const bookShippingNote = `<p class="book-shipping-note">Standard Book One shipping is ${standard} per book. Priority shipping for one book is ${priority}.</p>`;
+const booksTemplate = fs.readFileSync(booksPage, 'utf8');
+fs.writeFileSync(booksPage, booksTemplate
+  .replace('</head>', '<link rel="stylesheet" href="/store-preview/books.css"></head>')
+  .replace('<div class="book-action-row book-cta-hierarchy">', `${bookShippingNote}<div class="book-action-row book-cta-hierarchy">`));
 
 const destinations = {
   'books.html': ['book-one', 'Preview Book One checkout'],
