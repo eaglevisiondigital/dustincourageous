@@ -1,0 +1,70 @@
+$ git rev-parse HEAD
+$ node scripts/social-preview.cjs && node scripts/build-store-preview.cjs
+$ node /workspace/work/r17-5/store-books-spot.mjs
+e880e9da5fc385eea378bc6c108d10d1fad89d20
+[site-update] Paperback price set to $14.99 across 25 HTML pages.
+[social-preview] Approved 1200x630 artwork connected to 25 HTML pages.
+PASS exact preview artifact revision {"commit":"e880e9da5fc385eea378bc6c108d10d1fad89d20"}
+PASS preview API seller {"legalName":"Dustin Courageous LLC","tradeName":"Dustin Courageous"}
+PASS preview API shipping configuration {"bookStandardPerBookCents":799,"bookPriorityPerBookCents":1499,"giftBoxPerBoxCents":null,"other":null}
+PASS preview API returns "All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded."
+PASS visible returns /shipping-returns.html #direct-order-returns-policy "All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded."
+PASS visible returns /dustin-courageous-netlify/shipping-returns.html #direct-order-returns-policy "All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded."
+PASS visible returns /store-preview/policy.html #returns-policy "All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded."
+PASS preview footer seller "Dustin Courageous LLC, DBA Dustin Courageous"
+PASS visible price BOOK1-PB "$14.99"
+PASS visible price BOOK1-HC "$19.99"
+PASS visible price GIFT-BOX "$69.99"
+PASS visible price SHIRT-KIDS "$19.99"
+PASS visible price SHIRT-ADULT "$25.00"
+PASS visible price CLUB-CHILD "$9.99 / month"
+PASS visible price CLUB-FAMILY "$19.99 / month"
+PASS visible price CLUB-MINISTRY "$49.00 / month"
+PASS gift review {"pending":true,"paymentGated":true,"returns":"All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded."}
+PASS gift synthetic persistence and receipt {"http":201,"status":"payment_gated","chargeCents":0,"fulfillment":"disabled","payDisabled":true,"persisted":true,"returns":"All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded."}
+PASS saved order returnsPolicy "All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded."
+PASS browser page errors []
+FAIL 390px containment / {"viewport":390,"document":434}
+PASS 390px containment /store-preview/ {"viewport":390,"document":390}
+PASS book shipping 2 standard {"http":201,"cents":1598,"status":"configured"}
+PASS book shipping 1 priority {"http":201,"cents":1499,"status":"configured"}
+FAIL book shipping 2 priority {"http":201,"cents":2998,"status":"configured"}
+FAIL 1440px Book 1 card and story {"title":"The No-Fear Secret™","date":"September 30, 2026","update":"Get Pre-Order Updates","cardStatus":true,"cardTheme":"linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))","storyTheme":"linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))"}
+FAIL 1440px Book 2 card and story {"title":"Little Kids Can Do BIG Things Miracle™","date":"October 30, 2026","update":"Get Release Updates","cardStatus":true,"cardTheme":"linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))","storyTheme":"linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))"}
+FAIL 390px Book 1 card and story {"title":"The No-Fear Secret™","date":"September 30, 2026","update":"Get Pre-Order Updates","cardStatus":true,"cardTheme":"linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))","storyTheme":"linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))"}
+FAIL 390px Book 2 card and story {"title":"Little Kids Can Do BIG Things Miracle™","date":"October 30, 2026","update":"Get Release Updates","cardStatus":true,"cardTheme":"linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))","storyTheme":"linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))"}
+FAIL standalone regulated label /gift-box.html "Final package pricing and ordering will be announced before the fall launch."
+FAIL standalone regulated label /gear.html "Retail price and ordering link will be added once production is finalized."
+$ node /workspace/work/r17-5/store-books-spot.mjs
+First verifier compared styled innerText to mixed-case labels; targeted selectors now report underlying date and update label wording.
+PASS exact preview artifact revision {"commit":"e880e9da5fc385eea378bc6c108d10d1fad89d20"}
+PASS preview API seller {"legalName":"Dustin Courageous LLC","tradeName":"Dustin Courageous"}
+PASS preview API shipping configuration {"bookStandardPerBookCents":799,"bookPriorityPerBookCents":1499,"giftBoxPerBoxCents":null,"other":null}
+PASS preview API returns "All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded."
+PASS visible returns /shipping-returns.html #direct-order-returns-policy "All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded."
+PASS visible returns /dustin-courageous-netlify/shipping-returns.html #direct-order-returns-policy "All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded."
+PASS visible returns /store-preview/policy.html #returns-policy "All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded."
+PASS preview footer seller "Dustin Courageous LLC, DBA Dustin Courageous"
+PASS visible price BOOK1-PB "$14.99"
+PASS visible price BOOK1-HC "$19.99"
+PASS visible price GIFT-BOX "$69.99"
+PASS visible price SHIRT-KIDS "$19.99"
+PASS visible price SHIRT-ADULT "$25.00"
+PASS visible price CLUB-CHILD "$9.99 / month"
+PASS visible price CLUB-FAMILY "$19.99 / month"
+PASS visible price CLUB-MINISTRY "$49.00 / month"
+PASS gift review {"pending":true,"paymentGated":true,"returns":"All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded."}
+PASS gift synthetic persistence and receipt {"http":201,"status":"payment_gated","chargeCents":0,"fulfillment":"disabled","payDisabled":true,"persisted":true,"returns":"All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded."}
+PASS saved order returnsPolicy "All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded."
+PASS browser page errors []
+FAIL 390px containment / {"viewport":390,"document":434}
+PASS 390px containment /store-preview/ {"viewport":390,"document":390}
+PASS book shipping 2 standard {"http":201,"cents":1598,"status":"configured"}
+PASS book shipping 1 priority {"http":201,"cents":1499,"status":"configured"}
+FAIL book shipping 2 priority {"http":201,"cents":2998,"status":"configured"}
+PASS 1440px Book 1 card and story {"title":"The No-Fear Secret™","dateText":"Book #1 · September 30, 2026","updateText":"Get Pre-Order Updates","cardStatus":true,"cardTheme":"linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))","storyTheme":"linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))"}
+PASS 1440px Book 2 card and story {"title":"Little Kids Can Do BIG Things Miracle™","dateText":"Book #2 · October 30, 2026","updateText":"Get Release Updates","cardStatus":true,"cardTheme":"linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))","storyTheme":"linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))"}
+PASS 390px Book 1 card and story {"title":"The No-Fear Secret™","dateText":"Book #1 · September 30, 2026","updateText":"Get Pre-Order Updates","cardStatus":true,"cardTheme":"linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))","storyTheme":"linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))"}
+PASS 390px Book 2 card and story {"title":"Little Kids Can Do BIG Things Miracle™","dateText":"Book #2 · October 30, 2026","updateText":"Get Release Updates","cardStatus":true,"cardTheme":"linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))","storyTheme":"linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))"}
+FAIL standalone regulated label /gift-box.html "Final package pricing and ordering will be announced before the fall launch."
+FAIL standalone regulated label /gear.html "Retail price and ordering link will be added once production is finalized."

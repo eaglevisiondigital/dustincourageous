@@ -1,0 +1,67 @@
+{
+  "actions": [
+    "github_get_pr_info(repository_full_name=eaglevisiondigital/dustincourageous, pr_number=2/3)",
+    "netlify_project_get_projects(projectNameSearchValue=dustin)",
+    "netlify_deploy_get_deploy_for_site(siteId=ef2fca5e-08b2-4c3d-960e-e5c2c4fad6be, deployId=6aa23a457443fc00089deafe)",
+    "github_fetch_commit_workflow_runs(repo_full_name=eaglevisiondigital/dustincourageous, commit_sha=exact PR head)"
+  ],
+  "pull_requests": [
+    {
+      "number": 2,
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "handoff/02-club-merge-readiness",
+      "head_sha": "ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2",
+      "base": "build/adventure-club-app",
+      "base_sha": "29301138b40644a9f38973048834c656b497b1a9"
+    },
+    {
+      "number": 3,
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "work/dustin-store-preview",
+      "head_sha": "e880e9da5fc385eea378bc6c108d10d1fad89d20",
+      "base": "main",
+      "base_sha": "57b37be469569b909095172de0cd5bc392a755b8"
+    }
+  ],
+  "project": {
+    "id": "ef2fca5e-08b2-4c3d-960e-e5c2c4fad6be",
+    "name": "dustincourageous",
+    "currentDeploy": {
+      "id": "6aa23a457443fc00089deafe",
+      "state": "ready"
+    }
+  },
+  "production_deploy": {
+    "id": "6aa23a457443fc00089deafe",
+    "site_id": "ef2fca5e-08b2-4c3d-960e-e5c2c4fad6be",
+    "state": "ready",
+    "context": "production",
+    "branch": "main",
+    "commit_ref": "57b37be469569b909095172de0cd5bc392a755b8",
+    "available_functions": [],
+    "required_functions": [],
+    "required_edge_functions": []
+  },
+  "workflows": [
+    {
+      "pull_request": 2,
+      "commit_sha": "ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2",
+      "id": 46481667495,
+      "name": "Adventure Club CI",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "pull_request": 3,
+      "commit_sha": "e880e9da5fc385eea378bc6c108d10d1fad89d20",
+      "id": 46482324659,
+      "name": "Store Preview Evidence",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ]
+}
