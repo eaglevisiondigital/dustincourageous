@@ -1,0 +1,46 @@
+$ python static-readback.py 57b37be469569b909095172de0cd5bc392a755b8 ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 e880e9da5fc385eea378bc6c108d10d1fad89d20
+# Rulings ancestry
+git merge-base --is-ancestor 37aa25f56c94810abaa78fb01e10548f5b2a417b ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 -> exit=1
+git merge-base --is-ancestor 4e6c73ae9e98f143261c850ca04e11c994ed7dd5 ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 -> exit=1
+git merge-base --is-ancestor f1e6bea ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 -> exit=0
+git merge-base --is-ancestor 9389ba6 ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 -> exit=0
+git merge-base --is-ancestor c7d712c ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 -> exit=0
+git merge-base --is-ancestor d58e6e8 ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 -> exit=0
+git merge-base --is-ancestor c06b8f6 ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 -> exit=0
+git ls-tree -d --name-only ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 club-app -> club-app
+git merge-base --is-ancestor 37aa25f56c94810abaa78fb01e10548f5b2a417b e880e9da5fc385eea378bc6c108d10d1fad89d20 -> exit=1
+git merge-base --is-ancestor 4e6c73ae9e98f143261c850ca04e11c994ed7dd5 e880e9da5fc385eea378bc6c108d10d1fad89d20 -> exit=1
+git merge-base --is-ancestor 9aa30f4 e880e9da5fc385eea378bc6c108d10d1fad89d20 -> exit=0
+git merge-base --is-ancestor 02c1418 e880e9da5fc385eea378bc6c108d10d1fad89d20 -> exit=0
+git ls-tree -d --name-only e880e9da5fc385eea378bc6c108d10d1fad89d20 club-app -> <empty>
+PASS git show ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:shipping-returns.html #direct-order-returns-policy: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS git show ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:dustin-courageous-netlify/shipping-returns.html #direct-order-returns-policy: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS git show ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:shared/club-membership-tiers.json: [('CLUB-CHILD', 999, 'month'), ('CLUB-FAMILY', 1999, 'month'), ('CLUB-MINISTRY', 4900, 'month')]
+shared tier file sha256 8dabea2fe220203d9d2bc42b9aa1eea6bca44781746a83055c2bf6ab494d0841
+PASS git show e880e9da5fc385eea378bc6c108d10d1fad89d20:shipping-returns.html #direct-order-returns-policy: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS git show e880e9da5fc385eea378bc6c108d10d1fad89d20:dustin-courageous-netlify/shipping-returns.html #direct-order-returns-policy: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS git show e880e9da5fc385eea378bc6c108d10d1fad89d20:shared/club-membership-tiers.json: [('CLUB-CHILD', 999, 'month'), ('CLUB-FAMILY', 1999, 'month'), ('CLUB-MINISTRY', 4900, 'month')]
+shared tier file sha256 8dabea2fe220203d9d2bc42b9aa1eea6bca44781746a83055c2bf6ab494d0841
+PASS git show ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:shared/returns-policy.json: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS git show e880e9da5fc385eea378bc6c108d10d1fad89d20:scripts/store-functions/store-preview/returns-policy.cjs: module.exports = 'All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.';
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/FamilyStore.tsx:430: <p>{returnsPolicy}</p>
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/FamilyStore.tsx:645: <p className="privacy-note">{returnsPolicy}</p>
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/OrderHistoryCard.tsx:81: <p className="muted">{returnsPolicy}</p>
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/PaidMembershipTiers.tsx:8: <p className="settings-note">Paid enrollment is not open yet. Offered by Dustin Courageous LLC, DBA Dustin Courageous.</p>
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:netlify.toml publish='dist' production ignore='exit 0' production command='exit 1'
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/netlify.toml publish='dist' production ignore='exit 0' production command='exit 1'
+57b37be469569b909095172de0cd5bc392a755b8:netlify.toml publish='.' command='node scripts/social-preview.cjs'
+57b37be469569b909095172de0cd5bc392a755b8 immediate-purchase CTA paths -> exit=0: 57b37be469569b909095172de0cd5bc392a755b8:about.html, 57b37be469569b909095172de0cd5bc392a755b8:adventure-club.html, 57b37be469569b909095172de0cd5bc392a755b8:books.html, 57b37be469569b909095172de0cd5bc392a755b8:contact.html, 57b37be469569b909095172de0cd5bc392a755b8:dustin-courageous-netlify/about.html, 57b37be469569b909095172de0cd5bc392a755b8:dustin-courageous-netlify/adventure-club.html, 57b37be469569b909095172de0cd5bc392a755b8:dustin-courageous-netlify/books.html, 57b37be469569b909095172de0cd5bc392a755b8:dustin-courageous-netlify/contact.html, 57b37be469569b909095172de0cd5bc392a755b8:dustin-courageous-netlify/gear.html, 57b37be469569b909095172de0cd5bc392a755b8:dustin-courageous-netlify/gift-box.html, 57b37be469569b909095172de0cd5bc392a755b8:dustin-courageous-netlify/index.html, 57b37be469569b909095172de0cd5bc392a755b8:dustin-courageous-netlify/meet-dustin.html, 57b37be469569b909095172de0cd5bc392a755b8:dustin-courageous-netlify/parents.html, 57b37be469569b909095172de0cd5bc392a755b8:dustin-courageous-netlify/privacy.html, 57b37be469569b909095172de0cd5bc392a755b8:dustin-courageous-netlify/shipping-returns.html, 57b37be469569b909095172de0cd5bc392a755b8:dustin-courageous-netlify/terms.html, 57b37be469569b909095172de0cd5bc392a755b8:gear.html, 57b37be469569b909095172de0cd5bc392a755b8:gift-box.html, 57b37be469569b909095172de0cd5bc392a755b8:index.html, 57b37be469569b909095172de0cd5bc392a755b8:meet-dustin.html, 57b37be469569b909095172de0cd5bc392a755b8:parents-updated.html, 57b37be469569b909095172de0cd5bc392a755b8:parents.html, 57b37be469569b909095172de0cd5bc392a755b8:privacy.html, 57b37be469569b909095172de0cd5bc392a755b8:shipping-returns.html, 57b37be469569b909095172de0cd5bc392a755b8:terms.html
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 immediate-purchase CTA paths -> exit=1: <none>
+e880e9da5fc385eea378bc6c108d10d1fad89d20 immediate-purchase CTA paths -> exit=1: <none>
+git grep -IinE 'Dear (God|Jesus),' ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 -- club-app/src (excluding generated database types) -> exit=0
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/BookOneActivityZone.tsx:27:    tip: "Begin with 'Dear God,' and speak from your heart."
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/FaithContentAdmin.tsx:165:    setDayTitle(""); setDayBody(""); setDayPrayer("Dear God, "); setDayAction(""); setDayNumber(String(Number(dayNumber)+1));
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/FaithContentAdmin.tsx:183:    setPrayerTitle(""); setPrayerSlug(""); setPrayerText("Dear God, ");
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/FaithContentAdmin.tsx:277:              <label className="full">Prayer prompt <span className="optional">(must begin “Dear God,”)</span><textarea value={dayPrayer} onChange={e=>setDayPrayer(e.target.value)} placeholder="Dear God, ..." /></label>
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/FaithContentAdmin.tsx:294:            <label className="full">Prayer <span className="optional">(must begin “Dear God,”)</span><textarea required value={prayerText} onChange={e=>setPrayerText(e.target.value)} placeholder="Dear God, ..." /></label>
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/FamilyFaithAdmin.tsx:62:  const [prayer,setPrayer]=useState("Dear God, ");
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/FamilyFaithAdmin.tsx:135:    setPrayer("Dear God, ");
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/FamilyFaithAdmin.tsx:219:              Pray Together <span className="optional">(must begin “Dear God,”)</span>
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/FamilyFaithAdmin.tsx:220:              <textarea value={prayer} onChange={(event)=>setPrayer(event.target.value)} placeholder="Dear God, ..."/>
+git grep -IinE '\\b(occult|witchcraft|sorcery|horror|haunted|possessed|jump scare|scary|nightmare|devil|satan|demon|lucifer|beelzebub)\\b' ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 -- club-app/src (excluding generated database types) -> exit=1

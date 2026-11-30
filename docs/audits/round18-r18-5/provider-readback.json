@@ -1,0 +1,39 @@
+{
+  "actions": [
+    "GitHub get_pr_info for PR #2 and PR #3",
+    "Netlify get_deploy_for_site for production deploy 6aa23a457443fc00089deafe"
+  ],
+  "pull_requests": [
+    {
+      "number": 2,
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "handoff/02-club-merge-readiness",
+      "head_sha": "ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2",
+      "base": "build/adventure-club-app",
+      "base_sha": "29301138b40644a9f38973048834c656b497b1a9",
+      "url": "https://github.com/eaglevisiondigital/dustincourageous/pull/2"
+    },
+    {
+      "number": 3,
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "work/dustin-store-preview",
+      "head_sha": "e880e9da5fc385eea378bc6c108d10d1fad89d20",
+      "base": "main",
+      "base_sha": "57b37be469569b909095172de0cd5bc392a755b8",
+      "url": "https://github.com/eaglevisiondigital/dustincourageous/pull/3"
+    }
+  ],
+  "production_deploy": {
+    "id": "6aa23a457443fc00089deafe",
+    "state": "ready",
+    "commit_ref": "57b37be469569b909095172de0cd5bc392a755b8",
+    "branch": "main",
+    "published_at": "2026-09-10T05:04:17.495Z",
+    "context": "production",
+    "available_functions": []
+  }
+}
