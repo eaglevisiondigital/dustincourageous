@@ -1,0 +1,6 @@
+Pinned @nmipayments/nmi-pay version: 1.1.1
+Static browser endpoint: https://secure.nmi.com/token/inline.php
+Static browser endpoint: https://secure.nmi.com/token/api/create
+Static browser endpoint: https://secure.nmi.com/token/api/lookup
+Static account endpoint: https://sandbox.nmi.com/api/v5
+Package inspected from disk only; provider compatibility unverified; network calls=0

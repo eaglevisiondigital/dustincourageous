@@ -1,0 +1,4 @@
+dev: HTTP 200 mode=synthetic; live=false
+deploy-preview: HTTP 200 mode=synthetic; live=false
+production: HTTP 404 Store preview unavailable.
+branch-deploy: HTTP 404 Store preview unavailable.

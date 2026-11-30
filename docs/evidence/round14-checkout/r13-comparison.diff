@@ -1,0 +1,18 @@
+--- R13-5
++++ R14-5
+@@ -1,4 +1,4 @@
+-LOOPBACK REHEARSAL commit=87b710fb1292f6fbc2a6f5b9d4c445b069f20395
++LOOPBACK REHEARSAL commit=5b4eea0598c852eecec398e6e2b4787e13ea8e77
+ Default caller boundary with local development flag present: production=404; branch-deploy=404
+ Default caller without deploy metadata, no account inputs: catalog=200 sandbox_unavailable; checkout=503 sandbox_configuration_missing; adapter=0; records=0
+ Default merchandise quotes: GIFT-BOX, SHIRT-KIDS, SHIRT-ADULT each 422 sandbox_shipping_unset; adapter=0; records=0
+@@ -15,7 +15,9 @@
+ CLUB-FAMILY recurring: first charge + subscription references recorded; monthly cents=1999; due 2026-12-30; loopback HTTP renewal pre-due=none, due=approved; linked order/subscription/first transaction; distinct renewal transaction; replay same renewal; Club access disabled
+ CLUB-MINISTRY: cart=1; review=visible; gate=sandbox; default caller POST=201; adapter=/subscriptions auth+token only; server cents=4900; shipping cents=n/a; record=sandbox_confirmed; receipt=visible; charge=0; fulfillment=disabled; replay=200 same order one dispatch
+ CLUB-MINISTRY recurring: first charge + subscription references recorded; monthly cents=4900; due 2026-12-30; loopback HTTP renewal pre-due=none, due=approved; linked order/subscription/first transaction; distinct renewal transaction; replay same renewal; Club access disabled
++All three Club tiers: persisted order, first transaction, subscription and renewal references matched; first transaction, subscription and renewal references are distinct
+ Client-price validation: total=400 "Send a preview request ID and a nonempty cart."; line=400 "Choose a valid item and quantity for each cart line."; adapter added=0; records added=0
++Both pricing validation requests omitted card and token data
+ Club declined: 402 test_payment_declined; buyer="The test payment was declined. No test order was confirmed."; no paid order, subscription, Club access or receipt; same submission one adapter dispatch
+ Club failed: 409 test_payment_unknown; buyer="The test result needs review. Keep this checkout ID and check again."; no paid order, subscription, Club access or receipt; same submission one adapter dispatch
+ Ambiguous mixed book/Club checkout after reload: same review reference visible; shipping selection locked; token widget absent; no redispatch
