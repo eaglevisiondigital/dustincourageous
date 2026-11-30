@@ -1,0 +1,7 @@
+Netlify Dev 27.20.1 built Store route: HTTP 200, revision=87b710fb1292f6fbc2a6f5b9d4c445b069f20395
+Netlify Dev 27.20.1 normal function route: GET 200 sandbox_unavailable; live=false; no public tokenization field
+Netlify Dev 27.20.1 normal function route: key-free valid cart POST 503 sandbox_configuration_missing; no order
+Netlify Dev 27.20.1 normal function route: key-free client amount POST 400 Send a preview request ID and a nonempty cart.; no order
+Netlify Dev account fixture: Loaded function store-preview.
+Netlify Dev account fixture: GET 200 sandbox; live=false; public marker only.
+Netlify Dev account fixture: BOOK1-PB POST 201 sandbox_confirmed, actual charge 0, replay 200 same order; one loopback Sale dispatch using CLI local Blob ledger.
