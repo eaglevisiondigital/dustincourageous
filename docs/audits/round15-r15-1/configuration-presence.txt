@@ -1,0 +1,45 @@
+$ Isolated Node process, named-field presence only
+DC_NMI_SANDBOX_MERCHANT_ID ABSENT
+DC_NMI_SANDBOX_PRIVATE_API_KEY ABSENT
+DC_NMI_SANDBOX_PUBLIC_TOKENIZATION_KEY ABSENT
+DC_NMI_MERCHANT_ID ABSENT
+DC_NMI_PRIVATE_API_KEY ABSENT
+DC_NMI_PUBLIC_TOKENIZATION_KEY ABSENT
+STORE_GIFT_BOX_SHIPPING_PER_BOX_CENTS ABSENT
+STORE_SHIPPING_METHOD ABSENT
+STORE_SHIPPING_HANDLING_CENTS ABSENT
+$ rg --files --hidden --no-ignore /workspace/attachments /workspace/library-files /workspace/shared/downloads /workspace/scratch
+/workspace/attachments/9cdd38b6-c961-4f9e-a91a-8dd60eeac2c9/engineer-bundle-dustin-round15-20261130.md
+$ git grep -nE <named activation and shipping fields> origin/pull-3 origin/r14-5 -- scripts/store-functions/store-preview/{nmi,index,shipping}.mjs
+origin/pull-3:scripts/store-functions/store-preview/nmi.mjs:15:  if (context !== 'production' || env('DC_NMI_LIVE') !== 'true') return unavailable;
+origin/pull-3:scripts/store-functions/store-preview/nmi.mjs:17:  const merchantId = env('DC_NMI_MERCHANT_ID')?.trim();
+origin/pull-3:scripts/store-functions/store-preview/nmi.mjs:18:  const privateKey = env('DC_NMI_PRIVATE_API_KEY')?.trim();
+origin/pull-3:scripts/store-functions/store-preview/nmi.mjs:19:  const tokenizationKey = env('DC_NMI_PUBLIC_TOKENIZATION_KEY')?.trim();
+origin/pull-3:scripts/store-functions/store-preview/shipping.mjs:13:  const otherMethod = env('STORE_SHIPPING_METHOD')?.trim();
+origin/pull-3:scripts/store-functions/store-preview/shipping.mjs:14:  const otherCents = centsFromConfig(env('STORE_SHIPPING_HANDLING_CENTS')?.trim());
+origin/pull-3:scripts/store-functions/store-preview/shipping.mjs:18:    giftBoxPerBoxCents: centsFromConfig(env('STORE_GIFT_BOX_SHIPPING_PER_BOX_CENTS')?.trim()),
+origin/r14-5:scripts/store-functions/store-preview/nmi.mjs:16:  if (context !== 'production' || env('DC_NMI_LIVE') !== 'true') return unavailable;
+origin/r14-5:scripts/store-functions/store-preview/nmi.mjs:18:  const merchantId = env('DC_NMI_MERCHANT_ID')?.trim();
+origin/r14-5:scripts/store-functions/store-preview/nmi.mjs:19:  const privateKey = env('DC_NMI_PRIVATE_API_KEY')?.trim();
+origin/r14-5:scripts/store-functions/store-preview/nmi.mjs:20:  const tokenizationKey = env('DC_NMI_PUBLIC_TOKENIZATION_KEY')?.trim();
+origin/r14-5:scripts/store-functions/store-preview/nmi.mjs:30:    && env('DC_NMI_SANDBOX_ENABLED') === 'true') {
+origin/r14-5:scripts/store-functions/store-preview/nmi.mjs:31:    const merchantId = env('DC_NMI_SANDBOX_MERCHANT_ID')?.trim();
+origin/r14-5:scripts/store-functions/store-preview/nmi.mjs:32:    const privateKey = env('DC_NMI_SANDBOX_PRIVATE_API_KEY')?.trim();
+origin/r14-5:scripts/store-functions/store-preview/nmi.mjs:33:    const tokenizationKey = env('DC_NMI_SANDBOX_PUBLIC_TOKENIZATION_KEY')?.trim();
+origin/r14-5:scripts/store-functions/store-preview/shipping.mjs:13:  const otherMethod = env('STORE_SHIPPING_METHOD')?.trim();
+origin/r14-5:scripts/store-functions/store-preview/shipping.mjs:14:  const otherCents = centsFromConfig(env('STORE_SHIPPING_HANDLING_CENTS')?.trim());
+origin/r14-5:scripts/store-functions/store-preview/shipping.mjs:18:    giftBoxPerBoxCents: centsFromConfig(env('STORE_GIFT_BOX_SHIPPING_PER_BOX_CENTS')?.trim()),
+$ git grep -ilE <named sandbox or production account fields> origin/pull-2 -- club-app
+exit 1
+$ git diff --name-status 3b3504d 6269104 -- scripts netlify.toml package.json package-lock.json
+M	netlify.toml
+M	package-lock.json
+M	package.json
+M	scripts/build-store-preview.cjs
+M	scripts/store-functions/store-preview/index.mjs
+M	scripts/store-functions/store-preview/nmi.mjs
+M	scripts/store-functions/store-preview/payment.test.mjs
+M	scripts/store-functions/store-preview/synthetic-payment.mjs
+M	scripts/store-preview/index.html
+M	scripts/store-preview/nmi-hosted-fields.mjs
+M	scripts/store-preview/store.mjs
