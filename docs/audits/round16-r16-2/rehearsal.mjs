@@ -36,7 +36,7 @@ const blockedBrowserHosts = new Set();
 let version = 0;
 let heldDispatch;
 const root = path.resolve('store-preview-dist');
-const rehearsalDirectory = await mkdtemp(path.join(tmpdir(), 'dustin-r15-checkout-'));
+const rehearsalDirectory = await mkdtemp(path.join(tmpdir(), 'dustin-r16-idempotency-'));
 const sandboxLedger = path.join(rehearsalDirectory, '.netlify', 'store-sandbox-orders');
 process.chdir(rehearsalDirectory);
 const mediaTypes = {
@@ -522,6 +522,9 @@ try {
     assert.equal(await page.getByRole('button', { name: 'Run sandbox test' }).count(), 0);
     assert.equal(await page.locator('.store-option button:not([disabled])').count(), 0);
     assert.equal(await page.locator('#cart-count').innerText(), '2');
+    if (evidenceDirectory) {
+      await page.locator('#checkout').screenshot({ path: path.join(evidenceDirectory, 'interrupted-checkout-hold.png') });
+    }
   } finally {
     heldDispatch.finished.resolve();
   }
