@@ -30,3 +30,7 @@
 
 [context.deploy-preview.functions]
   directory = "scripts/store-functions"
+
+[dev]
+  publish = "store-preview-dist"
+  functions = "scripts/store-functions"

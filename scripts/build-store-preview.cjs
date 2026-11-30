@@ -1,6 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
+const { buildSync } = require('esbuild');
 const returnsPolicy = require('./store-functions/store-preview/returns-policy.cjs');
 const { readShippingConfig } = require('./store-functions/store-preview/shipping.mjs');
 
@@ -21,6 +22,12 @@ for (const directory of ['assets', 'book-1-coloring-sheets', 'resources']) {
 }
 
 fs.cpSync(path.join(__dirname, 'store-preview'), path.join(output, 'store-preview'), { recursive: true });
+buildSync({
+  stdin: { contents: "export { mountNmiPayments } from '@nmipayments/nmi-pay';", resolveDir: root },
+  bundle: true,
+  format: 'esm',
+  outfile: path.join(output, 'store-preview', 'nmi-payment-component.mjs'),
+});
 const policyPage = path.join(output, 'store-preview', 'policy.html');
 const policyText = returnsPolicy.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const policyTemplate = fs.readFileSync(policyPage, 'utf8');
