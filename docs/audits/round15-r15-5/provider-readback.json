@@ -1,0 +1,41 @@
+{
+  "commands": [
+    "GitHub get_pr_info PR #2 and PR #3",
+    "Netlify project_get_project current deploy",
+    "Netlify deploy_get_deploy_for_site current deploy"
+  ],
+  "github": [
+    {
+      "number": 2,
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2",
+      "base": "29301138b40644a9f38973048834c656b497b1a9"
+    },
+    {
+      "number": 3,
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "e880e9da5fc385eea378bc6c108d10d1fad89d20",
+      "base": "57b37be469569b909095172de0cd5bc392a755b8"
+    }
+  ],
+  "netlifyProject": {
+    "state": "current",
+    "currentDeploy": {
+      "id": "6aa23a457443fc00089deafe",
+      "state": "ready"
+    }
+  },
+  "netlifyProduction": {
+    "id": "6aa23a457443fc00089deafe",
+    "state": "ready",
+    "branch": "main",
+    "commit_ref": "57b37be469569b909095172de0cd5bc392a755b8",
+    "context": "production",
+    "available_functions": [],
+    "required_functions": []
+  }
+}

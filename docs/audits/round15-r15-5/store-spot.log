@@ -1,0 +1,24 @@
+git rev-parse HEAD
+e880e9da5fc385eea378bc6c108d10d1fad89d20
+node scripts/social-preview.cjs && node scripts/build-store-preview.cjs
+[site-update] Paperback price set to $14.99 across 25 HTML pages.
+[social-preview] Approved 1200x630 artwork connected to 25 HTML pages.
+EVIDENCE_DIR=/workspace/work/r15-5/docs/audits/round15-r15-5/screenshots node /workspace/work/r15-5-tools/store-spot.mjs
+PASS | Store exact revision | e880e9da5fc385eea378bc6c108d10d1fad89d20
+PASS | Store policy source | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS | Catalog seller, returns, and visibly unset Gift Box rate configuration | Dustin Courageous LLC, DBA Dustin Courageous | {"bookStandardPerBookCents":799,"bookPriorityPerBookCents":1499,"giftBoxPerBoxCents":null,"other":null} | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS | /shipping-returns.html #direct-order-returns-policy | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS | /dustin-courageous-netlify/shipping-returns.html #direct-order-returns-policy | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS | /store-preview/policy.html #returns-policy | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS | GIFT-BOX display | $69.99
+PASS | SHIRT-KIDS display | $19.99
+PASS | SHIRT-ADULT display | $25.00
+PASS | CLUB-CHILD display | $9.99 / month
+PASS | CLUB-FAMILY display | $19.99 / month
+PASS | CLUB-MINISTRY display | $49.00 / month
+PASS | Gift Box live payment gate, visibly pending shipping, review returns and seller | Shipping and handling Pending | Live payment step is gated | Dustin Courageous LLC, DBA Dustin Courageous | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS | Gift Box gated order persistence and receipt | HTTP 201 | payment_gated | Pay disabled | chargeCents=0 | fulfillment=disabled | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+Observed multi-book priority | HTTP 201 | quote=2998
+FAIL | Single-book priority rule at quantities above one | Multi-book priority lacks a ruling and should hold the quote. HTTP 201 | quote=2998
+PASS | Uncaught errors | 0
+Store spot exit=1

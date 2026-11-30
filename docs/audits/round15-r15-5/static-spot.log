@@ -1,0 +1,27 @@
+git merge-base --is-ancestor 37aa25f ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 [PR #2] -> exit=1
+git merge-base --is-ancestor 4e6c73a ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 [PR #2] -> exit=1
+git merge-base --is-ancestor 37aa25f e880e9da5fc385eea378bc6c108d10d1fad89d20 [PR #3] -> exit=1
+git merge-base --is-ancestor 4e6c73a e880e9da5fc385eea378bc6c108d10d1fad89d20 [PR #3] -> exit=1
+PASS | active implementation ancestry PR #2 f1e6bea | 0
+PASS | active implementation ancestry PR #2 9389ba6 | 0
+PASS | active implementation ancestry PR #2 c7d712c | 0
+PASS | active implementation ancestry PR #2 d58e6e8 | 0
+PASS | active implementation ancestry PR #2 c06b8f6 | 0
+PASS | active implementation ancestry PR #3 9aa30f4 | 0
+PASS | active implementation ancestry PR #3 02c1418 | 0
+PASS | git show PR #2 shipping-returns.html #direct-order-returns-policy | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS | git show PR #2 dustin-courageous-netlify/shipping-returns.html #direct-order-returns-policy | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PR #2 shared/club-membership-tiers.json SHA-256=8dabea2fe220203d9d2bc42b9aa1eea6bca44781746a83055c2bf6ab494d0841
+PASS | PR #2 shared monthly cents | [('CLUB-CHILD', 999, 'month'), ('CLUB-FAMILY', 1999, 'month'), ('CLUB-MINISTRY', 4900, 'month')]
+PASS | git show PR #3 shipping-returns.html #direct-order-returns-policy | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS | git show PR #3 dustin-courageous-netlify/shipping-returns.html #direct-order-returns-policy | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PR #3 shared/club-membership-tiers.json SHA-256=8dabea2fe220203d9d2bc42b9aa1eea6bca44781746a83055c2bf6ab494d0841
+PASS | PR #3 shared monthly cents | [('CLUB-CHILD', 999, 'month'), ('CLUB-FAMILY', 1999, 'month'), ('CLUB-MINISTRY', 4900, 'month')]
+PASS | shared tier source byte parity | True
+PASS | Club shared/returns-policy.json | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS | Store has no Club gameplay tree | 
+PASS | Club shared navy game rule | True
+PR #2 test package SHA-256=ca45430595337d301280be0d871410b6fe1eb5a52cdbf14d18d3a6160fb44e7b
+club-app/src/components/PaidMembershipTiers.tsx | Paid enrollment is not open yet. Offered by Dustin Courageous LLC, DBA Dustin Courageous.
+club-app/src/components/FamilyStore.tsx | Checkout coming soon
+git diff --exit-code --check is run separately for the round branch.

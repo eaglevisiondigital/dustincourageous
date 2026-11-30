@@ -1,0 +1,35 @@
+git rev-parse HEAD
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2
+CAPTURE_WIDTHS=390,1440 FIXTURE_SITE=http://127.0.0.1:5195 EVIDENCE_DIR=/workspace/work/r15-5/docs/audits/round15-r15-5/screenshots PLAYWRIGHT_MODULE=/opt/codex/cua_node/lib/node_modules/playwright-core/index.mjs node /workspace/work/r15-5-tools/club-capture.mjs
+phone-390 PASS Family Settings | Child | $9.99 / month
+phone-390 PASS Family Settings | Family | $19.99 / month
+phone-390 PASS Family Settings | Ministry or homeschool | $49.00 / month
+phone-390 PASS club-order-history | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+phone-390 PASS club-cart | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+phone-390 PASS Club checkout disabled
+phone-390 PASS club-return-status | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+phone-390: 38 measured, 0 document overflow, 0 uncaught browser errors, 0 console errors
+desktop PASS Family Settings | Child | $9.99 / month
+desktop PASS Family Settings | Family | $19.99 / month
+desktop PASS Family Settings | Ministry or homeschool | $49.00 / month
+desktop PASS club-order-history | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+desktop PASS club-cart | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+desktop PASS Club checkout disabled
+desktop PASS club-return-status | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+desktop: 38 measured, 0 document overflow, 0 uncaught browser errors, 0 console errors
+Club signed-in fixture exit=0
+python - read docs/audits/round15-r15-5/club-style-and-shell.json and assert reported CSS and viewport widths
+phone-390 PASS game-scramble | linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57)) | rgb(52, 119, 187) | rgb(244, 248, 255)
+phone-390 PASS game-puzzle | linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57)) | rgb(52, 119, 187) | rgb(244, 248, 255)
+phone-390 PASS family-overview | client/document=390/390
+phone-390 PASS kid-home | client/document=390/390
+phone-390 PASS kid-activities | client/document=390/390
+phone-390 PASS game-scramble | client/document=390/390
+phone-390 PASS game-puzzle | client/document=390/390
+desktop PASS game-scramble | linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57)) | rgb(52, 119, 187) | rgb(244, 248, 255)
+desktop PASS game-puzzle | linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57)) | rgb(52, 119, 187) | rgb(244, 248, 255)
+desktop PASS family-overview | client/document=1440/1440
+desktop PASS kid-home | client/document=1440/1440
+desktop PASS kid-activities | client/document=1440/1440
+desktop PASS game-scramble | client/document=1440/1440
+desktop PASS game-puzzle | client/document=1440/1440

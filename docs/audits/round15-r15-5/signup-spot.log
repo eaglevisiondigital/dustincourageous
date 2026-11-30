@@ -1,0 +1,9 @@
+git rev-parse HEAD
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2
+FIXTURE_SITE=http://127.0.0.1:5195 EVIDENCE_DIR=/workspace/work/r15-5/docs/audits/round15-r15-5/screenshots node /workspace/work/r15-5-tools/signup-spot.mjs
+Club /join heading: Create your family account
+Club /join monthly price mentions: ["$9.99 / month","$19.99 / month","$49.00 / month"]
+Club /join paid activation buttons: 0
+Club /join seller and gate: Paid enrollment is not open yet. Offered by Dustin Courageous LLC, DBA Dustin Courageous.
+PASS | Club signup monthly tiers | $9.99 / month, $19.99 / month, $49.00 / month
+Club signup spot exit=0
