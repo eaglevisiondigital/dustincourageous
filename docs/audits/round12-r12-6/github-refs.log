@@ -1,0 +1,16 @@
+57b37be469569b909095172de0cd5bc392a755b8	refs/heads/main
+5efb0e17f836daf2f500d85334300598f93d279e	refs/heads/round12/r12-1
+fc454fb537e6d876bfde0e8fe5054ddc40dab484	refs/heads/round12/r12-2
+5398813ec97aa0a005aa4fb5aadbbb91cb2cc506	refs/heads/round12/r12-3
+45f9df2a7b62c5223cbbdb31dd24f638b6b5ce1f	refs/heads/round12/r12-4
+cf0fbcae609da2b0a5fb9ed7804b63443c4d6673	refs/heads/round12/r12-5
+f15d393a5c0a1e410e0b7b45833dad0a8fd6d567	refs/heads/round12/r12-6
+0ac70289d27ecbb013d2ef2df1eb68b4bfcc85e3	refs/pull/2/head
+02c141852c5d71665feffe0e977dd1546efb9b42	refs/pull/3/head
+
+GitHub PR metadata read-back
+{"number":2,"url":"https://github.com/eaglevisiondigital/dustincourageous/pull/2","state":"open","draft":true,"merged":false,"head":"handoff/02-club-merge-readiness","head_sha":"0ac70289d27ecbb013d2ef2df1eb68b4bfcc85e3","base":"build/adventure-club-app","base_sha":"29301138b40644a9f38973048834c656b497b1a9"}
+{"number":3,"url":"https://github.com/eaglevisiondigital/dustincourageous/pull/3","state":"open","draft":true,"merged":false,"head":"work/dustin-store-preview","head_sha":"02c141852c5d71665feffe0e977dd1546efb9b42","base":"main","base_sha":"57b37be469569b909095172de0cd5bc392a755b8"}
+
+Netlify published deploy read-back
+{"deploy_id":"6aa23a457443fc00089deafe","state":"ready","context":"production","branch":"main","commit_ref":"57b37be469569b909095172de0cd5bc392a755b8","available_functions":[]}

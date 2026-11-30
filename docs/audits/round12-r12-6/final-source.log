@@ -1,0 +1,7 @@
+docs/audits/round6-r6-2/DAVID_TEST.md
+PASS Club runtime, policy, and Netlify configuration unchanged since exact baseline (git diff exit=0)
+0ac70289d27ecbb013d2ef2df1eb68b4bfcc85e3 37aa25f git merge-base --is-ancestor exit=1
+0ac70289d27ecbb013d2ef2df1eb68b4bfcc85e3 4e6c73a git merge-base --is-ancestor exit=1
+02c141852c5d71665feffe0e977dd1546efb9b42 37aa25f git merge-base --is-ancestor exit=1
+02c141852c5d71665feffe0e977dd1546efb9b42 4e6c73a git merge-base --is-ancestor exit=1
+ca45430595337d301280be0d871410b6fe1eb5a52cdbf14d18d3a6160fb44e7b  -
