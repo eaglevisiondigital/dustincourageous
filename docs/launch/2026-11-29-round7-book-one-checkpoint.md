@@ -6,7 +6,7 @@ Repository `eaglevisiondigital/dustincourageous` · remote `https://github.com/e
 
 **STANDING VERIFIED-ARMED.** The active intake and checkpoint log remain under [Thursday, December 3 checkpoint](#thursday-december-3-checkpoint) in this file. The checkpoint is at 11:59 p.m. Central on Thursday, December 3, 2026. The engineer owns that check and records its outcome manually in the checkpoint log.
 
-The Round 11 close excerpt from task `6b0cdbb9` in the bundle omits the checkpoint verdict, path, SHA and field read-back. The original task transcript was unavailable. GitHub read-back resolves the omission. The Round 11 version of this file says “**VERIFIED-ARMED.**” and “**Book One items not found. Physical count blank.**” R11-1's foundation also identifies the same canonical file at the Round 10 commit `dccf732907f09fe5b402eaf8379a25bf2eb80511`, with the flag, scope, gift-box hold and merchant/VAR slip rule. [Round 11 checkpoint][r12-r11-checkpoint] · [R11-1 foundation][r12-r11-foundation]
+The Round 11 close excerpt from task `6b0cdbb9` in the bundle omits the checkpoint verdict, path, SHA and field read-back. The original task transcript was unavailable. GitHub read-back and the R12-1 foundation establish both Round 11 findings from this file at `24bebec8d06ba6a219f8f4b33890420a8c30dd3e`: “**VERIFIED-ARMED.**” and “**Book One items not found. Physical count blank.**” R11-1's foundation identifies the same canonical file at the Round 10 commit `dccf732907f09fe5b402eaf8379a25bf2eb80511`, with the flag, scope, gift-box hold and merchant/VAR slip rule. [R12-1 foundation][r12-foundation] · [Round 11 checkpoint][r12-r11-checkpoint] · [R11-1 foundation][r12-r11-foundation]
 
 ```text
 $ git ls-remote --heads origin refs/heads/round11/r11-3 refs/heads/work/dustin-store-preview
@@ -45,9 +45,11 @@ The checkpoint field and deadline assertions returned:
 ```text
 PASS Round 11 canonical checkpoint: 8 intake fields and 4 log fields present, all blank
 PASS Round 11 checkpoint: deadline, unconfirmed flag, shortfall flag, and stock/fulfillment-only effect
+PASS Round 11 source: unset gift-box shipping field and December 2 merchant/VAR slip rule
 PASS Round 12 canonical checkpoint: 8 intake fields and 4 log fields present, all blank
 PASS Round 12 checkpoint: deadline, unconfirmed flag, shortfall flag, and stock/fulfillment-only effect
 PASS Round 12 canonical intake and checkpoint log match the Round 11 definitions
+PASS Round 12 source: unset gift-box shipping field and December 2 merchant/VAR slip rule
 ```
 
 ### Thursday outcomes
@@ -63,17 +65,17 @@ The focused Node assertion check imported the shipping module from Store PR #3 h
 
 ```text
 PASS STORE_GIFT_BOX_SHIPPING_PER_BOX_CENTS unset -> giftBoxPerBoxCents=null
-PASS gift-box-only cart -> box=null; total=null; status=pending_approval
-PASS standard mixed cart -> book=799; box=null; total=null; status=pending_approval
-PASS priority mixed cart -> book=1499; box=null; total=null; status=pending_approval
+PASS gift-box-only -> components=[null]; total=null; status=pending_approval
+PASS standard mixed -> components=[799,null]; total=null; status=pending_approval
+PASS priority mixed -> components=[1499,null]; total=null; status=pending_approval
 PASS book-only quotes -> standard 2 books=1598; priority 1 book=1499
 ```
 
 Store `npm test` on the same tree returned:
 
 ```text
-✔ shipping fields follow the book ruling and leave the gift box rate unset (0.1674ms)
-✔ shipping quotes distinguish book rates from pending box shipping (1.182501ms)
+✔ shipping fields follow the book ruling and leave the gift box rate unset (0.720257ms)
+✔ shipping quotes distinguish book rates from pending box shipping (1.573951ms)
 ℹ tests 28
 ℹ pass 28
 ℹ fail 0
@@ -87,6 +89,7 @@ Round 12 completed the field-by-field read-back, Q2 intake scan, deadline check,
 
 [r12-r11-checkpoint]: https://github.com/eaglevisiondigital/dustincourageous/blob/24bebec8d06ba6a219f8f4b33890420a8c30dd3e/docs/launch/2026-11-29-round7-book-one-checkpoint.md
 [r12-r11-foundation]: https://github.com/eaglevisiondigital/dustincourageous/blob/ad78566640e138f39024a417f14883fa6b38c4cb/docs/launch/2026-11-29-round11-foundation.md#december-3-checkpoint-state
+[r12-foundation]: https://github.com/eaglevisiondigital/dustincourageous/blob/5efb0e17f836daf2f500d85334300598f93d279e/docs/launch/2026-11-30-round12-foundation.md
 
 ## Round 11 checkpoint verification
 
