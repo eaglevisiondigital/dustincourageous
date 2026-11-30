@@ -1,0 +1,30 @@
+$ git ls-remote origin refs/heads/main refs/heads/build/adventure-club-app refs/heads/r15-* refs/pull/2/head refs/pull/3/head
+29301138b40644a9f38973048834c656b497b1a9	refs/heads/build/adventure-club-app
+57b37be469569b909095172de0cd5bc392a755b8	refs/heads/main
+cc1c64125e08b711938d12836374d484c32f1eb9	refs/heads/r15-1
+f330a112c68e38b810b7ae26203acc7a464776ad	refs/heads/r15-2
+5e5b97b9be7e69abe10f1c9f922bed505a4d9ad0	refs/heads/r15-3
+bc0ae01bad3f7b59d27bfc4bac7669c1b62b7080	refs/heads/r15-4
+bff1a5f33dfb67a56f8d81e6b08795e5bab1871a	refs/heads/r15-5
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2	refs/pull/2/head
+e880e9da5fc385eea378bc6c108d10d1fad89d20	refs/pull/3/head
+$ sha256sum <uploaded Round 16 bundle>
+cc7b6036b431f7c516a9bd793a02fb9af705a01befd2e1b58b1211119a6f1d70  /workspace/attachments/307b23d4-73e9-4ea1-8fa2-92315c3ea3db/engineer-bundle-dustin-round16-20261130.md
+$ curl -sS --max-time 10 -o /dev/null -w HTTP_STATUS <Round 15 task URL>
+HTTP 403
+$ rg --files /workspace/attachments /workspace/library-files /workspace/shared
+/workspace/attachments/307b23d4-73e9-4ea1-8fa2-92315c3ea3db/engineer-bundle-dustin-round16-20261130.md
+$ node <presence-only canonical field check>
+DC_NMI_SANDBOX_ENABLED: ABSENT
+DC_NMI_SANDBOX_MERCHANT_ID: ABSENT
+DC_NMI_SANDBOX_PRIVATE_API_KEY: ABSENT
+DC_NMI_SANDBOX_PUBLIC_TOKENIZATION_KEY: ABSENT
+DC_NMI_LIVE: ABSENT
+DC_NMI_MERCHANT_ID: ABSENT
+DC_NMI_PRIVATE_API_KEY: ABSENT
+DC_NMI_PUBLIC_TOKENIZATION_KEY: ABSENT
+STORE_GIFT_BOX_SHIPPING_PER_BOX_CENTS: ABSENT
+STORE_SHIPPING_METHOD: ABSENT
+STORE_SHIPPING_HANDLING_CENTS: ABSENT
+$ git grep -IlinE "independent payment review|duplicate.submission risk|no valid payment endpoint|400/404" origin/r15-1 origin/r15-2 origin/r15-3 origin/r15-4 origin/r15-5 -- matched Round 15 audit and launch records
+search exit=1

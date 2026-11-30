@@ -1,0 +1,51 @@
+$ git grep -n -E "(DC_NMI_SANDBOX|DC_NMI_LIVE|DC_NMI_MERCHANT_ID|DC_NMI_PRIVATE_API_KEY|DC_NMI_PUBLIC_TOKENIZATION_KEY|STORE_GIFT_BOX_SHIPPING_PER_BOX_CENTS|STORE_SHIPPING_METHOD|STORE_SHIPPING_HANDLING_CENTS)" on PR #3, R15-1 and candidate
+e880e9d:scripts/store-functions/store-preview/nmi.mjs:15:  if (context !== 'production' || env('DC_NMI_LIVE') !== 'true') return unavailable;
+e880e9d:scripts/store-functions/store-preview/nmi.mjs:17:  const merchantId = env('DC_NMI_MERCHANT_ID')?.trim();
+e880e9d:scripts/store-functions/store-preview/nmi.mjs:18:  const privateKey = env('DC_NMI_PRIVATE_API_KEY')?.trim();
+e880e9d:scripts/store-functions/store-preview/nmi.mjs:19:  const tokenizationKey = env('DC_NMI_PUBLIC_TOKENIZATION_KEY')?.trim();
+e880e9d:scripts/store-functions/store-preview/shipping.mjs:13:  const otherMethod = env('STORE_SHIPPING_METHOD')?.trim();
+e880e9d:scripts/store-functions/store-preview/shipping.mjs:14:  const otherCents = centsFromConfig(env('STORE_SHIPPING_HANDLING_CENTS')?.trim());
+e880e9d:scripts/store-functions/store-preview/shipping.mjs:18:    giftBoxPerBoxCents: centsFromConfig(env('STORE_GIFT_BOX_SHIPPING_PER_BOX_CENTS')?.trim()),
+cc1c641:scripts/store-functions/store-preview/nmi.mjs:16:  if (context !== 'production' || env('DC_NMI_LIVE') !== 'true') return unavailable;
+cc1c641:scripts/store-functions/store-preview/nmi.mjs:18:  const merchantId = env('DC_NMI_MERCHANT_ID')?.trim();
+cc1c641:scripts/store-functions/store-preview/nmi.mjs:19:  const privateKey = env('DC_NMI_PRIVATE_API_KEY')?.trim();
+cc1c641:scripts/store-functions/store-preview/nmi.mjs:20:  const tokenizationKey = env('DC_NMI_PUBLIC_TOKENIZATION_KEY')?.trim();
+cc1c641:scripts/store-functions/store-preview/nmi.mjs:30:    && env('DC_NMI_SANDBOX_ENABLED') === 'true') {
+cc1c641:scripts/store-functions/store-preview/nmi.mjs:31:    const merchantId = env('DC_NMI_SANDBOX_MERCHANT_ID')?.trim();
+cc1c641:scripts/store-functions/store-preview/nmi.mjs:32:    const privateKey = env('DC_NMI_SANDBOX_PRIVATE_API_KEY')?.trim();
+cc1c641:scripts/store-functions/store-preview/nmi.mjs:33:    const tokenizationKey = env('DC_NMI_SANDBOX_PUBLIC_TOKENIZATION_KEY')?.trim();
+cc1c641:scripts/store-functions/store-preview/shipping.mjs:13:  const otherMethod = env('STORE_SHIPPING_METHOD')?.trim();
+cc1c641:scripts/store-functions/store-preview/shipping.mjs:14:  const otherCents = centsFromConfig(env('STORE_SHIPPING_HANDLING_CENTS')?.trim());
+cc1c641:scripts/store-functions/store-preview/shipping.mjs:18:    giftBoxPerBoxCents: centsFromConfig(env('STORE_GIFT_BOX_SHIPPING_PER_BOX_CENTS')?.trim()),
+613a87a:scripts/store-functions/store-preview/nmi.mjs:16:  if (context !== 'production' || env('DC_NMI_LIVE') !== 'true') return unavailable;
+613a87a:scripts/store-functions/store-preview/nmi.mjs:18:  const merchantId = env('DC_NMI_MERCHANT_ID')?.trim();
+613a87a:scripts/store-functions/store-preview/nmi.mjs:19:  const privateKey = env('DC_NMI_PRIVATE_API_KEY')?.trim();
+613a87a:scripts/store-functions/store-preview/nmi.mjs:20:  const tokenizationKey = env('DC_NMI_PUBLIC_TOKENIZATION_KEY')?.trim();
+613a87a:scripts/store-functions/store-preview/nmi.mjs:30:    && env('DC_NMI_SANDBOX_ENABLED') === 'true') {
+613a87a:scripts/store-functions/store-preview/nmi.mjs:31:    const merchantId = env('DC_NMI_SANDBOX_MERCHANT_ID')?.trim();
+613a87a:scripts/store-functions/store-preview/nmi.mjs:32:    const privateKey = env('DC_NMI_SANDBOX_PRIVATE_API_KEY')?.trim();
+613a87a:scripts/store-functions/store-preview/nmi.mjs:33:    const tokenizationKey = env('DC_NMI_SANDBOX_PUBLIC_TOKENIZATION_KEY')?.trim();
+613a87a:scripts/store-functions/store-preview/shipping.mjs:13:  const otherMethod = env('STORE_SHIPPING_METHOD')?.trim();
+613a87a:scripts/store-functions/store-preview/shipping.mjs:14:  const otherCents = centsFromConfig(env('STORE_SHIPPING_HANDLING_CENTS')?.trim());
+613a87a:scripts/store-functions/store-preview/shipping.mjs:18:    giftBoxPerBoxCents: centsFromConfig(env('STORE_GIFT_BOX_SHIPPING_PER_BOX_CENTS')?.trim()),
+$ git grep -Il -E "DC_NMI_(SANDBOX|LIVE|MERCHANT_ID|PRIVATE_API_KEY|PUBLIC_TOKENIZATION_KEY)" ade4bb8 -- club-app
+exit=1
+$ git grep -n "createLiveNmiGateway" 613a87a -- scripts ":!*.test.mjs"
+613a87a:scripts/store-functions/store-preview/nmi.mjs:125:export function createLiveNmiGateway({ context, env, send = fetch }) {
+$ git merge-base --is-ancestor e880e9d 613a87a
+exit=0
+$ git diff --name-status e880e9d 613a87a -- scripts netlify.toml package.json package-lock.json
+M	netlify.toml
+M	package-lock.json
+M	package.json
+M	scripts/build-store-preview.cjs
+M	scripts/store-functions/store-preview/index.mjs
+A	scripts/store-functions/store-preview/local-sandbox-ledger.mjs
+A	scripts/store-functions/store-preview/local-sandbox-ledger.test.mjs
+M	scripts/store-functions/store-preview/nmi.mjs
+M	scripts/store-functions/store-preview/payment.test.mjs
+M	scripts/store-functions/store-preview/synthetic-payment.mjs
+M	scripts/store-preview/index.html
+M	scripts/store-preview/nmi-hosted-fields.mjs
+M	scripts/store-preview/store.mjs
+A	scripts/store-sandbox-preflight.mjs
