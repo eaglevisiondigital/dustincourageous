@@ -1,0 +1,55 @@
++ git remote -v
+origin	https://github.com/eaglevisiondigital/dustincourageous.git (fetch)
+origin	https://github.com/eaglevisiondigital/dustincourageous.git (push)
++ git ls-remote origin refs/heads/main refs/heads/r19-1 refs/heads/r19-2 refs/heads/r19-3 refs/heads/r19-5 refs/pull/2/head refs/pull/3/head
+57b37be469569b909095172de0cd5bc392a755b8	refs/heads/main
+990e3a3a11f78385afe91f93753078b9be3dd040	refs/heads/r19-1
+cc1d440dbe3445906eab5993a59615f86ed8e4cf	refs/heads/r19-2
+0893f472c00676721d2b8f9b868d70037eadfb57	refs/heads/r19-3
+42060ec77c690fad94ac727251ef7b265e2ca3c9	refs/heads/r19-5
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2	refs/pull/2/head
+e880e9da5fc385eea378bc6c108d10d1fad89d20	refs/pull/3/head
++ git rev-parse HEAD 91f4362 65f1199 011737c 73c6092 b195709 613a87a e880e9d
+cc1d440dbe3445906eab5993a59615f86ed8e4cf
+91f436295b71418cff4cf538303a59e437826777
+65f11997b673cb4373e5b76c77a06fcc4ef70062
+011737c9ccaf0559687e4482db03993a7dc9b92e
+73c6092f3f7653df9400dda06f174fb9b1f4c350
+b195709a6550b3601a7fef14922604bfdd7b1982
+613a87a37257c7f93a4a1226c77df5aa5241c0f5
+e880e9da5fc385eea378bc6c108d10d1fad89d20
++ git merge-base origin/pr-3 HEAD
+e880e9da5fc385eea378bc6c108d10d1fad89d20
++ git diff --exit-code 91f4362 HEAD -- ':!docs'
++ git show -s '--format=%h %s' 65f1199 011737c 91f4362 73c6092 b195709 613a87a e880e9d
+65f1199 Carry reviewed Store shipping and checkout recovery onto the isolated activation candidate [skip netlify]
+011737c Configure the ruled Gift Box shipping methods [skip netlify]
+91f4362 Keep shipping review within the phone viewport [skip netlify]
+73c6092 Read original isolated checkout status after the browser session closes [skip netlify]
+b195709 Persist atomic local sandbox checkout claims [skip netlify]
+613a87a Preserve the sandbox checkout hold across an interrupted reload [skip netlify]
+e880e9d Label marketing links as release updates [skip netlify]
++ git grep -n giftBoxPerBoxCents 91f4362 -- scripts/store-functions/store-preview/shipping.mjs
+91f4362:scripts/store-functions/store-preview/shipping.mjs:12:const giftBoxPerBoxCents = Object.freeze({ standard: 1500, priority: 2299, overnight: 4500 });
+91f4362:scripts/store-functions/store-preview/shipping.mjs:26:    giftBoxPerBoxCents,
+91f4362:scripts/store-functions/store-preview/shipping.mjs:56:      cents: config.giftBoxPerBoxCents[giftBoxSelection] * boxQuantity,
++ node --input-type=module -e 'import assert from "node:assert/strict"; import { readShippingConfig } from "./scripts/store-functions/store-preview/shipping.mjs"; const rates = readShippingConfig(() => undefined).giftBoxPerBoxCents; for (const [method, expected] of Object.entries({ standard: 1500, priority: 2299, overnight: 4500 })) { assert.equal(rates[method], expected); console.log(method + ": " + rates[method] + " cents per box"); }'
+standard: 1500 cents per box
+priority: 2299 cents per box
+overnight: 4500 cents per box
++ git grep -n createLiveNmiGateway HEAD -- 'scripts/*.mjs' ':(exclude)*.test.mjs'
+HEAD:scripts/store-functions/store-preview/nmi.mjs:125:export function createLiveNmiGateway({ context, env, send = fetch }) {
++ git grep -nE '^\[build\]|^\[context\.|^\[dev\]|^\s*(directory|functions)\s*=' origin/main HEAD -- netlify.toml
+origin/main:netlify.toml:1:[build]
+HEAD:netlify.toml:1:[build]
+HEAD:netlify.toml:27:[context.deploy-preview]
+HEAD:netlify.toml:31:[context.deploy-preview.functions]
+HEAD:netlify.toml:32:  directory = "scripts/store-functions"
+HEAD:netlify.toml:34:[dev]
+HEAD:netlify.toml:36:  functions = "scripts/store-functions"
++ git grep -lF 'Pre-Order Now' origin/main -- '*.html'
++ wc -l
+25
++ git grep -lF 'Pre-Order Now' HEAD -- '*.html'
++ rc=1
++ test 1 = 1

@@ -1,0 +1,88 @@
++ npm ci --ignore-scripts --no-audit --no-fund --cache /workspace/work/r20-2-npm-cache
+npm warn deprecated @opentelemetry/sdk-trace-node@2.12.0: Use @opentelemetry/sdk-trace package
+npm warn deprecated @opentelemetry/sdk-trace-base@2.12.0: Use @opentelemetry/sdk-trace package
+
+added 48 packages in 1s
++ node scripts/social-preview.cjs
+[site-update] Paperback price set to $14.99 across 25 HTML pages.
+[social-preview] Approved 1200x630 artwork connected to 25 HTML pages.
++ COMMIT_REF=e880e9da5fc385eea378bc6c108d10d1fad89d20
++ node scripts/build-store-preview.cjs
++ node exact-store-check.mjs
+PASS exact preview artifact revision {"commit":"e880e9da5fc385eea378bc6c108d10d1fad89d20"}
+PASS preview API seller {"legalName":"Dustin Courageous LLC","tradeName":"Dustin Courageous"}
+PASS preview API shipping configuration {"bookStandardPerBookCents":799,"bookPriorityPerBookCents":1499,"giftBoxPerBoxCents":null,"other":null}
+PASS preview API returns "All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded."
+PASS visible returns /shipping-returns.html #direct-order-returns-policy "All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded."
+PASS visible returns /dustin-courageous-netlify/shipping-returns.html #direct-order-returns-policy "All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded."
+PASS visible returns /store-preview/policy.html #returns-policy "All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded."
+PASS preview footer seller "Dustin Courageous LLC, DBA Dustin Courageous"
+PASS visible price BOOK1-PB "$14.99"
+PASS visible price BOOK1-HC "$19.99"
+PASS visible price GIFT-BOX "$69.99"
+PASS visible price SHIRT-KIDS "$19.99"
+PASS visible price SHIRT-ADULT "$25.00"
+PASS visible price CLUB-CHILD "$9.99 / month"
+PASS visible price CLUB-FAMILY "$19.99 / month"
+PASS visible price CLUB-MINISTRY "$49.00 / month"
+PASS gift review {"pending":true,"paymentGated":true,"returns":"All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded."}
+PASS gift synthetic persistence and receipt {"http":201,"status":"payment_gated","chargeCents":0,"fulfillment":"disabled","payDisabled":true,"persisted":true,"returns":"All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded."}
+PASS saved order returnsPolicy "All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded."
+PASS browser page errors []
+FAIL 390px containment / {"viewport":390,"document":434}
+PASS 390px containment /store-preview/ {"viewport":390,"document":390}
+PASS book shipping 2 standard {"http":201,"cents":1598,"status":"configured"}
+PASS book shipping 1 priority {"http":201,"cents":1499,"status":"configured"}
+FAIL book shipping 2 priority {"http":201,"cents":2998,"status":"configured"}
+PASS 1440px Book 1 card and story {"title":"The No-Fear Secret™","dateText":"Book #1 · September 30, 2026","updateText":"Get Pre-Order Updates","cardStatus":true,"cardTheme":"linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))","storyTheme":"linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))"}
+PASS 1440px Book 2 card and story {"title":"Little Kids Can Do BIG Things Miracle™","dateText":"Book #2 · October 30, 2026","updateText":"Get Release Updates","cardStatus":true,"cardTheme":"linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))","storyTheme":"linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))"}
+PASS 390px Book 1 card and story {"title":"The No-Fear Secret™","dateText":"Book #1 · September 30, 2026","updateText":"Get Pre-Order Updates","cardStatus":true,"cardTheme":"linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))","storyTheme":"linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))"}
+PASS 390px Book 2 card and story {"title":"Little Kids Can Do BIG Things Miracle™","dateText":"Book #2 · October 30, 2026","updateText":"Get Release Updates","cardStatus":true,"cardTheme":"linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))","storyTheme":"linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))"}
+FAIL standalone regulated label /gift-box.html "Final package pricing and ordering will be announced before the fall launch."
+FAIL standalone regulated label /gear.html "Retail price and ordering link will be added once production is finalized."
++ npm test
+
+> dustin-courageous-store-preview@1.0.0 test
+> node --test scripts/store-functions/store-preview/*.test.mjs
+
+✔ the deployment boundary exposes named test tokens only in preview and local development (33.304527ms)
+✔ synthetic token → NMI request contract → stored confirmation for BOOK1-PB × 1 (standard) (5.195902ms)
+✔ synthetic token → NMI request contract → stored confirmation for BOOK1-HC × 1 (priority) (1.80545ms)
+✔ synthetic token → NMI request contract → stored confirmation for BOOK1-PB × 2 (priority) (1.693198ms)
+✔ synthetic token → NMI request contract → stored confirmation for GIFT-BOX × 1 (standard) (1.690393ms)
+✔ synthetic token → NMI request contract → stored confirmation for SHIRT-KIDS × 1 (standard) (1.746359ms)
+✔ synthetic token → NMI request contract → stored confirmation for SHIRT-ADULT × 1 (standard) (4.655837ms)
+✔ synthetic token → NMI request contract → stored confirmation for CLUB-CHILD × 1 (standard) (1.522237ms)
+✔ synthetic token → NMI request contract → stored confirmation for CLUB-FAMILY × 1 (standard) (1.319687ms)
+✔ synthetic token → NMI request contract → stored confirmation for CLUB-MINISTRY × 1 (standard) (2.001339ms)
+✔ a partial mixed quote includes configured shipping and separates the recurring amount (7.97495ms)
+✔ system error and decline stop confirmation, order creation and opt-in to Club access (3.019765ms)
+✔ only one concurrent payment can dispatch and a completed checkout replays the same order and subscription (1.899754ms)
+✔ an uncertain provider outcome is durable and cannot dispatch again (2.384715ms)
+✔ a stored gated checkout cannot be upgraded and malformed payment tokens never claim an order (1.97589ms)
+✔ preview rejects buyer-supplied prices before any order claim or payment dispatch (0.61472ms)
+✔ the checkout API returns the exact locked policy (0.237774ms)
+✔ the NMI adapter refuses non-production contexts and requires every configuration value (0.232676ms)
+✔ the live adapter contract uses a stub transport, rejects synthetic inputs and classifies uncertainty (1.141746ms)
+✔ the NMI recurring transport sends JSON numbers and preserves both provider references (0.415575ms)
+✔ the monthly plan preserves the intended billing day across a short first month (0.160436ms)
+✔ hosted fields honor the server activation result and forward only one token at a time (0.474776ms)
+✔ every product or variant persists as a synthetic USD order at the payment gate (27.681232ms)
+✔ ordinary production and branch contexts cannot open preview order storage (1.296732ms)
+✔ concurrent retries use one persisted order and an altered cart cannot overwrite it (9.675199ms)
+✔ spoofed pricing, buyer data, duplicate items and multiple membership tiers are rejected (1.247396ms)
+✔ shipping fields follow the book ruling and leave the gift box rate unset (0.236051ms)
+✔ shipping quotes distinguish book rates from pending box shipping (1.359297ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 169.350418
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

@@ -1,0 +1,6 @@
+$ Compare the committed R18-5 and R19-5 inventory rows by literal gate name, verdict and owner.
+R18: 72 unique, 28 READY, 44 NOT READY; ENGINEER=11, DAVID=25, MERCHANT SIDE=8; ownerless=0
+R19: 72 unique, 29 READY, 43 NOT READY; ENGINEER=12, DAVID=23, MERCHANT SIDE=8; ownerless=0
+Gift Box shipping and handling rate: NOT READY/DAVID -> NOT READY/ENGINEER
+Gift Box isolated test quote: NOT READY/DAVID -> READY/DAVID
+R19-5 vs R20-2 table: 12 exact engineer gate names in order; 0 additions, 0 omissions, 0 owner changes.

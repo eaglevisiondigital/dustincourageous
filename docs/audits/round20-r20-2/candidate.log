@@ -1,0 +1,135 @@
++ npm test
+
+> dustin-courageous-store-preview@1.0.0 test
+> node --test scripts/store-functions/store-preview/*.test.mjs
+
+✔ concurrent sandbox checkouts claim and confirm one order on disk (42.22619ms)
+✔ a persisted sandbox claim prevents a new dispatch after interruption (8.750636ms)
+✔ fresh operator processes inspect local original claims and results without exposing or changing records (443.193718ms)
+✔ the deployment boundary exposes named test tokens only in preview and local development (79.036482ms)
+✔ synthetic token → NMI request contract → stored confirmation for BOOK1-PB × 1 (standard) (6.287056ms)
+✔ synthetic token → NMI request contract → stored confirmation for BOOK1-HC × 1 (priority) (2.797049ms)
+✔ synthetic token → NMI request contract → stored confirmation for BOOK1-PB × 2 (standard) (1.375184ms)
+✔ synthetic token → NMI request contract → stored confirmation for GIFT-BOX × 1 (standard) (1.554768ms)
+✔ synthetic token → NMI request contract → stored confirmation for SHIRT-KIDS × 1 (standard) (2.737979ms)
+✔ synthetic token → NMI request contract → stored confirmation for SHIRT-ADULT × 1 (standard) (1.836059ms)
+✔ synthetic token → NMI request contract → stored confirmation for CLUB-CHILD × 1 (standard) (1.159474ms)
+✔ synthetic token → NMI request contract → stored confirmation for CLUB-FAMILY × 1 (standard) (6.152231ms)
+✔ synthetic token → NMI request contract → stored confirmation for CLUB-MINISTRY × 1 (standard) (0.985978ms)
+✔ multi-book priority is rejected before storage or synthetic dispatch (18.626962ms)
+✔ saved unsupported priority lookup is read-only and cart-bound (6.486512ms)
+✔ a partial mixed quote includes configured shipping and separates the recurring amount (6.751808ms)
+✔ system error and decline stop confirmation, order creation and opt-in to Club access (1.752481ms)
+✔ only one concurrent payment can dispatch and a completed checkout replays the same order and subscription (18.668521ms)
+✔ an uncertain provider outcome is durable and cannot dispatch again (0.75218ms)
+✔ a stored gated checkout cannot be upgraded and malformed payment tokens never claim an order (1.354402ms)
+✔ preview rejects buyer-supplied prices before any order claim or payment dispatch (7.875387ms)
+✔ the checkout API returns the exact locked policy (0.278616ms)
+✔ the NMI adapter refuses non-production contexts and requires every configuration value (0.244023ms)
+✔ the live adapter contract uses a stub transport, rejects synthetic inputs and classifies uncertainty (1.03968ms)
+✔ the NMI recurring transport sends JSON numbers and preserves both provider references (0.349735ms)
+✔ the monthly plan preserves the intended billing day across a short first month (0.092141ms)
+✔ hosted fields honor the server activation result and forward only one token at a time (0.380442ms)
+✔ the normal checkout route uses the authenticated adapter only with explicitly enabled local sandbox configuration (30.221218ms)
+ℹ Local gate without keys: catalog HTTP 200 sandbox_unavailable, submit HTTP 503 sandbox_configuration_missing
+ℹ Client-supplied price without keys: HTTP 400, no ledger entry or outbound dispatch
+ℹ Unset shirt quotes: HTTP 422. Invalid token and client price: HTTP 400. Test dispatches: 0.
+ℹ BOOK1-PB: HTTP 201/200, test amount 22.98, one dispatch, one-time sale
+ℹ BOOK1-HC: HTTP 201/200, test amount 27.98, one dispatch, one-time sale
+ℹ GIFT-BOX: HTTP 201/200, test amount 84.99, one dispatch, one-time sale
+ℹ CLUB-CHILD: HTTP 201/200, test amount 9.99, one dispatch, monthly 9.99 scheduled 20261230
+ℹ CLUB-FAMILY: HTTP 201/200, test amount 19.99, one dispatch, monthly 19.99 scheduled 20261230
+ℹ CLUB-MINISTRY: HTTP 201/200, test amount 49, one dispatch, monthly 49 scheduled 20261230
+ℹ Provider code 2: HTTP 402 test_payment_declined, no order or subscription, one dispatch across replay
+ℹ Provider code 3: HTTP 409 test_payment_unknown, no order or subscription, one dispatch across replay
+✔ every product or variant persists as a synthetic USD order at the payment gate (33.939866ms)
+✔ ordinary production and branch contexts cannot open preview order storage (1.311586ms)
+✔ concurrent retries use one persisted order and an altered cart cannot overwrite it (14.974956ms)
+✔ spoofed pricing, buyer data, duplicate items and multiple membership tiers are rejected (1.617274ms)
+✔ shipping fields follow the separate book and Gift Box rulings (0.305157ms)
+✔ shipping quotes apply separately selected book and Gift Box rates (5.314679ms)
+✔ Gift Box quotes and checkout identity preserve each ruled method and existing records (3.236731ms)
+ℹ standard: one box 1500 cents, two boxes 3000 cents, merchandise 13998 cents, first HTTP 201, same-method replay HTTP 200, changed method HTTP 409
+ℹ priority: one box 2299 cents, two boxes 4598 cents, merchandise 13998 cents, first HTTP 201, same-method replay HTTP 200, changed method HTTP 409
+ℹ overnight: one box 4500 cents, two boxes 9000 cents, merchandise 13998 cents, first HTTP 201, same-method replay HTTP 200, changed method HTTP 409
+ℹ Historic order without Gift Box method: replay HTTP 200, original receipt and previously pending shipping preserved
+ℹ tests 35
+ℹ suites 0
+ℹ pass 35
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 580.577205
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+++ git rev-parse HEAD
++ COMMIT_REF=cc1d440dbe3445906eab5993a59615f86ed8e4cf
++ node scripts/build-store-preview.cjs
++ cat store-preview-dist/store-preview/revision.json
+{"commit":"cc1d440dbe3445906eab5993a59615f86ed8e4cf"}+ STORE_REHEARSAL_CHROMIUM=/usr/bin/chromium
++ STORE_REHEARSAL_PLAYWRIGHT=/opt/codex/cua_node/lib/node_modules/playwright/index.mjs
++ STORE_REHEARSAL_EVIDENCE_DIR=/workspace/work/r20-2-evidence/screenshots
++ node docs/audits/round20-r20-2/rehearsal.mjs
+LOOPBACK REHEARSAL commit=cc1d440dbe3445906eab5993a59615f86ed8e4cf
+Default caller boundary with local development flag present: production=404; branch-deploy=404
+Default caller without deploy metadata, no account inputs: catalog=200 sandbox_unavailable; checkout=503 sandbox_configuration_missing; adapter=0; records=0
+Default shirt quotes: SHIRT-KIDS and SHIRT-ADULT each 422 sandbox_shipping_unset; adapter=0; records=0
+Store policy GET {"standard":1500,"priority":2299,"overnight":4500}
+Configured fixture gate: catalog=200 sandbox; live=false; only public component marker returned
+Account fixtures configured: deploy-preview=synthetic; non-loopback dev=synthetic; no public component key in either
+SHIRT-KIDS: cart=1; review=visible; sandbox quote hold; default caller POST=422 sandbox_shipping_unset; token widget=absent; adapter=0; records=0; receipt=absent
+SHIRT-ADULT: cart=1; review=visible; sandbox quote hold; default caller POST=422 sandbox_shipping_unset; token widget=absent; adapter=0; records=0; receipt=absent
+BOOK1-PB: cart=1; review=visible; gate=sandbox; default caller POST=201; adapter=/payments/sale auth+token only; server cents=2298; shipping cents=799; record=sandbox_confirmed; receipt=visible; charge=0; fulfillment=disabled; replay=200 same order one dispatch
+BOOK1-HC: cart=1; review=visible; gate=sandbox; default caller POST=201; adapter=/payments/sale auth+token only; server cents=3498; shipping cents=1499; record=sandbox_confirmed; receipt=visible; charge=0; fulfillment=disabled; replay=200 same order one dispatch
+Gift Box standard: original receipt and one dispatch preserved after changed method HTTP 409
+GIFT-BOX standard: cart=1; review=visible; gate=sandbox; default caller POST=201; adapter=/payments/sale auth+token only; server cents=8499; shipping cents=1500; record=sandbox_confirmed; receipt=visible; charge=0; fulfillment=disabled; replay=200 same order one dispatch
+Gift Box priority: original receipt and one dispatch preserved after changed method HTTP 409
+GIFT-BOX priority: cart=1; review=visible; gate=sandbox; default caller POST=201; adapter=/payments/sale auth+token only; server cents=9298; shipping cents=2299; record=sandbox_confirmed; receipt=visible; charge=0; fulfillment=disabled; replay=200 same order one dispatch
+Gift Box overnight: original receipt and one dispatch preserved after changed method HTTP 409
+GIFT-BOX overnight: cart=1; review=visible; gate=sandbox; default caller POST=201; adapter=/payments/sale auth+token only; server cents=11499; shipping cents=4500; record=sandbox_confirmed; receipt=visible; charge=0; fulfillment=disabled; replay=200 same order one dispatch
+CLUB-CHILD: cart=1; review=visible; gate=sandbox; default caller POST=201; adapter=/subscriptions auth+token only; server cents=999; shipping cents=n/a; record=sandbox_confirmed; receipt=visible; charge=0; fulfillment=disabled; replay=200 same order one dispatch
+CLUB-CHILD recurring: first charge + subscription references recorded; monthly cents=999; due 2026-12-30; loopback HTTP renewal pre-due=none, due=approved; linked order/subscription/first transaction; distinct renewal transaction; replay same renewal; Club access disabled
+CLUB-FAMILY: cart=1; review=visible; gate=sandbox; default caller POST=201; adapter=/subscriptions auth+token only; server cents=1999; shipping cents=n/a; record=sandbox_confirmed; receipt=visible; charge=0; fulfillment=disabled; replay=200 same order one dispatch
+CLUB-FAMILY recurring: first charge + subscription references recorded; monthly cents=1999; due 2026-12-30; loopback HTTP renewal pre-due=none, due=approved; linked order/subscription/first transaction; distinct renewal transaction; replay same renewal; Club access disabled
+CLUB-MINISTRY: cart=1; review=visible; gate=sandbox; default caller POST=201; adapter=/subscriptions auth+token only; server cents=4900; shipping cents=n/a; record=sandbox_confirmed; receipt=visible; charge=0; fulfillment=disabled; replay=200 same order one dispatch
+CLUB-MINISTRY recurring: first charge + subscription references recorded; monthly cents=4900; due 2026-12-30; loopback HTTP renewal pre-due=none, due=approved; linked order/subscription/first transaction; distinct renewal transaction; replay same renewal; Club access disabled
+All three Club tiers: persisted order, first transaction, subscription and renewal references matched; first transaction, subscription and renewal references are distinct
+Client-price validation: total=400 "Send a preview request ID and a nonempty cart."; line=400 "Choose a valid item and quantity for each cart line."; adapter added=0; records added=0
+Both pricing validation requests used separate checkout IDs and omitted card and token data
+Club declined: 402 test_payment_declined; buyer="The test payment was declined. No test order was confirmed."; no paid order, subscription, Club access or receipt; same submission one adapter dispatch
+Club failed: 409 test_payment_unknown; buyer="The test result needs review. Keep this checkout ID and check again."; no paid order, subscription, Club access or receipt; same submission one adapter dispatch
+Ambiguous mixed book/Club checkout after reload: same review reference visible; shipping selection locked; token widget absent; no redispatch
+Concurrent Club duplicate: eight identical submissions; winner HTTP 201 order=SANDBOX-7d0fbdc9-5b39-46f1-b45c-2481c61cc9f5 subscription=fixture-sub-SANDBOX-7d0fbdc9-5b39-46f1-b45c-2481c61cc9f5; losing responses=[{"status":409,"body":{"code":"test_payment_pending","error":"This test checkout is still processing. Retry with the same checkout."}},{"status":409,"body":{"code":"test_payment_pending","error":"This test checkout is still processing. Retry with the same checkout."}},{"status":409,"body":{"code":"test_payment_pending","error":"This test checkout is still processing. Retry with the same checkout."}},{"status":409,"body":{"code":"test_payment_pending","error":"This test checkout is still processing. Retry with the same checkout."}},{"status":409,"body":{"code":"test_payment_pending","error":"This test checkout is still processing. Retry with the same checkout."}},{"status":409,"body":{"code":"test_payment_pending","error":"This test checkout is still processing. Retry with the same checkout."}},{"status":409,"body":{"code":"test_payment_pending","error":"This test checkout is still processing. Retry with the same checkout."}}]; ledger and fixture read-back={"claims":1,"orders":1,"subscriptions":1,"fixtureSubscriptions":1,"dispatches":1}
+Completed replay: HTTP 200 order=SANDBOX-7d0fbdc9-5b39-46f1-b45c-2481c61cc9f5 subscription=fixture-sub-SANDBOX-7d0fbdc9-5b39-46f1-b45c-2481c61cc9f5; response order equals original; ledger and fixture read-back={"claims":1,"orders":1,"subscriptions":1,"fixtureSubscriptions":1,"dispatches":1}
+Overlapping first-charge and subscription references: HTTP 409 test_payment_unknown; no confirmation or access; same ID replay one dispatch
+Reload while provider fixture was pending: held original checkout ID and cart; edit, add, shipping and token controls unavailable; same-ID replay HTTP 200 order=SANDBOX-5dac54a1-fec7-4a95-9122-b17ebf4f5b91 subscription=fixture-sub-SANDBOX-5dac54a1-fec7-4a95-9122-b17ebf4f5b91; ledger and fixture read-back={"claims":1,"orders":1,"subscriptions":1,"fixtureSubscriptions":1,"dispatches":1}
+Browser storage unavailable: buyer sees hold message; checkout POST=0; adapter calls=0
+SHIRT-KIDS separate synthetic mode: cart+review=visible; default caller POST=201; adapter=synthetic sale token; record=synthetic_confirmed; merchandise cents=1999; shipping=unset; quote incomplete; synthetic receipt=visible; charge=0; fulfillment=disabled; account adapter=0
+SHIRT-ADULT separate synthetic mode: cart+review=visible; default caller POST=201; adapter=synthetic sale token; record=synthetic_confirmed; merchandise cents=2500; shipping=unset; quote incomplete; synthetic receipt=visible; charge=0; fulfillment=disabled; account adapter=0
+Distinct cart BOOK1-PB: HTTP 201 order=SANDBOX-c6a6d527-766e-4dda-9197-bf8d37f81253; ledger and fixture read-back={"claims":1,"orders":1,"subscriptions":0,"fixtureSubscriptions":0,"dispatches":1}
+Distinct cart CLUB-CHILD: HTTP 201 order=SANDBOX-37fefc79-41ae-4b87-bccc-6147bc1c834f; ledger and fixture read-back={"claims":1,"orders":1,"subscriptions":1,"fixtureSubscriptions":1,"dispatches":1}
+Combined sandbox shipping: priority HTTP 400 "Priority shipping is available only when the cart contains one book."; standard quote HTTP 200, 1598 cents; checkout records added=0; fixture dispatches added=0; charge=0
+Combined browser shipping: two distinct books show $15.98 standard shipping and an unavailable priority option
+Historic sandbox test cart: matched original SANDBOX reference; read-only HTTP 200 processing; original ID/priority preserved and checkout locked; zero token submission
+Historic synthetic test cart: matched original TEST reference; read-only HTTP 200 payment_gated; standard cart available after explicit restart; zero token submission
+Historic checkout read-back: two seeded fixture records; checkout writes by lookup=0; fixture dispatches by lookup=0
+Store build homepage: viewport/document 320/320; Club email form contained
+Store build homepage: viewport/document 390/390; Club email form contained
+Store build homepage: viewport/document 430/430; Club email form contained
+Store build homepage: viewport/document 1440/1440; Club email form contained
+Store build labels: "$69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet." and "Kids’ sizes are $19.99. Adult sizes are $25.00. Website ordering is not open yet."; Get Pre-Order Updates present; Pre-Order Now absent
+Legacy mirror homepage: viewport/document 320/320; Club email form contained
+Legacy mirror homepage: viewport/document 390/390; Club email form contained
+Legacy mirror homepage: viewport/document 430/430; Club email form contained
+Legacy mirror homepage: viewport/document 1440/1440; Club email form contained
+Legacy mirror labels: "$69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet." and "Kids’ sizes are $19.99. Adult sizes are $25.00. Website ordering is not open yet."; Get Pre-Order Updates present; Pre-Order Now absent
+Mixed-cart shipping review containment: viewport/document 320/320
+Mixed-cart shipping review containment: viewport/document 390/390
+Mixed Book One hardcover + Gift Box fixture: viewport/document 390/390; book priority 1499 + Gift Box overnight 4500 = 5999 shipping cents; merchandise 8998; subtotal 14997; HTTP 201 original record saved; charge=0
+After browser context closed, two fresh operator processes: confirmed original first transaction and subscription present; ambiguous original remains unknown; records unchanged=2; additional fixture dispatches=0; providerVerified=false
+Browser external asset requests aborted (fonts.googleapis.com); browser provider requests=0; external server requests=0
+LOOPBACK REHEARSAL PASS: 8 loopback gateway cases; 2 shirt quote holds with separate synthetic receipts; 3 linked fixture renewals; decline/failure/duplicate covered; actual NMI calls=0
