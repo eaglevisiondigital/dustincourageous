@@ -1,0 +1,94 @@
+MODE B — A authorized sandbox account, B approved scenarios and C linked-renewal method are NOT LANDED. The current isolated runtime and the eligible loopback rehearsal passed. [Presence evidence](../audits/round16-r16-1/opening.log)
+
+# R16-1 activation close
+
+**NOT READY FOR PRODUCTION. The site cannot take a payment.** The rehearsal recorded zero NMI calls, zero charge, and no fulfillment or Club access. This report uses the approved Store and Club amounts and the independently unset Gift Box and shirt shipping fields. [Round 16 foundation][foundation] · [David package][pack]
+
+## Exact candidate and executed commands
+
+Draft PR #3 remains at `e880e9da5fc385eea378bc6c108d10d1fad89d20`. The isolated activation candidate tested here is `613a87a37257c7f93a4a1226c77df5aa5241c0f5` on `r16-1`. `git merge-base --is-ancestor e880e9d 613a87a` exited 0. The Store successor retains its release copy and styling. Round 15's infrastructure was carried through `c36f132`, `2cae9bb`, `3682fcc`, and `741e980`. The R16-2-coordinated atomic claim and browser hold landed on this activation branch through `b195709` and `613a87a`. Their independent implementations correspond to `803bb1e` and `dd61e66` on the separately tested R16-2 line. [Source and ancestry output][sources] · [Independent R16-2 proof][r16-2]
+
+- The initial locked install failed with `ENOENT: no such file or directory, mkdir '/home/agent/.npm/_cacache'`. A task-local writable cache fixed the installation. `npm ci --ignore-scripts --no-audit --no-fund --cache /workspace/work/r16-1-scratch/npm-cache` exited 0. `node scripts/build-store-preview.cjs` exited 0. `npm test` reported `tests 31`, `pass 31`, `fail 0`, `skipped 0`. [Dependencies][dependencies] · [Build and full unit transcript][unit]
+- Chromium ran `docs/audits/round15-r15-1/rehearsal.mjs` against the normal browser cart/review and default Store Function on the pinned revision. The hosted SDK boundary supplied transient fixture tokens. The normal account gateway took the fixed adapter path up to the transport boundary, where the harness routed it to a private HTTP loopback fixture. The sandbox path wrote its real local filesystem ledger. The separately labeled synthetic path used the isolated Blob fixture. [Command and complete transcript][rehearsal] · [Fixture record read-back][ledger]
+- Stock Netlify CLI 27.20.1 ran offline using a disposable archive of the pin. The first version command returned `ENOENT ... mkdir '/home/agent/.config/netlify'`. **DIAGNOSED-AND-FIXED** by setting writable task-local XDG configuration and cache for all CLI commands. The rerun printed `Loaded function store-preview`. The actual no-input preflight returned `HTTP 200; ... payment.mode=sandbox_unavailable; payment.live=false; public component field=ABSENT; no POST or provider calls`, and demanding configured sandbox mode correctly exited 1. `ss -ltn` showed the CLI's wildcard listener during the run and no listener after shutdown. The David package carries the isolated-machine restriction for any future authorized run. [Stock CLI evidence][offline]
+- The same configured-mode preflight command was exercised independently against a read-only local HTTP fixture. It printed `public component field=PRESENT` and `Fixture assertions: exact GET count=2; fixture marker omitted; no POST or provider calls`. This checks sanitized output and validation logic for later use. [Configured preflight output fixture][preflight-fixture]
+
+## Product and renewal outcomes
+
+The executed transcript states `LOOPBACK REHEARSAL PASS: 5 account-path variants; 3 sandbox shipping holds with separate synthetic receipts; 3 linked fixture renewals; decline/failure/duplicate covered; actual NMI calls=0`. Every product outcome below matches R15-1's corresponding Round 15 loopback disposition. The tested revision now derives from the final PR #3 Store candidate, and the two payment guard ports ran there without changing the comparison results. Safe fixture screenshots show the [Book One receipt][book-receipt], [Club Family receipt][club-receipt] and [Gift Box quote hold][gift-hold]. [Full executed output][rehearsal] · [R15-1 comparison record][previous]
+
+| Case | Current loopback or synthetic result | Actual authorized test-mode proof |
+| --- | --- | --- |
+| `BOOK1-PB` | CART 1, review visible, sandbox gate, default caller POST `201`, matched account adapter path `/payments/sale`, token-only fixture submission, server total 2298 cents and shipping 799 cents, durable `sandbox_confirmed`, receipt visible, replay 200 same order, one dispatch. | **PACK-GATED A/B** · authorized account, hosted test namespace, approved method and lookup. |
+| `BOOK1-HC` | CART 1, review visible, sandbox gate, default caller POST `201`, `/payments/sale`, token-only fixture submission, total 3498 cents and shipping 1499 cents for one priority book, `sandbox_confirmed` and receipt visible, replay 200 same order, one dispatch. | **PACK-GATED A/B** · same account, scenario and lookup. |
+| `GIFT-BOX` | CART 1 and review visible, quote hold, `422 sandbox_shipping_unset`, widget absent, adapter 0, records 0, receipt absent. Separate synthetic case `201 synthetic_confirmed`, 6999 cents, shipping unset, zero charge, fulfillment disabled. | **PACK-GATED A/B** plus separate DAVID approval of the isolated Gift Box quote. The production `STORE_GIFT_BOX_SHIPPING_PER_BOX_CENTS` remains unset. |
+| `SHIRT-KIDS` | CART 1 and review visible, quote hold, `422 sandbox_shipping_unset`, widget absent, adapter 0, records 0, receipt absent. Separate synthetic case `201 synthetic_confirmed`, 1999 cents, shipping unset, zero charge, fulfillment disabled. | **PACK-GATED A/B** plus separate DAVID approval of shirt test shipping method and amount. |
+| `SHIRT-ADULT` | CART 1 and review visible, quote hold, `422 sandbox_shipping_unset`, widget absent, adapter 0, records 0, receipt absent. Separate synthetic case `201 synthetic_confirmed`, 2500 cents, shipping unset, zero charge, fulfillment disabled. | **PACK-GATED A/B** plus same independent DAVID shirt quote. |
+| `CLUB-CHILD` | CART 1, review visible, sandbox gate, token-only fixture adapter `/subscriptions`, `201 sandbox_confirmed`, 999 cents first and monthly, persisted first transaction and original subscription, receipt visible, replay 200 same order. The separate loopback renewal was absent pre-due and approved when due 2026-12-30 with its own transaction tied to the original order and subscription. | **PACK-GATED A/B/C** for first Sale and the independent authorized linked renewal. |
+| `CLUB-FAMILY` | Same runtime outcomes at 1999 cents first and monthly. Independent fixture renewal tied to the same original order and subscription with a distinct renewal transaction and replay returning the same renewal. | **PACK-GATED A/B/C** for first Sale and independent renewal. |
+| `CLUB-MINISTRY` | Same runtime outcomes at 4900 cents first and monthly. Independent fixture renewal tied to the same original order and subscription with a distinct renewal transaction and replay returning the same renewal. | **PACK-GATED A/B/C** for first Sale and independent renewal. |
+
+All five fixture checkout receipts had zero charged and fulfillment disabled. All three recurring paths showed separate first-transaction, subscription and renewal references with Club access disabled. An actual provider renewal must be produced or observed by Sitting C's authorized mechanism and matched via its authenticated provider evidence, including original checkout and subscription, separate transaction, amount, outcome and time.
+
+## Safety cases
+
+| Case | Output | State |
+| --- | --- | --- |
+| Client-supplied price in total and in cart line | `total=400 "Send a preview request ID and a nonempty cart."; line=400 "Choose a valid item and quantity for each cart line."; adapter added=0; records added=0`. Both ordinary validation requests omit card and token data. | **REHEARSED, PACK-GATED B**. The same price validation and server pricing controls ran on the exact caller. |
+| Definite decline | `402 test_payment_declined`, buyer sees “The test payment was declined. No test order was confirmed.” No paid order, subscription, access or receipt. Same submission dispatches once. | **REHEARSED, PACK-GATED A/B**. |
+| Uncertain outcome and interrupted UI | `409 test_payment_unknown`, buyer sees “The test result needs review. Keep this checkout ID and check again.” Original review survives reload, controls remain locked, and no extra dispatch is made. Storage unavailable causes zero POST and zero dispatch. | **REHEARSED, PACK-GATED A/B** for approved uncertain scenario and lookup. Same-session hold on R16-2-coordinated code. |
+| Concurrent same submission and completed replay | `201 confirmed + 409 processing; replay 200 same order/subscription; one adapter dispatch, one order, one subscription`. R16-2 additionally demonstrated seven losing overlaps and distinct order controls. | **REHEARSED, PACK-GATED A/B** for provider lookup. Uses both R16-2-coordinated fixes. |
+| Defensive recurring response check | Equated first-charge and subscription references returned `409 test_payment_unknown` with zero confirmation or access, and same-ID replay preserved one dispatch. | **REHEARSED, PACK-GATED A/C** for real provider response contract. |
+
+The concurrent and replay outcome matches the R15 loopback baseline verbatim. Book, tier, shipping hold, decline, unknown, interruption and renewal states also match. The tested carrier differs from R15's `64b8469` only by the new PR #3 history and agreed ports as identified above. [R15-1 comparison][previous] · [Current exact output][rehearsal]
+
+## NMI code walk
+
+The inherited endpoint finding covers production's former Stripe/PayPal observations in the supplied Round 15 finish excerpt. This verification follows the NMI account path only. Its static checks and fixture execution distinguish the isolated real runtime caller from the purposefully dormant production helper. [Exact source results][walk]
+
+| Source block | What was read and what executed |
+| --- | --- |
+| `netlify.toml:27–36`, `scripts/store-functions/store-preview/index.mjs:82–102` | The Store draft path builds its preview and local Functions. The default Function reads trusted deployment context and local `NETLIFY_DEV`. It uses isolated sandbox disk records, separate synthetic local storage, or deploy-preview Blob storage in the corresponding context. Stock CLI loaded the default handler and the browser exercised the local and preview boundaries. |
+| `index.mjs:10–28`, `nmi.mjs:26–42` | Production and branch-deploy return 404. The loopback dev gate reads `DC_NMI_SANDBOX_ENABLED`, `DC_NMI_SANDBOX_MERCHANT_ID`, `DC_NMI_SANDBOX_PRIVATE_API_KEY` and `DC_NMI_SANDBOX_PUBLIC_TOKENIZATION_KEY`. Only the assigned public tokenization field reaches the browser in sandbox mode. The no-input gate and a configured fixture each executed. |
+| `index.mjs:30–75`, `store.mjs:54–125`, `shipping.mjs:12–48` | The caller enforces request format, token shape and server-computed cents. Named merchandise shipping fields gate each affected account checkout. When a shipping quote is pending the sandbox returns 422 before claiming an order or calling a provider. The inherited synthetic suite still prices unruled multi-book priority. R16-3 limits the selector and quote on its Store branch in `e6aa017acfd347b09193bfd8233408e1bd4e3aad`. That change remains separate from this activation pin. Its server validation would reject old priority submissions before reading their records. ENGINEER owns preserving any existing review identity and reconciling its saved attempt before combining the shipping and activation seams. The activation pack covers only one priority book. [Store shipping fix](https://github.com/eaglevisiondigital/dustincourageous/commit/e6aa017acfd347b09193bfd8233408e1bd4e3aad) |
+| `scripts/store-preview/store.mjs:211–357`, `scripts/store-preview/nmi-hosted-fields.mjs:3–46` | The browser mounts hosted fields only when the gate and quote are ready, uses the designated public key, and sends a token through the normal checkout with the saved review identity. The SDK scan returned `secure.nmi.com/token/inline.php`, `secure.nmi.com/token/api/create` and `secure.nmi.com/token/api/lookup`. A compatibility confirmation and genuine test key from the same merchant account gate real hosted issuance and sandbox redemption. |
+| `synthetic-payment.mjs:47–97`, `local-sandbox-ledger.mjs:55–77`, `nmi.mjs:66–91` | The sandbox claims a checkout once before adapter dispatch. The server builds the request from catalog amounts and one token, and binds result persistence to the saved claim. Sale path is `/payments/sale` and recurring first Sale is `/subscriptions`. The normal browser/Function/loopback path and disk ledger executed for both. |
+| `nmi.mjs:4–5,93–109,152–178` | The authorized sandbox adapter constructs a fixed `https://sandbox.nmi.com/api/v5` path and uses the matched private test field server-side. It sends JSON with a timeout, rejects redirects, maps decline, and holds malformed or uncertain results. The normal adapter constructed the intended URLs in rehearsal before transport routed them to the loopback service. Actual account dispatch and response remain PACK-GATED A/B and recurring contract C. |
+| `nmi.mjs:15–24,125–150`, `index.mjs:10–17,82–102` | The separate production helper would read `DC_NMI_LIVE`, `DC_NMI_MERCHANT_ID`, `DC_NMI_PRIVATE_API_KEY` and `DC_NMI_PUBLIC_TOKENIZATION_KEY`, with its fixed `https://secure.nmi.com/api/v5` endpoint. `git grep -n createLiveNmiGateway 613a87a -- scripts ':!*.test.mjs'` returned only its definition. Unit tests exercised its transport contract with a stub. Wiring the approved guarded production caller is ENGINEER-owned live-only work. |
+
+## One-pass status at close
+
+The isolated engineer-side pieces for an eligible sandbox case are present and executed: default caller and browser token handoff, environment read and preflight, server price/shipping controls, bounded buyer failure states, durable claims and order/subscription read-back, and the one-pass script's evidence checklist. This branch retains Round 15's read-only preflight and exercises both missing and configured output modes. No new payment-pack field or retired pack entry was discovered. [Reissued 20-entry David package][pack]
+
+| Ordered step | Current close and owner |
+| --- | --- |
+| 0. Secure session | **PACK-GATED A/B/C.** MERCHANT SIDE confirms account capabilities, exact supported test cases and lookup and the first-Sale/renewal contract. DAVID enters the three A fields through the approved local secret route, approves cases and arranges C access if needed. ENGINEER checks presence and named actor before execution. |
+| 1. Isolated runtime preflight | **CODE-VERIFIED and REHEARSED.** Actual no-input stock CLI gate and scrubbed configured-mode output fixture executed. **PACK-GATED A/B** for the authorized gate, test tokenization and lookup. |
+| 2. Book Sales | **REHEARSED, PACK-GATED A/B.** ENGINEER runs the two real browser cases and matches each actual provider, order and confirmation record. |
+| 3. Gift Box and shirts | **REHEARSED** through the exact quote holds and separately labeled synthetic receipts. **PACK-GATED A/B**, and separate **DAVID** merchandise quote decisions are outstanding. |
+| 4. Club first charges | **REHEARSED, PACK-GATED A/B/C.** ENGINEER verifies the genuine first Sale and monthly schedule against distinct order, first transaction and subscription identifiers per tier. |
+| 5. Linked renewal | **REHEARSED, PACK-GATED C** plus the eligible original first charge. MERCHANT SIDE supplies the independent operation, actor, lookup and exact field mappings. ENGINEER verifies linkage and timing. |
+| 6a. Price validation | **REHEARSED, PACK-GATED B** for the approved provider-mode sequence and independently eligible preflight. No provider dispatch or record on rejection. |
+| 6b. Decline and uncertain failure | **REHEARSED, PACK-GATED A/B** for approved methods and authoritative result lookup. A closed browser session after uncertainty requires same-checkout reconciliation before opening a new one. |
+| 6c. Duplicate and replay | **REHEARSED, PACK-GATED A/B** for authoritative provider count and linkage. The activation candidate carries both R16-2-coordinated fixes. |
+| 7. Post-credential verification | **CODE-VERIFIED** for the sanitized preflight and fixture output structure. **PACK-GATED A/B/C** for actual cross-check of the storefront, Function, ledger and provider records. ENGINEER runs that verification and closes the isolated runtime afterward. |
+
+No provider step stands PROVEN IN TEST MODE. Each unproven authorized test step has its pack entry and owner above. An eligible sandbox case can begin on the pinned isolated runtime when its genuine inputs land. Gift Box and shirts also require their independent approved test quotes. The provider-specific hosted integration remains contingent on the authorized compatibility finding.
+
+**DIAGNOSED-AND-OWNED · live-only ENGINEER.** The prior R15 production integration remainder survives. The approved public buyer checkout must be wired to a guarded NMI caller, durable paid-order recovery and authenticated reconciliation, production fulfillment, and Club entitlement and renewal-event handling. ENGINEER also establishes the approved production secret destination and runs post-credential verification. MERCHANT SIDE supplies the production Dustin account and VAR. DAVID enters the matching production fields through that approved route and retains the live-switch word last. [Prior production-only remainder][previous] · [David package live-only sequence][pack]
+
+[foundation]: ./2026-11-30-round16-foundation.md
+[pack]: ./2026-11-30-round16-activation-input-pack.md
+[sources]: ../audits/round16-r16-1/runtime-source.log
+[walk]: ../audits/round16-r16-1/runtime-code-walk.log
+[dependencies]: ../audits/round16-r16-1/dependencies.log
+[unit]: ../audits/round16-r16-1/build-and-unit.log
+[offline]: ../audits/round16-r16-1/offline-preflight.log
+[preflight-fixture]: ../audits/round16-r16-1/preflight-output-fixture.log
+[rehearsal]: ../audits/round16-r16-1/loopback-rehearsal.log
+[ledger]: ../audits/round16-r16-1/fixture-records.json
+[book-receipt]: ../audits/round16-r16-1/book1-pb-fixture-receipt.png
+[club-receipt]: ../audits/round16-r16-1/club-family-fixture-receipt.png
+[gift-hold]: ../audits/round16-r16-1/gift-box-shipping-hold.png
+[r16-2]: https://github.com/eaglevisiondigital/dustincourageous/blob/75b0dec049b709110b9ef3a6bc900a7aeea9dae8/docs/audits/round16-r16-2/rehearsal.txt
+[previous]: https://github.com/eaglevisiondigital/dustincourageous/blob/cc1c64125e08b711938d12836374d484c32f1eb9/docs/launch/2026-11-30-round15-nmi-activation.md

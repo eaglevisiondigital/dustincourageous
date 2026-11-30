@@ -1,0 +1,3 @@
+$ node <loopback fixture for the read-only configured preflight output>
+Sandbox preflight: loopback; HTTP 200; revision=613a87a37257c7f93a4a1226c77df5aa5241c0f5; payment.mode=sandbox; payment.live=false; public component field=PRESENT; no POST or provider calls
+Fixture assertions: exact GET count=2; fixture marker omitted; no POST or provider calls

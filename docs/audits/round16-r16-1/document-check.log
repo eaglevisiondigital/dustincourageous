@@ -1,0 +1,6 @@
+$ python <activation pack row and local evidence link checks>
+PASS activation pack retains 20 entries across 3 groups, with all exact names and order preserved
+PASS docs/launch/2026-11-30-round16-activation-input-pack.md: valid reference definitions and local evidence targets
+PASS docs/launch/2026-11-30-round16-foundation.md: valid reference definitions and local evidence targets
+PASS docs/launch/2026-11-30-round16-nmi-activation.md: valid reference definitions and local evidence targets
+PASS fixture evidence excludes payment/tokenization credential and token fields

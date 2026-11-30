@@ -1,0 +1,41 @@
+$ rg -o "<three hosted-field endpoint path patterns>" node_modules/@nmipayments -g "*.js" --no-filename | sort -u
+secure.nmi.com/token/api/create
+secure.nmi.com/token/api/lookup
+secure.nmi.com/token/inline.php
+$ rg -n "<normal caller, validation, adapter, and ledger anchors>" scripts/store-functions/store-preview scripts/store-preview
+scripts/store-functions/store-preview/synthetic-payment.mjs:1:import { makeNmiPaymentRequest } from './nmi.mjs';
+scripts/store-functions/store-preview/synthetic-payment.mjs:41:  const { modified } = await store.setJSON(draft.id, draft, { onlyIfNew: true });
+scripts/store-functions/store-preview/synthetic-payment.mjs:47:export async function recordTestPayment(store, draft, token, gateway, mode) {
+scripts/store-functions/store-preview/synthetic-payment.mjs:49:  const quoteComplete = draft.shipping.status !== 'pending_approval';
+scripts/store-functions/store-preview/synthetic-payment.mjs:52:  const request = makeNmiPaymentRequest({
+scripts/store-functions/store-preview/synthetic-payment.mjs:59:  const claim = await store.setJSON(draft.id, processing, { onlyIfNew: true });
+scripts/store-functions/store-preview/synthetic-payment.mjs:95:  const saved = await store.setJSON(draft.id, outcome, { onlyIfMatch: claim.etag });
+scripts/store-preview/store.mjs:224:  const ready = reviewing && !checkoutNeedsReview && shipping.status !== 'pending_approval'
+scripts/store-preview/store.mjs:237:  } else if (shipping.status === 'pending_approval') {
+scripts/store-functions/store-preview/local-sandbox-ledger.mjs:55:export function openSandboxLedger(directory) {
+scripts/store-functions/store-preview/local-sandbox-ledger.mjs:67:    async setJSON(key, value, { onlyIfNew, onlyIfMatch }) {
+scripts/store-functions/store-preview/index.mjs:3:import { openSandboxLedger } from './local-sandbox-ledger.mjs';
+scripts/store-functions/store-preview/index.mjs:4:import { createPreviewNmiGateway, isNmiToken, previewPaymentGate } from './nmi.mjs';
+scripts/store-functions/store-preview/index.mjs:6:import { recordGatedCheckout, recordTestPayment } from './synthetic-payment.mjs';
+scripts/store-functions/store-preview/index.mjs:17:  const { gateway, ...payment } = previewPaymentGate(deployContext, env, new URL(request.url).hostname);
+scripts/store-functions/store-preview/index.mjs:64:      if (draft.shipping.status === 'pending_approval') {
+scripts/store-functions/store-preview/index.mjs:71:      : await recordTestPayment(store, draft, paymentToken, gateway ?? createPreviewNmiGateway({
+scripts/store-functions/store-preview/index.mjs:83:  // Netlify Dev may omit Context.deploy.context, but injects NETLIFY_DEV into the runtime.
+scripts/store-functions/store-preview/index.mjs:84:  const cliDev = env('NETLIFY_DEV') === 'true';
+scripts/store-functions/store-preview/index.mjs:91:      if (mode === 'sandbox') return openSandboxLedger(resolve('.netlify', 'store-sandbox-orders'));
+scripts/store-functions/store-preview/shipping.mjs:43:    status: components.length ? (pending ? 'pending_approval' : 'configured') : 'not_applicable',
+scripts/store-functions/store-preview/nmi.mjs:4:const productionEndpoint = 'https://secure.nmi.com/api/v5';
+scripts/store-functions/store-preview/nmi.mjs:5:const sandboxEndpoint = 'https://sandbox.nmi.com/api/v5';
+scripts/store-functions/store-preview/nmi.mjs:26:export function previewPaymentGate(context, env, hostname) {
+scripts/store-functions/store-preview/nmi.mjs:37:      gateway: createAccountNmiGateway(sandboxEndpoint, privateKey, fetch),
+scripts/store-functions/store-preview/nmi.mjs:66:export function makeNmiPaymentRequest({ orderId, token, initialCents, monthlyCents, now = new Date() }) {
+scripts/store-functions/store-preview/nmi.mjs:97:export function interpretNmiPaymentResponse(body, recurring) {
+scripts/store-functions/store-preview/nmi.mjs:125:export function createLiveNmiGateway({ context, env, send = fetch }) {
+scripts/store-functions/store-preview/nmi.mjs:129:  const gateway = createAccountNmiGateway(productionEndpoint, activation.privateKey, send);
+scripts/store-functions/store-preview/nmi.mjs:142:      if (shipping.status === 'pending_approval') {
+scripts/store-functions/store-preview/nmi.mjs:145:      return gateway.process(makeNmiPaymentRequest({
+scripts/store-functions/store-preview/nmi.mjs:152:function createAccountNmiGateway(endpoint, privateKey, send) {
+scripts/store-functions/store-preview/nmi.mjs:155:      const result = await dispatchNmiRequest({
+scripts/store-functions/store-preview/nmi.mjs:164:async function dispatchNmiRequest({ request, endpoint, send, headers = {} }) {
+scripts/store-functions/store-preview/nmi.mjs:174:    return interpretNmiPaymentResponse(await response.json(), request.path === '/subscriptions');
+scripts/store-functions/store-preview/nmi.mjs:192:      return dispatchNmiRequest({ request, endpoint: fixtureEndpoint, send: transport });

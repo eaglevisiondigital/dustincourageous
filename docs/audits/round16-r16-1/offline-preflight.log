@@ -1,0 +1,42 @@
+First attempt (unconfigured shell):
+$ COMMIT_REF=<pinned runtime> node scripts/build-store-preview.cjs
+Store build exit=0
+$ netlify --version
+ ›   Error: ENOENT: no such file or directory, mkdir '/home/agent/.config/netlify'
+Root cause: version command used the default non-writable XDG configuration path. Set task-local XDG_CONFIG_HOME and XDG_CACHE_HOME for the version check and all runtime commands.
+$ COMMIT_REF=<pinned runtime> node scripts/build-store-preview.cjs
+Store build exit=0
+$ netlify --version
+netlify-cli/27.20.1 linux-x64 node-v24.22.3
+$ netlify dev --offline --internal-disable-edge-functions --port 48893 (disposable archive, no payment account fields)
+⬥ Ignored general context env var: LANG (defined in process)
+⬥ Ignored general context env var: LC_ALL (defined in process)
+⬥ No app server detected. Using simple static server
+⬥ Running static server from "preflight/store-preview-dist"
+⬥ Setting up local dev server
+
+⬥ Static server listening to 3999
+⬥ Edge functions are disabled. Run without the --internal-disable-edge-functions flag to enable them.
+
+   ╭──────────────────────── ⬥  ────────────────────────╮
+   │                                                    │
+   │   Local dev server ready: http://localhost:48893   │
+   │                                                    │
+   ╰────────────────────────────────────────────────────╯
+
+⬥ Loaded function store-preview
+(node:12458) [DEP0060] DeprecationWarning: The `util._extend` API is deprecated. Please use Object.assign() instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Request from ::ffff:127.0.0.1: GET /api/store-preview
+Response with status 200 in 129 ms.
+$ node scripts/store-sandbox-preflight.mjs <pinned runtime> sandbox_unavailable
+Sandbox preflight: loopback; HTTP 200; revision=613a87a37257c7f93a4a1226c77df5aa5241c0f5; payment.mode=sandbox_unavailable; payment.live=false; public component field=ABSENT; no POST or provider calls
+Exit=0
+$ node scripts/store-sandbox-preflight.mjs <pinned runtime> sandbox
+Sandbox preflight rejected the revision, gate, or payment field set.
+Exit=1
+$ ss -ltn ( sport = :48893 )
+State  Recv-Q Send-Q Local Address:Port  Peer Address:Port
+LISTEN 0      0                  *:48893            *:*
+$ ss -ltn ( sport = :48893 ) after shutdown
+State Recv-Q Send-Q Local Address:Port Peer Address:Port
