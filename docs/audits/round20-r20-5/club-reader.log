@@ -1,0 +1,5 @@
+phone-390 PASS signup-tiers Child $9.99 / month
+phone-390 PASS signup-tiers Family $19.99 / month
+phone-390 PASS signup-tiers Ministry or homeschool $49.00 / month
+phone-390 PASS synthetic adult sign-in; Walker Family loaded
+phone-390 PASS two-page synthetic reader opened and saved both pages; modal rect and scroll {"start":0,"end":222,"limit":222,"width":352,"content":352,"viewport":390,"document":390}
