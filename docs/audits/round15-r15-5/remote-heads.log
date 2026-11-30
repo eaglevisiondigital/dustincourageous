@@ -1,0 +1,10 @@
+git ls-remote origin refs/heads/main refs/pull/2/head refs/pull/3/head refs/heads/build/adventure-club-app refs/heads/r15-1 refs/heads/r15-2 refs/heads/r15-3 refs/heads/r15-4 refs/heads/r15-5
+29301138b40644a9f38973048834c656b497b1a9	refs/heads/build/adventure-club-app
+57b37be469569b909095172de0cd5bc392a755b8	refs/heads/main
+cc1c64125e08b711938d12836374d484c32f1eb9	refs/heads/r15-1
+f330a112c68e38b810b7ae26203acc7a464776ad	refs/heads/r15-2
+5e5b97b9be7e69abe10f1c9f922bed505a4d9ad0	refs/heads/r15-3
+bc0ae01bad3f7b59d27bfc4bac7669c1b62b7080	refs/heads/r15-4
+08bf13853af78a43658848e68779ae23b26c5c3b	refs/heads/r15-5
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2	refs/pull/2/head
+e880e9da5fc385eea378bc6c108d10d1fad89d20	refs/pull/3/head

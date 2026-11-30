@@ -19,7 +19,7 @@ PR #3 shared/club-membership-tiers.json SHA-256=8dabea2fe220203d9d2bc42b9aa1eea6
 PASS | PR #3 shared monthly cents | [('CLUB-CHILD', 999, 'month'), ('CLUB-FAMILY', 1999, 'month'), ('CLUB-MINISTRY', 4900, 'month')]
 PASS | shared tier source byte parity | True
 PASS | Club shared/returns-policy.json | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
-PASS | Store has no Club gameplay tree | 
+PASS | Store has no Club gameplay tree |
 PASS | Club shared navy game rule | True
 PR #2 test package SHA-256=ca45430595337d301280be0d871410b6fe1eb5a52cdbf14d18d3a6160fb44e7b
 club-app/src/components/PaidMembershipTiers.tsx | Paid enrollment is not open yet. Offered by Dustin Courageous LLC, DBA Dustin Courageous.
