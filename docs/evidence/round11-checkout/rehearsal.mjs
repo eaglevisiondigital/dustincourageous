@@ -324,6 +324,7 @@ try {
     if (monthlyCents) {
       const { id, nextBillingDate, clubAccess } = records.get(order.id).value.order.subscription;
       assert.equal(clubAccess, 'disabled');
+      assert.notEqual(id, order.payment.reference);
       assert.match(await page.locator('#receipt-subscription').innerText(), /Club access disabled/);
       const due = nextBillingDate.replaceAll('-', '');
       const dayBefore = new Date(`${nextBillingDate}T00:00:00Z`);
@@ -334,6 +335,7 @@ try {
       assert.equal(renewal.subscriptionId, id);
       assert.equal(renewal.firstChargeReference, order.payment.reference);
       assert.notEqual(renewal.reference, order.payment.reference);
+      assert.notEqual(renewal.reference, id);
       assert.equal(renewal.amount, monthlyCents / 100);
       assert.equal(renewal.scheduledDate, due);
       assert.equal(renewal.status, 'approved');
@@ -343,8 +345,10 @@ try {
   }
   assert.equal(schedules.size, 3);
   assert.equal(renewals.size, 3);
+  console.log('All three Club tiers: persisted order, first transaction, subscription and renewal references matched; first transaction, subscription and renewal references are distinct');
 
   const original = makePayload('BOOK1-PB');
+  delete original.paymentToken;
   const topLevel = await submit({ ...original, initialCents: 1 });
   const lineLevel = await submit({ ...original, items: [{ ...original.items[0], unitCents: 1 }] });
   for (const invalid of [topLevel, lineLevel]) {
@@ -354,6 +358,7 @@ try {
   assert.equal(gatewayCalls.length, cases.length);
   assert.equal(records.size, cases.length);
   console.log(`Client-price validation: total=400 "${topLevel.body.error}"; line=400 "${lineLevel.body.error}"; adapter added=0; records added=0`);
+  console.log('Both pricing validation requests omitted card and token data');
 
   for (const [key, expectedStatus, expectedCode, message] of [
     ['declined', 402, 'test_payment_declined', /No test order was confirmed/],
