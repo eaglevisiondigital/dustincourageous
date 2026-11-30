@@ -136,6 +136,28 @@ The test candidate's software path passed to the loopback boundary. The remainin
 
 Candidate proposal for the Store owner: use the R12-5 tested revision for the isolated proof. If the sandbox code is later accepted onto the Store PR line, the runtime changes are the carried `42ad1527` delta plus the two application-file changes in `87b710f`. R12-5 submits those changes on its handoff branch for review. [Store baseline][pr3] · [Round 12 runtime candidate][r12-code]
 
+## Independent read-back and rerun
+
+GitHub exposed Store PR #3 at `02c141852c5d71665feffe0e977dd1546efb9b42`, Round 11 checkout at `a4b030a4efe955cda803925db7fef792f9a77d03`, and the published Round 12 checkout record at `cf0fbcae609da2b0a5fb9ed7804b63443c4d6673`. The latter revision has the same runtime, build configuration, and rehearsal source as `87b710fb1292f6fbc2a6f5b9d4c445b069f20395`. Each checkout installed its locked dependencies. Node 24.22.3, Playwright 1.62.1, and Chromium 156.0.8078.79 ran the fresh verification.
+
+| Checkout | Executed output |
+| --- | --- |
+| PR #3 baseline | `tests 28`, `pass 28`, `fail 0`. Default caller in Dev `HTTP 200; payment mode=synthetic`. Production `HTTP 404`. |
+| Round 11 | `tests 29`, `pass 29`, `fail 0`. Store build exit 0. `LOOPBACK REHEARSAL PASS: 5 account-path variants; 3 sandbox shipping holds with separate synthetic receipts; 3 linked fixture renewals; decline/failure/duplicate covered; actual NMI calls=0`. Missing deploy metadata reproduced `TypeError: Cannot read properties of undefined (reading 'context')`. |
+| Round 12 | `tests 29`, `pass 29`, `fail 0`. Store build exit 0. The fresh browser output repeats all per-product checks and shows the fixed missing-context fallback, both price validation checks, and the retained reference and shipping choice after ambiguous checkout. [Fresh browser output](../evidence/round12-checkout/independent-rerun.txt) |
+
+Netlify Dev 27.20.1 also served the candidate in offline mode. The process used a local-only listener verified from the kernel socket table. The bare-account case reproduced the configuration stop without opening any provider path. The compiled NMI SDK inspection independently confirmed that `secure.nmi.com` serves the iframe and token endpoints, `sandbox.nmi.com` is absent from that bundle, and `PaymentWidgetProps` has no host, endpoint, or environment option.
+
+```text
+Netlify Dev listener: 127.0.0.1 only
+Netlify Dev Store page: HTTP 200
+Netlify Dev Function catalog: HTTP 200 sandbox_unavailable; live=false; public tokenization field absent
+Netlify Dev valid cart: HTTP 503 sandbox_configuration_missing; no order
+Netlify Dev client-total validation: HTTP 400; Send a preview request ID and a nonempty cart.; no order
+```
+
+The results preserve the pack gates and expose no new payment input fields. Before card entry, ENGINEER must verify the compatible merchant-approved hosted tokenization route and reconciliation lookup. The loopback scheduler remains fixture evidence for each tier. The authorized linked-renewal method still must yield an independent provider transaction for each original subscription. The three merchandise sandbox cases remain at the documented separate shipping decisions.
+
 [pr3]: https://github.com/eaglevisiondigital/dustincourageous/commit/02c141852c5d71665feffe0e977dd1546efb9b42
 [r11]: https://github.com/eaglevisiondigital/dustincourageous/blob/a4b030a4efe955cda803925db7fef792f9a77d03/docs/launch/2026-11-29-round11-nmi-rehearsal.md
 [r11-trace]: https://github.com/eaglevisiondigital/dustincourageous/blob/a4b030a4efe955cda803925db7fef792f9a77d03/docs/evidence/round11-checkout/rehearsal.txt
