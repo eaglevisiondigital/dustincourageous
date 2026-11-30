@@ -75,6 +75,15 @@ async function recordedIds() {
     ...syntheticRecords.keys()];
 }
 
+function redactFixtureReferences(value) {
+  const references = new Map();
+  const uuid = /[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}/gi;
+  return JSON.stringify(value, null, 2).replace(uuid, reference => {
+    if (!references.has(reference)) references.set(reference, `case-${references.size + 1}`);
+    return references.get(reference);
+  });
+}
+
 async function route(request, pathname) {
   if (pathname === '/api/store-preview') {
     return storePreview(request, {});
@@ -361,7 +370,10 @@ try {
     assert.equal(gatewayCalls.filter(call => call.orderId === order.id).length, 1);
     console.log(`${sku}: cart=1; review=visible; gate=sandbox; default caller POST=201; adapter=${dispatch.action} auth+token only; server cents=${cents}; shipping cents=${shippingCents ?? 'n/a'}; record=sandbox_confirmed; receipt=visible; charge=0; fulfillment=disabled; replay=200 same order one dispatch`);
     if (evidenceDirectory && ['BOOK1-PB', 'CLUB-FAMILY'].includes(sku)) {
-      await page.locator('#receipt').screenshot({ path: path.join(evidenceDirectory, `${sku.toLowerCase()}-fixture-receipt.png`) });
+      await page.locator('#receipt').screenshot({
+        path: path.join(evidenceDirectory, `${sku.toLowerCase()}-fixture-receipt.png`),
+        mask: [page.locator('#receipt-record'), page.locator('#receipt-subscription')],
+      });
     }
     if (monthlyCents) {
       const { id, nextBillingDate, clubAccess } = saved.order.subscription;
@@ -443,24 +455,34 @@ try {
     orderId: `SANDBOX-${duplicate.requestId}`, started: Promise.withResolvers(), finished: Promise.withResolvers(),
   };
   const inProgress = submit(duplicate);
-  const earlyResult = await Promise.race([heldDispatch.started.promise, inProgress]);
-  assert.equal(earlyResult, undefined, 'The first checkout must reach the adapter');
-  const pendingReplay = await submit(duplicate);
-  heldDispatch.finished.resolve();
-  assert.equal(pendingReplay.status, 409);
-  assert.equal(pendingReplay.body.code, 'test_payment_pending');
+  let overlaps;
+  try {
+    const earlyResult = await Promise.race([heldDispatch.started.promise, inProgress]);
+    assert.equal(earlyResult, undefined, 'The first checkout must reach the adapter');
+    overlaps = await Promise.all(Array.from({ length: 7 }, () => submit(duplicate)));
+  } finally {
+    heldDispatch.finished.resolve();
+  }
+  for (const overlap of overlaps) {
+    assert.equal(overlap.status, 409);
+    assert.equal(overlap.body.code, 'test_payment_pending');
+    assert.equal(overlap.body.order, undefined);
+    assert.equal(overlap.body.subscription, undefined);
+  }
   const approved = await inProgress;
   assert.equal(approved.status, 201);
   const first = approved.body.order;
   const replay = await submit(duplicate);
   assert.equal(replay.status, 200);
   assert.deepEqual(replay.body.order, first);
+  assert.deepEqual((await recorded(first.id)).order, first);
+  assert.equal((await recordedIds()).filter(id => id === first.id).length, 1);
   assert.equal(gatewayCalls.filter(call => call.orderId === first.id).length, 1);
   assert.equal([...schedules.values()].filter(schedule => schedule.orderId === first.id).length, 1);
   assert.equal(schedules.size, 4);
   assert.equal((await recordedIds()).length, 8);
   assert.equal(gatewayCalls.length, 8);
-  console.log('Concurrent Club duplicate: 201 confirmed + 409 processing; replay 200 same order/subscription; one adapter dispatch, one order, one subscription');
+  console.log('Concurrent Club duplicate: 8 identical submissions -> 1 HTTP 201 and 7 HTTP 409 test_payment_pending; replay HTTP 200 same order/subscription; one adapter dispatch, one durable order, one subscription');
 
   const unlinked = makePayload('CLUB-FAMILY', 'standard', tokens.unlinked);
   const unlinkedId = `SANDBOX-${unlinked.requestId}`;
@@ -574,9 +596,16 @@ try {
         } : null,
       };
     }));
-    await writeFile(path.join(evidenceDirectory, 'fixture-records.json'), `${JSON.stringify({
-      revision: revision.commit, outcomes, dispatches: gatewayCalls, renewals: [...renewals.values()], actualNmiCalls: 0,
-    }, null, 2)}\n`);
+    const evidence = {
+      revision: revision.commit,
+      outcomes,
+      dispatches: gatewayCalls,
+      renewals: [...renewals.values()],
+      duplicate: { statuses: [approved.status, ...overlaps.map(result => result.status)], replay: replay.status,
+        orderId: first.id, subscriptionId: first.subscription.id },
+      actualNmiCalls: 0,
+    };
+    await writeFile(path.join(evidenceDirectory, 'fixture-records.json'), `${redactFixtureReferences(evidence)}\n`);
   }
   console.log(`Browser external asset requests aborted (${[...blockedBrowserHosts].join(', ') || 'none'}); browser provider requests=0; external server requests=0`);
   console.log('LOOPBACK REHEARSAL PASS: 5 account-path variants; 3 sandbox shipping holds with separate synthetic receipts; 3 linked fixture renewals; decline/failure/duplicate covered; actual NMI calls=0');
