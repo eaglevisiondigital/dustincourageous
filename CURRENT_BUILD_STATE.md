@@ -1,5 +1,15 @@
 # Verified build state
 
+## November 30 Round 16 Book One inventory checkpoint
+
+The [canonical checkpoint](docs/launch/2026-11-29-round7-book-one-checkpoint.md#round-16-checkpoint-verification)
+on `r16-4` is **STANDING VERIFIED-ARMED** for Thursday, December 3, 2026 at
+11:59 p.m. Central. ASIN/Amazon URL, KDP Bookshelf screenshots, and 100-copy order,
+shipment and physical receipt confirmation await David. The physical count is
+blank by design. The deadline gates stock claims and dependent fulfillment
+promises. Checkout activation follows its separate gates. The Gift Box quote
+holds at unset `STORE_GIFT_BOX_SHIPPING_PER_BOX_CENTS` pending David's rate.
+
 ## November 29 Round 12 Book One inventory checkpoint
 
 The [canonical checkpoint](docs/launch/2026-11-29-round7-book-one-checkpoint.md)
