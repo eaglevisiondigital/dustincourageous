@@ -1,0 +1,10 @@
+root source | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+legacy mirror source | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+policy source module | module.exports = 'All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.';
+legacy mirror predecessor | Shipping and return details will be published before direct website orders open. Until then, book purchases may be fulfilled through third-party retailers or publishing platforms under their applicable shipping and return policies.
+HEAD:dustin-courageous-netlify/shipping-returns.html
+HEAD:scripts/store-functions/store-preview/payment.test.mjs
+HEAD:scripts/store-functions/store-preview/returns-policy.cjs
+HEAD:scripts/store-payment-walkthrough.mjs
+HEAD:scripts/store-preview-walkthrough.mjs
+HEAD:shipping-returns.html

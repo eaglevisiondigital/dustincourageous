@@ -1,0 +1,484 @@
+Generated 121 tables, 25 views, 219 functions; SHA256 5f6b856a914919fff2d7462edda0f21f6f1453a0ac374541b4ef4336eeb986b5
+Applying current-state bootstrap to isolated local database
+1
+2
+3
+4
+5
+PASS: full application catalog and effective ACL comparison (PostgreSQL 17.6; Supabase platform)
+PASS: RLS, guarded helpers, private tables, anonymous RPCs and isolated schedule invariants
+Running guardian_pin_security_regression.sql
+9cfad51c-7047-49bb-b9ff-34dc15eb2d38
+{}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+39d5cfff-c65c-4ac7-9d63-9035845e9147
+
+
+9cfad51c-7047-49bb-b9ff-34dc15eb2d38
+
+
+39d5cfff-c65c-4ac7-9d63-9035845e9147
+
+
+9cfad51c-7047-49bb-b9ff-34dc15eb2d38
+
+
+
+
+
+
+
+29
+Running guardian_rpc_security_regression.sql
+1ab47a92-2425-4c05-9b81-b290db4ec13f
+{}
+
+1ab47a92-2425-4c05-9b81-b290db4ec13f
+
+
+
+
+
+
+966e4046-ff78-417f-be41-bc97f8997b6d
+238e2a03-2a17-4015-93c1-cbdc185645ce
+
+
+
+21
+Running book_adventure_security_regression.sql
+5a9d766a-de86-46db-944b-c01b6aa138ee
+{}
+
+5a9d766a-de86-46db-944b-c01b6aa138ee
+
+
+
+
+
+
+
+
+
+
+
+5a9d766a-de86-46db-944b-c01b6aa138ee
+
+
+01f8bcd1-5884-4d4b-a81a-54863a3fa905
+
+5a9d766a-de86-46db-944b-c01b6aa138ee
+
+22896cd1-860b-44d2-8f30-0408bede5f76
+
+
+
+
+
+
+
+19
+Running admin_launch_security_regression.sql
+dba33305-2c98-4b30-a5cd-4ad522beb1a4
+{}
+
+
+
+
+
+1083d58f-630b-4302-9f0f-8a9072884512
+
+
+
+{"sub": "1083d58f-630b-4302-9f0f-8a9072884512", "role": "authenticated", "user_metadata": {"role": "super_admin", "is_admin": true}}
+
+
+
+{}
+
+
+16
+Running deployed_household_rls_regression.sql
+d40428d3-d6b3-4ba7-a9fd-a98f46b32d8f
+{"sub": "d40428d3-d6b3-4ba7-a9fd-a98f46b32d8f", "role": "authenticated"}
+
+{}
+{"mode": "deployed tables and authenticated/anon roles; transaction rolled back", "checks": ["Anonymous child access and digital reader RPC denied", "Authenticated role and JWT identity enforced", "Child edits and household reassignment are protected", "Direct bookmark writes denied; protected RPC required", "Dual-household guardian digital access follows the selected child", "Expired digital entitlement denied", "Foreign household subscription status is not disclosed", "Free household does not inherit another family digital access", "Guardian reading history is household scoped", "Guardian sees own household and child, not another family", "Non-guardian adult cannot manage child or read bookmarks", "Notification read/write isolation and ownership checks enforced", "Own household subscription status remains available", "Removing household membership revokes household/child/bookmark reads", "Support requests exclude another household"], "checks_passed": 15}
+Running household_onboarding_regression.sql
+d50d2799-17f7-4be4-827b-2615e17c943a
+
+PASS: authenticated creation, owner visibility/membership, consent, family isolation and anonymous denial
+Running guardian_decision_regression.sql
+PASS: approval, return, completed protection, invalid sessions, and stale decisions
+Running digital_book_reader_regression.sql
+Running reading_privacy_regression.sql
+Running digital_book_launch_gate_regression.sql
+Running client_privilege_regression.sql
+28
+Running checkout_creation_regression.sql
+f51362df-b125-49ca-a8d8-9c6841d64a30
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+1ea50356-1d70-42c9-8980-3cc2f62402cd
+
+
+
+cc887eac-0392-4877-94f4-46edfa1098e7
+
+
+
+
+f51362df-b125-49ca-a8d8-9c6841d64a30
+
+
+1ea50356-1d70-42c9-8980-3cc2f62402cd
+
+f51362df-b125-49ca-a8d8-9c6841d64a30
+
+
+
+
+
+2
+
+
+42
+Guardian creates valid numbered checkout
+Server variant price, promo, USD and expiry ignore client overrides
+Auth identity, own email and household bind draft order/session
+Immutable line snapshots use catalog values
+Inventory reservation bound to expiring session
+Repeated requests create separate unique drafts; API has no idempotency key
+Empty cart rejected
+SQL NULL cart rejected
+JSON null cart rejected
+Missing product rejected
+Invalid product rejected
+Inactive product rejected
+Invalid variant rejected
+Inactive variant rejected
+Variant must belong to selected product
+Quantity cap preserved
+Line count cap preserved
+Repeated lines cannot exceed available stock
+Unknown promo rejected
+Late line failure rolls back earlier writes
+Failed requests leave no partial orders, lines or reservations
+Direct order insertion denied
+Direct paid/total UPDATE denied by RLS
+Direct entitlement grant denied
+Service payment RPC denied to guardian
+Auth users table still private
+Foreign household creation denied
+Direct private helper repeats guardian check
+Foreign orders, sessions and items hidden
+Non-guardian adult denied
+Missing Auth UID denied inside trusted boundary
+Anonymous RPC denied
+Eligible household receives existing member price and variant delta
+Promo minimum enforced after member pricing
+Foreign paid membership never discounts another household
+Expired membership uses base price; fixed promo capped at subtotal
+Inactive promo denied
+Expired promo denied
+Exhausted promo denied
+All creation paths including zero total stay unpaid and grant no entitlements
+Existing expiry cancels abandoned drafts and releases reservations
+Only authenticated callers receive explicit helper execution
+Running payment_checkout_lock_regression.sql
+Expired checkout rejected inside payment transaction
+Mismatched amount rejected
+Mismatched currency rejected
+Mismatched checkout rejected
+Mismatched provider rejected
+Canceled session with pending order rejected
+Early callback before provider readiness rejected
+Canceled order with pending session rejected
+Valid callback commits once and replay is idempotent
+Payment mutation remains service-role only
+Running provider_handoff_regression.sql
+2f2b2059-6138-4855-9c0c-1fb41a06ed2b
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+bbd3bf76-50f2-4cbb-a18b-614557ecfcd4
+
+
+
+d5e86d8f-749a-491e-95df-96947f97f7ac
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+2f2b2059-6138-4855-9c0c-1fb41a06ed2b
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+50
+Guardian creates and claims fresh checkouts
+Duplicate claim never authorizes another dispatch
+Conflicting provider cannot replace claim
+Guardian cannot invent provider receipt
+Receipt API is service-only
+Private attempt table hidden from guardian
+Direct guardian provider/session writes denied
+Direct paid/total writes denied
+Direct entitlement grant denied
+Foreign household claim denied
+Private finalizer cannot bypass ownership
+Foreign handoff rows remain hidden
+Another guardian in same household cannot claim creator checkout
+Private claim requires Auth identity
+Anonymous claim denied
+Anonymous finalization denied
+Service namespace USAGE confers no existing private table access
+Service receipt API confers no direct attempt table access
+Trusted service records receipts or diagnostic failure only
+Recorded provider receipt immutable
+Recorded receipt retry requests local finalization only
+Authorized handoff atomically preserves binding, total, expiry and unpaid status
+Repeated finalized handoff reuses reference without dispatch
+Finalized reference cannot be changed
+Adapter failure retains non-dispatching reconciliation claim
+Adapter failure cannot mark successful handoff
+Claim denies expired
+Claim denies canceled
+Claim denies paid
+Claim denies bad_order_owner
+Claim denies bad_order_home
+Claim denies bad_session_home
+Claim denies conflict
+Finalize denies expired
+Finalize denies canceled
+Finalize denies paid
+Finalize denies bad_order_owner
+Finalize denies bad_order_home
+Finalize denies bad_session_home
+Finalize denies conflict
+Removed membership cannot claim
+Removed membership cannot finalize
+Non-guardian adult cannot claim owned checkout
+Non-guardian adult cannot finalize owned checkout
+Duplicate provider reference rolls back transition
+Failed finalization leaves no partial order/session mutation
+Provider receipt survives failed finalization for reconciliation
+Existing callback succeeds after new handoff and replay commits once
+Paid checkout cannot reenter handoff
+No guardian UPDATE policy introduced
+Running real concurrent authenticated PIN attempts
+{"attempts": 6, "blocked_observed": 6, "state": {"failed_attempts": 0, "cooldown_active": true, "cooldown_within_limit": true, "sessions": 0}, "correct_pin_during_lock": "denied"}
+Fixture cleanup verified: {"users": 0, "profiles": 0, "households": 0, "members": 0, "subscriptions": 0, "preferences": 0, "pin_rows": 0, "sessions": 0, "notifications": 0, "audit_rows": 0}
+Running concurrent authenticated checkout inventory reservations
+PASS: concurrent product checkout waited, rechecked stock and rolled back loser
+PASS: concurrent variant checkout waited, rechecked stock and rolled back loser
+Running concurrent authenticated provider handoff
+PASS: competing authenticated claims authorize exactly one adapter dispatch
+PASS: competing finalizations preserve one reference and one transition timestamp
+PASS: expiry is rechecked after acquiring checkout then order locks
+PASS: full application catalog and effective ACL comparison (PostgreSQL 17.6; Supabase platform)
+PASS: RLS, guarded helpers, private tables, anonymous RPCs and isolated schedule invariants
+PASS: isolated restoration, 14 SQL suites, PIN/checkout/handoff concurrency and post-test catalog verification
+PASS: isolated Auth signup A
+PASS: password sign-in A
+PASS: isolated Auth signup B
+PASS: password sign-in B
+PASS: isolated Auth signup invitee
+PASS: password sign-in invitee
+PASS: isolated Auth signup admin
+PASS: password sign-in admin
+PASS: independent household/child onboarding
+PASS: HTTP checkout uses server variant price/promo/currency
+PASS: HTTP order number valid
+PASS: HTTP order is own Auth-bound unpaid draft
+PASS: Existing Edge summary read receives server checkout foundation
+PASS: HTTP checkout lines use catalog prices
+PASS: HTTP checkout reserves variant inventory
+PASS: Repeated HTTP RPC creates separate unique draft
+PASS: Anonymous checkout RPC denied over HTTP
+PASS: Foreign household checkout denied over HTTP
+PASS: Foreign HTTP orders read denied
+PASS: Foreign HTTP order_items read denied
+PASS: Foreign HTTP checkout_sessions read denied
+PASS: Foreign HTTP inventory_reservations read denied
+PASS: HTTP checkout rejects invalid product
+PASS: HTTP checkout rejects invalid variant
+PASS: HTTP checkout rejects inactive product
+PASS: HTTP checkout rejects late line failure
+PASS: HTTP failures leave no partial orders/reservations
+PASS: HTTP API has no client-total parameter
+PASS: HTTP direct paid order insertion denied
+PASS: HTTP direct paid/total UPDATE cannot affect order
+PASS: HTTP direct cheap line insertion denied
+PASS: HTTP service payment RPC denied
+PASS: HTTP checkout grants no direct entitlement privilege
+PASS: HTTP anonymous handoff claim denied
+PASS: HTTP foreign handoff claim denied
+PASS: HTTP owner obtains first durable handoff claim
+PASS: HTTP duplicate claim cannot redispatch
+PASS: HTTP guardian cannot finalize unrecorded provider reference
+PASS: HTTP guardian cannot attest to provider receipt
+PASS: HTTP direct session/provider writes still denied
+PASS: HTTP server-recorded receipt is recoverable before finalization
+PASS: HTTP caller cannot replace trusted provider reference
+PASS: HTTP valid handoff preserves authoritative pending-payment order
+PASS: HTTP repeat reuses finalized reference
+PASS: HTTP foreign finalization denied
+PASS: HTTP anonymous finalization denied
+PASS: HTTP uncertain adapter outcome blocks redispatch
+PASS: HTTP trusted reconciliation can recover an uncertain attempt
+PASS: HTTP late receipt cannot revive expired checkout
+PASS: HTTP handoff never grants guardian payment authority
+PASS: HTTP service callback and replay retain existing behavior
+PASS: HTTP paid checkout cannot reenter handoff
+PASS: cross-household households read denied
+PASS: cross-household households update denied
+PASS: cross-household child_profiles read denied
+PASS: cross-household child_profiles update denied
+PASS: onboarding consents created and readable
+PASS: owner membership visible
+PASS: own child edit succeeds
+PASS: guardian all approved table/view reads
+PASS: admin all approved table/view reads
+PASS: PostgREST embedded relations
+PASS: PIN setup/status
+PASS: failed PIN HTTP request returns denial
+PASS: failed PIN HTTP request returns denial
+PASS: failed PIN HTTP request returns denial
+PASS: failed PIN HTTP request returns denial
+PASS: failed PIN HTTP request returns denial
+PASS: cooldown persists across HTTP transactions
+PASS: guardian unlock HTTP token issued
+PASS: guardian HTTP revocation persisted
+PASS: invitation acceptance and membership
+PASS: privacy request creation/read
+PASS: cross-household privacy request denied
+PASS: authenticated export payload RPC
+PASS: cross-household export RPC denied
+PASS: identity INSERT works without any sequence grant
+PASS: direct app_admins mutation denied
+PASS: direct household_entitlement_grants mutation denied
+PASS: direct xp_ledger mutation denied
+PASS: direct badge_awards mutation denied
+PASS: guardian admin gate denied
+PASS: authorized admin launch gate
+PASS: authorized admin draft creation
+PASS: released entitled digital book HTTP read
+PASS: foreign child digital book denied
+PASS: reading position RPC
+PASS: reading position survives next HTTP request
+PASS: activity completion with guarded XP trigger
+PASS: Book Adventure HTTP completion
+PASS: duplicate completion does not award duplicate XP
+PASS: weak password change rejected cleanly
+PASS: valid password change and new sign-in
+PASS: recovery verification and password reset
+PASS: 94 Auth/PostgREST checks; synthetic data remains only in disposable container for teardown
+PASS: full application catalog and effective ACL comparison (PostgreSQL 17.6; Supabase platform)
+PASS: RLS, guarded helpers, private tables, anonymous RPCs and isolated schedule invariants
+Catalog, security invariants and paused schedule verification passed
+{"project_id_filter":"dc-recovery-isolated","backup":false,"message":"Stopped supabase local development setup."}

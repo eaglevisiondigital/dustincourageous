@@ -1,0 +1,43 @@
+PASS /shipping-returns.html #direct-order-returns-policy | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS /dustin-courageous-netlify/shipping-returns.html #direct-order-returns-policy | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS /store-preview/policy.html #returns-policy | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS /api/store-preview policy.returns | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS persisted BOOK1-PB returnsPolicy | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS persisted BOOK1-HC returnsPolicy | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS persisted GIFT-BOX returnsPolicy | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS persisted CLUB-CHILD returnsPolicy | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS persisted CLUB-FAMILY returnsPolicy | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS persisted CLUB-MINISTRY returnsPolicy | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS persisted SHIRT-KIDS returnsPolicy | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS persisted SHIRT-ADULT returnsPolicy | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS shipping | {"bookStandardPerBookCents":799,"bookPriorityPerBookCents":1499,"giftBoxPerBoxCents":null,"other":null}
+PASS 1440 CLUB-CHILD | $9.99 / month
+PASS 1440 CLUB-FAMILY | $19.99 / month
+PASS 1440 CLUB-MINISTRY | $49.00 / month
+PASS 1440 checkout review #checkout-policy .store-policy-text | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS 1440 gated receipt #receipt-policy | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS 1440 Store payment gate disabled
+PASS 1440 /index.html | Dustin Courageous and the No-Fear Secret™ | September 30, 2026
+PASS 1440 /index.html | Dustin Courageous and the Little Kids Can Do BIG Things Miracle™ | October 30, 2026
+PASS 1440 /books.html | The No-Fear Secret™ | September 30, 2026
+PASS 1440 /books.html | Little Kids Can Do BIG Things Miracle™ | October 30, 2026
+PASS 1440 /books.html#book2 Book Two story opened | WHAT IS THE BIG THINGS MIRACLE™ ABOUT?
+PASS 1440 /dustin-courageous-netlify/index.html | Dustin Courageous and the No-Fear Secret™ | September 30, 2026
+PASS 1440 /dustin-courageous-netlify/index.html | Dustin Courageous and the Little Kids Can Do BIG Things Miracle™ | October 30, 2026
+PASS 1440 /dustin-courageous-netlify/books.html | The No-Fear Secret™ | September 30, 2026
+PASS 1440 /dustin-courageous-netlify/books.html | Little Kids Can Do BIG Things Miracle™ | October 30, 2026
+PASS 390 CLUB-CHILD | $9.99 / month
+PASS 390 CLUB-FAMILY | $19.99 / month
+PASS 390 CLUB-MINISTRY | $49.00 / month
+PASS 390 checkout review #checkout-policy .store-policy-text | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS 390 gated receipt #receipt-policy | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS 390 Store payment gate disabled
+PASS 390 /index.html | Dustin Courageous and the No-Fear Secret™ | September 30, 2026
+PASS 390 /index.html | Dustin Courageous and the Little Kids Can Do BIG Things Miracle™ | October 30, 2026
+PASS 390 /books.html | The No-Fear Secret™ | September 30, 2026
+PASS 390 /books.html | Little Kids Can Do BIG Things Miracle™ | October 30, 2026
+PASS 390 /books.html#book2 Book Two story opened | WHAT IS THE BIG THINGS MIRACLE™ ABOUT?
+PASS 390 /dustin-courageous-netlify/index.html | Dustin Courageous and the No-Fear Secret™ | September 30, 2026
+PASS 390 /dustin-courageous-netlify/index.html | Dustin Courageous and the Little Kids Can Do BIG Things Miracle™ | October 30, 2026
+PASS 390 /dustin-courageous-netlify/books.html | The No-Fear Secret™ | September 30, 2026
+PASS 390 /dustin-courageous-netlify/books.html | Little Kids Can Do BIG Things Miracle™ | October 30, 2026

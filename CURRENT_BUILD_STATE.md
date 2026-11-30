@@ -1,5 +1,14 @@
 # Verified build state
 
+## November 30 Round 14 Club draft candidate
+
+[Round 14 Club and Store evidence](docs/audits/round14-r14-2/README.md) records
+the shared hero sign correction, a local four-width browser review, 348 passing
+app checks and 14 SQL suites plus 94 Auth/PostgREST checks on the disposable
+restore. The Club candidate remains draft for David's signed-in walkthrough
+and separate merge word. Production serves the marketing deploy from main
+`57b37be`. The site cannot take a payment.
+
 ## November 29 Round 9 Club candidate
 
 [Round 9 Club and Store evidence](docs/audits/round9-r9-2/README.md) records

@@ -1,0 +1,396 @@
+desktop PASS actual Sign In form | isolated Auth fixture HTTP 200
+desktop resource 127.0.0.1/rest/v1/badge_awards net::ERR_ABORTED
+desktop resource 127.0.0.1/rest/v1/child_active_streak_badges net::ERR_ABORTED
+desktop resource 127.0.0.1/rest/v1/child_challenge_progress net::ERR_ABORTED
+desktop resource 127.0.0.1/rest/v1/badge_awards net::ERR_ABORTED
+desktop resource 127.0.0.1/rest/v1/child_active_streak_badges net::ERR_ABORTED
+desktop resource 127.0.0.1/rest/v1/child_challenge_progress net::ERR_ABORTED
+desktop resource 127.0.0.1/rest/v1/badge_awards net::ERR_ABORTED
+desktop resource 127.0.0.1/rest/v1/child_active_streak_badges net::ERR_ABORTED
+desktop resource 127.0.0.1/rest/v1/child_scripture_progress net::ERR_ABORTED
+desktop resource 127.0.0.1/rest/v1/child_devotional_progress net::ERR_ABORTED
+desktop resource 127.0.0.1/rest/v1/child_book_progress net::ERR_ABORTED
+desktop resource 127.0.0.1/rest/v1/badge_awards net::ERR_ABORTED
+desktop resource 127.0.0.1/rest/v1/child_active_streak_badges net::ERR_ABORTED
+desktop resource 127.0.0.1/rest/v1/child_scripture_progress net::ERR_ABORTED
+desktop resource 127.0.0.1/rest/v1/child_devotional_progress net::ERR_ABORTED
+desktop resource 127.0.0.1/rest/v1/child_book_progress net::ERR_ABORTED
+desktop PASS Sally View Adventure | exact kid greeting
+desktop resource 127.0.0.1/rest/v1/badge_awards net::ERR_ABORTED
+desktop resource 127.0.0.1/rest/v1/child_active_streak_badges net::ERR_ABORTED
+desktop resource 127.0.0.1/rest/v1/child_scripture_progress net::ERR_ABORTED
+desktop resource 127.0.0.1/rest/v1/child_devotional_progress net::ERR_ABORTED
+desktop resource 127.0.0.1/rest/v1/child_book_progress net::ERR_ABORTED
+desktop resource 127.0.0.1/rest/v1/badge_awards net::ERR_ABORTED
+desktop resource 127.0.0.1/rest/v1/child_active_streak_badges net::ERR_ABORTED
+desktop resource 127.0.0.1/rest/v1/child_scripture_progress net::ERR_ABORTED
+desktop resource 127.0.0.1/rest/v1/child_devotional_progress net::ERR_ABORTED
+desktop resource 127.0.0.1/rest/v1/child_book_progress net::ERR_ABORTED
+desktop SCROLL family-overview | {"top":0,"bottom":2860,"limit":2860,"stops":6,"width":1440,"scrollWidth":1440}
+desktop SCROLL family-progress-grid | {"top":0,"bottom":2860,"limit":2860,"stops":6,"width":1440,"scrollWidth":1440}
+desktop SCROLL child-detail-progress | {"top":0,"bottom":2860,"limit":2860,"stops":6,"width":1440,"scrollWidth":1440}
+desktop SCROLL child-detail-rewards | {"top":0,"bottom":2860,"limit":2860,"stops":6,"width":1440,"scrollWidth":1440}
+desktop SCROLL child-detail-notifications | {"top":0,"bottom":2860,"limit":2860,"stops":6,"width":1440,"scrollWidth":1440}
+desktop SCROLL child-detail-reading | {"top":0,"bottom":2860,"limit":2860,"stops":6,"width":1440,"scrollWidth":1440}
+desktop SCROLL membership-access | {"top":0,"bottom":2737,"limit":2737,"stops":6,"width":1440,"scrollWidth":1440}
+desktop SCROLL membership-privacy | {"top":0,"bottom":2737,"limit":2737,"stops":6,"width":1440,"scrollWidth":1440}
+desktop SCROLL membership-referral-support | {"top":0,"bottom":2737,"limit":2737,"stops":6,"width":1440,"scrollWidth":1440}
+desktop SCROLL membership-settings | {"top":0,"bottom":2737,"limit":2737,"stops":6,"width":1440,"scrollWidth":1440}
+desktop PASS Family Settings | Child | $9.99 / month
+desktop PASS Family Settings | Family | $19.99 / month
+desktop PASS Family Settings | Ministry or homeschool | $49.00 / month
+desktop SCROLL membership-order-history | {"top":0,"bottom":2737,"limit":2737,"stops":6,"width":1440,"scrollWidth":1440}
+desktop PASS club-order-history | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+desktop SCROLL membership-plan | {"top":0,"bottom":2737,"limit":2737,"stops":6,"width":1440,"scrollWidth":1440}
+desktop SCROLL settings-notifications | {"top":0,"bottom":2322,"limit":2322,"stops":5,"width":1440,"scrollWidth":1440}
+desktop SCROLL settings-household | {"top":0,"bottom":2561,"limit":2561,"stops":5,"width":1440,"scrollWidth":1440}
+desktop SCROLL settings-pin | {"top":0,"bottom":1995,"limit":1995,"stops":5,"width":1440,"scrollWidth":1440}
+desktop SCROLL family-activities | {"top":0,"bottom":867,"limit":867,"stops":3,"width":1440,"scrollWidth":1440}
+desktop SCROLL family-faith | {"top":0,"bottom":867,"limit":867,"stops":3,"width":1440,"scrollWidth":1440}
+desktop SCROLL family-groups | {"top":0,"bottom":4,"limit":4,"stops":2,"width":1440,"scrollWidth":1440}
+desktop SCROLL family-events | {"top":0,"bottom":4,"limit":4,"stops":2,"width":1440,"scrollWidth":1440}
+desktop SCROLL family-store | {"top":0,"bottom":86,"limit":86,"stops":2,"width":1440,"scrollWidth":1440}
+desktop SCROLL family-store-catalog | {"top":0,"bottom":86,"limit":86,"stops":2,"width":1440,"scrollWidth":1440}
+desktop SCROLL family-store-cart | {"top":0,"bottom":86,"limit":86,"stops":2,"width":1440,"scrollWidth":1440}
+desktop PASS club-cart | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+desktop PASS Club checkout disabled
+desktop PASS club-return-status | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+desktop SCROLL kid-home | {"top":0,"bottom":819,"limit":819,"stops":3,"width":1440,"scrollWidth":1440}
+desktop resource 127.0.0.1/rest/v1/badge_awards net::ERR_ABORTED
+desktop resource 127.0.0.1/rest/v1/child_active_streak_badges net::ERR_ABORTED
+desktop resource 127.0.0.1/rest/v1/child_challenge_progress net::ERR_ABORTED
+desktop SCROLL kid-personal-comet | {"top":0,"bottom":819,"limit":819,"stops":3,"width":1440,"scrollWidth":1440}
+desktop resource 127.0.0.1/rest/v1/badge_awards net::ERR_ABORTED
+desktop resource 127.0.0.1/rest/v1/child_active_streak_badges net::ERR_ABORTED
+desktop resource 127.0.0.1/rest/v1/child_challenge_progress net::ERR_ABORTED
+desktop SCROLL kid-personal-nova | {"top":0,"bottom":819,"limit":819,"stops":3,"width":1440,"scrollWidth":1440}
+desktop resource 127.0.0.1/rest/v1/badge_awards net::ERR_ABORTED
+desktop resource 127.0.0.1/rest/v1/child_active_streak_badges net::ERR_ABORTED
+desktop resource 127.0.0.1/rest/v1/child_challenge_progress net::ERR_ABORTED
+desktop SCROLL kid-bible | {"top":0,"bottom":58,"limit":58,"stops":2,"width":1440,"scrollWidth":1440}
+desktop PASS 2 Timothy 1:7 KJV | For God hath not given us the spirit of fear; but of power, and of love, and of a sound mind.
+desktop SCROLL bible-memory | {"top":0,"bottom":0,"limit":0,"stops":1,"width":1440,"scrollWidth":1440}
+desktop SCROLL bible-devotionals | {"top":0,"bottom":0,"limit":0,"stops":1,"width":1440,"scrollWidth":1440}
+desktop SCROLL bible-identity | {"top":0,"bottom":0,"limit":0,"stops":1,"width":1440,"scrollWidth":1440}
+desktop SCROLL bible-prayer | {"top":0,"bottom":0,"limit":0,"stops":1,"width":1440,"scrollWidth":1440}
+desktop SCROLL kid-books | {"top":0,"bottom":799,"limit":799,"stops":3,"width":1440,"scrollWidth":1440}
+desktop SCROLL kid-book-steps | {"top":0,"bottom":799,"limit":799,"stops":3,"width":1440,"scrollWidth":1440}
+desktop SCROLL kid-trophies | {"top":0,"bottom":773,"limit":773,"stops":3,"width":1440,"scrollWidth":1440}
+desktop SCROLL kid-activities | {"top":0,"bottom":1226,"limit":1226,"stops":3,"width":1440,"scrollWidth":1440}
+desktop SCROLL game-scramble | {"top":0,"bottom":1226,"limit":1226,"stops":3,"width":1440,"scrollWidth":1440}
+desktop SCROLL game-puzzle | {"top":0,"bottom":1532,"limit":1532,"stops":4,"width":1440,"scrollWidth":1440}
+desktop SCROLL game-puzzle-40 | {"top":0,"bottom":1834,"limit":1834,"stops":4,"width":1440,"scrollWidth":1440}
+desktop SCROLL activity-missions | {"top":0,"bottom":1340,"limit":1340,"stops":4,"width":1440,"scrollWidth":1440}
+desktop SCROLL activity-missions-shield | {"top":0,"bottom":1340,"limit":1340,"stops":4,"width":1440,"scrollWidth":1440}
+desktop SCROLL activity-coloring | {"top":0,"bottom":1370,"limit":1370,"stops":4,"width":1440,"scrollWidth":1440}
+desktop SCROLL activity-coloring-shield | {"top":0,"bottom":1370,"limit":1370,"stops":4,"width":1440,"scrollWidth":1440}
+desktop SCROLL activity-coloring-studio | {"top":0,"bottom":2544,"limit":2544,"stops":5,"width":1440,"scrollWidth":1440}
+desktop resource 127.0.0.1/rest/v1/badge_awards net::ERR_ABORTED
+desktop resource 127.0.0.1/rest/v1/child_active_streak_badges net::ERR_ABORTED
+desktop resource 127.0.0.1/rest/v1/child_scripture_progress net::ERR_ABORTED
+desktop resource 127.0.0.1/rest/v1/child_devotional_progress net::ERR_ABORTED
+desktop resource 127.0.0.1/rest/v1/child_book_progress net::ERR_ABORTED
+desktop resource 127.0.0.1/rest/v1/badge_awards net::ERR_ABORTED
+desktop resource 127.0.0.1/rest/v1/child_active_streak_badges net::ERR_ABORTED
+desktop resource 127.0.0.1/rest/v1/child_scripture_progress net::ERR_ABORTED
+desktop resource 127.0.0.1/rest/v1/child_devotional_progress net::ERR_ABORTED
+desktop resource 127.0.0.1/rest/v1/child_book_progress net::ERR_ABORTED
+desktop PASS Guardian PIN form | isolated RPC HTTP 200
+desktop: 42 measured, 0 document overflow, 0 uncaught browser errors, 0 console errors
+phone-320 PASS actual Sign In form | isolated Auth fixture HTTP 200
+phone-320 resource 127.0.0.1/rest/v1/badge_awards net::ERR_ABORTED
+phone-320 resource 127.0.0.1/rest/v1/child_active_streak_badges net::ERR_ABORTED
+phone-320 resource 127.0.0.1/rest/v1/child_challenge_progress net::ERR_ABORTED
+phone-320 resource 127.0.0.1/rest/v1/badge_awards net::ERR_ABORTED
+phone-320 resource 127.0.0.1/rest/v1/child_active_streak_badges net::ERR_ABORTED
+phone-320 resource 127.0.0.1/rest/v1/child_challenge_progress net::ERR_ABORTED
+phone-320 resource 127.0.0.1/rest/v1/badge_awards net::ERR_ABORTED
+phone-320 resource 127.0.0.1/rest/v1/child_active_streak_badges net::ERR_ABORTED
+phone-320 resource 127.0.0.1/rest/v1/child_scripture_progress net::ERR_ABORTED
+phone-320 resource 127.0.0.1/rest/v1/child_devotional_progress net::ERR_ABORTED
+phone-320 resource 127.0.0.1/rest/v1/child_book_progress net::ERR_ABORTED
+phone-320 resource 127.0.0.1/rest/v1/badge_awards net::ERR_ABORTED
+phone-320 resource 127.0.0.1/rest/v1/child_active_streak_badges net::ERR_ABORTED
+phone-320 resource 127.0.0.1/rest/v1/child_scripture_progress net::ERR_ABORTED
+phone-320 resource 127.0.0.1/rest/v1/child_devotional_progress net::ERR_ABORTED
+phone-320 resource 127.0.0.1/rest/v1/child_book_progress net::ERR_ABORTED
+phone-320 PASS Sally View Adventure | exact kid greeting
+phone-320 resource 127.0.0.1/rest/v1/badge_awards net::ERR_ABORTED
+phone-320 resource 127.0.0.1/rest/v1/child_active_streak_badges net::ERR_ABORTED
+phone-320 resource 127.0.0.1/rest/v1/child_scripture_progress net::ERR_ABORTED
+phone-320 resource 127.0.0.1/rest/v1/child_devotional_progress net::ERR_ABORTED
+phone-320 resource 127.0.0.1/rest/v1/child_book_progress net::ERR_ABORTED
+phone-320 resource 127.0.0.1/rest/v1/badge_awards net::ERR_ABORTED
+phone-320 resource 127.0.0.1/rest/v1/child_active_streak_badges net::ERR_ABORTED
+phone-320 resource 127.0.0.1/rest/v1/child_scripture_progress net::ERR_ABORTED
+phone-320 resource 127.0.0.1/rest/v1/child_devotional_progress net::ERR_ABORTED
+phone-320 resource 127.0.0.1/rest/v1/child_book_progress net::ERR_ABORTED
+phone-320 SCROLL family-overview | {"top":0,"bottom":6295,"limit":6295,"stops":12,"width":320,"scrollWidth":320}
+phone-320 SCROLL family-progress-grid | {"top":0,"bottom":6295,"limit":6295,"stops":12,"width":320,"scrollWidth":320}
+phone-320 SCROLL child-detail-progress | {"top":0,"bottom":6295,"limit":6295,"stops":12,"width":320,"scrollWidth":320}
+phone-320 SCROLL child-detail-rewards | {"top":0,"bottom":6295,"limit":6295,"stops":12,"width":320,"scrollWidth":320}
+phone-320 SCROLL child-detail-notifications | {"top":0,"bottom":6295,"limit":6295,"stops":12,"width":320,"scrollWidth":320}
+phone-320 SCROLL child-detail-reading | {"top":0,"bottom":6295,"limit":6295,"stops":12,"width":320,"scrollWidth":320}
+phone-320 SCROLL membership-access | {"top":0,"bottom":4946,"limit":4946,"stops":10,"width":320,"scrollWidth":320}
+phone-320 SCROLL membership-privacy | {"top":0,"bottom":4946,"limit":4946,"stops":10,"width":320,"scrollWidth":320}
+phone-320 SCROLL membership-referral-support | {"top":0,"bottom":4946,"limit":4946,"stops":10,"width":320,"scrollWidth":320}
+phone-320 SCROLL membership-settings | {"top":0,"bottom":4946,"limit":4946,"stops":10,"width":320,"scrollWidth":320}
+phone-320 PASS Family Settings | Child | $9.99 / month
+phone-320 PASS Family Settings | Family | $19.99 / month
+phone-320 PASS Family Settings | Ministry or homeschool | $49.00 / month
+phone-320 SCROLL membership-order-history | {"top":0,"bottom":4946,"limit":4946,"stops":10,"width":320,"scrollWidth":320}
+phone-320 PASS club-order-history | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+phone-320 SCROLL membership-plan | {"top":0,"bottom":4946,"limit":4946,"stops":10,"width":320,"scrollWidth":320}
+phone-320 SCROLL settings-notifications | {"top":0,"bottom":4345,"limit":4345,"stops":9,"width":320,"scrollWidth":320}
+phone-320 SCROLL settings-household | {"top":0,"bottom":4704,"limit":4704,"stops":9,"width":320,"scrollWidth":320}
+phone-320 SCROLL settings-pin | {"top":0,"bottom":3696,"limit":3696,"stops":8,"width":320,"scrollWidth":320}
+phone-320 SCROLL family-activities | {"top":0,"bottom":2171,"limit":2171,"stops":5,"width":320,"scrollWidth":320}
+phone-320 SCROLL family-faith | {"top":0,"bottom":2171,"limit":2171,"stops":5,"width":320,"scrollWidth":320}
+phone-320 SCROLL family-groups | {"top":0,"bottom":185,"limit":185,"stops":2,"width":320,"scrollWidth":320}
+phone-320 SCROLL family-events | {"top":0,"bottom":88,"limit":88,"stops":2,"width":320,"scrollWidth":320}
+phone-320 SCROLL family-store | {"top":0,"bottom":872,"limit":872,"stops":3,"width":320,"scrollWidth":320}
+phone-320 SCROLL family-store-catalog | {"top":0,"bottom":872,"limit":872,"stops":3,"width":320,"scrollWidth":320}
+phone-320 SCROLL family-store-cart | {"top":0,"bottom":872,"limit":872,"stops":3,"width":320,"scrollWidth":320}
+phone-320 PASS club-cart | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+phone-320 PASS Club checkout disabled
+phone-320 PASS club-return-status | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+phone-320 SCROLL kid-home | {"top":0,"bottom":2384,"limit":2384,"stops":5,"width":320,"scrollWidth":320}
+phone-320 resource 127.0.0.1/rest/v1/badge_awards net::ERR_ABORTED
+phone-320 resource 127.0.0.1/rest/v1/child_active_streak_badges net::ERR_ABORTED
+phone-320 resource 127.0.0.1/rest/v1/child_challenge_progress net::ERR_ABORTED
+phone-320 SCROLL kid-personal-comet | {"top":0,"bottom":2424,"limit":2424,"stops":5,"width":320,"scrollWidth":320}
+phone-320 resource 127.0.0.1/rest/v1/badge_awards net::ERR_ABORTED
+phone-320 resource 127.0.0.1/rest/v1/child_active_streak_badges net::ERR_ABORTED
+phone-320 resource 127.0.0.1/rest/v1/child_challenge_progress net::ERR_ABORTED
+phone-320 SCROLL kid-personal-nova | {"top":0,"bottom":2384,"limit":2384,"stops":5,"width":320,"scrollWidth":320}
+phone-320 resource 127.0.0.1/rest/v1/badge_awards net::ERR_ABORTED
+phone-320 resource 127.0.0.1/rest/v1/child_active_streak_badges net::ERR_ABORTED
+phone-320 resource 127.0.0.1/rest/v1/child_challenge_progress net::ERR_ABORTED
+phone-320 SCROLL kid-bible | {"top":0,"bottom":963,"limit":963,"stops":3,"width":320,"scrollWidth":320}
+phone-320 PASS 2 Timothy 1:7 KJV | For God hath not given us the spirit of fear; but of power, and of love, and of a sound mind.
+phone-320 SCROLL bible-memory | {"top":0,"bottom":673,"limit":673,"stops":3,"width":320,"scrollWidth":320}
+phone-320 SCROLL bible-devotionals | {"top":0,"bottom":340,"limit":340,"stops":2,"width":320,"scrollWidth":320}
+phone-320 SCROLL bible-identity | {"top":0,"bottom":340,"limit":340,"stops":2,"width":320,"scrollWidth":320}
+phone-320 SCROLL bible-prayer | {"top":0,"bottom":340,"limit":340,"stops":2,"width":320,"scrollWidth":320}
+phone-320 SCROLL kid-books | {"top":0,"bottom":2841,"limit":2841,"stops":6,"width":320,"scrollWidth":320}
+phone-320 SCROLL kid-book-steps | {"top":0,"bottom":2841,"limit":2841,"stops":6,"width":320,"scrollWidth":320}
+phone-320 SCROLL kid-trophies | {"top":0,"bottom":2005,"limit":2005,"stops":5,"width":320,"scrollWidth":320}
+phone-320 SCROLL kid-activities | {"top":0,"bottom":3823,"limit":3823,"stops":8,"width":320,"scrollWidth":320}
+phone-320 SCROLL game-scramble | {"top":0,"bottom":3823,"limit":3823,"stops":8,"width":320,"scrollWidth":320}
+phone-320 SCROLL game-puzzle | {"top":0,"bottom":3534,"limit":3534,"stops":7,"width":320,"scrollWidth":320}
+phone-320 SCROLL game-puzzle-40 | {"top":0,"bottom":3936,"limit":3936,"stops":8,"width":320,"scrollWidth":320}
+phone-320 SCROLL activity-missions | {"top":0,"bottom":4399,"limit":4399,"stops":9,"width":320,"scrollWidth":320}
+phone-320 SCROLL activity-missions-shield | {"top":0,"bottom":4399,"limit":4399,"stops":9,"width":320,"scrollWidth":320}
+phone-320 SCROLL activity-coloring | {"top":0,"bottom":4470,"limit":4470,"stops":9,"width":320,"scrollWidth":320}
+phone-320 SCROLL activity-coloring-shield | {"top":0,"bottom":4470,"limit":4470,"stops":9,"width":320,"scrollWidth":320}
+phone-320 SCROLL activity-coloring-studio | {"top":0,"bottom":5719,"limit":5719,"stops":11,"width":320,"scrollWidth":320}
+phone-320 resource 127.0.0.1/rest/v1/badge_awards net::ERR_ABORTED
+phone-320 resource 127.0.0.1/rest/v1/child_active_streak_badges net::ERR_ABORTED
+phone-320 resource 127.0.0.1/rest/v1/child_scripture_progress net::ERR_ABORTED
+phone-320 resource 127.0.0.1/rest/v1/child_devotional_progress net::ERR_ABORTED
+phone-320 resource 127.0.0.1/rest/v1/child_book_progress net::ERR_ABORTED
+phone-320 resource 127.0.0.1/rest/v1/badge_awards net::ERR_ABORTED
+phone-320 resource 127.0.0.1/rest/v1/child_active_streak_badges net::ERR_ABORTED
+phone-320 resource 127.0.0.1/rest/v1/child_scripture_progress net::ERR_ABORTED
+phone-320 resource 127.0.0.1/rest/v1/child_devotional_progress net::ERR_ABORTED
+phone-320 resource 127.0.0.1/rest/v1/child_book_progress net::ERR_ABORTED
+phone-320 PASS Guardian PIN form | isolated RPC HTTP 200
+phone-320: 42 measured, 0 document overflow, 0 uncaught browser errors, 0 console errors
+phone-390 PASS actual Sign In form | isolated Auth fixture HTTP 200
+phone-390 resource 127.0.0.1/rest/v1/badge_awards net::ERR_ABORTED
+phone-390 resource 127.0.0.1/rest/v1/child_active_streak_badges net::ERR_ABORTED
+phone-390 resource 127.0.0.1/rest/v1/child_challenge_progress net::ERR_ABORTED
+phone-390 resource 127.0.0.1/rest/v1/badge_awards net::ERR_ABORTED
+phone-390 resource 127.0.0.1/rest/v1/child_active_streak_badges net::ERR_ABORTED
+phone-390 resource 127.0.0.1/rest/v1/child_challenge_progress net::ERR_ABORTED
+phone-390 resource 127.0.0.1/rest/v1/badge_awards net::ERR_ABORTED
+phone-390 resource 127.0.0.1/rest/v1/child_active_streak_badges net::ERR_ABORTED
+phone-390 resource 127.0.0.1/rest/v1/child_scripture_progress net::ERR_ABORTED
+phone-390 resource 127.0.0.1/rest/v1/child_devotional_progress net::ERR_ABORTED
+phone-390 resource 127.0.0.1/rest/v1/child_book_progress net::ERR_ABORTED
+phone-390 resource 127.0.0.1/rest/v1/badge_awards net::ERR_ABORTED
+phone-390 resource 127.0.0.1/rest/v1/child_active_streak_badges net::ERR_ABORTED
+phone-390 resource 127.0.0.1/rest/v1/child_scripture_progress net::ERR_ABORTED
+phone-390 resource 127.0.0.1/rest/v1/child_devotional_progress net::ERR_ABORTED
+phone-390 resource 127.0.0.1/rest/v1/child_book_progress net::ERR_ABORTED
+phone-390 PASS Sally View Adventure | exact kid greeting
+phone-390 resource 127.0.0.1/rest/v1/badge_awards net::ERR_ABORTED
+phone-390 resource 127.0.0.1/rest/v1/child_active_streak_badges net::ERR_ABORTED
+phone-390 resource 127.0.0.1/rest/v1/child_scripture_progress net::ERR_ABORTED
+phone-390 resource 127.0.0.1/rest/v1/child_devotional_progress net::ERR_ABORTED
+phone-390 resource 127.0.0.1/rest/v1/child_book_progress net::ERR_ABORTED
+phone-390 resource 127.0.0.1/rest/v1/badge_awards net::ERR_ABORTED
+phone-390 resource 127.0.0.1/rest/v1/child_active_streak_badges net::ERR_ABORTED
+phone-390 resource 127.0.0.1/rest/v1/child_scripture_progress net::ERR_ABORTED
+phone-390 resource 127.0.0.1/rest/v1/child_devotional_progress net::ERR_ABORTED
+phone-390 resource 127.0.0.1/rest/v1/child_book_progress net::ERR_ABORTED
+phone-390 SCROLL family-overview | {"top":0,"bottom":5751,"limit":5751,"stops":11,"width":390,"scrollWidth":390}
+phone-390 SCROLL family-progress-grid | {"top":0,"bottom":5751,"limit":5751,"stops":11,"width":390,"scrollWidth":390}
+phone-390 SCROLL child-detail-progress | {"top":0,"bottom":5751,"limit":5751,"stops":11,"width":390,"scrollWidth":390}
+phone-390 SCROLL child-detail-rewards | {"top":0,"bottom":5751,"limit":5751,"stops":11,"width":390,"scrollWidth":390}
+phone-390 SCROLL child-detail-notifications | {"top":0,"bottom":5751,"limit":5751,"stops":11,"width":390,"scrollWidth":390}
+phone-390 SCROLL child-detail-reading | {"top":0,"bottom":5751,"limit":5751,"stops":11,"width":390,"scrollWidth":390}
+phone-390 SCROLL membership-access | {"top":0,"bottom":4300,"limit":4300,"stops":9,"width":390,"scrollWidth":390}
+phone-390 SCROLL membership-privacy | {"top":0,"bottom":4300,"limit":4300,"stops":9,"width":390,"scrollWidth":390}
+phone-390 SCROLL membership-referral-support | {"top":0,"bottom":4300,"limit":4300,"stops":9,"width":390,"scrollWidth":390}
+phone-390 SCROLL membership-settings | {"top":0,"bottom":4300,"limit":4300,"stops":9,"width":390,"scrollWidth":390}
+phone-390 PASS Family Settings | Child | $9.99 / month
+phone-390 PASS Family Settings | Family | $19.99 / month
+phone-390 PASS Family Settings | Ministry or homeschool | $49.00 / month
+phone-390 SCROLL membership-order-history | {"top":0,"bottom":4300,"limit":4300,"stops":9,"width":390,"scrollWidth":390}
+phone-390 PASS club-order-history | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+phone-390 SCROLL membership-plan | {"top":0,"bottom":4300,"limit":4300,"stops":9,"width":390,"scrollWidth":390}
+phone-390 SCROLL settings-notifications | {"top":0,"bottom":3844,"limit":3844,"stops":8,"width":390,"scrollWidth":390}
+phone-390 SCROLL settings-household | {"top":0,"bottom":4195,"limit":4195,"stops":8,"width":390,"scrollWidth":390}
+phone-390 SCROLL settings-pin | {"top":0,"bottom":3275,"limit":3275,"stops":7,"width":390,"scrollWidth":390}
+phone-390 SCROLL family-activities | {"top":0,"bottom":1724,"limit":1724,"stops":4,"width":390,"scrollWidth":390}
+phone-390 SCROLL family-faith | {"top":0,"bottom":1724,"limit":1724,"stops":4,"width":390,"scrollWidth":390}
+phone-390 SCROLL family-groups | {"top":0,"bottom":107,"limit":107,"stops":2,"width":390,"scrollWidth":390}
+phone-390 SCROLL family-events | {"top":0,"bottom":37,"limit":37,"stops":2,"width":390,"scrollWidth":390}
+phone-390 SCROLL family-store | {"top":0,"bottom":780,"limit":780,"stops":3,"width":390,"scrollWidth":390}
+phone-390 SCROLL family-store-catalog | {"top":0,"bottom":780,"limit":780,"stops":3,"width":390,"scrollWidth":390}
+phone-390 SCROLL family-store-cart | {"top":0,"bottom":780,"limit":780,"stops":3,"width":390,"scrollWidth":390}
+phone-390 PASS club-cart | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+phone-390 PASS Club checkout disabled
+phone-390 PASS club-return-status | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+phone-390 SCROLL kid-home | {"top":0,"bottom":2270,"limit":2270,"stops":5,"width":390,"scrollWidth":390}
+phone-390 resource 127.0.0.1/rest/v1/badge_awards net::ERR_ABORTED
+phone-390 resource 127.0.0.1/rest/v1/child_active_streak_badges net::ERR_ABORTED
+phone-390 resource 127.0.0.1/rest/v1/child_challenge_progress net::ERR_ABORTED
+phone-390 SCROLL kid-personal-comet | {"top":0,"bottom":2270,"limit":2270,"stops":5,"width":390,"scrollWidth":390}
+phone-390 resource 127.0.0.1/rest/v1/badge_awards net::ERR_ABORTED
+phone-390 resource 127.0.0.1/rest/v1/child_active_streak_badges net::ERR_ABORTED
+phone-390 resource 127.0.0.1/rest/v1/child_challenge_progress net::ERR_ABORTED
+phone-390 SCROLL kid-personal-nova | {"top":0,"bottom":2270,"limit":2270,"stops":5,"width":390,"scrollWidth":390}
+phone-390 resource 127.0.0.1/rest/v1/badge_awards net::ERR_ABORTED
+phone-390 resource 127.0.0.1/rest/v1/child_active_streak_badges net::ERR_ABORTED
+phone-390 resource 127.0.0.1/rest/v1/child_challenge_progress net::ERR_ABORTED
+phone-390 SCROLL kid-bible | {"top":0,"bottom":812,"limit":812,"stops":3,"width":390,"scrollWidth":390}
+phone-390 PASS 2 Timothy 1:7 KJV | For God hath not given us the spirit of fear; but of power, and of love, and of a sound mind.
+phone-390 SCROLL bible-memory | {"top":0,"bottom":526,"limit":526,"stops":2,"width":390,"scrollWidth":390}
+phone-390 SCROLL bible-devotionals | {"top":0,"bottom":335,"limit":335,"stops":2,"width":390,"scrollWidth":390}
+phone-390 SCROLL bible-identity | {"top":0,"bottom":335,"limit":335,"stops":2,"width":390,"scrollWidth":390}
+phone-390 SCROLL bible-prayer | {"top":0,"bottom":335,"limit":335,"stops":2,"width":390,"scrollWidth":390}
+phone-390 SCROLL kid-books | {"top":0,"bottom":2550,"limit":2550,"stops":6,"width":390,"scrollWidth":390}
+phone-390 SCROLL kid-book-steps | {"top":0,"bottom":2550,"limit":2550,"stops":6,"width":390,"scrollWidth":390}
+phone-390 SCROLL kid-trophies | {"top":0,"bottom":1868,"limit":1868,"stops":5,"width":390,"scrollWidth":390}
+phone-390 SCROLL kid-activities | {"top":0,"bottom":3489,"limit":3489,"stops":7,"width":390,"scrollWidth":390}
+phone-390 SCROLL game-scramble | {"top":0,"bottom":3521,"limit":3521,"stops":7,"width":390,"scrollWidth":390}
+phone-390 SCROLL game-puzzle | {"top":0,"bottom":3455,"limit":3455,"stops":7,"width":390,"scrollWidth":390}
+phone-390 SCROLL game-puzzle-40 | {"top":0,"bottom":3837,"limit":3837,"stops":8,"width":390,"scrollWidth":390}
+phone-390 SCROLL activity-missions | {"top":0,"bottom":3902,"limit":3902,"stops":8,"width":390,"scrollWidth":390}
+phone-390 SCROLL activity-missions-shield | {"top":0,"bottom":3902,"limit":3902,"stops":8,"width":390,"scrollWidth":390}
+phone-390 SCROLL activity-coloring | {"top":0,"bottom":3805,"limit":3805,"stops":8,"width":390,"scrollWidth":390}
+phone-390 SCROLL activity-coloring-shield | {"top":0,"bottom":3805,"limit":3805,"stops":8,"width":390,"scrollWidth":390}
+phone-390 SCROLL activity-coloring-studio | {"top":0,"bottom":4894,"limit":4894,"stops":10,"width":390,"scrollWidth":390}
+phone-390 resource 127.0.0.1/rest/v1/badge_awards net::ERR_ABORTED
+phone-390 resource 127.0.0.1/rest/v1/child_active_streak_badges net::ERR_ABORTED
+phone-390 resource 127.0.0.1/rest/v1/child_scripture_progress net::ERR_ABORTED
+phone-390 resource 127.0.0.1/rest/v1/child_devotional_progress net::ERR_ABORTED
+phone-390 resource 127.0.0.1/rest/v1/child_book_progress net::ERR_ABORTED
+phone-390 resource 127.0.0.1/rest/v1/badge_awards net::ERR_ABORTED
+phone-390 resource 127.0.0.1/rest/v1/child_active_streak_badges net::ERR_ABORTED
+phone-390 resource 127.0.0.1/rest/v1/child_scripture_progress net::ERR_ABORTED
+phone-390 resource 127.0.0.1/rest/v1/child_devotional_progress net::ERR_ABORTED
+phone-390 resource 127.0.0.1/rest/v1/child_book_progress net::ERR_ABORTED
+phone-390 PASS Guardian PIN form | isolated RPC HTTP 200
+phone-390: 42 measured, 0 document overflow, 0 uncaught browser errors, 0 console errors
+phone-430 PASS actual Sign In form | isolated Auth fixture HTTP 200
+phone-430 resource 127.0.0.1/rest/v1/badge_awards net::ERR_ABORTED
+phone-430 resource 127.0.0.1/rest/v1/child_active_streak_badges net::ERR_ABORTED
+phone-430 resource 127.0.0.1/rest/v1/child_challenge_progress net::ERR_ABORTED
+phone-430 resource 127.0.0.1/rest/v1/badge_awards net::ERR_ABORTED
+phone-430 resource 127.0.0.1/rest/v1/child_active_streak_badges net::ERR_ABORTED
+phone-430 resource 127.0.0.1/rest/v1/child_challenge_progress net::ERR_ABORTED
+phone-430 resource 127.0.0.1/rest/v1/badge_awards net::ERR_ABORTED
+phone-430 resource 127.0.0.1/rest/v1/child_active_streak_badges net::ERR_ABORTED
+phone-430 resource 127.0.0.1/rest/v1/child_scripture_progress net::ERR_ABORTED
+phone-430 resource 127.0.0.1/rest/v1/child_devotional_progress net::ERR_ABORTED
+phone-430 resource 127.0.0.1/rest/v1/child_book_progress net::ERR_ABORTED
+phone-430 resource 127.0.0.1/rest/v1/badge_awards net::ERR_ABORTED
+phone-430 resource 127.0.0.1/rest/v1/child_active_streak_badges net::ERR_ABORTED
+phone-430 resource 127.0.0.1/rest/v1/child_scripture_progress net::ERR_ABORTED
+phone-430 resource 127.0.0.1/rest/v1/child_devotional_progress net::ERR_ABORTED
+phone-430 resource 127.0.0.1/rest/v1/child_book_progress net::ERR_ABORTED
+phone-430 PASS Sally View Adventure | exact kid greeting
+phone-430 resource 127.0.0.1/rest/v1/badge_awards net::ERR_ABORTED
+phone-430 resource 127.0.0.1/rest/v1/child_active_streak_badges net::ERR_ABORTED
+phone-430 resource 127.0.0.1/rest/v1/child_scripture_progress net::ERR_ABORTED
+phone-430 resource 127.0.0.1/rest/v1/child_devotional_progress net::ERR_ABORTED
+phone-430 resource 127.0.0.1/rest/v1/child_book_progress net::ERR_ABORTED
+phone-430 resource 127.0.0.1/rest/v1/badge_awards net::ERR_ABORTED
+phone-430 resource 127.0.0.1/rest/v1/child_active_streak_badges net::ERR_ABORTED
+phone-430 resource 127.0.0.1/rest/v1/child_scripture_progress net::ERR_ABORTED
+phone-430 resource 127.0.0.1/rest/v1/child_devotional_progress net::ERR_ABORTED
+phone-430 resource 127.0.0.1/rest/v1/child_book_progress net::ERR_ABORTED
+phone-430 SCROLL family-overview | {"top":0,"bottom":5447,"limit":5447,"stops":10,"width":430,"scrollWidth":430}
+phone-430 SCROLL family-progress-grid | {"top":0,"bottom":5447,"limit":5447,"stops":10,"width":430,"scrollWidth":430}
+phone-430 SCROLL child-detail-progress | {"top":0,"bottom":5447,"limit":5447,"stops":10,"width":430,"scrollWidth":430}
+phone-430 SCROLL child-detail-rewards | {"top":0,"bottom":5447,"limit":5447,"stops":10,"width":430,"scrollWidth":430}
+phone-430 SCROLL child-detail-notifications | {"top":0,"bottom":5447,"limit":5447,"stops":10,"width":430,"scrollWidth":430}
+phone-430 SCROLL child-detail-reading | {"top":0,"bottom":5447,"limit":5447,"stops":10,"width":430,"scrollWidth":430}
+phone-430 SCROLL membership-access | {"top":0,"bottom":4108,"limit":4108,"stops":8,"width":430,"scrollWidth":430}
+phone-430 SCROLL membership-privacy | {"top":0,"bottom":4108,"limit":4108,"stops":8,"width":430,"scrollWidth":430}
+phone-430 SCROLL membership-referral-support | {"top":0,"bottom":4108,"limit":4108,"stops":8,"width":430,"scrollWidth":430}
+phone-430 SCROLL membership-settings | {"top":0,"bottom":4108,"limit":4108,"stops":8,"width":430,"scrollWidth":430}
+phone-430 PASS Family Settings | Child | $9.99 / month
+phone-430 PASS Family Settings | Family | $19.99 / month
+phone-430 PASS Family Settings | Ministry or homeschool | $49.00 / month
+phone-430 SCROLL membership-order-history | {"top":0,"bottom":4108,"limit":4108,"stops":8,"width":430,"scrollWidth":430}
+phone-430 PASS club-order-history | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+phone-430 SCROLL membership-plan | {"top":0,"bottom":4108,"limit":4108,"stops":8,"width":430,"scrollWidth":430}
+phone-430 SCROLL settings-notifications | {"top":0,"bottom":3692,"limit":3692,"stops":8,"width":430,"scrollWidth":430}
+phone-430 SCROLL settings-household | {"top":0,"bottom":4029,"limit":4029,"stops":8,"width":430,"scrollWidth":430}
+phone-430 SCROLL settings-pin | {"top":0,"bottom":3135,"limit":3135,"stops":7,"width":430,"scrollWidth":430}
+phone-430 SCROLL family-activities | {"top":0,"bottom":1655,"limit":1655,"stops":4,"width":430,"scrollWidth":430}
+phone-430 SCROLL family-faith | {"top":0,"bottom":1655,"limit":1655,"stops":4,"width":430,"scrollWidth":430}
+phone-430 SCROLL family-groups | {"top":0,"bottom":107,"limit":107,"stops":2,"width":430,"scrollWidth":430}
+phone-430 SCROLL family-events | {"top":0,"bottom":37,"limit":37,"stops":2,"width":430,"scrollWidth":430}
+phone-430 SCROLL family-store | {"top":0,"bottom":805,"limit":805,"stops":3,"width":430,"scrollWidth":430}
+phone-430 SCROLL family-store-catalog | {"top":0,"bottom":805,"limit":805,"stops":3,"width":430,"scrollWidth":430}
+phone-430 SCROLL family-store-cart | {"top":0,"bottom":805,"limit":805,"stops":3,"width":430,"scrollWidth":430}
+phone-430 PASS club-cart | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+phone-430 PASS Club checkout disabled
+phone-430 PASS club-return-status | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+phone-430 SCROLL kid-home | {"top":0,"bottom":2147,"limit":2147,"stops":5,"width":430,"scrollWidth":430}
+phone-430 resource 127.0.0.1/rest/v1/badge_awards net::ERR_ABORTED
+phone-430 resource 127.0.0.1/rest/v1/child_active_streak_badges net::ERR_ABORTED
+phone-430 resource 127.0.0.1/rest/v1/child_challenge_progress net::ERR_ABORTED
+phone-430 SCROLL kid-personal-comet | {"top":0,"bottom":2147,"limit":2147,"stops":5,"width":430,"scrollWidth":430}
+phone-430 resource 127.0.0.1/rest/v1/badge_awards net::ERR_ABORTED
+phone-430 resource 127.0.0.1/rest/v1/child_active_streak_badges net::ERR_ABORTED
+phone-430 resource 127.0.0.1/rest/v1/child_challenge_progress net::ERR_ABORTED
+phone-430 SCROLL kid-personal-nova | {"top":0,"bottom":2147,"limit":2147,"stops":5,"width":430,"scrollWidth":430}
+phone-430 resource 127.0.0.1/rest/v1/badge_awards net::ERR_ABORTED
+phone-430 resource 127.0.0.1/rest/v1/child_active_streak_badges net::ERR_ABORTED
+phone-430 resource 127.0.0.1/rest/v1/child_challenge_progress net::ERR_ABORTED
+phone-430 SCROLL kid-bible | {"top":0,"bottom":732,"limit":732,"stops":3,"width":430,"scrollWidth":430}
+phone-430 PASS 2 Timothy 1:7 KJV | For God hath not given us the spirit of fear; but of power, and of love, and of a sound mind.
+phone-430 SCROLL bible-memory | {"top":0,"bottom":526,"limit":526,"stops":2,"width":430,"scrollWidth":430}
+phone-430 SCROLL bible-devotionals | {"top":0,"bottom":335,"limit":335,"stops":2,"width":430,"scrollWidth":430}
+phone-430 SCROLL bible-identity | {"top":0,"bottom":335,"limit":335,"stops":2,"width":430,"scrollWidth":430}
+phone-430 SCROLL bible-prayer | {"top":0,"bottom":335,"limit":335,"stops":2,"width":430,"scrollWidth":430}
+phone-430 SCROLL kid-books | {"top":0,"bottom":2351,"limit":2351,"stops":5,"width":430,"scrollWidth":430}
+phone-430 SCROLL kid-book-steps | {"top":0,"bottom":2351,"limit":2351,"stops":5,"width":430,"scrollWidth":430}
+phone-430 SCROLL kid-trophies | {"top":0,"bottom":1739,"limit":1739,"stops":4,"width":430,"scrollWidth":430}
+phone-430 SCROLL kid-activities | {"top":0,"bottom":3410,"limit":3410,"stops":7,"width":430,"scrollWidth":430}
+phone-430 SCROLL game-scramble | {"top":0,"bottom":3460,"limit":3460,"stops":7,"width":430,"scrollWidth":430}
+phone-430 SCROLL game-puzzle | {"top":0,"bottom":3452,"limit":3452,"stops":7,"width":430,"scrollWidth":430}
+phone-430 SCROLL game-puzzle-40 | {"top":0,"bottom":3834,"limit":3834,"stops":8,"width":430,"scrollWidth":430}
+phone-430 SCROLL activity-missions | {"top":0,"bottom":3842,"limit":3842,"stops":8,"width":430,"scrollWidth":430}
+phone-430 SCROLL activity-missions-shield | {"top":0,"bottom":3842,"limit":3842,"stops":8,"width":430,"scrollWidth":430}
+phone-430 SCROLL activity-coloring | {"top":0,"bottom":3815,"limit":3815,"stops":8,"width":430,"scrollWidth":430}
+phone-430 SCROLL activity-coloring-shield | {"top":0,"bottom":3815,"limit":3815,"stops":8,"width":430,"scrollWidth":430}
+phone-430 SCROLL activity-coloring-studio | {"top":0,"bottom":4903,"limit":4903,"stops":10,"width":430,"scrollWidth":430}
+phone-430 resource 127.0.0.1/rest/v1/badge_awards net::ERR_ABORTED
+phone-430 resource 127.0.0.1/rest/v1/child_active_streak_badges net::ERR_ABORTED
+phone-430 resource 127.0.0.1/rest/v1/child_scripture_progress net::ERR_ABORTED
+phone-430 resource 127.0.0.1/rest/v1/child_devotional_progress net::ERR_ABORTED
+phone-430 resource 127.0.0.1/rest/v1/child_book_progress net::ERR_ABORTED
+phone-430 resource 127.0.0.1/rest/v1/badge_awards net::ERR_ABORTED
+phone-430 resource 127.0.0.1/rest/v1/child_active_streak_badges net::ERR_ABORTED
+phone-430 resource 127.0.0.1/rest/v1/child_scripture_progress net::ERR_ABORTED
+phone-430 resource 127.0.0.1/rest/v1/child_devotional_progress net::ERR_ABORTED
+phone-430 resource 127.0.0.1/rest/v1/child_book_progress net::ERR_ABORTED
+phone-430 PASS Guardian PIN form | isolated RPC HTTP 200
+phone-430: 42 measured, 0 document overflow, 0 uncaught browser errors, 0 console errors

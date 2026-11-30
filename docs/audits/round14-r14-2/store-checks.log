@@ -1,0 +1,90 @@
+
+> dustin-courageous-store-preview@1.0.0 test
+> node --test scripts/store-functions/store-preview/*.test.mjs
+
+✔ the deployment boundary exposes named test tokens only in preview and local development (28.289994ms)
+✔ synthetic token → NMI request contract → stored confirmation for BOOK1-PB × 1 (standard) (3.627653ms)
+✔ synthetic token → NMI request contract → stored confirmation for BOOK1-HC × 1 (priority) (1.495116ms)
+✔ synthetic token → NMI request contract → stored confirmation for BOOK1-PB × 2 (priority) (1.094261ms)
+✔ synthetic token → NMI request contract → stored confirmation for GIFT-BOX × 1 (standard) (1.376116ms)
+✔ synthetic token → NMI request contract → stored confirmation for SHIRT-KIDS × 1 (standard) (0.793648ms)
+✔ synthetic token → NMI request contract → stored confirmation for SHIRT-ADULT × 1 (standard) (4.345377ms)
+✔ synthetic token → NMI request contract → stored confirmation for CLUB-CHILD × 1 (standard) (0.912377ms)
+✔ synthetic token → NMI request contract → stored confirmation for CLUB-FAMILY × 1 (standard) (0.756542ms)
+✔ synthetic token → NMI request contract → stored confirmation for CLUB-MINISTRY × 1 (standard) (1.22607ms)
+✔ a partial mixed quote includes configured shipping and separates the recurring amount (7.830825ms)
+✔ system error and decline stop confirmation, order creation and opt-in to Club access (2.699563ms)
+✔ only one concurrent payment can dispatch and a completed checkout replays the same order and subscription (2.57176ms)
+✔ an uncertain provider outcome is durable and cannot dispatch again (7.696522ms)
+✔ a stored gated checkout cannot be upgraded and malformed payment tokens never claim an order (2.040418ms)
+✔ preview rejects buyer-supplied prices before any order claim or payment dispatch (0.725395ms)
+✔ the checkout API returns the exact locked policy (0.294174ms)
+✔ the NMI adapter refuses non-production contexts and requires every configuration value (0.322807ms)
+✔ the live adapter contract uses a stub transport, rejects synthetic inputs and classifies uncertainty (1.514966ms)
+✔ the NMI recurring transport sends JSON numbers and preserves both provider references (0.597592ms)
+✔ the monthly plan preserves the intended billing day across a short first month (0.149315ms)
+✔ hosted fields honor the server activation result and forward only one token at a time (0.514436ms)
+✔ every product or variant persists as a synthetic USD order at the payment gate (31.789123ms)
+✔ ordinary production and branch contexts cannot open preview order storage (1.507985ms)
+✔ concurrent retries use one persisted order and an altered cart cannot overwrite it (8.376068ms)
+✔ spoofed pricing, buyer data, duplicate items and multiple membership tiers are rejected (1.552152ms)
+✔ shipping fields follow the book ruling and leave the gift box rate unset (0.357069ms)
+✔ shipping quotes distinguish book rates from pending box shipping (1.967679ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 185.297376
+[
+  {
+    "sku": "BOOK1-PB",
+    "id": "TEST-a020dab9-c92c-452d-9089-3d675275d1ad",
+    "status": 201,
+    "retryStatus": 200
+  },
+  {
+    "sku": "BOOK1-HC",
+    "id": "TEST-70e49c9e-cd6b-49b7-bb38-41e347ae5cb3",
+    "status": 201,
+    "retryStatus": 200
+  },
+  {
+    "sku": "GIFT-BOX",
+    "id": "TEST-4036905d-befb-4d67-b59e-08f155288462",
+    "status": 201,
+    "retryStatus": 200
+  },
+  {
+    "sku": "CLUB-CHILD",
+    "id": "TEST-d36ac479-72f5-4773-8f86-c58d2546746e",
+    "status": 201,
+    "retryStatus": 200
+  },
+  {
+    "sku": "CLUB-FAMILY",
+    "id": "TEST-b27fec32-b580-4878-b766-cf32bc9b7342",
+    "status": 201,
+    "retryStatus": 200
+  },
+  {
+    "sku": "CLUB-MINISTRY",
+    "id": "TEST-3066a78f-38e5-4f2b-9a15-4d9690e93777",
+    "status": 201,
+    "retryStatus": 200
+  },
+  {
+    "sku": "SHIRT-KIDS",
+    "id": "TEST-8e7e2c96-3a6c-4fc3-9568-b6dd8f6a2b9e",
+    "status": 201,
+    "retryStatus": 200
+  },
+  {
+    "sku": "SHIRT-ADULT",
+    "id": "TEST-6e7fa221-d96d-432b-baed-5eb906952550",
+    "status": 201,
+    "retryStatus": 200
+  }
+]
