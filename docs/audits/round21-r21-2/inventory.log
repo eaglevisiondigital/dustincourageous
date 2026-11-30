@@ -1,0 +1,34 @@
+Initial scratch parser: AssertionError at the 72-row check because it treated the older four-column R19 table as the six-column R20 table. Used R20-5’s format-aware verifier for the corrected check.
++ git rev-parse origin/r19-5 origin/r20-5
+42060ec77c690fad94ac727251ef7b265e2ca3c9
+e5feb20ba1454be60648e3017f0279b147ce15a3
++ python3 /workspace/work/r21-2-inventory/inventory-check.py /workspace/work/r21-2-inventory/round19.md /workspace/work/r21-2-inventory/round20.md
+Round 19 matches the stated baseline on all 72 gate names with zero ownerless gates.
+Round 20 29 READY / 43 NOT READY, of 72. NOT READY: 12 ENGINEER / 23 DAVID / 8 MERCHANT SIDE.
+Added: 0. Dropped: 0. Verdict changes: 0. Owner changes: 0. Evidence citations: 72.
+All 43 unmet gate names appear in the closing statement under their respective owners.
++ rg '^\| .* \| NOT READY \| ENGINEER \| NOT READY \| ENGINEER \|' /workspace/work/r21-2-inventory/round20.md
++ cut -d '|' -f2
+ Sitting C · Original order and subscription linkage
+ Gift Box shipping and handling rate
+ Draft Store multi-book priority hold
+ Draft Store standalone pricing and pending-rate labels
+ Draft Store marketing homepage containment
+ Production marketing copy and honesty
+ Reviewed guard landing on draft PR #3
+ Production and closed-session reconciliation
+ Guarded Store production runtime and secret destination
+ Authorized provider test-mode proof
+ Post-credential sandbox reconciliation
+ Post-credential production verification
++ file /workspace/work/r21-2/docs/audits/round21-r21-2/screenshots/book1-pb-fixture-receipt.png /workspace/work/r21-2/docs/audits/round21-r21-2/screenshots/club-family-fixture-receipt.png /workspace/work/r21-2/docs/audits/round21-r21-2/screenshots/gift-box-overnight-review.png /workspace/work/r21-2/docs/audits/round21-r21-2/screenshots/gift-box-priority-review.png /workspace/work/r21-2/docs/audits/round21-r21-2/screenshots/gift-box-standard-review.png /workspace/work/r21-2/docs/audits/round21-r21-2/screenshots/interrupted-checkout-hold.png /workspace/work/r21-2/docs/audits/round21-r21-2/screenshots/legacy-home-form-390.png /workspace/work/r21-2/docs/audits/round21-r21-2/screenshots/legacy-sandbox-review-held.png /workspace/work/r21-2/docs/audits/round21-r21-2/screenshots/mixed-cart-review-390.png /workspace/work/r21-2/docs/audits/round21-r21-2/screenshots/root-home-form-390.png
+/workspace/work/r21-2/docs/audits/round21-r21-2/screenshots/book1-pb-fixture-receipt.png:    PNG image data, 369 x 386, 8-bit/color RGB, non-interlaced
+/workspace/work/r21-2/docs/audits/round21-r21-2/screenshots/club-family-fixture-receipt.png: PNG image data, 369 x 476, 8-bit/color RGB, non-interlaced
+/workspace/work/r21-2/docs/audits/round21-r21-2/screenshots/gift-box-overnight-review.png:   PNG image data, 406 x 916, 8-bit/color RGB, non-interlaced
+/workspace/work/r21-2/docs/audits/round21-r21-2/screenshots/gift-box-priority-review.png:    PNG image data, 406 x 891, 8-bit/color RGB, non-interlaced
+/workspace/work/r21-2/docs/audits/round21-r21-2/screenshots/gift-box-standard-review.png:    PNG image data, 406 x 891, 8-bit/color RGB, non-interlaced
+/workspace/work/r21-2/docs/audits/round21-r21-2/screenshots/interrupted-checkout-hold.png:   PNG image data, 369 x 583, 8-bit/color RGB, non-interlaced
+/workspace/work/r21-2/docs/audits/round21-r21-2/screenshots/legacy-home-form-390.png:        PNG image data, 390 x 1277, 8-bit/color RGB, non-interlaced
+/workspace/work/r21-2/docs/audits/round21-r21-2/screenshots/legacy-sandbox-review-held.png:  PNG image data, 369 x 283, 8-bit/color RGB, non-interlaced
+/workspace/work/r21-2/docs/audits/round21-r21-2/screenshots/mixed-cart-review-390.png:       PNG image data, 364 x 1196, 8-bit/color RGB, non-interlaced
+/workspace/work/r21-2/docs/audits/round21-r21-2/screenshots/root-home-form-390.png:          PNG image data, 390 x 1277, 8-bit/color RGB, non-interlaced

@@ -1,0 +1,184 @@
+diff --git a/about.html b/about.html
+index 4925ca2b796cb66189e6867571451abc4ff256e5..50deb42a417c25548eb4129f8c214656fb64762f 100644
+--- a/about.html
++++ b/about.html
+@@ -6 +6 @@
+-      <a class="button small" href="index.html#preorder" data-preorder>Pre-Order Now</a>
++      <a class="button small" href="index.html#preorder" data-preorder>Get Pre-Order Updates</a>
+diff --git a/adventure-club.html b/adventure-club.html
+index 84f8bf889f90baac65e4daf5e88d9a0c1bbc1972..5bbfa42c978a2b40e7dabeee37a5e3e13eefa3ca 100644
+--- a/adventure-club.html
++++ b/adventure-club.html
+@@ -18 +18 @@
+-    <a class="button small" href="index.html#preorder" data-preorder>Pre-Order Now</a>
++    <a class="button small" href="index.html#preorder" data-preorder>Get Pre-Order Updates</a>
+diff --git a/books.html b/books.html
+index cc27c5fd3abb628e3e2a3c7208726007d2e47b69..48179345bbcd0dc19b9976a5336d00af89859617 100644
+--- a/books.html
++++ b/books.html
+@@ -6 +6 @@
+-      <a class="button small" href="index.html#preorder" data-preorder>Pre-Order Now</a>
++      <a class="button small" href="index.html#preorder" data-preorder>Get Pre-Order Updates</a>
+diff --git a/contact.html b/contact.html
+index 1199d553398a4d3b092e1e1269eca72273ba5a7c..ce390d1c1896023829bddfef4beea5885eb6da48 100644
+--- a/contact.html
++++ b/contact.html
+@@ -6 +6 @@
+-      <a class="button small" href="index.html#preorder" data-preorder>Pre-Order Now</a>
++      <a class="button small" href="index.html#preorder" data-preorder>Get Pre-Order Updates</a>
+diff --git a/dustin-courageous-netlify/about.html b/dustin-courageous-netlify/about.html
+index ca6ffea242e8e56d481d4e5831778e9f632a436d..000c9f2e745cdd49b517a1f49139a31f16234f60 100644
+--- a/dustin-courageous-netlify/about.html
++++ b/dustin-courageous-netlify/about.html
+@@ -5 +5 @@
+-      <a class="button small" href="index.html#preorder" data-preorder>Pre-Order Now</a>
++      <a class="button small" href="index.html#preorder" data-preorder>Get Pre-Order Updates</a>
+diff --git a/dustin-courageous-netlify/adventure-club.html b/dustin-courageous-netlify/adventure-club.html
+index 068b753524f578e5a60c7b296b6c7027c30a7c77..cc373c7defac97b2333c01d269839cf4db02962d 100644
+--- a/dustin-courageous-netlify/adventure-club.html
++++ b/dustin-courageous-netlify/adventure-club.html
+@@ -17 +17 @@
+-    <a class="button small" href="index.html#preorder" data-preorder>Pre-Order Now</a>
++    <a class="button small" href="index.html#preorder" data-preorder>Get Pre-Order Updates</a>
+diff --git a/dustin-courageous-netlify/books.html b/dustin-courageous-netlify/books.html
+index 74fa6c8aec334b530ead4e02ead53e569b5a1b12..f80d7072087039c45ba718b2a50dad6b5dba62c1 100644
+--- a/dustin-courageous-netlify/books.html
++++ b/dustin-courageous-netlify/books.html
+@@ -5 +5 @@
+-      <a class="button small" href="index.html#preorder" data-preorder>Pre-Order Now</a>
++      <a class="button small" href="index.html#preorder" data-preorder>Get Pre-Order Updates</a>
+diff --git a/dustin-courageous-netlify/contact.html b/dustin-courageous-netlify/contact.html
+index 8c1a52d438b9a011ef3e0ceac5374ccb5dbe765d..920c0e59ad786f25b4ef558af0d3538b75c57bd4 100644
+--- a/dustin-courageous-netlify/contact.html
++++ b/dustin-courageous-netlify/contact.html
+@@ -5 +5 @@
+-      <a class="button small" href="index.html#preorder" data-preorder>Pre-Order Now</a>
++      <a class="button small" href="index.html#preorder" data-preorder>Get Pre-Order Updates</a>
+diff --git a/dustin-courageous-netlify/gear.html b/dustin-courageous-netlify/gear.html
+index a5285871b0e15017d40816a8bb972eb0ca0e86fb..3bfe1b8b5bcfd5f80add60e688977cfeafea338f 100644
+--- a/dustin-courageous-netlify/gear.html
++++ b/dustin-courageous-netlify/gear.html
+@@ -5 +5 @@
+-      <a class="button small" href="index.html#preorder" data-preorder>Pre-Order Now</a>
++      <a class="button small" href="index.html#preorder" data-preorder>Get Pre-Order Updates</a>
+diff --git a/dustin-courageous-netlify/gift-box.html b/dustin-courageous-netlify/gift-box.html
+index 87ef36775a2e38231001d0b5257e55ce01e65048..a1fba553f0d71ebf94a3820f03b887e3ebafde00 100644
+--- a/dustin-courageous-netlify/gift-box.html
++++ b/dustin-courageous-netlify/gift-box.html
+@@ -5 +5 @@
+-      <a class="button small" href="index.html#preorder" data-preorder>Pre-Order Now</a>
++      <a class="button small" href="index.html#preorder" data-preorder>Get Pre-Order Updates</a>
+diff --git a/dustin-courageous-netlify/index.html b/dustin-courageous-netlify/index.html
+index c6098ff522a6f476447dc84812c40ae0cac31941..bfc44e9618e1a7f94ac49f9c73e3769b1027ef02 100644
+--- a/dustin-courageous-netlify/index.html
++++ b/dustin-courageous-netlify/index.html
+@@ -5 +5 @@
+-      <a class="button small" href="index.html#preorder" data-preorder>Pre-Order Now</a>
++      <a class="button small" href="index.html#preorder" data-preorder>Get Pre-Order Updates</a>
+@@ -19 +19 @@
+-<div class="hero-actions"><div class="container hero-actions-inner"><a class="button" href="books.html">Shop Books</a><a class="button secondary" href="meet-dustin.html">Meet Dustin</a></div></div>
++<div class="hero-actions"><div class="container hero-actions-inner"><a class="button" href="books.html">Explore Books</a><a class="button secondary" href="meet-dustin.html">Meet Dustin</a></div></div>
+diff --git a/dustin-courageous-netlify/meet-dustin.html b/dustin-courageous-netlify/meet-dustin.html
+index 5fb02e8989c54f1827b82706b9798b4775a6f3fd..0c92ecd69e60f7c026c43df8efb309894c025165 100644
+--- a/dustin-courageous-netlify/meet-dustin.html
++++ b/dustin-courageous-netlify/meet-dustin.html
+@@ -5 +5 @@
+-      <a class="button small" href="index.html#preorder" data-preorder>Pre-Order Now</a>
++      <a class="button small" href="index.html#preorder" data-preorder>Get Pre-Order Updates</a>
+diff --git a/dustin-courageous-netlify/parents.html b/dustin-courageous-netlify/parents.html
+index 99cd52220219f83321b19f66a85116a5b7cab1fa..fe6360e7a1f30437d9ce99fe73bb830648b1420f 100644
+--- a/dustin-courageous-netlify/parents.html
++++ b/dustin-courageous-netlify/parents.html
+@@ -5 +5 @@
+-      <a class="button small" href="index.html#preorder" data-preorder>Pre-Order Now</a>
++      <a class="button small" href="index.html#preorder" data-preorder>Get Pre-Order Updates</a>
+diff --git a/dustin-courageous-netlify/privacy.html b/dustin-courageous-netlify/privacy.html
+index f181327dc7cc4e5c7d36c079219dd069f362668e..10d6a98d7c60a72930028f39dba9504142345a46 100644
+--- a/dustin-courageous-netlify/privacy.html
++++ b/dustin-courageous-netlify/privacy.html
+@@ -5 +5 @@
+-      <a class="button small" href="index.html#preorder" data-preorder>Pre-Order Now</a>
++      <a class="button small" href="index.html#preorder" data-preorder>Get Pre-Order Updates</a>
+diff --git a/dustin-courageous-netlify/shipping-returns.html b/dustin-courageous-netlify/shipping-returns.html
+index 6c76de795c6a2b517ed9ab3dc0e9837646b265d2..a5c90f323c818d5eedc7aef28a68afd68353e788 100644
+--- a/dustin-courageous-netlify/shipping-returns.html
++++ b/dustin-courageous-netlify/shipping-returns.html
+@@ -5 +5 @@
+-      <a class="button small" href="index.html#preorder" data-preorder>Pre-Order Now</a>
++      <a class="button small" href="index.html#preorder" data-preorder>Get Pre-Order Updates</a>
+diff --git a/dustin-courageous-netlify/terms.html b/dustin-courageous-netlify/terms.html
+index 2d82b6c48ff582e2ab9b33d31f3ed768e45a4e21..3b451b7aabf40f131781db4806fb19d7f952d702 100644
+--- a/dustin-courageous-netlify/terms.html
++++ b/dustin-courageous-netlify/terms.html
+@@ -5 +5 @@
+-      <a class="button small" href="index.html#preorder" data-preorder>Pre-Order Now</a>
++      <a class="button small" href="index.html#preorder" data-preorder>Get Pre-Order Updates</a>
+diff --git a/gear.html b/gear.html
+index e0b534d4240197fa47fb25e81170a7e358150f81..936c650c53187cc9d66bdbaa4650f0c4d98b89f8 100644
+--- a/gear.html
++++ b/gear.html
+@@ -6 +6 @@
+-      <a class="button small" href="index.html#preorder" data-preorder>Pre-Order Now</a>
++      <a class="button small" href="index.html#preorder" data-preorder>Get Pre-Order Updates</a>
+diff --git a/gift-box.html b/gift-box.html
+index ade0e6d3748dabb8db6e5ae909dd34ec5131ffb2..2ee5ab4b8dccda3f3a90d2c575a534ee469121ce 100644
+--- a/gift-box.html
++++ b/gift-box.html
+@@ -6 +6 @@
+-      <a class="button small" href="index.html#preorder" data-preorder>Pre-Order Now</a>
++      <a class="button small" href="index.html#preorder" data-preorder>Get Pre-Order Updates</a>
+diff --git a/index.html b/index.html
+index f07bac66dd731f079b3c43d45f194ba29bbd0240..29c235c10fdb673656702578fb06af0113ff4770 100644
+--- a/index.html
++++ b/index.html
+@@ -6 +6 @@
+-      <a class="button small" href="index.html#preorder" data-preorder>Pre-Order Now</a>
++      <a class="button small" href="index.html#preorder" data-preorder>Get Pre-Order Updates</a>
+@@ -17 +17 @@
+-        <a class="button" href="#preorder">Pre-Order Book #1</a>
++        <a class="button" href="#preorder">Get Book #1 Updates</a>
+@@ -37 +37 @@
+-<div class="hero-actions"><div class="container hero-actions-inner"><a class="button" href="books.html">Shop Books</a><a class="button secondary" href="meet-dustin.html">Meet Dustin</a></div></div>
++<div class="hero-actions"><div class="container hero-actions-inner"><a class="button" href="books.html">Explore Books</a><a class="button secondary" href="meet-dustin.html">Meet Dustin</a></div></div>
+diff --git a/meet-dustin.html b/meet-dustin.html
+index f1de43c21b01a24b537aeffe86ca4aee3c1cfe40..acd440d1f409b721be2cc3213509127e4d74792c 100644
+--- a/meet-dustin.html
++++ b/meet-dustin.html
+@@ -6 +6 @@
+-      <a class="button small" href="index.html#preorder" data-preorder>Pre-Order Now</a>
++      <a class="button small" href="index.html#preorder" data-preorder>Get Pre-Order Updates</a>
+diff --git a/parents-updated.html b/parents-updated.html
+index 5cafcb6a598bf40221582a093dcee0a48ef28fc4..285038c775d867c226b2885ff154611b0703696c 100644
+--- a/parents-updated.html
++++ b/parents-updated.html
+@@ -7 +7 @@
+-<a class="button small" data-preorder="" href="index.html#preorder">Pre-Order Now</a>
++<a class="button small" data-preorder="" href="index.html#preorder">Get Pre-Order Updates</a>
+diff --git a/parents.html b/parents.html
+index 99154de1088985d818a4b88e182ca1ee571a366a..581898e30579e2426e6a62298199fc5b90444ac1 100644
+--- a/parents.html
++++ b/parents.html
+@@ -7 +7 @@
+-<a class="button small" data-preorder="" href="index.html#preorder">Pre-Order Now</a>
++<a class="button small" data-preorder="" href="index.html#preorder">Get Pre-Order Updates</a>
+diff --git a/privacy.html b/privacy.html
+index 49579aa8263a19f0dbbb7bc0b6639ad930edfa6e..cc47da363cc95e9f7d3784a5022fe0948cafc7c4 100644
+--- a/privacy.html
++++ b/privacy.html
+@@ -6 +6 @@
+-      <a class="button small" href="index.html#preorder" data-preorder>Pre-Order Now</a>
++      <a class="button small" href="index.html#preorder" data-preorder>Get Pre-Order Updates</a>
+diff --git a/shipping-returns.html b/shipping-returns.html
+index 93f70d4c3800eb4ba26b274ce6a4cb10fff9633a..8427c914e9fa6ed48e87d6bf02a8d4d79ae04646 100644
+--- a/shipping-returns.html
++++ b/shipping-returns.html
+@@ -6 +6 @@
+-      <a class="button small" href="index.html#preorder" data-preorder>Pre-Order Now</a>
++      <a class="button small" href="index.html#preorder" data-preorder>Get Pre-Order Updates</a>
+diff --git a/terms.html b/terms.html
+index 2bd3a9613439862153b622e7c43c66d903dfc3ea..47e3a05a79fd4a6ce53a6c6d73e74cdd83a47ab1 100644
+--- a/terms.html
++++ b/terms.html
+@@ -6 +6 @@
+-      <a class="button small" href="index.html#preorder" data-preorder>Pre-Order Now</a>
++      <a class="button small" href="index.html#preorder" data-preorder>Get Pre-Order Updates</a>

@@ -1,0 +1,22 @@
++ git rev-parse HEAD
+57b37be469569b909095172de0cd5bc392a755b8
++ git grep -li 'Pre-Order Now' -- '*.html'
++ wc -l
+25
++ git apply --check --unidiff-zero /workspace/work/r21-2/docs/audits/round21-r21-2/marketing-copy.patch
++ git apply --unidiff-zero /workspace/work/r21-2/docs/audits/round21-r21-2/marketing-copy.patch
++ git diff --check
++ git diff --name-only
++ wc -l
+25
++ git diff --shortstat
+ 25 files changed, 28 insertions(+), 28 deletions(-)
++ git grep -ni 'Pre-Order Now' -- '*.html'
++ wc -l
++ git grep -li 'Get Pre-Order Updates' -- '*.html'
+25
++ git status --porcelain=v1
++ awk '{print $1}'
++ sort
++ uniq -c
+     25 M

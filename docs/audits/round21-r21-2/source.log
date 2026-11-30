@@ -1,0 +1,81 @@
++ git remote get-url origin
+https://github.com/eaglevisiondigital/dustincourageous.git
++ git ls-remote origin refs/heads/main refs/pull/2/head refs/pull/3/head refs/heads/build/adventure-club-app refs/heads/r20-2 refs/heads/r20-5
+29301138b40644a9f38973048834c656b497b1a9	refs/heads/build/adventure-club-app
+57b37be469569b909095172de0cd5bc392a755b8	refs/heads/main
+cb44a144a00eb4d197b7359fba4819c190dc6faf	refs/heads/r20-2
+e5feb20ba1454be60648e3017f0279b147ce15a3	refs/heads/r20-5
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2	refs/pull/2/head
+e880e9da5fc385eea378bc6c108d10d1fad89d20	refs/pull/3/head
++ git rev-parse HEAD 'HEAD^'
+512be6123f688b9cb82915f9d20aeadec6311198
+e880e9da5fc385eea378bc6c108d10d1fad89d20
++ git diff --check 'HEAD^..HEAD'
++ git diff --exit-code 'HEAD^..HEAD' -- netlify.toml shared/club-membership-tiers.json books.html index.html dustin-courageous-netlify/books.html dustin-courageous-netlify/index.html
++ git diff --exit-code 91f4362 HEAD -- scripts/store-functions/store-preview scripts/store-preview assets/css/styles.css dustin-courageous-netlify/assets/css/styles.css
++ git grep -n -E 'giftBoxPerBoxCents|bookPriorityPerBookCents|bookStandardPerBookCents|checkBookShippingQuantity' HEAD -- scripts/store-functions/store-preview/shipping.mjs
+HEAD:scripts/store-functions/store-preview/shipping.mjs:12:const giftBoxPerBoxCents = Object.freeze({ standard: 1500, priority: 2299, overnight: 4500 });
+HEAD:scripts/store-functions/store-preview/shipping.mjs:24:    bookStandardPerBookCents: 799,
+HEAD:scripts/store-functions/store-preview/shipping.mjs:25:    bookPriorityPerBookCents: 1499,
+HEAD:scripts/store-functions/store-preview/shipping.mjs:26:    giftBoxPerBoxCents,
+HEAD:scripts/store-functions/store-preview/shipping.mjs:35:export function checkBookShippingQuantity(selection, bookQuantity) {
+HEAD:scripts/store-functions/store-preview/shipping.mjs:44:  checkBookShippingQuantity(selection, bookQuantity);
+HEAD:scripts/store-functions/store-preview/shipping.mjs:47:      ? config.bookPriorityPerBookCents
+HEAD:scripts/store-functions/store-preview/shipping.mjs:48:      : config.bookStandardPerBookCents * bookQuantity;
+HEAD:scripts/store-functions/store-preview/shipping.mjs:56:      cents: config.giftBoxPerBoxCents[giftBoxSelection] * boxQuantity,
++ git grep -n -E 'minmax\(0,1fr\)|overflow-wrap:anywhere' HEAD -- assets/css/styles.css dustin-courageous-netlify/assets/css/styles.css
++ cut -c1-240
+HEAD:assets/css/styles.css:186:  .club-grid,.content-grid{grid-template-columns:minmax(0,1fr)}
+HEAD:assets/css/styles.css:208:  .mobile-pillar-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+HEAD:assets/css/styles.css:209:  .display,.mobile-pillar,.resource{overflow-wrap:anywhere}
+HEAD:assets/css/styles.css:218:  .form-grid{grid-template-columns:minmax(0,1fr)}
+HEAD:assets/css/styles.css:220:  .resource-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+HEAD:assets/css/styles.css:418:.series-preview-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;text-align:left}
+HEAD:assets/css/styles.css:442:  .series-preview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+HEAD:assets/css/styles.css:727:    grid-template-columns:minmax(210px,260px) minmax(0,1fr);
+HEAD:assets/css/styles.css:750:    grid-template-columns:minmax(210px,260px) minmax(0,1fr);
+HEAD:dustin-courageous-netlify/assets/css/styles.css:188:  .club-grid,.content-grid{grid-template-columns:minmax(0,1fr)}
+HEAD:dustin-courageous-netlify/assets/css/styles.css:211:  .mobile-pillar-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+HEAD:dustin-courageous-netlify/assets/css/styles.css:212:  .display,.mobile-pillar,.resource{overflow-wrap:anywhere}
+HEAD:dustin-courageous-netlify/assets/css/styles.css:219:  .form-grid{grid-template-columns:minmax(0,1fr)}
+HEAD:dustin-courageous-netlify/assets/css/styles.css:221:  .resource-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
++ git grep -n -E 'onlyIfNew|openSandboxLedger|checkoutNeedsReview|deploy-preview.functions' HEAD -- scripts/store-functions/store-preview/index.mjs scripts/store-functions/store-preview/local-sandbox-ledger.mjs scripts/store-preview/store.mjs netlify.toml
+HEAD:netlify.toml:31:[context.deploy-preview.functions]
+HEAD:scripts/store-functions/store-preview/index.mjs:3:import { openSandboxLedger } from './local-sandbox-ledger.mjs';
+HEAD:scripts/store-functions/store-preview/index.mjs:107:      if (mode === 'sandbox') return openSandboxLedger(resolve('.netlify', 'store-sandbox-orders'));
+HEAD:scripts/store-functions/store-preview/local-sandbox-ledger.mjs:55:export function openSandboxLedger(directory) {
+HEAD:scripts/store-functions/store-preview/local-sandbox-ledger.mjs:67:    async setJSON(key, value, { onlyIfNew, onlyIfMatch }) {
+HEAD:scripts/store-functions/store-preview/local-sandbox-ledger.mjs:69:      if (onlyIfNew === true && !onlyIfMatch) return publishRecord(paths.claim, JSON.stringify(value));
+HEAD:scripts/store-functions/store-preview/local-sandbox-ledger.mjs:70:      if (onlyIfNew || !onlyIfMatch) throw new Error('Sandbox ledger writes require one condition.');
+HEAD:scripts/store-preview/store.mjs:15:let checkoutNeedsReview = false;
+HEAD:scripts/store-preview/store.mjs:79:      add.disabled = checkoutNeedsReview;
+HEAD:scripts/store-preview/store.mjs:90:  if (saving || checkoutNeedsReview || priorPriorityAttempt) return;
+HEAD:scripts/store-preview/store.mjs:109:      paymentToken: select('payment-token').value, checkoutNeedsReview,
+HEAD:scripts/store-preview/store.mjs:137:  select('prior-priority-reference').textContent = priorPriorityAttempt ? `Saved test order reference: ${checkoutNeedsReview ? 'SANDBOX' : 'TEST'}-${currentRequestId}` : '';
+HEAD:scripts/store-preview/store.mjs:139:  for (const control of document.querySelectorAll('.store-option button')) control.disabled = checkoutNeedsReview || priorPriorityAttempt;
+HEAD:scripts/store-preview/store.mjs:141:  select('edit-cart').disabled = checkoutNeedsReview;
+HEAD:scripts/store-preview/store.mjs:202:  shippingSelect.disabled = saving || checkoutNeedsReview;
+HEAD:scripts/store-preview/store.mjs:205:  select('gift-box-shipping').disabled = saving || checkoutNeedsReview;
+HEAD:scripts/store-preview/store.mjs:240:  const sandbox = checkoutNeedsReview || ['sandbox', 'sandbox_unavailable'].includes(payment?.mode);
+HEAD:scripts/store-preview/store.mjs:245:  const ready = reviewing && !checkoutNeedsReview && shipping.status !== 'pending_approval'
+HEAD:scripts/store-preview/store.mjs:254:  if (checkoutNeedsReview) {
+HEAD:scripts/store-preview/store.mjs:276:  if (saving || checkoutNeedsReview) return;
+HEAD:scripts/store-preview/store.mjs:284:  if (saving || checkoutNeedsReview) return;
+HEAD:scripts/store-preview/store.mjs:299:  if (saving || checkoutNeedsReview) return;
+HEAD:scripts/store-preview/store.mjs:328:        priorPriorityMode: checkoutNeedsReview ? 'sandbox' : 'synthetic',
+HEAD:scripts/store-preview/store.mjs:342:    if (checkoutNeedsReview) status.textContent += ' Keep this checkout reference for reconciliation.';
+HEAD:scripts/store-preview/store.mjs:343:    canReplacePriorityAttempt = response.ok && !checkoutNeedsReview
+HEAD:scripts/store-preview/store.mjs:354:  if (!canReplacePriorityAttempt || checkoutNeedsReview) return;
+HEAD:scripts/store-preview/store.mjs:368:  if (saving || checkoutNeedsReview || priorPriorityAttempt || !reviewing || cart.size === 0) return { state: 'unknown' };
+HEAD:scripts/store-preview/store.mjs:371:  if (sandbox) checkoutNeedsReview = true;
+HEAD:scripts/store-preview/store.mjs:375:    checkoutNeedsReview = false;
+HEAD:scripts/store-preview/store.mjs:399:        checkoutNeedsReview = false;
+HEAD:scripts/store-preview/store.mjs:436:    checkoutNeedsReview = false;
+HEAD:scripts/store-preview/store.mjs:442:      checkoutNeedsReview = true;
+HEAD:scripts/store-preview/store.mjs:450:    for (const control of controls) control.disabled = checkoutNeedsReview;
+HEAD:scripts/store-preview/store.mjs:494:    if (currentRequestId && cart.size > 0 && stored.checkoutNeedsReview === true) {
+HEAD:scripts/store-preview/store.mjs:495:      checkoutNeedsReview = true;
+HEAD:scripts/store-preview/store.mjs:509:      } else if (!checkoutNeedsReview) {
++ git grep -n createLiveNmiGateway HEAD -- scripts/store-functions/store-preview '*.mjs' ':!*test.mjs'
++ cut -c1-220
+HEAD:scripts/store-functions/store-preview/nmi.mjs:125:export function createLiveNmiGateway({ context, env, send = fetch }) {
