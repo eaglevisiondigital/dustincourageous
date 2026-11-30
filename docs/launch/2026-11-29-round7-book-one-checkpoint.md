@@ -1,6 +1,52 @@
 # Book One inventory checkpoint and Q2 intake
 
-Repository `eaglevisiondigital/dustincourageous` · remote `https://github.com/eaglevisiondigital/dustincourageous.git` · branch `round10/r10-3`. Dates and deadlines use Central time.
+Repository `eaglevisiondigital/dustincourageous` · remote `https://github.com/eaglevisiondigital/dustincourageous.git` · branch `round11/r11-3`. Dates and deadlines use Central time.
+
+## Round 11 checkpoint verification
+
+**VERIFIED-ARMED.** The Round 10 task `6b0ca546` finish excerpt in the Round 11 bundle says Book One items were not found and the physical count remained blank. GitHub established the checkpoint in this same file at commit `dccf732907f09fe5b402eaf8379a25bf2eb80511` on `round10/r10-3`. R10-5's Q2 intake independently identifies this path at commit `8dab810632bf5dfda17f29478198002527c24a84`. The read-back from `git ls-remote --heads origin` was:
+
+```text
+dccf732907f09fe5b402eaf8379a25bf2eb80511	refs/heads/round10/r10-3
+```
+
+| Canonical intake or checkpoint field | State on Round 10 head | State verified for Round 11 |
+| --- | --- | --- |
+| Confirmation source | Blank | Blank pending David's evidence |
+| Confirmation date and time received, Central | Blank | Blank pending receipt |
+| Edition or format | Blank | Blank pending match against supplied evidence |
+| Count ordered | Blank | Blank pending confirmed order |
+| Count shipped | Blank | Blank pending confirmed shipment |
+| Expected or actual delivery date | Blank | Blank pending supplied delivery evidence |
+| Count physically confirmed | Blank | Blank pending David's physical receipt confirmation |
+| Evidence filing location and reference | Blank | Blank pending filing of supplied evidence |
+| Status or flag | Blank | Blank pending the checkpoint outcome |
+| Date and time checked, Central | Blank | Blank pending the end-of-day check |
+| Missing evidence or confirmed shortfall | Blank | Blank pending the end-of-day check |
+| Follow-up owner | Blank | Blank pending the outcome. David owns missing Q2 evidence and physical count confirmation. |
+
+**Book One items not found. Physical count blank.** The Round 11 scan of attachments, library files, downloads and scratch found only the engineer bundle. All three Q2 items await David as supply becomes available: the Book One ASIN/Amazon URL, KDP Bookshelf screenshots, and the 100-copy order and shipment confirmation. The physical count stays blank by design until David confirms the number in hand. An order, a dispatch notice or an estimated delivery date establishes only that stage.
+
+```text
+$ find /workspace/attachments /workspace/library-files /workspace/shared/downloads /workspace/scratch -type f -printf '%f\n' | sort
+engineer-bundle-dustin-round11-20261129.md
+```
+
+R11-1 established PR #3 as `work/dustin-store-preview` at `02c141852c5d71665feffe0e977dd1546efb9b42` at intake and showed `9aa30f4` as its direct ancestor. The shipping module is byte-identical across those commits. The current Store source still reads `51:    if (group === 'Book One') article.dataset.amazonUrl = '';`. A Node assertion check on the resolved head's `scripts/store-functions/store-preview/shipping.mjs` with an empty shipping configuration returned:
+
+```text
+PASS STORE_GIFT_BOX_SHIPPING_PER_BOX_CENTS unset -> giftBoxPerBoxCents=null
+PASS gift-box-only cart -> box=null; total=null; status=pending_approval
+PASS standard mixed cart -> book=799; box=null; total=null; status=pending_approval
+PASS priority mixed cart -> book=1499; box=null; total=null; status=pending_approval
+```
+
+`STORE_GIFT_BOX_SHIPPING_PER_BOX_CENTS` remains visibly unset in the shipping quote. David owns the rate. Gift-box checkout holds at the shipping quote until that field is set. Book shipping retains its own $7.99 standard per book and $14.99 priority for one book, with the gift-box amount and the mixed-cart total pending.
+
+- **If confirmation arrives by 11:59 p.m. Central on Thursday, December 3, 2026**, David provides the 100-copy order and shipment evidence and confirms physical receipt. The engineer reconciles the edition and counts, files the supplied evidence and enters the confirmation source, Central date and time received, edition or format, order count, shipment count, delivery date, physically confirmed count and evidence filing reference in the canonical table below. A confirmed physical count of at least 100 clears the stock claim and the inventory hold on dependent fulfillment promises.
+- **If confirmation is still missing at the deadline**, the engineer logs **Book One inventory unconfirmed**, the check's Central date and time, the missing evidence and David as follow-up owner. David still owes the order and shipment confirmation and physical receipt confirmation. If evidence instead verifies receipt of fewer than 100 books, the engineer logs **Book One inventory shortfall** with the confirmed count and shortfall. The 100-copy on-hand claim and dependent fulfillment promises stay gated in either case.
+
+Checkout activation follows its separate sequence of merchant account and VAR setup, secure credential entry from the activation input pack, engineer test-mode verification and David's live-switch word last. If merchant and VAR setup slips past Wednesday, December 2, the rest of the week's gated Store evidence, draft Club testing support, intake of supplied Q2 evidence and launch records continue. Live payment activation carries forward.
 
 ## Round 10 checkpoint verification
 
