@@ -80,7 +80,7 @@ export async function handleStorePreview(request, { deployContext, openStore, po
 export default function storePreview(request, context) {
   // Netlify Dev may omit Context.deploy.context, but injects NETLIFY_DEV into the runtime.
   const cliDev = env('NETLIFY_DEV') === 'true';
-  const deployContext = context.deploy.context || (cliDev ? 'dev' : undefined);
+  const deployContext = context?.deploy?.context || (cliDev ? 'dev' : undefined);
   return handleStorePreview(request, {
     deployContext,
     // The CLI emulator has isolated local storage but does not have a deployed ID.
