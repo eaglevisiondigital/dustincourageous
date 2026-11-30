@@ -1,4 +1,4 @@
-$ FIXTURE_SITE=http://127.0.0.1:5296 EVIDENCE_DIR=/workspace/work/r21-5-scratch/captures/390-final PLAYWRIGHT_MODULE=/opt/codex/cua_node/lib/node_modules/playwright-core/index.mjs CHECK_WIDTH=390 node /workspace/work/r21-5-scratch/club-audit.mjs
+$ FIXTURE_SITE=http://127.0.0.1:5296 EVIDENCE_DIR=/workspace/work/r21-5-scratch/captures/followup-390 PLAYWRIGHT_MODULE=/opt/codex/cua_node/lib/node_modules/playwright-core/index.mjs CHECK_WIDTH=390 node /workspace/work/r21-5-scratch/club-audit.mjs
 phone-390 PASS signup-tiers Child $9.99 / month
 phone-390 PASS signup-tiers Family $19.99 / month
 phone-390 PASS signup-tiers Ministry or homeschool $49.00 / month
@@ -63,4 +63,4 @@ phone-390 PASS locked Kid View and synthetic PIN unlock restored Family Hub
 phone-390 PASS policy .store-return-status All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
 phone-390 club-return-status {"start":0,"end":1681,"limit":1681,"viewport":390,"document":390}
 phone-390 42 measured; zero document overflow, uncaught browser errors or console errors
-Node fixture exit=0
+Direct Node fixture exit=0

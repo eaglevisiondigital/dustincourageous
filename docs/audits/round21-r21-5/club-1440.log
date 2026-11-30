@@ -1,4 +1,4 @@
-$ FIXTURE_SITE=http://127.0.0.1:5296 EVIDENCE_DIR=/workspace/work/r21-5-scratch/captures/1440 PLAYWRIGHT_MODULE=/opt/codex/cua_node/lib/node_modules/playwright-core/index.mjs CHECK_WIDTH=1440 node /workspace/work/r21-5-scratch/club-audit.mjs
+$ FIXTURE_SITE=http://127.0.0.1:5296 EVIDENCE_DIR=/workspace/work/r21-5-scratch/captures/followup-1440 PLAYWRIGHT_MODULE=/opt/codex/cua_node/lib/node_modules/playwright-core/index.mjs CHECK_WIDTH=1440 node /workspace/work/r21-5-scratch/club-audit.mjs
 desktop PASS signup-tiers Child $9.99 / month
 desktop PASS signup-tiers Family $19.99 / month
 desktop PASS signup-tiers Ministry or homeschool $49.00 / month
@@ -63,3 +63,4 @@ desktop PASS locked Kid View and synthetic PIN unlock restored Family Hub
 desktop PASS policy .store-return-status All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
 desktop club-return-status {"start":0,"end":547,"limit":547,"viewport":1440,"document":1440}
 desktop 42 measured; zero document overflow, uncaught browser errors or console errors
+Direct Node fixture exit=0
