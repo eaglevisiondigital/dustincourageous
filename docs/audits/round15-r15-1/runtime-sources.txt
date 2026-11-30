@@ -1,11 +1,13 @@
-$ git merge-base --is-ancestor 3b3504d 381b9cf
+$ git merge-base --is-ancestor 3b3504d 64b8469
 exit 0
-$ git diff --name-status 3b3504d 381b9cf -- scripts netlify.toml package.json package-lock.json
+$ git diff --name-status 3b3504d 64b8469 -- scripts netlify.toml package.json package-lock.json
 M	netlify.toml
 M	package-lock.json
 M	package.json
 M	scripts/build-store-preview.cjs
 M	scripts/store-functions/store-preview/index.mjs
+A	scripts/store-functions/store-preview/local-sandbox-ledger.mjs
+A	scripts/store-functions/store-preview/local-sandbox-ledger.test.mjs
 M	scripts/store-functions/store-preview/nmi.mjs
 M	scripts/store-functions/store-preview/payment.test.mjs
 M	scripts/store-functions/store-preview/synthetic-payment.mjs
@@ -13,12 +15,20 @@ M	scripts/store-preview/index.html
 M	scripts/store-preview/nmi-hosted-fields.mjs
 M	scripts/store-preview/store.mjs
 A	scripts/store-sandbox-preflight.mjs
-$ git diff --name-status 5b4eea0 381b9cf -- scripts netlify.toml package.json package-lock.json
+$ git diff --name-status 5b4eea0 64b8469 -- scripts netlify.toml package.json package-lock.json
+M	scripts/store-functions/store-preview/index.mjs
+A	scripts/store-functions/store-preview/local-sandbox-ledger.mjs
+A	scripts/store-functions/store-preview/local-sandbox-ledger.test.mjs
 M	scripts/store-functions/store-preview/nmi.mjs
+M	scripts/store-preview/store.mjs
 A	scripts/store-sandbox-preflight.mjs
-$ git grep -n createLiveNmiGateway 381b9cf -- scripts :!*.test.mjs
-381b9cf:scripts/store-functions/store-preview/nmi.mjs:125:export function createLiveNmiGateway({ context, env, send = fetch }) {
-$ rg -o DC_NMI_... (preserved local implementation source)
+$ git ls-remote origin refs/pull/3/head
+e880e9da5fc385eea378bc6c108d10d1fad89d20	refs/pull/3/head
+$ git diff --exit-code 3b3504d e880e9d -- netlify.toml package.json package-lock.json scripts/store-functions scripts/store-preview/index.html scripts/store-preview/store.mjs scripts/store-preview/nmi-hosted-fields.mjs
+exit 0
+$ git grep -n createLiveNmiGateway 64b8469 -- scripts :!*.test.mjs
+64b8469:scripts/store-functions/store-preview/nmi.mjs:125:export function createLiveNmiGateway({ context, env, send = fetch }) {
+$ rg -o fixed endpoint and field names from nmi.mjs
 DC_NMI_LIVE
 DC_NMI_MERCHANT_ID
 DC_NMI_PRIVATE_API_KEY
@@ -29,25 +39,23 @@ DC_NMI_SANDBOX_PRIVATE_API_KEY
 DC_NMI_SANDBOX_PUBLIC_TOKENIZATION_KEY
 https://sandbox.nmi.com/api/v5
 https://secure.nmi.com/api/v5
-$ grep -Eo built SDK known hosts and token paths, sorted uniquely
+$ grep -Eo pinned SDK known hosts and token paths
 secure.nmi.com
 secure.nmi.com/token/api/create
 secure.nmi.com/token/api/lookup
 secure.nmi.com/token/inline.php
-$ git grep -n previewPaymentGate HEAD -- scripts/store-functions/store-preview/index.mjs
-HEAD:scripts/store-functions/store-preview/index.mjs:2:import { createPreviewNmiGateway, isNmiToken, previewPaymentGate } from './nmi.mjs';
-HEAD:scripts/store-functions/store-preview/index.mjs:15:  const { gateway, ...payment } = previewPaymentGate(deployContext, env, new URL(request.url).hostname);
 $ rg -n named runtime block anchors
+scripts/store-functions/store-preview/synthetic-payment.mjs:47:export async function recordTestPayment(store, draft, token, gateway, mode) {
 scripts/store-functions/store-preview/shipping.mjs:12:export function readShippingConfig(env) {
 scripts/store-functions/store-preview/shipping.mjs:23:export function quoteShipping(items, config, selection = 'standard') {
+scripts/store-preview/store.mjs:213:function sandboxReviewMessage() {
+scripts/store-preview/store.mjs:218:function updateSandboxFields(shipping) {
+scripts/store-preview/store.mjs:286:async function submitCheckout(paymentToken, sandbox) {
 netlify.toml:27:[context.deploy-preview]
 netlify.toml:34:[dev]
-scripts/store-preview/store.mjs:210:function sandboxReviewMessage() {
-scripts/store-preview/store.mjs:215:function updateSandboxFields(shipping) {
-scripts/store-preview/store.mjs:283:async function submitCheckout(paymentToken, sandbox) {
-scripts/store-functions/store-preview/index.mjs:80:export default function storePreview(request, context) {
+scripts/store-functions/store-preview/index.mjs:82:export default function storePreview(request, context) {
 scripts/store-preview/nmi-hosted-fields.mjs:3:export function mountNmiHostedFields({ container, payment, mountPaymentComponent, submitToken }) {
-scripts/store-functions/store-preview/synthetic-payment.mjs:47:export async function recordTestPayment(store, draft, token, gateway, mode) {
+scripts/store-functions/store-preview/local-sandbox-ledger.mjs:55:export function openSandboxLedger(directory) {
 scripts/store-functions/store-preview/nmi.mjs:15:export function readNmiActivation(context, env) {
 scripts/store-functions/store-preview/nmi.mjs:26:export function previewPaymentGate(context, env, hostname) {
 scripts/store-functions/store-preview/nmi.mjs:44:export function isNmiToken(token) {

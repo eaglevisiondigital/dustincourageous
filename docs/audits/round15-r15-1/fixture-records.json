@@ -1,8 +1,8 @@
 {
-  "revision": "381b9cfde0e38d497ae9757526144a4bce89c643",
+  "revision": "64b8469c2f391df655ee9d42e8823285848932fd",
   "outcomes": [
     {
-      "id": "SANDBOX-c12c73e5-51f3-4b2f-b989-716fd3b53df0",
+      "id": "SANDBOX-39b94fe2-2ea0-4fdb-b75f-74a589529449",
       "outcome": "confirmed",
       "order": {
         "items": [
@@ -42,14 +42,14 @@
           "chargeCents": 0,
           "simulatedAmountCents": 2298,
           "quoteComplete": true,
-          "reference": "fixture-txn-SANDBOX-c12c73e5-51f3-4b2f-b989-716fd3b53df0"
+          "reference": "fixture-txn-SANDBOX-39b94fe2-2ea0-4fdb-b75f-74a589529449"
         },
         "subscription": null,
         "fulfillment": "disabled"
       }
     },
     {
-      "id": "SANDBOX-0d3b3703-1277-4b88-9eff-27403a4f6b78",
+      "id": "SANDBOX-665c44d2-dae1-4be0-97c4-a81ac6db01cb",
       "outcome": "confirmed",
       "order": {
         "items": [
@@ -89,14 +89,19 @@
           "chargeCents": 0,
           "simulatedAmountCents": 3498,
           "quoteComplete": true,
-          "reference": "fixture-txn-SANDBOX-0d3b3703-1277-4b88-9eff-27403a4f6b78"
+          "reference": "fixture-txn-SANDBOX-665c44d2-dae1-4be0-97c4-a81ac6db01cb"
         },
         "subscription": null,
         "fulfillment": "disabled"
       }
     },
     {
-      "id": "SANDBOX-17295448-36a9-47d1-9208-f626446c07b9",
+      "id": "SANDBOX-77c2085b-fbca-433f-be45-23eb202a492e",
+      "outcome": "unknown",
+      "order": null
+    },
+    {
+      "id": "SANDBOX-8ac75fac-d8a4-4780-b67b-646677c71197",
       "outcome": "confirmed",
       "order": {
         "items": [
@@ -125,10 +130,10 @@
           "chargeCents": 0,
           "simulatedAmountCents": 999,
           "quoteComplete": true,
-          "reference": "fixture-txn-SANDBOX-17295448-36a9-47d1-9208-f626446c07b9"
+          "reference": "fixture-txn-SANDBOX-8ac75fac-d8a4-4780-b67b-646677c71197"
         },
         "subscription": {
-          "id": "fixture-sub-SANDBOX-17295448-36a9-47d1-9208-f626446c07b9",
+          "id": "fixture-sub-SANDBOX-8ac75fac-d8a4-4780-b67b-646677c71197",
           "status": "sandbox_active",
           "monthlyCents": 999,
           "interval": "month",
@@ -139,7 +144,70 @@
       }
     },
     {
-      "id": "SANDBOX-afb433c4-a20d-4d10-b919-bd1e26c720e3",
+      "id": "SANDBOX-ad724cbf-38f3-47e4-9ff8-4e16d7416b34",
+      "outcome": "confirmed",
+      "order": {
+        "items": [
+          {
+            "sku": "BOOK1-PB",
+            "name": "The No-Fear Secret™",
+            "option": "Paperback",
+            "quantity": 1,
+            "unitCents": 1499,
+            "interval": null,
+            "shippable": true
+          },
+          {
+            "sku": "CLUB-FAMILY",
+            "name": "Adventure Club",
+            "option": "Family",
+            "quantity": 1,
+            "unitCents": 1999,
+            "interval": "month",
+            "shippable": false
+          }
+        ],
+        "status": "sandbox_confirmed",
+        "shipping": {
+          "status": "configured",
+          "method": "Priority book shipping",
+          "handlingAndShippingCents": 1499,
+          "components": [
+            {
+              "method": "Priority book shipping",
+              "cents": 1499
+            }
+          ],
+          "selection": "priority",
+          "address": {
+            "line1": "123 Example Street",
+            "city": "Example City",
+            "region": "TX",
+            "postalCode": "00000",
+            "country": "US"
+          }
+        },
+        "payment": {
+          "mode": "sandbox",
+          "status": "test_approved",
+          "chargeCents": 0,
+          "simulatedAmountCents": 4997,
+          "quoteComplete": true,
+          "reference": "fixture-txn-SANDBOX-ad724cbf-38f3-47e4-9ff8-4e16d7416b34"
+        },
+        "subscription": {
+          "id": "fixture-sub-SANDBOX-ad724cbf-38f3-47e4-9ff8-4e16d7416b34",
+          "status": "sandbox_active",
+          "monthlyCents": 1999,
+          "interval": "month",
+          "nextBillingDate": "2026-12-30",
+          "clubAccess": "disabled"
+        },
+        "fulfillment": "disabled"
+      }
+    },
+    {
+      "id": "SANDBOX-b2a81e9d-ad68-4672-bd31-912a9169196f",
       "outcome": "confirmed",
       "order": {
         "items": [
@@ -168,10 +236,10 @@
           "chargeCents": 0,
           "simulatedAmountCents": 1999,
           "quoteComplete": true,
-          "reference": "fixture-txn-SANDBOX-afb433c4-a20d-4d10-b919-bd1e26c720e3"
+          "reference": "fixture-txn-SANDBOX-b2a81e9d-ad68-4672-bd31-912a9169196f"
         },
         "subscription": {
-          "id": "fixture-sub-SANDBOX-afb433c4-a20d-4d10-b919-bd1e26c720e3",
+          "id": "fixture-sub-SANDBOX-b2a81e9d-ad68-4672-bd31-912a9169196f",
           "status": "sandbox_active",
           "monthlyCents": 1999,
           "interval": "month",
@@ -182,7 +250,50 @@
       }
     },
     {
-      "id": "SANDBOX-ce6b345d-0237-4790-939c-027cc14b4129",
+      "id": "SANDBOX-d17d20ea-e869-4f9a-9c28-a3ef762d27e4",
+      "outcome": "confirmed",
+      "order": {
+        "items": [
+          {
+            "sku": "CLUB-FAMILY",
+            "name": "Adventure Club",
+            "option": "Family",
+            "quantity": 1,
+            "unitCents": 1999,
+            "interval": "month",
+            "shippable": false
+          }
+        ],
+        "status": "sandbox_confirmed",
+        "shipping": {
+          "status": "not_applicable",
+          "method": null,
+          "handlingAndShippingCents": null,
+          "components": [],
+          "selection": "standard",
+          "address": null
+        },
+        "payment": {
+          "mode": "sandbox",
+          "status": "test_approved",
+          "chargeCents": 0,
+          "simulatedAmountCents": 1999,
+          "quoteComplete": true,
+          "reference": "fixture-txn-SANDBOX-d17d20ea-e869-4f9a-9c28-a3ef762d27e4"
+        },
+        "subscription": {
+          "id": "fixture-sub-SANDBOX-d17d20ea-e869-4f9a-9c28-a3ef762d27e4",
+          "status": "sandbox_active",
+          "monthlyCents": 1999,
+          "interval": "month",
+          "nextBillingDate": "2026-12-30",
+          "clubAccess": "disabled"
+        },
+        "fulfillment": "disabled"
+      }
+    },
+    {
+      "id": "SANDBOX-e0bd9870-c43c-4780-94a5-fbc85fb6b6ba",
       "outcome": "confirmed",
       "order": {
         "items": [
@@ -211,10 +322,10 @@
           "chargeCents": 0,
           "simulatedAmountCents": 4900,
           "quoteComplete": true,
-          "reference": "fixture-txn-SANDBOX-ce6b345d-0237-4790-939c-027cc14b4129"
+          "reference": "fixture-txn-SANDBOX-e0bd9870-c43c-4780-94a5-fbc85fb6b6ba"
         },
         "subscription": {
-          "id": "fixture-sub-SANDBOX-ce6b345d-0237-4790-939c-027cc14b4129",
+          "id": "fixture-sub-SANDBOX-e0bd9870-c43c-4780-94a5-fbc85fb6b6ba",
           "status": "sandbox_active",
           "monthlyCents": 4900,
           "interval": "month",
@@ -225,65 +336,17 @@
       }
     },
     {
-      "id": "SANDBOX-c978ccdb-6ed1-4262-a9fa-baf368aba345",
+      "id": "SANDBOX-e7461991-9d33-45a3-b3af-50b9ee496295",
+      "outcome": "unknown",
+      "order": null
+    },
+    {
+      "id": "SANDBOX-f2549de5-f74c-4858-8a30-3dbcf0faab71",
       "outcome": "declined",
       "order": null
     },
     {
-      "id": "SANDBOX-62990d86-cc3f-4001-9d3b-ac1588b7d2a9",
-      "outcome": "unknown",
-      "order": null
-    },
-    {
-      "id": "SANDBOX-46074ce7-fec7-4094-b7f1-120288aa07e3",
-      "outcome": "confirmed",
-      "order": {
-        "items": [
-          {
-            "sku": "CLUB-FAMILY",
-            "name": "Adventure Club",
-            "option": "Family",
-            "quantity": 1,
-            "unitCents": 1999,
-            "interval": "month",
-            "shippable": false
-          }
-        ],
-        "status": "sandbox_confirmed",
-        "shipping": {
-          "status": "not_applicable",
-          "method": null,
-          "handlingAndShippingCents": null,
-          "components": [],
-          "selection": "standard",
-          "address": null
-        },
-        "payment": {
-          "mode": "sandbox",
-          "status": "test_approved",
-          "chargeCents": 0,
-          "simulatedAmountCents": 1999,
-          "quoteComplete": true,
-          "reference": "fixture-txn-SANDBOX-46074ce7-fec7-4094-b7f1-120288aa07e3"
-        },
-        "subscription": {
-          "id": "fixture-sub-SANDBOX-46074ce7-fec7-4094-b7f1-120288aa07e3",
-          "status": "sandbox_active",
-          "monthlyCents": 1999,
-          "interval": "month",
-          "nextBillingDate": "2026-12-30",
-          "clubAccess": "disabled"
-        },
-        "fulfillment": "disabled"
-      }
-    },
-    {
-      "id": "SANDBOX-69e03ec4-ae70-4d74-838f-5eedd9b73d28",
-      "outcome": "unknown",
-      "order": null
-    },
-    {
-      "id": "TEST-5953b031-d77f-476e-a45e-f65c5ec26326",
+      "id": "TEST-21fc0c28-5afb-4bb6-a898-db68157feb11",
       "outcome": "confirmed",
       "order": {
         "items": [
@@ -323,14 +386,14 @@
           "chargeCents": 0,
           "simulatedAmountCents": 6999,
           "quoteComplete": false,
-          "reference": "synthetic-txn-TEST-5953b031-d77f-476e-a45e-f65c5ec26326"
+          "reference": "synthetic-txn-TEST-21fc0c28-5afb-4bb6-a898-db68157feb11"
         },
         "subscription": null,
         "fulfillment": "disabled"
       }
     },
     {
-      "id": "TEST-541f5cc9-b6a1-4d64-9e17-0245187f2171",
+      "id": "TEST-af1ab457-edc6-4748-9516-58a15eb57e22",
       "outcome": "confirmed",
       "order": {
         "items": [
@@ -370,14 +433,14 @@
           "chargeCents": 0,
           "simulatedAmountCents": 1999,
           "quoteComplete": false,
-          "reference": "synthetic-txn-TEST-541f5cc9-b6a1-4d64-9e17-0245187f2171"
+          "reference": "synthetic-txn-TEST-af1ab457-edc6-4748-9516-58a15eb57e22"
         },
         "subscription": null,
         "fulfillment": "disabled"
       }
     },
     {
-      "id": "TEST-7dfc67d8-88b5-448e-8e8a-b5e6922f025d",
+      "id": "TEST-dd2a9f3e-ca28-46ab-b8a7-621becef49e1",
       "outcome": "confirmed",
       "order": {
         "items": [
@@ -417,7 +480,7 @@
           "chargeCents": 0,
           "simulatedAmountCents": 2500,
           "quoteComplete": false,
-          "reference": "synthetic-txn-TEST-7dfc67d8-88b5-448e-8e8a-b5e6922f025d"
+          "reference": "synthetic-txn-TEST-dd2a9f3e-ca28-46ab-b8a7-621becef49e1"
         },
         "subscription": null,
         "fulfillment": "disabled"
@@ -427,83 +490,89 @@
   "dispatches": [
     {
       "action": "/payments/sale",
-      "orderId": "SANDBOX-c12c73e5-51f3-4b2f-b989-716fd3b53df0",
+      "orderId": "SANDBOX-39b94fe2-2ea0-4fdb-b75f-74a589529449",
       "amount": 22.98,
       "outcome": "approved"
     },
     {
       "action": "/payments/sale",
-      "orderId": "SANDBOX-0d3b3703-1277-4b88-9eff-27403a4f6b78",
+      "orderId": "SANDBOX-665c44d2-dae1-4be0-97c4-a81ac6db01cb",
       "amount": 34.98,
       "outcome": "approved"
     },
     {
       "action": "/subscriptions",
-      "orderId": "SANDBOX-17295448-36a9-47d1-9208-f626446c07b9",
+      "orderId": "SANDBOX-8ac75fac-d8a4-4780-b67b-646677c71197",
       "amount": 9.99,
       "outcome": "approved"
     },
     {
       "action": "/subscriptions",
-      "orderId": "SANDBOX-afb433c4-a20d-4d10-b919-bd1e26c720e3",
+      "orderId": "SANDBOX-d17d20ea-e869-4f9a-9c28-a3ef762d27e4",
       "amount": 19.99,
       "outcome": "approved"
     },
     {
       "action": "/subscriptions",
-      "orderId": "SANDBOX-ce6b345d-0237-4790-939c-027cc14b4129",
+      "orderId": "SANDBOX-e0bd9870-c43c-4780-94a5-fbc85fb6b6ba",
       "amount": 49,
       "outcome": "approved"
     },
     {
       "action": "/subscriptions",
-      "orderId": "SANDBOX-c978ccdb-6ed1-4262-a9fa-baf368aba345",
+      "orderId": "SANDBOX-f2549de5-f74c-4858-8a30-3dbcf0faab71",
       "amount": 19.99,
       "outcome": "declined"
     },
     {
       "action": "/subscriptions",
-      "orderId": "SANDBOX-62990d86-cc3f-4001-9d3b-ac1588b7d2a9",
+      "orderId": "SANDBOX-77c2085b-fbca-433f-be45-23eb202a492e",
       "amount": 42.97,
       "outcome": "failed"
     },
     {
       "action": "/subscriptions",
-      "orderId": "SANDBOX-46074ce7-fec7-4094-b7f1-120288aa07e3",
+      "orderId": "SANDBOX-b2a81e9d-ad68-4672-bd31-912a9169196f",
       "amount": 19.99,
       "outcome": "approved"
     },
     {
       "action": "/subscriptions",
-      "orderId": "SANDBOX-69e03ec4-ae70-4d74-838f-5eedd9b73d28",
+      "orderId": "SANDBOX-e7461991-9d33-45a3-b3af-50b9ee496295",
       "amount": 19.99,
       "outcome": "unlinked"
+    },
+    {
+      "action": "/subscriptions",
+      "orderId": "SANDBOX-ad724cbf-38f3-47e4-9ff8-4e16d7416b34",
+      "amount": 49.97,
+      "outcome": "approved"
     }
   ],
   "renewals": [
     {
-      "subscriptionId": "fixture-sub-SANDBOX-17295448-36a9-47d1-9208-f626446c07b9",
-      "orderId": "SANDBOX-17295448-36a9-47d1-9208-f626446c07b9",
-      "firstChargeReference": "fixture-txn-SANDBOX-17295448-36a9-47d1-9208-f626446c07b9",
-      "reference": "fixture-renewal-fixture-sub-SANDBOX-17295448-36a9-47d1-9208-f626446c07b9",
+      "subscriptionId": "fixture-sub-SANDBOX-8ac75fac-d8a4-4780-b67b-646677c71197",
+      "orderId": "SANDBOX-8ac75fac-d8a4-4780-b67b-646677c71197",
+      "firstChargeReference": "fixture-txn-SANDBOX-8ac75fac-d8a4-4780-b67b-646677c71197",
+      "reference": "fixture-renewal-fixture-sub-SANDBOX-8ac75fac-d8a4-4780-b67b-646677c71197",
       "amount": 9.99,
       "scheduledDate": "20261230",
       "status": "approved"
     },
     {
-      "subscriptionId": "fixture-sub-SANDBOX-afb433c4-a20d-4d10-b919-bd1e26c720e3",
-      "orderId": "SANDBOX-afb433c4-a20d-4d10-b919-bd1e26c720e3",
-      "firstChargeReference": "fixture-txn-SANDBOX-afb433c4-a20d-4d10-b919-bd1e26c720e3",
-      "reference": "fixture-renewal-fixture-sub-SANDBOX-afb433c4-a20d-4d10-b919-bd1e26c720e3",
+      "subscriptionId": "fixture-sub-SANDBOX-d17d20ea-e869-4f9a-9c28-a3ef762d27e4",
+      "orderId": "SANDBOX-d17d20ea-e869-4f9a-9c28-a3ef762d27e4",
+      "firstChargeReference": "fixture-txn-SANDBOX-d17d20ea-e869-4f9a-9c28-a3ef762d27e4",
+      "reference": "fixture-renewal-fixture-sub-SANDBOX-d17d20ea-e869-4f9a-9c28-a3ef762d27e4",
       "amount": 19.99,
       "scheduledDate": "20261230",
       "status": "approved"
     },
     {
-      "subscriptionId": "fixture-sub-SANDBOX-ce6b345d-0237-4790-939c-027cc14b4129",
-      "orderId": "SANDBOX-ce6b345d-0237-4790-939c-027cc14b4129",
-      "firstChargeReference": "fixture-txn-SANDBOX-ce6b345d-0237-4790-939c-027cc14b4129",
-      "reference": "fixture-renewal-fixture-sub-SANDBOX-ce6b345d-0237-4790-939c-027cc14b4129",
+      "subscriptionId": "fixture-sub-SANDBOX-e0bd9870-c43c-4780-94a5-fbc85fb6b6ba",
+      "orderId": "SANDBOX-e0bd9870-c43c-4780-94a5-fbc85fb6b6ba",
+      "firstChargeReference": "fixture-txn-SANDBOX-e0bd9870-c43c-4780-94a5-fbc85fb6b6ba",
+      "reference": "fixture-renewal-fixture-sub-SANDBOX-e0bd9870-c43c-4780-94a5-fbc85fb6b6ba",
       "amount": 49,
       "scheduledDate": "20261230",
       "status": "approved"

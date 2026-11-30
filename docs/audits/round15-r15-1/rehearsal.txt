@@ -1,5 +1,5 @@
 $ STORE_REHEARSAL_PLAYWRIGHT=/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs STORE_REHEARSAL_CHROMIUM=/usr/bin/chromium STORE_REHEARSAL_EVIDENCE_DIR=/workspace/work/r15-1/docs/audits/round15-r15-1 node docs/audits/round15-r15-1/rehearsal.mjs
-LOOPBACK REHEARSAL commit=381b9cfde0e38d497ae9757526144a4bce89c643
+LOOPBACK REHEARSAL commit=64b8469c2f391df655ee9d42e8823285848932fd
 Default caller boundary with local development flag present: production=404; branch-deploy=404
 Default caller without deploy metadata, no account inputs: catalog=200 sandbox_unavailable; checkout=503 sandbox_configuration_missing; adapter=0; records=0
 Default merchandise quotes: GIFT-BOX, SHIRT-KIDS, SHIRT-ADULT each 422 sandbox_shipping_unset; adapter=0; records=0
@@ -24,6 +24,8 @@ Club failed: 409 test_payment_unknown; buyer="The test result needs review. Keep
 Ambiguous mixed book/Club checkout after reload: same review reference visible; shipping selection locked; token widget absent; no redispatch
 Concurrent Club duplicate: 201 confirmed + 409 processing; replay 200 same order/subscription; one adapter dispatch, one order, one subscription
 Overlapping first-charge and subscription references: HTTP 409 test_payment_unknown; no confirmation or access; same ID replay one dispatch
+Reload while provider result was pending: held original checkout ID and cart; edit, add, shipping and token controls unavailable; same-ID replay HTTP 200; one dispatch
+Browser storage unavailable: buyer sees hold message; checkout POST=0; adapter calls=0
 GIFT-BOX separate synthetic mode: cart+review=visible; default caller POST=201; adapter=synthetic sale token; record=synthetic_confirmed; merchandise cents=6999; shipping=unset; quote incomplete; synthetic receipt=visible; charge=0; fulfillment=disabled; account adapter=0
 SHIRT-KIDS separate synthetic mode: cart+review=visible; default caller POST=201; adapter=synthetic sale token; record=synthetic_confirmed; merchandise cents=1999; shipping=unset; quote incomplete; synthetic receipt=visible; charge=0; fulfillment=disabled; account adapter=0
 SHIRT-ADULT separate synthetic mode: cart+review=visible; default caller POST=201; adapter=synthetic sale token; record=synthetic_confirmed; merchandise cents=2500; shipping=unset; quote incomplete; synthetic receipt=visible; charge=0; fulfillment=disabled; account adapter=0

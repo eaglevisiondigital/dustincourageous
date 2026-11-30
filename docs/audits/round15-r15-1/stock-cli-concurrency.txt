@@ -1,0 +1,11 @@
+Independent R15-1 payment review · loopback and in-memory fixtures · zero NMI calls
+
+Action: Execute the stock Netlify CLI 27.20.1 bundled Blob implementation's local conditional-create path against an in-memory filesystem with two concurrent same-record first writes, then a sequential repeat. No application credentials, local persistent files or external network calls.
+Output: two concurrent claims both HTTP 200 with ETag; sequential replay HTTP 412.
+Disposition: DIAGNOSED-AND-FIXED in 83cefe76296cba67bcfec0c002d8b27132ca7227. The stock implementation checked record absence and later renamed a new file. The isolated sandbox now uses a single atomic filesystem claim.
+
+Action: Build a disposable archive of 83cefe76296cba67bcfec0c002d8b27132ca7227 and launch Netlify CLI 27.20.1 offline with only fixture configuration. Use the standard Store catalog GET and tokenless Club checkout POST.
+Output: loaded store-preview; revision=83cefe76296cba67bcfec0c002d8b27132ca7227; catalog HTTP 200 sandbox live=false; tokenless checkout HTTP 200 payment_gated; ledger writes=0; provider calls=0.
+
+Action: Run stock Netlify CLI 27.20.1 offline with a disposable archive of 64b8469c2f391df655ee9d42e8823285848932fd. The disposable source changed only the sandbox adapter target's origin to a local HTTP fixture. Issue two concurrent identical CLUB-CHILD checkout requests, release the held fixture response, send an identical replay and inspect the local claim/result files.
+Output: concurrent CLUB-CHILD same-ID POST statuses=[201, 409]; replay=200 same order and subscription; fixture dispatches=1; disk claims=1; disk results=1; Club access/fulfillment disabled; actual NMI calls=0.
