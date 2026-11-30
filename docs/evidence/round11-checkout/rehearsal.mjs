@@ -40,7 +40,7 @@ function readAsRequest(incoming, url) {
 
 async function route(request, pathname) {
   if (pathname === '/api/store-preview') {
-    return storePreview(request, { deploy: {} });
+    return storePreview(request, {});
   }
   if (pathname.startsWith('/rehearsal/')) {
     assert.equal(request.headers.get('authorization'), `Bearer ${fixtureMarkers.blob}`);
@@ -60,6 +60,11 @@ async function route(request, pathname) {
     const existing = records.get(id);
     return existing ? Response.json(existing.value, { headers: { etag: existing.etag } })
       : new Response(null, { status: 404 });
+  }
+  if (pathname === '/fixture-gateway/renewal') {
+    assert.equal(request.method, 'POST');
+    const { subscriptionId, asOf } = await request.json();
+    return Response.json(runRenewal(subscriptionId, asOf));
   }
   if (pathname.startsWith('/fixture-gateway/')) {
     const action = pathname.slice('/fixture-gateway/api/v5'.length);
@@ -151,9 +156,18 @@ function runRenewal(subscriptionId, asOf) {
     renewals.set(subscriptionId, {
       subscriptionId, orderId: schedule.orderId, firstChargeReference: schedule.transactionId,
       reference: `fixture-renewal-${subscriptionId}`, amount: schedule.amount, scheduledDate: schedule.startsOn,
+      status: 'approved',
     });
   }
   return renewals.get(subscriptionId);
+}
+
+async function observeFixtureRenewal(subscriptionId, asOf) {
+  const response = await fetch(`${origin}/fixture-gateway/renewal`, {
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ subscriptionId, asOf }),
+  });
+  assert.equal(response.status, 200);
+  return response.json();
 }
 
 const cases = [
@@ -168,6 +182,11 @@ let browser;
 try {
   const revision = await (await fetch(`${origin}/store-preview/revision.json`)).json();
   console.log(`LOOPBACK REHEARSAL commit=${revision.commit}`);
+  for (const name of ['production', 'branch-deploy']) {
+    const response = await storePreview(new Request(endpoint), { deploy: { context: name } });
+    assert.equal(response.status, 404);
+  }
+  console.log('Default caller boundary with local development flag present: production=404; branch-deploy=404');
   const gate = await (await fetch(endpoint)).json();
   assert.equal(gate.payment.mode, 'sandbox_unavailable');
   const unavailable = await submit(makePayload('BOOK1-PB'));
@@ -175,7 +194,7 @@ try {
   assert.equal(unavailable.body.code, 'sandbox_configuration_missing');
   assert.equal(gatewayCalls.length, 0);
   assert.equal(records.size, 0);
-  console.log('Gate without inputs: catalog=200 sandbox_unavailable; checkout=503 sandbox_configuration_missing; adapter=0; records=0');
+  console.log('Default caller without deploy metadata, no account inputs: catalog=200 sandbox_unavailable; checkout=503 sandbox_configuration_missing; adapter=0; records=0');
 
   env.set('DC_NMI_SANDBOX_MERCHANT_ID', fixtureMarkers.merchant);
   env.set('DC_NMI_SANDBOX_PRIVATE_API_KEY', fixtureMarkers.private);
@@ -196,6 +215,16 @@ try {
   assert.equal(configured.payment.tokenizationKey, fixtureMarkers.public);
   assert.deepEqual(Object.keys(configured.payment).sort(), ['live', 'mode', 'tokenizationKey']);
   console.log('Configured fixture gate: catalog=200 sandbox; live=false; only public component marker returned');
+  const ordinaryPreview = await storePreview(new Request(endpoint), { deploy: { context: 'deploy-preview' } });
+  const nonLoopbackDev = await storePreview(new Request('https://store.invalid/api/store-preview'), {});
+  for (const candidate of [ordinaryPreview, nonLoopbackDev]) {
+    assert.equal(candidate.status, 200);
+    const { payment } = await candidate.json();
+    assert.equal(payment.mode, 'synthetic');
+    assert.equal(payment.live, false);
+    assert.equal(payment.tokenizationKey, undefined);
+  }
+  console.log('Account fixtures configured: deploy-preview=synthetic; non-loopback dev=synthetic; no public component key in either');
 
   browser = await chromium.launch({ executablePath: process.env.STORE_REHEARSAL_CHROMIUM });
   const context = await browser.newContext({ serviceWorkers: 'block' });
@@ -228,10 +257,11 @@ try {
   const pageErrors = [];
   page.on('pageerror', error => pageErrors.push(error.message));
 
-  async function review(sku, shippingMethod = 'standard') {
+  async function review(sku, shippingMethod = 'standard', companionSku) {
     await page.goto(`${origin}/store-preview/`);
     await page.locator(`[data-sku="${sku}"] button`).click();
-    assert.equal(await page.locator('#cart-count').innerText(), '1');
+    if (companionSku) await page.locator(`[data-sku="${companionSku}"] button`).click();
+    assert.equal(await page.locator('#cart-count').innerText(), companionSku ? '2' : '1');
     await page.getByRole('button', { name: 'Review test order' }).click();
     assert.equal(await page.locator('#checkout').isVisible(), true);
     if (shippingMethod === 'priority') await page.getByLabel('Book shipping').selectOption('priority');
@@ -284,36 +314,44 @@ try {
     assert.equal(gatewayCalls.filter(call => call.orderId === order.id).length, 1);
     console.log(`${sku}: cart=1; review=visible; gate=sandbox; default caller POST=201; adapter=${dispatch.action} auth+token only; server cents=${cents}; shipping cents=${shippingCents ?? 'n/a'}; record=sandbox_confirmed; receipt=visible; charge=0; fulfillment=disabled; replay=200 same order one dispatch`);
     if (monthlyCents) {
-      const { id, nextBillingDate, clubAccess } = order.subscription;
+      const { id, nextBillingDate, clubAccess } = records.get(order.id).value.order.subscription;
       assert.equal(clubAccess, 'disabled');
       assert.match(await page.locator('#receipt-subscription').innerText(), /Club access disabled/);
       const due = nextBillingDate.replaceAll('-', '');
-      assert.equal(runRenewal(id, '19000101'), null);
-      const renewal = runRenewal(id, due);
+      const dayBefore = new Date(`${nextBillingDate}T00:00:00Z`);
+      dayBefore.setUTCDate(dayBefore.getUTCDate() - 1);
+      assert.equal(await observeFixtureRenewal(id, dayBefore.toISOString().slice(0, 10).replaceAll('-', '')), null);
+      const renewal = await observeFixtureRenewal(id, due);
       assert.equal(renewal.orderId, order.id);
       assert.equal(renewal.subscriptionId, id);
       assert.equal(renewal.firstChargeReference, order.payment.reference);
       assert.notEqual(renewal.reference, order.payment.reference);
       assert.equal(renewal.amount, monthlyCents / 100);
-      assert.deepEqual(runRenewal(id, due), renewal);
-      console.log(`${sku} recurring: first charge + subscription references recorded; monthly cents=${monthlyCents}; due ${nextBillingDate}; fixture renewal links original order/subscription, has distinct transaction; replay same renewal; Club access disabled`);
+      assert.equal(renewal.scheduledDate, due);
+      assert.equal(renewal.status, 'approved');
+      assert.deepEqual(await observeFixtureRenewal(id, due), renewal);
+      console.log(`${sku} recurring: first charge + subscription references recorded; monthly cents=${monthlyCents}; due ${nextBillingDate}; loopback HTTP renewal pre-due=none, due=approved; linked order/subscription/first transaction; distinct renewal transaction; replay same renewal; Club access disabled`);
     }
   }
   assert.equal(schedules.size, 3);
   assert.equal(renewals.size, 3);
 
-  const invalid = await submit({ ...makePayload('BOOK1-PB'), initialCents: 1 });
-  assert.equal(invalid.status, 400);
-  assert.equal(invalid.body.order, undefined);
+  const original = makePayload('BOOK1-PB');
+  const topLevel = await submit({ ...original, initialCents: 1 });
+  const lineLevel = await submit({ ...original, items: [{ ...original.items[0], unitCents: 1 }] });
+  for (const invalid of [topLevel, lineLevel]) {
+    assert.equal(invalid.status, 400);
+    assert.equal(invalid.body.order, undefined);
+  }
   assert.equal(gatewayCalls.length, cases.length);
   assert.equal(records.size, cases.length);
-  console.log(`Client-price validation: 400 ${invalid.body.error}; adapter added=0; records added=0`);
+  console.log(`Client-price validation: total=400 "${topLevel.body.error}"; line=400 "${lineLevel.body.error}"; adapter added=0; records added=0`);
 
   for (const [key, expectedStatus, expectedCode, message] of [
     ['declined', 402, 'test_payment_declined', /No test order was confirmed/],
     ['failed', 409, 'test_payment_unknown', /test result needs review/],
   ]) {
-    await review('CLUB-FAMILY');
+    await review('CLUB-FAMILY', 'standard', key === 'failed' ? 'BOOK1-PB' : undefined);
     const response = await pay(tokens[key]);
     const result = await response.json();
     assert.equal(response.status(), expectedStatus);
@@ -329,6 +367,16 @@ try {
     assert.equal(replay.status, expectedStatus);
     assert.equal(gatewayCalls.filter(call => call.orderId === id).length, 1);
     console.log(`Club ${key}: ${expectedStatus} ${expectedCode}; buyer="${result.error}"; no paid order, subscription, Club access or receipt; same submission one adapter dispatch`);
+    if (key === 'failed') {
+      assert.ok((await page.locator('#sandbox-payment-status').innerText()).includes(id));
+      await page.reload();
+      await page.locator('#sandbox-payment-status').waitFor({ state: 'visible' });
+      assert.ok((await page.locator('#sandbox-payment-status').innerText()).includes(id));
+      assert.equal(await page.getByLabel('Book shipping').isDisabled(), true);
+      assert.equal(await page.getByRole('button', { name: 'Run sandbox test' }).count(), 0);
+      assert.equal(gatewayCalls.filter(call => call.orderId === id).length, 1);
+      console.log('Ambiguous mixed book/Club checkout after reload: same review reference visible; shipping selection locked; token widget absent; no redispatch');
+    }
     await page.evaluate(() => sessionStorage.clear());
   }
 
@@ -371,12 +419,13 @@ try {
     assert.equal(order.payment.simulatedAmountCents, merchandiseCents);
     assert.equal(order.shipping.handlingAndShippingCents, null);
     assert.equal(order.payment.chargeCents, 0);
+    assert.equal(order.payment.reference, `synthetic-txn-${order.id}`);
     assert.equal(order.fulfillment, 'disabled');
     await page.getByRole('heading', { name: 'Synthetic payment test complete' }).waitFor();
     assert.match(await page.locator('#receipt-payment').innerText(), /Shipping and handling pending/);
     assert.deepEqual(records.get(order.id).value.order, order);
     assert.equal(gatewayCalls.length, 8);
-    console.log(`${sku} separate synthetic mode: cart+review=visible; POST=201 synthetic_confirmed; merchandise cents=${merchandiseCents}; shipping=unset; quote incomplete; synthetic receipt=visible; charge=0; fulfillment=disabled; account adapter=0`);
+    console.log(`${sku} separate synthetic mode: cart+review=visible; default caller POST=201; adapter=synthetic sale token; record=synthetic_confirmed; merchandise cents=${merchandiseCents}; shipping=unset; quote incomplete; synthetic receipt=visible; charge=0; fulfillment=disabled; account adapter=0`);
   }
   assert.equal(records.size, 11);
   assert.deepEqual(pageErrors, []);
