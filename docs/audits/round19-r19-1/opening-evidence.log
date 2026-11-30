@@ -1,0 +1,133 @@
+$ git ls-remote origin refs/heads/main refs/heads/build/adventure-club-app refs/pull/2/head refs/pull/3/head 'refs/heads/r18*' 'refs/heads/*r12*'
+29301138b40644a9f38973048834c656b497b1a9	refs/heads/build/adventure-club-app
+57b37be469569b909095172de0cd5bc392a755b8	refs/heads/main
+bc8c173405ca0898ebd6962bb0e918310b10b3ff	refs/heads/r18-1
+4636f1f3d23b796f868d012dc1cad20495de1179	refs/heads/r18-2
+13d3f8e86ef30eadf7f983f2d244b5749624347c	refs/heads/r18-3
+3507f05800e108b9bfdf0252f3c2a9e5ada18a05	refs/heads/r18-4
+98640bb863ef32da12eef18a230a658d2426870f	refs/heads/r18-5
+395c828687d418b8b60dcbc665f1fe67617bcb68	refs/heads/round12/r12-1
+fc454fb537e6d876bfde0e8fe5054ddc40dab484	refs/heads/round12/r12-2
+746f87dcc8c3488f3ee0f885d88743152bbcd709	refs/heads/round12/r12-3
+45f9df2a7b62c5223cbbdb31dd24f638b6b5ce1f	refs/heads/round12/r12-4
+87c3af83bae675e4e68006dbaa48e3f9ed809826	refs/heads/round12/r12-5
+5eb4b73c5745034d8eadd646e906b0a8b5b829fd	refs/heads/round12/r12-6
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2	refs/pull/2/head
+e880e9da5fc385eea378bc6c108d10d1fad89d20	refs/pull/3/head
+$ git rev-parse --is-shallow-repository
+false
+$ git show -s --format="%H %P %s" origin/r18-1
+bc8c173405ca0898ebd6962bb0e918310b10b3ff 57b37be469569b909095172de0cd5bc392a755b8 Establish Round 17 gate, activation and checkpoint records [skip netlify]
+$ git rev-list origin/r18-1 (compare SHAs with advertised Round 12 heads)
+refs/heads/round12/r12-1 395c828687d418b8b60dcbc665f1fe67617bcb68 ancestor=False
+refs/heads/round12/r12-2 fc454fb537e6d876bfde0e8fe5054ddc40dab484 ancestor=False
+refs/heads/round12/r12-3 746f87dcc8c3488f3ee0f885d88743152bbcd709 ancestor=False
+refs/heads/round12/r12-4 45f9df2a7b62c5223cbbdb31dd24f638b6b5ce1f ancestor=False
+refs/heads/round12/r12-5 87c3af83bae675e4e68006dbaa48e3f9ed809826 ancestor=False
+refs/heads/round12/r12-6 5eb4b73c5745034d8eadd646e906b0a8b5b829fd ancestor=False
+$ git show origin/r17-1:docs/audits/round17-r17-1/gate-crosswalk.md
+$ git show origin/r18-1:docs/audits/round18-r18-1/gate-comparison.md
+$ git show origin/r17-5:docs/launch/2026-11-30-round17-launch-gate-inventory.md
+$ git show origin/r18-5:docs/launch/2026-11-30-round18-launch-gate-inventory.md
+R16 reconciled: 72 unique, 28 READY, 44 NOT READY, ENGINEER=11, DAVID=25, MERCHANT SIDE=8
+R17-5: 72 unique, 28 READY, 44 NOT READY, ENGINEER=11, DAVID=25, MERCHANT SIDE=8
+R18-5: 72 unique, 28 READY, 44 NOT READY, ENGINEER=11, DAVID=25, MERCHANT SIDE=8
+R17-5 vs R18-5: R17-only=0; R18-only=0; changed verdict=0; changed owner=0; ownerless=0
+$ git rev-parse origin/r18-1:docs/launch/2026-11-30-round18-foundation.md
+52b52f0823e4349619a77dd1955ffeda8aa35463
+$ git rev-parse origin/r18-2:docs/audits/round18-r18-2/README.md
+a2d3782a662d2b266a05453104ca896093f6c4e3
+$ git rev-parse origin/r18-3:docs/launch/2026-11-30-round18-nmi-activation.md
+ea4e2ed14097210034d90cf2ab0c4f231783e778
+$ git rev-parse origin/r18-4:docs/audits/round18-r18-4/README.md
+8afd50c18c4079702feddd8ac7c93bf2e017dca2
+$ git rev-parse origin/r18-5:docs/launch/2026-11-30-round18-launch-gate-inventory.md
+4c55487328a9b38aa68a0ea2b175eccf20585028
+$ git rev-parse origin/r16-4:docs/launch/2026-11-29-round7-book-one-checkpoint.md
+f9f9fe4a318406472d889b71ae617ff2560abaad
+$ git rev-parse origin/pr/2:docs/audits/round6-r6-2/DAVID_TEST.md
+c5fd14265a9f372db9c57f25caffaba25b2ef92a
+$ git show origin/r18-3:docs/launch/2026-11-30-round16-activation-input-pack.md | sha256sum
+ad87f18d95d3d5c6ebeba4a75c18d66707af576bb9a38993ac149ca5432bda96
+$ git show origin/r18-3:docs/launch/2026-11-30-round17-activation-input-pack.md | sha256sum
+ad87f18d95d3d5c6ebeba4a75c18d66707af576bb9a38993ac149ca5432bda96
+$ git show origin/r18-3:docs/launch/2026-11-30-round18-activation-input-pack.md | sha256sum
+ad87f18d95d3d5c6ebeba4a75c18d66707af576bb9a38993ac149ca5432bda96
+R16 / R17 / R18 pack bytes match
+$ presence-only lookup in available operator process
+DC_NMI_SANDBOX_MERCHANT_ID=ABSENT
+DC_NMI_SANDBOX_PRIVATE_API_KEY=ABSENT
+DC_NMI_SANDBOX_PUBLIC_TOKENIZATION_KEY=ABSENT
+STORE_GIFT_BOX_SHIPPING_PER_BOX_CENTS=ABSENT
+STORE_SHIPPING_METHOD=ABSENT
+STORE_SHIPPING_HANDLING_CENTS=ABSENT
+.env=absent
+.env.local=absent
+.netlify/state.json=absent
+$ git grep -I -l -i -E (Amazon product URLs and likely populated ASIN assignments) <main, PRs, R18 refs> -- *.html *.md *.js *.mjs *.cjs *.json
+origin/main: files=0; exit=1
+origin/pr/2: files=0; exit=1
+origin/pr/3: files=0; exit=1
+origin/r18-1: files=0; exit=1
+origin/r18-2: files=0; exit=1
+origin/r18-3: files=0; exit=1
+origin/r18-4: files=0; exit=1
+origin/r18-5: files=0; exit=1
+$ git grep -n -F "dataset.amazonUrl =" origin/pr/3 -- scripts
+origin/pr/3:scripts/store-preview/store.mjs:51:    if (group === 'Book One') article.dataset.amazonUrl = '';
+$ git show origin/r16-4:docs/launch/2026-11-29-round7-book-one-checkpoint.md (check canonical intake and log cells)
+| Confirmation source | |
+| Confirmation date and time received, Central | |
+| Edition or format | |
+| Count ordered | |
+| Count shipped | |
+| Expected or actual delivery date | |
+| Count physically confirmed | |
+| Evidence filing location and reference | |
+| Status or flag | |
+| Date and time checked, Central | |
+| Missing evidence or confirmed shortfall | |
+| Follow-up owner | |
+PASS: 12 canonical intake and outcome entries blank, deadline and both dispositions present
+$ git show origin/pr/2:docs/audits/round6-r6-2/DAVID_TEST.md | sha256sum
+ca45430595337d301280be0d871410b6fe1eb5a52cdbf14d18d3a6160fb44e7b
+$ git log -1 --format=%H origin/pr/2 -- docs/audits/round6-r6-2/DAVID_TEST.md
+0ac70289d27ecbb013d2ef2df1eb68b4bfcc85e3
+$ git show <verified ref>:scripts/store-functions/store-preview/shipping.mjs (affected Gift Box fields and branch-level shipping logic)
+origin/pr/3: giftBoxPerBoxCents: centsFromConfig(env('STORE_GIFT_BOX_SHIPPING_PER_BOX_CENTS')?.trim()),
+components.push({ method: 'Gift Box shipping and handling', cents: rate === null ? null : rate * boxQuantity });
+origin/r18-2: giftBoxPerBoxCents: centsFromConfig(env('STORE_GIFT_BOX_SHIPPING_PER_BOX_CENTS')?.trim()),
+components.push({ method: 'Gift Box shipping and handling', cents: rate === null ? null : rate * boxQuantity });
+origin/r18-3: giftBoxPerBoxCents: centsFromConfig(env('STORE_GIFT_BOX_SHIPPING_PER_BOX_CENTS')?.trim()),
+components.push({ method: 'Gift Box shipping and handling', cents: rate === null ? null : rate * boxQuantity });
+$ enumerate regular files under /workspace/attachments and SHA-256 the uploaded document
+/workspace/attachments/2d9da8d9-4d62-4a27-b965-6ed519c1abec/engineer-bundle-dustin-round19-20261130.md 5f671b5e3eb4187c4a2418254883236cae0672c6ff682eba8a7a03fe4496812f 98771 bytes
+Bundle reference manifest: 28 unique filenames
+adventure-club-kids-home-approved-20261128.png
+Screenshot_2026-11-28_at_11.56.03_PM.jpg
+Screenshot_2026-11-28_at_11.56.14_PM.jpg
+Screenshot_2026-11-28_at_11.56.19_PM.jpg
+Screenshot_2026-11-28_at_11.56.23_PM.jpg
+Screenshot_2026-11-28_at_11.56.27_PM.jpg
+Screenshot_2026-11-28_at_11.57.22_PM.jpg
+Screenshot_2026-11-28_at_11.57.27_PM.jpg
+Screenshot_2026-11-28_at_11.57.31_PM.jpg
+Screenshot_2026-11-28_at_11.57.39_PM.jpg
+Screenshot_2026-11-28_at_11.57.54_PM.png
+Screenshot_2026-11-28_at_11.58.03_PM.jpg
+Screenshot_2026-11-28_at_11.58.07_PM.jpg
+Screenshot_2026-11-28_at_11.58.09_PM.jpg
+Screenshot_2026-11-28_at_11.58.17_PM.jpg
+Screenshot_2026-11-28_at_11.58.21_PM.jpg
+Screenshot_2026-11-28_at_11.58.25_PM.jpg
+Screenshot_2026-11-28_at_11.58.46_PM.jpg
+Screenshot_2026-11-28_at_11.58.50_PM.jpg
+Screenshot_2026-11-28_at_11.58.53_PM.jpg
+Screenshot_2026-11-28_at_11.58.56_PM.jpg
+Screenshot_2026-11-28_at_11.59.17_PM.jpg
+Screenshot_2026-11-28_at_11.59.20_PM.jpg
+Screenshot_2026-11-29_at_12.00.24_AM.jpg
+Screenshot_2026-11-29_at_12.00.28_AM.jpg
+Screenshot_2026-11-29_at_12.00.59_AM.jpg
+Screenshot_2026-11-29_at_12.01.06_AM.jpg
+Screenshot_2026-11-29_at_12.01.10_AM.jpg
