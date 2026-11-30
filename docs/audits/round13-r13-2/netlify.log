@@ -1,0 +1,12 @@
+{"target":"Club automatic from configured base","context":"production","config":"club-app/netlify.toml","publish":"club-app/dist","command":"exit 1","ignore":"exit 0","spa":true,"guardExits":[0,1]}
+{"target":"Club automatic from configured base","context":"deploy-preview","config":"club-app/netlify.toml","publish":"club-app/dist","command":"npm run build","spa":true}
+{"target":"Club automatic from configured base","context":"branch-deploy","config":"club-app/netlify.toml","publish":"club-app/dist","command":"npm run build","spa":true}
+{"target":"Club explicit package","context":"production","config":"club-app/netlify.toml","publish":"club-app/dist","command":"exit 1","ignore":"exit 0","spa":true,"guardExits":[0,1]}
+{"target":"Club explicit package","context":"deploy-preview","config":"club-app/netlify.toml","publish":"club-app/dist","command":"npm run build","spa":true}
+{"target":"Club explicit package","context":"branch-deploy","config":"club-app/netlify.toml","publish":"club-app/dist","command":"npm run build","spa":true}
+{"target":"Club root fallback","context":"production","config":"netlify.toml","publish":"club-app/dist","command":"exit 1","ignore":"exit 0","spa":true,"guardExits":[0,1]}
+{"target":"Club root fallback","context":"deploy-preview","config":"netlify.toml","publish":"club-app/dist","command":"npm ci --ignore-scripts && npm run build","spa":true}
+{"target":"Club root fallback","context":"branch-deploy","config":"netlify.toml","publish":"club-app/dist","command":"npm ci --ignore-scripts && npm run build","spa":true}
+{"target":"Marketing main","context":"production","config":"netlify.toml","publish":".","command":"node scripts/social-preview.cjs","spa":false}
+{"target":"Marketing main","context":"deploy-preview","config":"netlify.toml","publish":".","command":"node scripts/social-preview.cjs","spa":false}
+{"target":"Marketing main","context":"branch-deploy","config":"netlify.toml","publish":".","command":"node scripts/social-preview.cjs","spa":false}

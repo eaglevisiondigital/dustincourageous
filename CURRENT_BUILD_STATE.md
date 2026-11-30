@@ -1,5 +1,16 @@
 # Verified build state
 
+## November 30 Round 13 Club and Store verification
+
+[Round 13 evidence](docs/audits/round13-r13-2/README.md) confirms draft PR #2
+at `0ac7028` and draft PR #3 at `02c1418`. The Club package stands ready
+for David’s signed-in walkthrough and separate merge word. The Club full app
+suite passed 348 checks, both games rendered on navy and the synthetic browser
+walk found zero document overflow at 320, 390 and 430 px. The Store passed
+28 checks and confirmed the approved returns text in the legacy mirror, preview
+and all eight synthetic order records. Production serves the marketing site
+from main `57b37be`. The site cannot take a payment.
+
 ## November 29 Round 9 Club candidate
 
 [Round 9 Club and Store evidence](docs/audits/round9-r9-2/README.md) records

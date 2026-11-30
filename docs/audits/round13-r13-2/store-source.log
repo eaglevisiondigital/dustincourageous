@@ -1,0 +1,49 @@
+02c141852c5d71665feffe0e977dd1546efb9b42
+HEAD:docs/evidence/round4-store/BOOK1-HC-order.json
+HEAD:docs/evidence/round4-store/BOOK1-PB-order.json
+HEAD:docs/evidence/round4-store/CLUB-CHILD-order.json
+HEAD:docs/evidence/round4-store/CLUB-FAMILY-order.json
+HEAD:docs/evidence/round4-store/CLUB-MINISTRY-order.json
+HEAD:docs/evidence/round4-store/GIFT-BOX-order.json
+HEAD:docs/evidence/round4-store/SHIRT-ADULT-order.json
+HEAD:docs/evidence/round4-store/SHIRT-KIDS-order.json
+HEAD:docs/evidence/round5-store/BOOK1-HC-order.json
+HEAD:docs/evidence/round5-store/BOOK1-PB-order.json
+HEAD:docs/evidence/round5-store/CLUB-CHILD-order.json
+HEAD:docs/evidence/round5-store/CLUB-FAMILY-order.json
+HEAD:docs/evidence/round5-store/CLUB-MINISTRY-order.json
+HEAD:docs/evidence/round5-store/GIFT-BOX-order.json
+HEAD:docs/evidence/round5-store/SHIRT-ADULT-order.json
+HEAD:docs/evidence/round5-store/SHIRT-KIDS-order.json
+HEAD:docs/evidence/round6-store/BOOK1-HC-order.json
+HEAD:docs/evidence/round6-store/BOOK1-PB-order.json
+HEAD:docs/evidence/round6-store/CLUB-CHILD-order.json
+HEAD:docs/evidence/round6-store/CLUB-FAMILY-order.json
+HEAD:docs/evidence/round6-store/CLUB-MINISTRY-order.json
+HEAD:docs/evidence/round6-store/GIFT-BOX-order.json
+HEAD:docs/evidence/round6-store/SHIRT-ADULT-order.json
+HEAD:docs/evidence/round6-store/SHIRT-KIDS-order.json
+HEAD:docs/evidence/round6-store/policy-and-slot.txt
+HEAD:docs/evidence/round7-checkout/BOOK1-HC-order.json
+HEAD:docs/evidence/round7-checkout/BOOK1-PB-order.json
+HEAD:docs/evidence/round7-checkout/CLUB-CHILD-order.json
+HEAD:docs/evidence/round7-checkout/CLUB-FAMILY-order.json
+HEAD:docs/evidence/round7-checkout/CLUB-MINISTRY-order.json
+HEAD:docs/evidence/round7-checkout/GIFT-BOX-order.json
+HEAD:docs/evidence/round7-checkout/SHIRT-ADULT-order.json
+HEAD:docs/evidence/round7-checkout/SHIRT-KIDS-order.json
+HEAD:dustin-courageous-netlify/shipping-returns.html
+HEAD:scripts/store-functions/store-preview/payment.test.mjs
+HEAD:scripts/store-functions/store-preview/returns-policy.cjs
+HEAD:scripts/store-payment-walkthrough.mjs
+HEAD:scripts/store-preview-walkthrough.mjs
+HEAD:shipping-returns.html
+HEAD:scripts/build-store-preview.cjs:4:const returnsPolicy = require('./store-functions/store-preview/returns-policy.cjs');
+HEAD:scripts/build-store-preview.cjs:24:const policyText = returnsPolicy.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+HEAD:scripts/store-functions/store-preview/store.mjs:2:import returnsPolicy from './returns-policy.cjs';
+HEAD:scripts/store-functions/store-preview/store.mjs:57:    returns: returnsPolicy,
+HEAD:scripts/store-functions/store-preview/store.mjs:122:    returnsPolicy: policy.returns,
+HEAD:scripts/store-preview/policy.html:24:      <p id="returns-policy" class="store-policy-text"><!-- Returns policy is inserted by the preview build. --></p>
+HEAD:scripts/store-preview/store.mjs:187:  policySummary.append(element('p', policy.returns, { class: 'store-policy-text' }));
+HEAD:scripts/store-preview/store.mjs:273:    select('receipt-policy').textContent = receipt.returnsPolicy ?? '';
+HEAD:scripts/store-preview/store.mjs:274:    select('receipt-policy').hidden = !receipt.returnsPolicy;

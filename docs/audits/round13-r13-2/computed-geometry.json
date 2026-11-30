@@ -1,0 +1,546 @@
+{
+  "desktop": {
+    "measurements": {
+      "Family Overview": {
+        "documentScroll": 1440,
+        "client": 1440,
+        "window": 1440
+      },
+      "Family progress": {
+        "documentScroll": 1440,
+        "client": 1440,
+        "window": 1440
+      },
+      "Family": {
+        "documentScroll": 1440,
+        "client": 1440,
+        "window": 1440
+      },
+      "Groups": {
+        "documentScroll": 1440,
+        "client": 1440,
+        "window": 1440
+      },
+      "Events": {
+        "documentScroll": 1440,
+        "client": 1440,
+        "window": 1440
+      },
+      "Membership & Settings": {
+        "documentScroll": 1440,
+        "client": 1440,
+        "window": 1440
+      },
+      "Orders & fulfillment": {
+        "documentScroll": 1440,
+        "client": 1440,
+        "window": 1440
+      },
+      "Settings Notifications": {
+        "documentScroll": 1440,
+        "client": 1440,
+        "window": 1440
+      },
+      "Settings Household": {
+        "documentScroll": 1440,
+        "client": 1440,
+        "window": 1440
+      },
+      "Settings PIN": {
+        "documentScroll": 1440,
+        "client": 1440,
+        "window": 1440
+      },
+      "Store catalog": {
+        "documentScroll": 1440,
+        "client": 1440,
+        "window": 1440
+      },
+      "Store populated cart": {
+        "documentScroll": 1440,
+        "client": 1440,
+        "window": 1440
+      },
+      "Canceled checkout": {
+        "documentScroll": 1440,
+        "client": 1440,
+        "window": 1440
+      },
+      "Adventure Home": {
+        "documentScroll": 1440,
+        "client": 1440,
+        "window": 1440
+      },
+      "Adventure Home QA Comet": {
+        "documentScroll": 1440,
+        "client": 1440,
+        "window": 1440
+      },
+      "Adventure Home QA Nova": {
+        "documentScroll": 1440,
+        "client": 1440,
+        "window": 1440
+      },
+      "Adventure Home Sally": {
+        "documentScroll": 1440,
+        "client": 1440,
+        "window": 1440
+      },
+      "Bible Basecamp": {
+        "documentScroll": 1440,
+        "client": 1440,
+        "window": 1440
+      },
+      "My Books": {
+        "documentScroll": 1440,
+        "client": 1440,
+        "window": 1440
+      },
+      "Trophy Room": {
+        "documentScroll": 1440,
+        "client": 1440,
+        "window": 1440
+      },
+      "Activities": {
+        "documentScroll": 1440,
+        "client": 1440,
+        "window": 1440
+      },
+      "Scripture Scramble": {
+        "documentScroll": 1440,
+        "client": 1440,
+        "window": 1440
+      },
+      "Picture Puzzle": {
+        "documentScroll": 1440,
+        "client": 1440,
+        "window": 1440
+      },
+      "Courage Missions": {
+        "documentScroll": 1440,
+        "client": 1440,
+        "window": 1440
+      },
+      "Coloring Headquarters": {
+        "documentScroll": 1440,
+        "client": 1440,
+        "window": 1440
+      },
+      "Digital coloring studio": {
+        "documentScroll": 1440,
+        "client": 1440,
+        "window": 1440
+      }
+    },
+    "errors": [],
+    "consoleErrors": []
+  },
+  "phone-320": {
+    "measurements": {
+      "Family Overview": {
+        "documentScroll": 320,
+        "client": 320,
+        "window": 320
+      },
+      "Family progress": {
+        "documentScroll": 320,
+        "client": 320,
+        "window": 320
+      },
+      "Family": {
+        "documentScroll": 320,
+        "client": 320,
+        "window": 320
+      },
+      "Groups": {
+        "documentScroll": 320,
+        "client": 320,
+        "window": 320
+      },
+      "Events": {
+        "documentScroll": 320,
+        "client": 320,
+        "window": 320
+      },
+      "Membership & Settings": {
+        "documentScroll": 320,
+        "client": 320,
+        "window": 320
+      },
+      "Orders & fulfillment": {
+        "documentScroll": 320,
+        "client": 320,
+        "window": 320
+      },
+      "Settings Notifications": {
+        "documentScroll": 320,
+        "client": 320,
+        "window": 320
+      },
+      "Settings Household": {
+        "documentScroll": 320,
+        "client": 320,
+        "window": 320
+      },
+      "Settings PIN": {
+        "documentScroll": 320,
+        "client": 320,
+        "window": 320
+      },
+      "Store catalog": {
+        "documentScroll": 320,
+        "client": 320,
+        "window": 320
+      },
+      "Store populated cart": {
+        "documentScroll": 320,
+        "client": 320,
+        "window": 320
+      },
+      "Canceled checkout": {
+        "documentScroll": 320,
+        "client": 320,
+        "window": 320
+      },
+      "Adventure Home": {
+        "documentScroll": 320,
+        "client": 320,
+        "window": 320
+      },
+      "Adventure Home QA Comet": {
+        "documentScroll": 320,
+        "client": 320,
+        "window": 320
+      },
+      "Adventure Home QA Nova": {
+        "documentScroll": 320,
+        "client": 320,
+        "window": 320
+      },
+      "Adventure Home Sally": {
+        "documentScroll": 320,
+        "client": 320,
+        "window": 320
+      },
+      "Bible Basecamp": {
+        "documentScroll": 320,
+        "client": 320,
+        "window": 320
+      },
+      "My Books": {
+        "documentScroll": 320,
+        "client": 320,
+        "window": 320
+      },
+      "Trophy Room": {
+        "documentScroll": 320,
+        "client": 320,
+        "window": 320
+      },
+      "Activities": {
+        "documentScroll": 320,
+        "client": 320,
+        "window": 320
+      },
+      "Scripture Scramble": {
+        "documentScroll": 320,
+        "client": 320,
+        "window": 320
+      },
+      "Picture Puzzle": {
+        "documentScroll": 320,
+        "client": 320,
+        "window": 320
+      },
+      "Courage Missions": {
+        "documentScroll": 320,
+        "client": 320,
+        "window": 320
+      },
+      "Coloring Headquarters": {
+        "documentScroll": 320,
+        "client": 320,
+        "window": 320
+      },
+      "Digital coloring studio": {
+        "documentScroll": 320,
+        "client": 320,
+        "window": 320
+      }
+    },
+    "errors": [],
+    "consoleErrors": []
+  },
+  "phone-390": {
+    "measurements": {
+      "Family Overview": {
+        "documentScroll": 390,
+        "client": 390,
+        "window": 390
+      },
+      "Family progress": {
+        "documentScroll": 390,
+        "client": 390,
+        "window": 390
+      },
+      "Family": {
+        "documentScroll": 390,
+        "client": 390,
+        "window": 390
+      },
+      "Groups": {
+        "documentScroll": 390,
+        "client": 390,
+        "window": 390
+      },
+      "Events": {
+        "documentScroll": 390,
+        "client": 390,
+        "window": 390
+      },
+      "Membership & Settings": {
+        "documentScroll": 390,
+        "client": 390,
+        "window": 390
+      },
+      "Orders & fulfillment": {
+        "documentScroll": 390,
+        "client": 390,
+        "window": 390
+      },
+      "Settings Notifications": {
+        "documentScroll": 390,
+        "client": 390,
+        "window": 390
+      },
+      "Settings Household": {
+        "documentScroll": 390,
+        "client": 390,
+        "window": 390
+      },
+      "Settings PIN": {
+        "documentScroll": 390,
+        "client": 390,
+        "window": 390
+      },
+      "Store catalog": {
+        "documentScroll": 390,
+        "client": 390,
+        "window": 390
+      },
+      "Store populated cart": {
+        "documentScroll": 390,
+        "client": 390,
+        "window": 390
+      },
+      "Canceled checkout": {
+        "documentScroll": 390,
+        "client": 390,
+        "window": 390
+      },
+      "Adventure Home": {
+        "documentScroll": 390,
+        "client": 390,
+        "window": 390
+      },
+      "Adventure Home QA Comet": {
+        "documentScroll": 390,
+        "client": 390,
+        "window": 390
+      },
+      "Adventure Home QA Nova": {
+        "documentScroll": 390,
+        "client": 390,
+        "window": 390
+      },
+      "Adventure Home Sally": {
+        "documentScroll": 390,
+        "client": 390,
+        "window": 390
+      },
+      "Bible Basecamp": {
+        "documentScroll": 390,
+        "client": 390,
+        "window": 390
+      },
+      "My Books": {
+        "documentScroll": 390,
+        "client": 390,
+        "window": 390
+      },
+      "Trophy Room": {
+        "documentScroll": 390,
+        "client": 390,
+        "window": 390
+      },
+      "Activities": {
+        "documentScroll": 390,
+        "client": 390,
+        "window": 390
+      },
+      "Scripture Scramble": {
+        "documentScroll": 390,
+        "client": 390,
+        "window": 390
+      },
+      "Picture Puzzle": {
+        "documentScroll": 390,
+        "client": 390,
+        "window": 390
+      },
+      "Courage Missions": {
+        "documentScroll": 390,
+        "client": 390,
+        "window": 390
+      },
+      "Coloring Headquarters": {
+        "documentScroll": 390,
+        "client": 390,
+        "window": 390
+      },
+      "Digital coloring studio": {
+        "documentScroll": 390,
+        "client": 390,
+        "window": 390
+      }
+    },
+    "errors": [],
+    "consoleErrors": []
+  },
+  "phone-430": {
+    "measurements": {
+      "Family Overview": {
+        "documentScroll": 430,
+        "client": 430,
+        "window": 430
+      },
+      "Family progress": {
+        "documentScroll": 430,
+        "client": 430,
+        "window": 430
+      },
+      "Family": {
+        "documentScroll": 430,
+        "client": 430,
+        "window": 430
+      },
+      "Groups": {
+        "documentScroll": 430,
+        "client": 430,
+        "window": 430
+      },
+      "Events": {
+        "documentScroll": 430,
+        "client": 430,
+        "window": 430
+      },
+      "Membership & Settings": {
+        "documentScroll": 430,
+        "client": 430,
+        "window": 430
+      },
+      "Orders & fulfillment": {
+        "documentScroll": 430,
+        "client": 430,
+        "window": 430
+      },
+      "Settings Notifications": {
+        "documentScroll": 430,
+        "client": 430,
+        "window": 430
+      },
+      "Settings Household": {
+        "documentScroll": 430,
+        "client": 430,
+        "window": 430
+      },
+      "Settings PIN": {
+        "documentScroll": 430,
+        "client": 430,
+        "window": 430
+      },
+      "Store catalog": {
+        "documentScroll": 430,
+        "client": 430,
+        "window": 430
+      },
+      "Store populated cart": {
+        "documentScroll": 430,
+        "client": 430,
+        "window": 430
+      },
+      "Canceled checkout": {
+        "documentScroll": 430,
+        "client": 430,
+        "window": 430
+      },
+      "Adventure Home": {
+        "documentScroll": 430,
+        "client": 430,
+        "window": 430
+      },
+      "Adventure Home QA Comet": {
+        "documentScroll": 430,
+        "client": 430,
+        "window": 430
+      },
+      "Adventure Home QA Nova": {
+        "documentScroll": 430,
+        "client": 430,
+        "window": 430
+      },
+      "Adventure Home Sally": {
+        "documentScroll": 430,
+        "client": 430,
+        "window": 430
+      },
+      "Bible Basecamp": {
+        "documentScroll": 430,
+        "client": 430,
+        "window": 430
+      },
+      "My Books": {
+        "documentScroll": 430,
+        "client": 430,
+        "window": 430
+      },
+      "Trophy Room": {
+        "documentScroll": 430,
+        "client": 430,
+        "window": 430
+      },
+      "Activities": {
+        "documentScroll": 430,
+        "client": 430,
+        "window": 430
+      },
+      "Scripture Scramble": {
+        "documentScroll": 430,
+        "client": 430,
+        "window": 430
+      },
+      "Picture Puzzle": {
+        "documentScroll": 430,
+        "client": 430,
+        "window": 430
+      },
+      "Courage Missions": {
+        "documentScroll": 430,
+        "client": 430,
+        "window": 430
+      },
+      "Coloring Headquarters": {
+        "documentScroll": 430,
+        "client": 430,
+        "window": 430
+      },
+      "Digital coloring studio": {
+        "documentScroll": 430,
+        "client": 430,
+        "window": 430
+      }
+    },
+    "errors": [],
+    "consoleErrors": []
+  }
+}

@@ -1,0 +1,19 @@
+curl: (22) The requested URL returned error: 403
+HTTP/1.1 403 Forbidden
+content-length: 16
+content-type: text/plain
+date: Mon, 30 Nov 2026 12:15:42 GMT
+server: envoy
+connection: close
+
+curl: (22) The requested URL returned error: 403
+HTTP/1.1 403 Forbidden
+content-length: 16
+content-type: text/plain
+date: Mon, 30 Nov 2026 12:15:42 GMT
+server: envoy
+connection: close
+
+Local exact Club route HTTP 200
+Local exact Store route HTTP 200
+{"commit":"02c141852c5d71665feffe0e977dd1546efb9b42"}
