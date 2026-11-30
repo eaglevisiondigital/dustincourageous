@@ -1,0 +1,13 @@
+$ git diff --name-status 4a99cb6 0ac7028
+M	docs/audits/round6-r6-2/DAVID_TEST.md
+$ git diff --name-status 0ac7028 c06b8f6
+M	club-app/src/approved-activities.css
+M	club-app/src/approved-polish.css
+M	club-app/src/approved-skin.css
+M	club-app/src/global-template.css
+$ git diff --name-status 02c1418 3b3504d
+M	dustin-courageous-netlify/books.html
+M	dustin-courageous-netlify/index.html
+M	index.html
+$ git diff --exit-code 02c1418 3b3504d -- scripts netlify.toml package.json package-lock.json
+exit=0

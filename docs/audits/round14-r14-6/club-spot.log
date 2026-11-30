@@ -1,0 +1,34 @@
+git rev-parse HEAD: c06b8f68c7f23d030444ff4aa373dc83b08f8aef
+Chromium, loopback Vite, synthetic guardian and household, 390px and 1440px
+390 PASS Family Overview client / scroll / inner | 390/390/390
+390 PASS Family Settings | Child | $9.99 / month
+390 PASS Family Settings | Family | $19.99 / month
+390 PASS Family Settings | Ministry or homeschool | $49.00 / month
+390 PASS Family Settings | Paid enrollment is not open yet. Offered by Dustin Courageous LLC, DBA Dustin Courageous. Enrollment buttons=0.
+390 PASS Orders & fulfillment | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+390 PASS Populated Club cart | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+390 PASS Club cart | Checkout coming soon [disabled]
+390 PASS Canceled Club checkout return | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+390 PASS Adventure Home client / scroll / inner | 390/390/390
+390 PASS Activities Center client / scroll / inner | 390/390/390
+390 PASS scripture-scramble | linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57)) | rgb(52, 119, 187) | rgb(244, 248, 255)
+390 PASS scripture-scramble client / scroll / inner | 390/390/390
+390 PASS picture-puzzle | linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57)) | rgb(52, 119, 187) | rgb(244, 248, 255)
+390 PASS picture-puzzle client / scroll / inner | 390/390/390
+390 PASS uncaught browser errors=0
+1440 PASS Family Overview client / scroll / inner | 1440/1440/1440
+1440 PASS Family Settings | Child | $9.99 / month
+1440 PASS Family Settings | Family | $19.99 / month
+1440 PASS Family Settings | Ministry or homeschool | $49.00 / month
+1440 PASS Family Settings | Paid enrollment is not open yet. Offered by Dustin Courageous LLC, DBA Dustin Courageous. Enrollment buttons=0.
+1440 PASS Orders & fulfillment | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+1440 PASS Populated Club cart | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+1440 PASS Club cart | Checkout coming soon [disabled]
+1440 PASS Canceled Club checkout return | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+1440 PASS Adventure Home client / scroll / inner | 1440/1440/1440
+1440 PASS Activities Center client / scroll / inner | 1440/1440/1440
+1440 PASS scripture-scramble | linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57)) | rgb(52, 119, 187) | rgb(244, 248, 255)
+1440 PASS scripture-scramble client / scroll / inner | 1440/1440/1440
+1440 PASS picture-puzzle | linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57)) | rgb(52, 119, 187) | rgb(244, 248, 255)
+1440 PASS picture-puzzle client / scroll / inner | 1440/1440/1440
+1440 PASS uncaught browser errors=0

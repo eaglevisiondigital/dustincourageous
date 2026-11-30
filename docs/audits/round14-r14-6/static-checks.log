@@ -1,0 +1,34 @@
+git merge-base --is-ancestor 37aa25f c06b8f68c7f23d030444ff4aa373dc83b08f8aef: exit=1
+git merge-base --is-ancestor 4e6c73a c06b8f68c7f23d030444ff4aa373dc83b08f8aef: exit=1
+PASS c06b8f6 shipping-returns.html:7 | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS c06b8f6 dustin-courageous-netlify/shipping-returns.html:6 | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS c06b8f6 shared/club-membership-tiers.json SHA-256=8dabea2fe220203d9d2bc42b9aa1eea6bca44781746a83055c2bf6ab494d0841
+git merge-base --is-ancestor 37aa25f 3b3504de19719d7b0938a49e8c86ee7dc2a5529c: exit=1
+git merge-base --is-ancestor 4e6c73a 3b3504de19719d7b0938a49e8c86ee7dc2a5529c: exit=1
+PASS 3b3504d shipping-returns.html:7 | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS 3b3504d dustin-courageous-netlify/shipping-returns.html:6 | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS 3b3504d shared/club-membership-tiers.json SHA-256=8dabea2fe220203d9d2bc42b9aa1eea6bca44781746a83055c2bf6ab494d0841
+PASS c06b8f6 shared/returns-policy.json:1 | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS c06b8f6 club-app/src/components/FamilyStore.tsx:430 | <p>{returnsPolicy}</p>
+PASS c06b8f6 club-app/src/components/FamilyStore.tsx:645 | <p className="privacy-note">{returnsPolicy}</p>
+PASS c06b8f6 club-app/src/components/OrderHistoryCard.tsx:81 | <p className="muted">{returnsPolicy}</p>
+PASS c06b8f6 club-app/src/components/FamilySettings.tsx:393 | Paid enrollment is not open yet. Offered by Dustin Courageous LLC, DBA Dustin Courageous.
+PASS c06b8f6 club-app/src/components/FamilyStore.tsx:636 | Checkout coming soon
+PASS c06b8f6 club-app/src/approved-polish.css:191 | :is(.dc-scripture-scramble, .dc-picture-puzzle)
+PASS c06b8f6 club-app/src/approved-polish.css:199 | background: linear-gradient(130deg, #0e315f, #081a39)
+PASS git show c06b8f68c7f23d030444ff4aa373dc83b08f8aef:docs/audits/round6-r6-2/DAVID_TEST.md | SHA-256=ca45430595337d301280be0d871410b6fe1eb5a52cdbf14d18d3a6160fb44e7b
+PASS 3b3504d scripts/store-functions/store-preview/returns-policy.cjs:1 | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS 3b3504d scripts/build-store-preview.cjs:26 | Returns policy is inserted by the preview build.
+PASS 3b3504d scripts/store-preview/policy.html:24 | id="returns-policy"
+PASS 3b3504d scripts/store-functions/store-preview/store.mjs:57 | returns: returnsPolicy
+PASS 3b3504d scripts/store-preview/store.mjs:182 | const policySummary = select('checkout-policy');
+PASS 3b3504d scripts/store-functions/store-preview/store.mjs:122 | returnsPolicy: policy.returns
+PASS 3b3504d scripts/store-preview/store.mjs:273 | select('receipt-policy').textContent = receipt.returnsPolicy
+PASS 3b3504d scripts/store-preview/index.html:69 | Dustin Courageous LLC, DBA Dustin Courageous
+PASS 3b3504d scripts/store-preview/policy.html:27 | Dustin Courageous LLC, DBA Dustin Courageous
+PASS 3b3504d scripts/store-preview/index.html:45 | Live payment step is gated.
+PASS 3b3504d scripts/store-preview/index.html:57 | Payment is disabled
+PASS git ls-tree --name-only 3b3504de19719d7b0938a49e8c86ee7dc2a5529c -- club-app: empty
+PASS 57b37be shipping-returns.html:7 | Shipping and return details will be published before direct website orders open.
+PASS 57b37be dustin-courageous-netlify/shipping-returns.html:6 | Shipping and return details will be published before direct website orders open.
+PASS main buyer-facing checkout text scan: dustin-courageous-netlify/shipping-returns.html, shipping-returns.html only, both before future direct orders open

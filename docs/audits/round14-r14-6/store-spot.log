@@ -1,0 +1,15 @@
+PASS returns-policy.cjs | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS Store exact revision | 3b3504de19719d7b0938a49e8c86ee7dc2a5529c
+PASS API merchant shipping and policy | Dustin Courageous LLC, DBA Dustin Courageous | {"bookStandardPerBookCents":799,"bookPriorityPerBookCents":1499,"giftBoxPerBoxCents":null,"other":null} | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS /shipping-returns.html #direct-order-returns-policy | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS /dustin-courageous-netlify/shipping-returns.html #direct-order-returns-policy | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS /store-preview/policy.html #returns-policy | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS displayed GIFT-BOX | $69.99
+PASS displayed SHIRT-KIDS | $19.99
+PASS displayed SHIRT-ADULT | $25.00
+PASS displayed CLUB-CHILD | $9.99 / month
+PASS displayed CLUB-FAMILY | $19.99 / month
+PASS displayed CLUB-MINISTRY | $49.00 / month
+PASS Gift Box review | Shipping and handling Pending | Live payment step is gated | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS saved order and receipt | HTTP 201 | payment_gated | Pay disabled | chargeCents=0 | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS zero uncaught browser errors

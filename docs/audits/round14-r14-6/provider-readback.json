@@ -1,0 +1,100 @@
+{
+  "source_actions": [
+    "GitHub get_pr_info for PRs 2 and 3",
+    "GitHub fetch_commit_workflow_runs and get_commit_combined_status for both exact heads",
+    "Netlify project_get_projects filtered to dustincourageous",
+    "Netlify deploy_get_deploy_for_site for the current production deploy and the exact Store preview"
+  ],
+  "github": [
+    {
+      "number": 2,
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "handoff/02-club-merge-readiness",
+      "head_sha": "c06b8f68c7f23d030444ff4aa373dc83b08f8aef",
+      "base": "build/adventure-club-app",
+      "base_sha": "29301138b40644a9f38973048834c656b497b1a9"
+    },
+    {
+      "number": 3,
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "work/dustin-store-preview",
+      "head_sha": "3b3504de19719d7b0938a49e8c86ee7dc2a5529c",
+      "base": "main",
+      "base_sha": "57b37be469569b909095172de0cd5bc392a755b8"
+    }
+  ],
+  "actions": [
+    {
+      "head": "c06b8f68c7f23d030444ff4aa373dc83b08f8aef",
+      "workflows": [
+        {
+          "id": 46424066491,
+          "name": "Adventure Club CI",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "combined_status": {
+        "statuses": []
+      }
+    },
+    {
+      "head": "3b3504de19719d7b0938a49e8c86ee7dc2a5529c",
+      "workflows": [
+        {
+          "id": 46423154251,
+          "name": "Store Preview Evidence",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "combined_status": {
+        "statuses": [
+          {
+            "context": "netlify/dustincourageous/deploy-preview",
+            "state": "success",
+            "target_url": "https://deploy-preview-3--dustincourageous.netlify.app/store-preview/"
+          }
+        ]
+      }
+    }
+  ],
+  "netlify": {
+    "current_production": {
+      "id": "ef2fca5e-08b2-4c3d-960e-e5c2c4fad6be",
+      "name": "dustincourageous",
+      "deploy": {
+        "state": "current",
+        "currentDeploy": {
+          "id": "6aa23a457443fc00089deafe",
+          "state": "ready"
+        }
+      },
+      "details": {
+        "id": "6aa23a457443fc00089deafe",
+        "state": "ready",
+        "context": "production",
+        "branch": "main",
+        "commit_ref": "57b37be469569b909095172de0cd5bc392a755b8",
+        "available_functions": [],
+        "required_functions": [],
+        "ssl_url": "https://dustincourageous.com"
+      }
+    },
+    "store_preview": {
+      "id": "6b0d7210860a99f5f226e063",
+      "state": "ready",
+      "context": "deploy-preview",
+      "branch": "work/dustin-store-preview",
+      "commit_ref": "3b3504de19719d7b0938a49e8c86ee7dc2a5529c",
+      "entry_path": "/store-preview/",
+      "available_functions": [
+        "store-preview"
+      ]
+    }
+  }
+}
