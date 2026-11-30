@@ -118,16 +118,22 @@ test('shipping fields follow the book ruling and leave the gift box rate unset',
 });
 
 test('shipping quotes distinguish book rates from pending box shipping', async () => {
-  const { request } = fixture();
+  const { records, request } = fixture();
   const payload = {
     requestId: randomUUID(),
     items: [{ sku: 'BOOK1-PB', quantity: 1 }, { sku: 'BOOK1-HC', quantity: 2 }],
-    shippingMethod: 'priority',
   };
-  const priority = await request(payload);
+  const multiBookPriority = await request({ ...payload, shippingMethod: 'priority' });
+  assert.equal(multiBookPriority.status, 400);
+  assert.equal(records.size, 0);
+  const standard = await request(payload);
+  assert.equal(standard.status, 201);
+  assert.equal((await standard.json()).order.shipping.handlingAndShippingCents, 2397);
+  const oneBook = { requestId: randomUUID(), items: [{ sku: 'BOOK1-HC', quantity: 1 }] };
+  const priority = await request({ ...oneBook, shippingMethod: 'priority' });
   assert.equal(priority.status, 201);
-  assert.equal((await priority.json()).order.shipping.handlingAndShippingCents, 4497);
-  assert.equal((await request({ ...payload, shippingMethod: 'standard' })).status, 409);
+  assert.equal((await priority.json()).order.shipping.handlingAndShippingCents, 1499);
+  assert.equal((await request({ ...oneBook, shippingMethod: 'standard' })).status, 409);
   assert.equal((await request({ ...payload, shippingMethod: null })).status, 400);
   assert.equal((await request({ ...payload, shippingMethod: 'toString' })).status, 400);
   const mixed = await request({
@@ -142,6 +148,6 @@ test('shipping quotes distinguish book rates from pending box shipping', async (
     { method: 'Gift Box shipping and handling', cents: null },
   ]);
   assert.equal((await request({
-    ...payload, requestId: randomUUID(), items: [{ sku: 'GIFT-BOX', quantity: 1 }],
+    ...payload, requestId: randomUUID(), items: [{ sku: 'GIFT-BOX', quantity: 1 }], shippingMethod: 'priority',
   })).status, 400);
 });

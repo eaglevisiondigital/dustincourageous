@@ -20,13 +20,25 @@ export function readShippingConfig(env) {
   };
 }
 
+export function countBookItems(items) {
+  return items.reduce((total, item) => total + (item.sku.startsWith('BOOK1-') ? item.quantity : 0), 0);
+}
+
+export function checkBookShippingQuantity(selection, bookQuantity) {
+  if (selection === 'priority' && bookQuantity !== 1) {
+    throw new Error('Priority shipping is available only when the cart contains one book.');
+  }
+}
+
 export function quoteShipping(items, config, selection = 'standard') {
   const components = [];
-  const bookQuantity = items.filter(item => item.sku.startsWith('BOOK1-'))
-    .reduce((total, item) => total + item.quantity, 0);
+  const bookQuantity = countBookItems(items);
+  checkBookShippingQuantity(selection, bookQuantity);
   if (bookQuantity) {
-    const rate = selection === 'priority' ? config.bookPriorityPerBookCents : config.bookStandardPerBookCents;
-    components.push({ method: bookShippingMethods[selection], cents: rate * bookQuantity });
+    const cents = selection === 'priority'
+      ? config.bookPriorityPerBookCents
+      : config.bookStandardPerBookCents * bookQuantity;
+    components.push({ method: bookShippingMethods[selection], cents });
   }
 
   const boxQuantity = items.find(item => item.sku === 'GIFT-BOX')?.quantity;

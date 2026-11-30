@@ -1,4 +1,4 @@
-import { bookShippingMethods, quoteShipping } from './shipping.mjs';
+import { bookShippingMethods, countBookItems, quoteShipping } from './shipping.mjs';
 
 const select = id => document.getElementById(id);
 const endpoint = '/api/store-preview';
@@ -103,7 +103,11 @@ function saveCart() {
 
 function updateCart(message) {
   currentRequestId = undefined;
-  if (![...cart.keys()].some(sku => sku.startsWith('BOOK1-'))) shippingMethod = 'standard';
+  const bookQuantity = countBookItems([...cart].map(([sku, quantity]) => ({ sku, quantity })));
+  if (shippingMethod === 'priority' && bookQuantity !== 1) {
+    shippingMethod = 'standard';
+    if (bookQuantity > 1) message += ' Priority shipping is available for one book. Standard shipping was selected.';
+  }
   reviewing = false;
   receipt = null;
   saveCart();
@@ -170,9 +174,12 @@ function renderCart(message = '') {
   if (merchandise) addTotal('Merchandise', money(merchandise));
   if (monthly) addTotal('Monthly membership', `${money(monthly)} / month`);
   const linesToQuote = [...cart].map(([sku, quantity]) => ({ sku, quantity }));
+  const bookQuantity = countBookItems(linesToQuote);
   const shipping = receipt?.shipping ?? quoteShipping(linesToQuote, policy.shipping, shippingMethod);
-  select('shipping-options').hidden = ![...cart.keys()].some(sku => sku.startsWith('BOOK1-'));
-  select('book-shipping').value = shippingMethod;
+  select('shipping-options').hidden = bookQuantity === 0;
+  const shippingSelect = select('book-shipping');
+  shippingSelect.querySelector('[value="priority"]').disabled = bookQuantity !== 1;
+  shippingSelect.value = shippingMethod;
   if (shipping.status !== 'not_applicable') {
     addTotal('Shipping and handling', shipping.handlingAndShippingCents === null
       ? 'Pending approval'
@@ -294,10 +301,10 @@ try {
   const data = await response.json();
   products = new Map(data.catalog.map(product => [product.sku, product]));
   policy = data.policy;
-  for (const [method, label] of Object.entries(bookShippingMethods)) {
-    const cents = method === 'standard' ? policy.shipping.bookStandardPerBookCents : policy.shipping.bookPriorityPerBookCents;
-    select('book-shipping').append(element('option', `${label} · ${money(cents)} per book`, { value: method }));
-  }
+  select('book-shipping').append(
+    element('option', `${bookShippingMethods.standard} · ${money(policy.shipping.bookStandardPerBookCents)} per book`, { value: 'standard' }),
+    element('option', `${bookShippingMethods.priority} · ${money(policy.shipping.bookPriorityPerBookCents)} for one book`, { value: 'priority' }),
+  );
   if (data.payment?.mode === 'synthetic' && data.payment.live === false && data.payment.testTokens) {
     const outcomeLabels = { approved: 'Simulate approval', declined: 'Simulate decline', failed: 'Simulate a gateway failure' };
     for (const [outcome, token] of Object.entries(data.payment.testTokens)) {
@@ -318,8 +325,14 @@ try {
     if ([...select('payment-token').options].some(option => option.value === stored.paymentToken)) {
       select('payment-token').value = stored.paymentToken;
     }
-    if (stored.shippingMethod === 'priority' && [...cart.keys()].some(sku => sku.startsWith('BOOK1-'))) {
-      shippingMethod = 'priority';
+    if (stored.shippingMethod === 'priority') {
+      const bookQuantity = countBookItems([...cart].map(([sku, quantity]) => ({ sku, quantity })));
+      if (bookQuantity === 1) {
+        shippingMethod = 'priority';
+      } else {
+        currentRequestId = undefined;
+        saveCart();
+      }
     }
   } catch { /* Ignore unavailable or invalid saved cart data. */ }
   renderCatalog();
