@@ -1,0 +1,5 @@
+netlify-cli/27.20.1 linux-x64 node-v24.22.3
+netlify dev --offline --internal-disable-edge-functions --port 48893: Loaded function store-preview
+read-only preflight expected=sandbox_unavailable: Sandbox preflight: loopback; HTTP 200; revision=0112948b6f390a7e965661c83fb1c3f9a3139e08; payment.mode=sandbox_unavailable; payment.live=false; public component field=ABSENT; no POST or provider calls (exit 0)
+read-only preflight expected=sandbox: Sandbox preflight rejected the revision, gate, or payment field set. (exit 1)
+After shutdown, 127.0.0.1:48893 accepts connections = False

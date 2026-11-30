@@ -1,0 +1,53 @@
+
+> dustin-courageous-store-preview@1.0.0 test
+> node --test scripts/store-functions/store-preview/*.test.mjs
+
+✔ concurrent sandbox checkouts claim and confirm one order on disk (60.40525ms)
+✔ a persisted sandbox claim prevents a new dispatch after interruption (23.736879ms)
+✔ the deployment boundary exposes named test tokens only in preview and local development (44.817753ms)
+✔ synthetic token → NMI request contract → stored confirmation for BOOK1-PB × 1 (standard) (4.486338ms)
+✔ synthetic token → NMI request contract → stored confirmation for BOOK1-HC × 1 (priority) (1.803999ms)
+✔ synthetic token → NMI request contract → stored confirmation for BOOK1-PB × 2 (priority) (1.507906ms)
+✔ synthetic token → NMI request contract → stored confirmation for GIFT-BOX × 1 (standard) (3.017825ms)
+✔ synthetic token → NMI request contract → stored confirmation for SHIRT-KIDS × 1 (standard) (2.906798ms)
+✔ synthetic token → NMI request contract → stored confirmation for SHIRT-ADULT × 1 (standard) (2.717365ms)
+✔ synthetic token → NMI request contract → stored confirmation for CLUB-CHILD × 1 (standard) (1.473332ms)
+✔ synthetic token → NMI request contract → stored confirmation for CLUB-FAMILY × 1 (standard) (1.720002ms)
+✔ synthetic token → NMI request contract → stored confirmation for CLUB-MINISTRY × 1 (standard) (1.786797ms)
+✔ a partial mixed quote includes configured shipping and separates the recurring amount (11.217187ms)
+✔ system error and decline stop confirmation, order creation and opt-in to Club access (3.0307ms)
+✔ only one concurrent payment can dispatch and a completed checkout replays the same order and subscription (1.869752ms)
+✔ an uncertain provider outcome is durable and cannot dispatch again (1.200812ms)
+✔ a stored gated checkout cannot be upgraded and malformed payment tokens never claim an order (2.199207ms)
+✔ preview rejects buyer-supplied prices before any order claim or payment dispatch (0.623223ms)
+✔ the checkout API returns the exact locked policy (0.2624ms)
+✔ the NMI adapter refuses non-production contexts and requires every configuration value (0.340355ms)
+✔ the live adapter contract uses a stub transport, rejects synthetic inputs and classifies uncertainty (1.487007ms)
+✔ the NMI recurring transport sends JSON numbers and preserves both provider references (0.46091ms)
+✔ the monthly plan preserves the intended billing day across a short first month (0.124894ms)
+✔ hosted fields honor the server activation result and forward only one token at a time (0.497238ms)
+✔ the normal checkout route uses the authenticated adapter only with explicitly enabled local sandbox configuration (13.345282ms)
+ℹ Local gate without keys: catalog HTTP 200 sandbox_unavailable, submit HTTP 503 sandbox_configuration_missing
+ℹ Client-supplied price without keys: HTTP 400, no ledger entry or outbound dispatch
+ℹ Unset Gift Box and both shirt quotes: HTTP 422. Invalid token and client price: HTTP 400. Outbound dispatches: 0.
+ℹ BOOK1-PB: HTTP 201/200, test amount 22.98, one dispatch, one-time sale
+ℹ BOOK1-HC: HTTP 201/200, test amount 27.98, one dispatch, one-time sale
+ℹ CLUB-CHILD: HTTP 201/200, test amount 9.99, one dispatch, monthly 9.99 scheduled 20261230
+ℹ CLUB-FAMILY: HTTP 201/200, test amount 19.99, one dispatch, monthly 19.99 scheduled 20261230
+ℹ CLUB-MINISTRY: HTTP 201/200, test amount 49, one dispatch, monthly 49 scheduled 20261230
+ℹ Provider code 2: HTTP 402 test_payment_declined, no order or subscription, one dispatch across replay
+ℹ Provider code 3: HTTP 409 test_payment_unknown, no order or subscription, one dispatch across replay
+✔ every product or variant persists as a synthetic USD order at the payment gate (48.036344ms)
+✔ ordinary production and branch contexts cannot open preview order storage (2.154433ms)
+✔ concurrent retries use one persisted order and an altered cart cannot overwrite it (13.931886ms)
+✔ spoofed pricing, buyer data, duplicate items and multiple membership tiers are rejected (1.402249ms)
+✔ shipping fields follow the book ruling and leave the gift box rate unset (0.255918ms)
+✔ shipping quotes distinguish book rates from pending box shipping (5.644731ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 286.773464

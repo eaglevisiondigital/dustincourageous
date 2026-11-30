@@ -1,0 +1,18 @@
+Isolated operator process presence only: DC_NMI_SANDBOX_MERCHANT_ID=ABSENT
+Isolated operator process presence only: DC_NMI_SANDBOX_PRIVATE_API_KEY=ABSENT
+Isolated operator process presence only: DC_NMI_SANDBOX_PUBLIC_TOKENIZATION_KEY=ABSENT
+Isolated operator process presence only: STORE_GIFT_BOX_SHIPPING_PER_BOX_CENTS=ABSENT
+Isolated operator process presence only: STORE_SHIPPING_METHOD=ABSENT
+Isolated operator process presence only: STORE_SHIPPING_HANDLING_CENTS=ABSENT
+Delivered file: engineer-bundle-dustin-round18-20261130.md
+Worktree .env=absent
+Worktree .env.local=absent
+Worktree .netlify/state.json=absent
+cmp R17 vs R18 carried pack: identical; SHA-256 ad87f18d95d3d5c6ebeba4a75c18d66707af576bb9a38993ac149ca5432bda96
+git merge-base --is-ancestor 613a87a HEAD: exit 0
+git merge-base --is-ancestor b195709 HEAD: exit 0
+git merge-base --is-ancestor e880e9d HEAD: exit 0
+git diff --exit-code 613a87a HEAD -- scripts netlify.toml package.json package-lock.json: exit 0
+R17 vs R18 harness outcome lines after SHA header: 31/31 byte-identical.
+Masked fixture-record readback top-level fields: revision, outcomes, dispatches, renewals, duplicate, actualNmiCalls
+HEAD:scripts/store-functions/store-preview/nmi.mjs:125:export function createLiveNmiGateway({ context, env, send = fetch }) {

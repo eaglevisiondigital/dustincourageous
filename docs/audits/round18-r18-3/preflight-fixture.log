@@ -1,0 +1,2 @@
+Sandbox preflight: loopback; HTTP 200; revision=0112948b6f390a7e965661c83fb1c3f9a3139e08; payment.mode=sandbox; payment.live=false; public component field=PRESENT; no POST or provider calls
+REHEARSAL · Read-only configured output fixture: exact GET count=2; fixture marker omitted; no POST or provider calls.
