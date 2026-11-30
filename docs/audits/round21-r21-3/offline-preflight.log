@@ -1,0 +1,11 @@
+$ Netlify CLI --version
+netlify-cli/27.20.1 linux-x64 node-v24.22.3
+$ node --require <existing loopback listener shim> <Netlify CLI> dev --offline --internal-disable-edge-functions --no-open --port 48893
+Loaded function store-preview
+Listener 127.0.0.1:48893
+$ node scripts/store-sandbox-preflight.mjs 91f436295b71418cff4cf538303a59e437826777 sandbox_unavailable
+Sandbox preflight: loopback; HTTP 200; revision=91f436295b71418cff4cf538303a59e437826777; payment.mode=sandbox_unavailable; payment.live=false; public component field=ABSENT; no POST or provider calls
+$ node scripts/store-sandbox-preflight.mjs 91f436295b71418cff4cf538303a59e437826777 sandbox
+Sandbox preflight rejected the revision, gate, or payment field set.
+Configured mode assertion exit=1
+After shutdown, 127.0.0.1:48893 listener absent.

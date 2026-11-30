@@ -1,0 +1,26 @@
+$ cmp <Round 20 loopback output> <Round 21 loopback body>
+cmp exit=0 (every output line identical).
+An initial jq summary used report labels rather than the ledger schema and returned null fields. jq keys showed the schema. The corrected comparison below projects the actual arrays and compares concurrent statuses as a multiset.
+$ jq keys <Round 21 sanitized fixture ledger>
+["actualNmiCalls","dispatches","duplicate","outcomes","renewals","revision"]
+$ jq --slurpfile previous <Round 20 sanitized fixture ledger> <schema-based summary comparison> <Round 21 sanitized fixture ledger>
+{
+  "recordCount": 15,
+  "localDispatches": 13,
+  "linkedRenewals": 3,
+  "duplicateStatuses": [
+    201,
+    409,
+    409,
+    409,
+    409,
+    409,
+    409,
+    409
+  ],
+  "replay": 200,
+  "actualNmiCalls": 0,
+  "aggregatesMatchRound20": true
+}
+$ rg checks for UUID-shaped references, token or credential JSON keys, Authorization headers, and provider URLs (matches only counted)
+No matches; fixture references use sanitized case identifiers.

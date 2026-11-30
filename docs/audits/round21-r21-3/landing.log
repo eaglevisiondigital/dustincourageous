@@ -1,0 +1,35 @@
+$ Bash [[ -v "$field" ]] and [[ -f "$destination" ]] (presence only)
+DC_NMI_SANDBOX_MERCHANT_ID=ABSENT
+DC_NMI_SANDBOX_PRIVATE_API_KEY=ABSENT
+DC_NMI_SANDBOX_PUBLIC_TOKENIZATION_KEY=ABSENT
+DC_NMI_MERCHANT_ID=ABSENT
+DC_NMI_PRIVATE_API_KEY=ABSENT
+DC_NMI_PUBLIC_TOKENIZATION_KEY=ABSENT
+DC_NMI_SANDBOX_ENABLED=ABSENT
+DC_NMI_LIVE=ABSENT
+STORE_SHIPPING_METHOD=ABSENT
+STORE_SHIPPING_HANDLING_CENTS=ABSENT
+/workspace/dustincourageous/.env=ABSENT
+/workspace/dustincourageous/.env.local=ABSENT
+/workspace/dustincourageous/.netlify/state.json=ABSENT
+/workspace/work/r21-3/.env=ABSENT
+/workspace/work/r21-3/.env.local=ABSENT
+/workspace/work/r21-3/.netlify/state.json=ABSENT
+/workspace/work/r21-3-runtime/.env=ABSENT
+/workspace/work/r21-3-runtime/.env.local=ABSENT
+/workspace/work/r21-3-runtime/.netlify/state.json=ABSENT
+
+$ git ls-remote origin refs/heads/r19-2 refs/heads/r20-2 refs/heads/r20-3 refs/pull/3/head
+cc1d440dbe3445906eab5993a59615f86ed8e4cf	refs/heads/r19-2
+cb44a144a00eb4d197b7359fba4819c190dc6faf	refs/heads/r20-2
+9e37f7986e61015c26eb2062fa5867b499a93235	refs/heads/r20-3
+e880e9da5fc385eea378bc6c108d10d1fad89d20	refs/pull/3/head
+
+$ git diff --exit-code 91f4362 origin/r20-2 -- scripts/store-functions scripts/store-preview scripts/build-store-preview.cjs package.json package-lock.json netlify.toml
+Exit 0 (no differences in enumerated checkout source paths).
+git merge-base --is-ancestor b195709 91f4362: exit 0
+git merge-base --is-ancestor 613a87a 91f4362: exit 0
+git merge-base --is-ancestor 65f1199 91f4362: exit 0
+git merge-base --is-ancestor 73c6092 91f4362: exit 0
+git merge-base --is-ancestor 011737c 91f4362: exit 0
+git merge-base --is-ancestor 91f4362 91f4362: exit 0
