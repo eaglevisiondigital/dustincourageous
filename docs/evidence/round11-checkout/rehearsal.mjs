@@ -1,0 +1,392 @@
+import assert from 'node:assert/strict';
+import { randomUUID } from 'node:crypto';
+import { once } from 'node:events';
+import { readFile } from 'node:fs/promises';
+import { createServer } from 'node:http';
+import path from 'node:path';
+import { Readable } from 'node:stream';
+import { pathToFileURL } from 'node:url';
+import storePreview from '../../../scripts/store-functions/store-preview/index.mjs';
+
+const { chromium } = await import(process.env.STORE_REHEARSAL_PLAYWRIGHT
+  ? pathToFileURL(process.env.STORE_REHEARSAL_PLAYWRIGHT).href : 'playwright');
+const env = new Map([['NETLIFY_DEV', 'true'], ['DC_NMI_SANDBOX_ENABLED', 'true']]);
+const fixtureMarkers = {
+  merchant: randomUUID(), private: randomUUID(), public: randomUUID(), blob: randomUUID(),
+};
+const tokens = { approved: randomUUID(), declined: randomUUID(), failed: randomUUID() };
+globalThis.Netlify = { env: { get: key => env.get(key) } };
+
+const records = new Map();
+const schedules = new Map();
+const renewals = new Map();
+const gatewayCalls = [];
+let blockedServerRequests = 0;
+const blockedBrowserHosts = new Set();
+let version = 0;
+let heldDispatch;
+const root = path.resolve('store-preview-dist');
+const mediaTypes = {
+  '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript', '.css': 'text/css',
+  '.json': 'application/json', '.jpeg': 'image/jpeg', '.jpg': 'image/jpeg', '.png': 'image/png',
+};
+
+function readAsRequest(incoming, url) {
+  return new Request(url, {
+    method: incoming.method, headers: incoming.headers,
+    ...(incoming.method === 'GET' ? {} : { body: Readable.toWeb(incoming), duplex: 'half' }),
+  });
+}
+
+async function route(request, pathname) {
+  if (pathname === '/api/store-preview') {
+    return storePreview(request, { deploy: {} });
+  }
+  if (pathname.startsWith('/rehearsal/')) {
+    assert.equal(request.headers.get('authorization'), `Bearer ${fixtureMarkers.blob}`);
+    const id = decodeURIComponent(path.basename(pathname));
+    assert.match(id, /^(SANDBOX|TEST)-[0-9a-f-]+$/);
+    if (request.method === 'PUT') {
+      const value = await request.json();
+      const existing = records.get(id);
+      const match = request.headers.get('if-match');
+      if ((existing && request.headers.get('if-none-match') === '*') || (match && match !== existing?.etag)) {
+        return new Response(null, { status: 412 });
+      }
+      const etag = `"${++version}"`;
+      records.set(id, { value, etag });
+      return new Response(null, { status: 200, headers: { etag } });
+    }
+    const existing = records.get(id);
+    return existing ? Response.json(existing.value, { headers: { etag: existing.etag } })
+      : new Response(null, { status: 404 });
+  }
+  if (pathname.startsWith('/fixture-gateway/')) {
+    const action = pathname.slice('/fixture-gateway/api/v5'.length);
+    assert.ok(['/payments/sale', '/subscriptions'].includes(action));
+    assert.equal(request.method, 'POST');
+    assert.equal(request.headers.get('authorization'), fixtureMarkers.private);
+    assert.equal(request.headers.get('content-type'), 'application/json');
+    const body = await request.json();
+    const orderId = body.order_details.order_id;
+    assert.match(orderId, /^SANDBOX-[0-9a-f-]+$/);
+    assert.deepEqual(Object.keys(body.payment_details), ['payment_token']);
+    assert.equal(typeof body.amount, 'number');
+    const token = body.payment_details.payment_token;
+    const outcome = Object.keys(tokens).find(key => tokens[key] === token);
+    assert.ok(outcome);
+    gatewayCalls.push({ action, orderId, amount: body.amount, outcome });
+    if (outcome === 'declined') return Response.json({ response: '2' });
+    if (outcome === 'failed') return Response.json({ response: '3' });
+    const transactionId = `fixture-txn-${orderId}`;
+    if (action === '/payments/sale') return Response.json({ response: '1', id: transactionId });
+    assert.equal(body.type, 'sale');
+    assert.equal(body.month_frequency, 1);
+    assert.equal(body.plan_payments, 0);
+    assert.equal(body.plan_amount, body.amount);
+    assert.match(body.start_date, /^\d{8}$/);
+    const subscriptionId = `fixture-sub-${orderId}`;
+    assert.ok(!schedules.has(subscriptionId));
+    schedules.set(subscriptionId, { transactionId, orderId, startsOn: body.start_date, amount: body.plan_amount });
+    if (heldDispatch?.orderId === orderId) {
+      heldDispatch.started.resolve();
+      await heldDispatch.finished.promise;
+    }
+    return Response.json({ response: '1', id: subscriptionId, transaction_id: transactionId });
+  }
+  const filename = path.resolve(root, `.${pathname}`, pathname.endsWith('/') ? 'index.html' : '');
+  assert.ok(filename.startsWith(`${root}${path.sep}`));
+  const data = await readFile(filename);
+  return new Response(data, { headers: { 'content-type': mediaTypes[path.extname(filename)] ?? 'application/octet-stream' } });
+}
+
+const server = createServer(async (incoming, outgoing) => {
+  try {
+    const url = new URL(incoming.url, origin);
+    const response = await route(readAsRequest(incoming, url), url.pathname);
+    outgoing.writeHead(response.status, Object.fromEntries(response.headers));
+    outgoing.end(Buffer.from(await response.arrayBuffer()));
+  } catch (error) {
+    if (error.code !== 'ENOENT') console.error(error);
+    outgoing.writeHead(error.code === 'ENOENT' ? 404 : 500).end();
+  }
+});
+server.listen(0, '127.0.0.1');
+await once(server, 'listening');
+const origin = `http://127.0.0.1:${server.address().port}`;
+const endpoint = `${origin}/api/store-preview`;
+const originalFetch = globalThis.fetch;
+globalThis.fetch = (input, settings) => {
+  const target = new URL(typeof input === 'string' || input instanceof URL ? input : input.url);
+  if (target.origin === origin) return originalFetch(input, { ...settings, redirect: 'error' });
+  if (target.origin === 'https://sandbox.nmi.com' &&
+      ['/api/v5/payments/sale', '/api/v5/subscriptions'].includes(target.pathname)) {
+    assert.equal(settings.redirect, 'error');
+    return originalFetch(`${origin}/fixture-gateway${target.pathname}`, settings);
+  }
+  blockedServerRequests++;
+  throw new Error('The rehearsal blocks external server requests.');
+};
+const blobUrl = origin;
+globalThis.netlifyBlobsContext = Buffer.from(JSON.stringify({
+  edgeURL: blobUrl, uncachedEdgeURL: blobUrl, siteID: 'rehearsal', token: fixtureMarkers.blob,
+})).toString('base64');
+
+function makePayload(sku, shippingMethod = 'standard', paymentToken = tokens.approved) {
+  return { requestId: randomUUID(), items: [{ sku, quantity: 1 }], shippingMethod, paymentToken };
+}
+
+async function submit(payload) {
+  const response = await fetch(endpoint, {
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload),
+  });
+  return { status: response.status, body: await response.json() };
+}
+
+function runRenewal(subscriptionId, asOf) {
+  const schedule = schedules.get(subscriptionId);
+  assert.ok(schedule);
+  if (asOf < schedule.startsOn) return null;
+  if (!renewals.has(subscriptionId)) {
+    renewals.set(subscriptionId, {
+      subscriptionId, orderId: schedule.orderId, firstChargeReference: schedule.transactionId,
+      reference: `fixture-renewal-${subscriptionId}`, amount: schedule.amount, scheduledDate: schedule.startsOn,
+    });
+  }
+  return renewals.get(subscriptionId);
+}
+
+const cases = [
+  ['BOOK1-PB', 'standard', 2298, 799, 0],
+  ['BOOK1-HC', 'priority', 3498, 1499, 0],
+  ['CLUB-CHILD', 'standard', 999, null, 999],
+  ['CLUB-FAMILY', 'standard', 1999, null, 1999],
+  ['CLUB-MINISTRY', 'standard', 4900, null, 4900],
+];
+
+let browser;
+try {
+  const revision = await (await fetch(`${origin}/store-preview/revision.json`)).json();
+  console.log(`LOOPBACK REHEARSAL commit=${revision.commit}`);
+  const gate = await (await fetch(endpoint)).json();
+  assert.equal(gate.payment.mode, 'sandbox_unavailable');
+  const unavailable = await submit(makePayload('BOOK1-PB'));
+  assert.equal(unavailable.status, 503);
+  assert.equal(unavailable.body.code, 'sandbox_configuration_missing');
+  assert.equal(gatewayCalls.length, 0);
+  assert.equal(records.size, 0);
+  console.log('Gate without inputs: catalog=200 sandbox_unavailable; checkout=503 sandbox_configuration_missing; adapter=0; records=0');
+
+  env.set('DC_NMI_SANDBOX_MERCHANT_ID', fixtureMarkers.merchant);
+  env.set('DC_NMI_SANDBOX_PRIVATE_API_KEY', fixtureMarkers.private);
+  env.set('DC_NMI_SANDBOX_PUBLIC_TOKENIZATION_KEY', fixtureMarkers.public);
+  for (const sku of ['GIFT-BOX', 'SHIRT-KIDS', 'SHIRT-ADULT']) {
+    const hold = await submit(makePayload(sku));
+    assert.equal(hold.status, 422);
+    assert.equal(hold.body.code, 'sandbox_shipping_unset');
+  }
+  assert.equal(gatewayCalls.length, 0);
+  assert.equal(records.size, 0);
+  console.log('Default merchandise quotes: GIFT-BOX, SHIRT-KIDS, SHIRT-ADULT each 422 sandbox_shipping_unset; adapter=0; records=0');
+  const configured = await (await fetch(endpoint)).json();
+  assert.equal(configured.policy.shipping.giftBoxPerBoxCents, null);
+  assert.equal(configured.policy.shipping.other, null);
+  assert.equal(configured.payment.mode, 'sandbox');
+  assert.equal(configured.payment.live, false);
+  assert.equal(configured.payment.tokenizationKey, fixtureMarkers.public);
+  assert.deepEqual(Object.keys(configured.payment).sort(), ['live', 'mode', 'tokenizationKey']);
+  console.log('Configured fixture gate: catalog=200 sandbox; live=false; only public component marker returned');
+
+  browser = await chromium.launch({ executablePath: process.env.STORE_REHEARSAL_CHROMIUM });
+  const context = await browser.newContext({ serviceWorkers: 'block' });
+  await context.route('**/*', request => {
+    const url = new URL(request.request().url());
+    if (url.origin !== origin) {
+      blockedBrowserHosts.add(url.hostname);
+      return request.abort();
+    }
+    if (url.pathname.endsWith('/nmi-payment-component.mjs')) {
+      return request.fulfill({ contentType: 'text/javascript', body: `
+        export function mountNmiPayments(container, options) {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.textContent = options.payButtonText;
+          button.onclick = async () => {
+            const result = await options.onPay({ token: window.fixtureToken });
+            if (typeof result === 'string') document.getElementById('fixture-message').textContent = result;
+          };
+          const message = document.createElement('output');
+          message.id = 'fixture-message';
+          container.replaceChildren(button);
+          container.after(message);
+          return { destroy() { button.remove(); } };
+        }` });
+    }
+    return request.continue();
+  });
+  const page = await context.newPage();
+  const pageErrors = [];
+  page.on('pageerror', error => pageErrors.push(error.message));
+
+  async function review(sku, shippingMethod = 'standard') {
+    await page.goto(`${origin}/store-preview/`);
+    await page.locator(`[data-sku="${sku}"] button`).click();
+    assert.equal(await page.locator('#cart-count').innerText(), '1');
+    await page.getByRole('button', { name: 'Review test order' }).click();
+    assert.equal(await page.locator('#checkout').isVisible(), true);
+    if (shippingMethod === 'priority') await page.getByLabel('Book shipping').selectOption('priority');
+  }
+
+  async function pay(token) {
+    await page.evaluate(value => { window.fixtureToken = value; }, token);
+    const response = page.waitForResponse(candidate => candidate.url() === endpoint && candidate.request().method() === 'POST');
+    await page.getByRole('button', { name: 'Run sandbox test' }).click();
+    return response;
+  }
+
+  const heldMerchandise = [['GIFT-BOX', 6999], ['SHIRT-KIDS', 1999], ['SHIRT-ADULT', 2500]];
+  for (const [sku] of heldMerchandise) {
+    await review(sku);
+    assert.match(await page.locator('#sandbox-payment-status').innerText(), /Shipping and handling must be configured/);
+    assert.equal(await page.getByRole('button', { name: 'Run sandbox test' }).count(), 0);
+    const response = await submit(makePayload(sku));
+    assert.equal(response.status, 422);
+    assert.equal(response.body.code, 'sandbox_shipping_unset');
+    assert.equal(gatewayCalls.length, 0);
+    assert.equal(records.size, 0);
+    console.log(`${sku}: cart=1; review=visible; sandbox quote hold; default caller POST=422 sandbox_shipping_unset; token widget=absent; adapter=0; records=0; receipt=absent`);
+    await page.evaluate(() => sessionStorage.clear());
+  }
+
+  for (const [sku, shipping, cents, shippingCents, monthlyCents] of cases) {
+    await review(sku, shipping);
+    assert.match(await page.locator('#sandbox-payment-status').innerText(), /No actual payment/);
+    const response = await pay(tokens.approved);
+    assert.equal(response.status(), 201, await response.text());
+    const { order } = await response.json();
+    assert.equal(order.items[0].sku, sku);
+    assert.equal(order.status, 'sandbox_confirmed');
+    assert.equal(order.shipping.handlingAndShippingCents, shippingCents);
+    assert.equal(order.fulfillment, 'disabled');
+    assert.equal(order.payment.chargeCents, 0);
+    assert.equal(order.payment.simulatedAmountCents, cents);
+    assert.equal(order.subscription?.monthlyCents ?? 0, monthlyCents);
+    assert.deepEqual(records.get(order.id).value.order, order);
+    const [dispatch] = gatewayCalls.filter(call => call.orderId === order.id);
+    assert.equal(dispatch.amount, cents / 100);
+    assert.equal(dispatch.action, monthlyCents ? '/subscriptions' : '/payments/sale');
+    await page.getByRole('heading', { name: 'Sandbox payment test complete' }).waitFor();
+    assert.equal(await page.getByRole('button', { name: 'Pay', exact: true }).isDisabled(), true);
+    assert.match(await page.locator('#receipt-record').innerText(), /Actual amount charged \$0\.00/);
+    const replay = await submit(response.request().postDataJSON());
+    assert.equal(replay.status, 200);
+    assert.deepEqual(replay.body.order, order);
+    assert.equal(gatewayCalls.filter(call => call.orderId === order.id).length, 1);
+    console.log(`${sku}: cart=1; review=visible; gate=sandbox; default caller POST=201; adapter=${dispatch.action} auth+token only; server cents=${cents}; shipping cents=${shippingCents ?? 'n/a'}; record=sandbox_confirmed; receipt=visible; charge=0; fulfillment=disabled; replay=200 same order one dispatch`);
+    if (monthlyCents) {
+      const { id, nextBillingDate, clubAccess } = order.subscription;
+      assert.equal(clubAccess, 'disabled');
+      assert.match(await page.locator('#receipt-subscription').innerText(), /Club access disabled/);
+      const due = nextBillingDate.replaceAll('-', '');
+      assert.equal(runRenewal(id, '19000101'), null);
+      const renewal = runRenewal(id, due);
+      assert.equal(renewal.orderId, order.id);
+      assert.equal(renewal.subscriptionId, id);
+      assert.equal(renewal.firstChargeReference, order.payment.reference);
+      assert.notEqual(renewal.reference, order.payment.reference);
+      assert.equal(renewal.amount, monthlyCents / 100);
+      assert.deepEqual(runRenewal(id, due), renewal);
+      console.log(`${sku} recurring: first charge + subscription references recorded; monthly cents=${monthlyCents}; due ${nextBillingDate}; fixture renewal links original order/subscription, has distinct transaction; replay same renewal; Club access disabled`);
+    }
+  }
+  assert.equal(schedules.size, 3);
+  assert.equal(renewals.size, 3);
+
+  const invalid = await submit({ ...makePayload('BOOK1-PB'), initialCents: 1 });
+  assert.equal(invalid.status, 400);
+  assert.equal(invalid.body.order, undefined);
+  assert.equal(gatewayCalls.length, cases.length);
+  assert.equal(records.size, cases.length);
+  console.log(`Client-price validation: 400 ${invalid.body.error}; adapter added=0; records added=0`);
+
+  for (const [key, expectedStatus, expectedCode, message] of [
+    ['declined', 402, 'test_payment_declined', /No test order was confirmed/],
+    ['failed', 409, 'test_payment_unknown', /test result needs review/],
+  ]) {
+    await review('CLUB-FAMILY');
+    const response = await pay(tokens[key]);
+    const result = await response.json();
+    assert.equal(response.status(), expectedStatus);
+    assert.equal(result.code, expectedCode);
+    assert.equal(result.order, undefined);
+    assert.equal(result.subscription, undefined);
+    assert.equal(await page.locator('#receipt').isVisible(), false);
+    assert.match(await page.locator('#cart-status').innerText(), message);
+    const id = `SANDBOX-${response.request().postDataJSON().requestId}`;
+    assert.equal(records.get(id).value.order, undefined);
+    assert.equal(records.get(id).value.subscription, undefined);
+    const replay = await submit(response.request().postDataJSON());
+    assert.equal(replay.status, expectedStatus);
+    assert.equal(gatewayCalls.filter(call => call.orderId === id).length, 1);
+    console.log(`Club ${key}: ${expectedStatus} ${expectedCode}; buyer="${result.error}"; no paid order, subscription, Club access or receipt; same submission one adapter dispatch`);
+    await page.evaluate(() => sessionStorage.clear());
+  }
+
+  const duplicate = makePayload('CLUB-FAMILY');
+  heldDispatch = {
+    orderId: `SANDBOX-${duplicate.requestId}`, started: Promise.withResolvers(), finished: Promise.withResolvers(),
+  };
+  const inProgress = submit(duplicate);
+  const earlyResult = await Promise.race([heldDispatch.started.promise, inProgress]);
+  assert.equal(earlyResult, undefined, 'The first checkout must reach the adapter');
+  const pendingReplay = await submit(duplicate);
+  heldDispatch.finished.resolve();
+  assert.equal(pendingReplay.status, 409);
+  assert.equal(pendingReplay.body.code, 'test_payment_pending');
+  const approved = await inProgress;
+  assert.equal(approved.status, 201);
+  const first = approved.body.order;
+  const replay = await submit(duplicate);
+  assert.equal(replay.status, 200);
+  assert.deepEqual(replay.body.order, first);
+  assert.equal(gatewayCalls.filter(call => call.orderId === first.id).length, 1);
+  assert.equal([...schedules.values()].filter(schedule => schedule.orderId === first.id).length, 1);
+  assert.equal(schedules.size, 4);
+  assert.equal(records.size, 8);
+  assert.equal(gatewayCalls.length, 8);
+  console.log('Concurrent Club duplicate: 201 confirmed + 409 processing; replay 200 same order/subscription; one adapter dispatch, one order, one subscription');
+
+  env.delete('DC_NMI_SANDBOX_ENABLED');
+  for (const [sku, merchandiseCents] of heldMerchandise) {
+    await review(sku);
+    await page.locator('#payment-token').selectOption({ label: 'Simulate approval' });
+    const responsePromise = page.waitForResponse(candidate => candidate.url() === endpoint && candidate.request().method() === 'POST');
+    await page.getByRole('button', { name: 'Save synthetic order' }).click();
+    const response = await responsePromise;
+    assert.equal(response.status(), 201);
+    const { order } = await response.json();
+    assert.equal(order.items[0].sku, sku);
+    assert.equal(order.status, 'synthetic_confirmed');
+    assert.equal(order.payment.quoteComplete, false);
+    assert.equal(order.payment.simulatedAmountCents, merchandiseCents);
+    assert.equal(order.shipping.handlingAndShippingCents, null);
+    assert.equal(order.payment.chargeCents, 0);
+    assert.equal(order.fulfillment, 'disabled');
+    await page.getByRole('heading', { name: 'Synthetic payment test complete' }).waitFor();
+    assert.match(await page.locator('#receipt-payment').innerText(), /Shipping and handling pending/);
+    assert.deepEqual(records.get(order.id).value.order, order);
+    assert.equal(gatewayCalls.length, 8);
+    console.log(`${sku} separate synthetic mode: cart+review=visible; POST=201 synthetic_confirmed; merchandise cents=${merchandiseCents}; shipping=unset; quote incomplete; synthetic receipt=visible; charge=0; fulfillment=disabled; account adapter=0`);
+  }
+  assert.equal(records.size, 11);
+  assert.deepEqual(pageErrors, []);
+  assert.equal(blockedServerRequests, 0);
+  assert.ok([...blockedBrowserHosts].every(host => host === 'fonts.googleapis.com'));
+  console.log(`Browser external asset requests aborted (${[...blockedBrowserHosts].join(', ') || 'none'}); browser provider requests=0; external server requests=0`);
+  console.log('LOOPBACK REHEARSAL PASS: 5 account-path variants; 3 sandbox shipping holds with separate synthetic receipts; 3 linked fixture renewals; decline/failure/duplicate covered; actual NMI calls=0');
+} finally {
+  await browser?.close();
+  server.closeAllConnections();
+  await new Promise(resolve => server.close(resolve));
+  globalThis.fetch = originalFetch;
+}
