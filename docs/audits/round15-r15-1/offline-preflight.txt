@@ -1,0 +1,21 @@
+$ netlify dev --offline --internal-disable-edge-functions --port 48893 (CLI 27.20.1, isolated; sandbox account fields absent)
+Running static server from "r15-1/store-preview-dist"
+Edge functions are disabled. Run without the --internal-disable-edge-functions flag to enable them
+Local dev server ready: http://localhost:48893
+Loaded function store-preview
+$ node scripts/store-sandbox-preflight.mjs 381b9cfde0e38d497ae9757526144a4bce89c643 sandbox_unavailable
+Sandbox preflight: loopback; HTTP 200; revision=381b9cfde0e38d497ae9757526144a4bce89c643; payment.mode=sandbox_unavailable; payment.live=false; public component field=ABSENT; no POST or provider calls
+Exit: 0
+$ node scripts/store-sandbox-preflight.mjs 381b9cfde0e38d497ae9757526144a4bce89c643 sandbox
+Sandbox preflight rejected the revision, gate, or payment field set.
+Exit: 1
+$ ss -ltnp | rg 4889
+LISTEN 0      0                  *:48893            *:*
+$ node local HTTP fixture → spawn read-only preflight in sandbox mode
+First local HTTP fixture bind: Error: listen EADDRINUSE: address already in use 127.0.0.1:48893
+DIAGNOSED-AND-FIXED: the prior offline Netlify child still held the port after the terminal interrupt; stopped that child and checked the port again.
+$ ss -ltnp '( sport = :48893 )'
+State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+$ node local HTTP fixture → spawn read-only preflight in sandbox mode
+Sandbox preflight: loopback; HTTP 200; revision=381b9cfde0e38d497ae9757526144a4bce89c643; payment.mode=sandbox; payment.live=false; public component field=PRESENT; no POST or provider calls
+Loopback fixture assertions: exact GET count=2; public component marker absent from output; provider calls=0

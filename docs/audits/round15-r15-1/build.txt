@@ -1,0 +1,4 @@
+$ git rev-parse HEAD
+381b9cfde0e38d497ae9757526144a4bce89c643
+$ node scripts/build-store-preview.cjs
+Store build exit=0
