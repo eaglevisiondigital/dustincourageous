@@ -1,0 +1,6 @@
+$ git rev-parse origin/pr-3
+e880e9da5fc385eea378bc6c108d10d1fad89d20
+$ git archive origin/pr-3 scripts/store-functions/store-preview shared | tar -x -C /workspace/work/r17-2-baseline
+$ node /workspace/work/r17-2-baseline/priority-baseline.mjs
+Exact PR #3 baseline BOOK1-PB × 2: HTTP 201 payment_gated; persisted shipping selection=priority; shipping cents=2998; charge=0
+Exact PR #3 baseline zero books: HTTP 400 "Choose a supported book shipping method."; additional records=0

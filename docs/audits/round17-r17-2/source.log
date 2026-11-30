@@ -1,0 +1,18 @@
+$ git remote get-url origin
+https://github.com/eaglevisiondigital/dustincourageous.git
+$ git merge-base --is-ancestor origin/pr-3 HEAD
+exit=0
+$ git diff --exit-code origin/r16-2 HEAD -- shared/club-membership-tiers.json scripts/store-functions/store-preview/returns-policy.cjs scripts/store-functions/store-preview/nmi.mjs
+exit=0
+$ git grep -n createLiveNmiGateway HEAD -- scripts excluded unit tests
+HEAD:scripts/store-functions/store-preview/nmi.mjs:125:export function createLiveNmiGateway({ context, env, send = fetch }) {
+$ git grep -l Pre-Order Now 57b37be -- *.html | wc -l
+25
+$ git grep -l Pre-Order Now HEAD -- *.html
+no matches, exit=1
+$ git ls-remote origin refs/heads/main refs/pull/2/head refs/pull/3/head
+57b37be469569b909095172de0cd5bc392a755b8	refs/heads/main
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2	refs/pull/2/head
+e880e9da5fc385eea378bc6c108d10d1fad89d20	refs/pull/3/head
+$ GitHub connector get_pr_info repository=eaglevisiondigital/dustincourageous pr_number=3
+{"state":"open","draft":true,"merged":false,"head_sha":"e880e9da5fc385eea378bc6c108d10d1fad89d20","base":"main","base_sha":"57b37be469569b909095172de0cd5bc392a755b8"}

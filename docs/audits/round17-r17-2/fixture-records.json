@@ -1,0 +1,684 @@
+{
+  "revision": "0843ea4e5c0915d8c6c849d4d1df38d4d7f33f04",
+  "outcomes": [
+    {
+      "id": "SANDBOX-1a260167-9b78-4405-95d0-a272c22f0b5d",
+      "outcome": "confirmed",
+      "order": {
+        "items": [
+          {
+            "sku": "BOOK1-PB",
+            "name": "The No-Fear Secret™",
+            "option": "Paperback",
+            "quantity": 1,
+            "unitCents": 1499,
+            "interval": null,
+            "shippable": true
+          },
+          {
+            "sku": "CLUB-FAMILY",
+            "name": "Adventure Club",
+            "option": "Family",
+            "quantity": 1,
+            "unitCents": 1999,
+            "interval": "month",
+            "shippable": false
+          }
+        ],
+        "status": "sandbox_confirmed",
+        "shipping": {
+          "status": "configured",
+          "method": "Priority book shipping",
+          "handlingAndShippingCents": 1499,
+          "components": [
+            {
+              "method": "Priority book shipping",
+              "cents": 1499
+            }
+          ],
+          "selection": "priority",
+          "address": {
+            "line1": "123 Example Street",
+            "city": "Example City",
+            "region": "TX",
+            "postalCode": "00000",
+            "country": "US"
+          }
+        },
+        "payment": {
+          "mode": "sandbox",
+          "status": "test_approved",
+          "chargeCents": 0,
+          "simulatedAmountCents": 4997,
+          "quoteComplete": true,
+          "reference": "fixture-txn-SANDBOX-1a260167-9b78-4405-95d0-a272c22f0b5d"
+        },
+        "subscription": {
+          "id": "fixture-sub-SANDBOX-1a260167-9b78-4405-95d0-a272c22f0b5d",
+          "status": "sandbox_active",
+          "monthlyCents": 1999,
+          "interval": "month",
+          "nextBillingDate": "2026-12-30",
+          "clubAccess": "disabled"
+        },
+        "fulfillment": "disabled"
+      }
+    },
+    {
+      "id": "SANDBOX-1cef6d9a-c6c7-49fe-91ba-a2b71a41a0e2",
+      "outcome": "confirmed",
+      "order": {
+        "items": [
+          {
+            "sku": "CLUB-MINISTRY",
+            "name": "Adventure Club",
+            "option": "Ministry or homeschool",
+            "quantity": 1,
+            "unitCents": 4900,
+            "interval": "month",
+            "shippable": false
+          }
+        ],
+        "status": "sandbox_confirmed",
+        "shipping": {
+          "status": "not_applicable",
+          "method": null,
+          "handlingAndShippingCents": null,
+          "components": [],
+          "selection": "standard",
+          "address": null
+        },
+        "payment": {
+          "mode": "sandbox",
+          "status": "test_approved",
+          "chargeCents": 0,
+          "simulatedAmountCents": 4900,
+          "quoteComplete": true,
+          "reference": "fixture-txn-SANDBOX-1cef6d9a-c6c7-49fe-91ba-a2b71a41a0e2"
+        },
+        "subscription": {
+          "id": "fixture-sub-SANDBOX-1cef6d9a-c6c7-49fe-91ba-a2b71a41a0e2",
+          "status": "sandbox_active",
+          "monthlyCents": 4900,
+          "interval": "month",
+          "nextBillingDate": "2026-12-30",
+          "clubAccess": "disabled"
+        },
+        "fulfillment": "disabled"
+      }
+    },
+    {
+      "id": "SANDBOX-203ad8a3-9e60-49a6-a74e-58e7cdfd8f6e",
+      "outcome": "confirmed",
+      "order": {
+        "items": [
+          {
+            "sku": "CLUB-FAMILY",
+            "name": "Adventure Club",
+            "option": "Family",
+            "quantity": 1,
+            "unitCents": 1999,
+            "interval": "month",
+            "shippable": false
+          }
+        ],
+        "status": "sandbox_confirmed",
+        "shipping": {
+          "status": "not_applicable",
+          "method": null,
+          "handlingAndShippingCents": null,
+          "components": [],
+          "selection": "standard",
+          "address": null
+        },
+        "payment": {
+          "mode": "sandbox",
+          "status": "test_approved",
+          "chargeCents": 0,
+          "simulatedAmountCents": 1999,
+          "quoteComplete": true,
+          "reference": "fixture-txn-SANDBOX-203ad8a3-9e60-49a6-a74e-58e7cdfd8f6e"
+        },
+        "subscription": {
+          "id": "fixture-sub-SANDBOX-203ad8a3-9e60-49a6-a74e-58e7cdfd8f6e",
+          "status": "sandbox_active",
+          "monthlyCents": 1999,
+          "interval": "month",
+          "nextBillingDate": "2026-12-30",
+          "clubAccess": "disabled"
+        },
+        "fulfillment": "disabled"
+      }
+    },
+    {
+      "id": "SANDBOX-4ada1923-2359-4967-8bc7-e7c7256deeb4",
+      "outcome": "confirmed",
+      "order": {
+        "items": [
+          {
+            "sku": "BOOK1-PB",
+            "name": "The No-Fear Secret™",
+            "option": "Paperback",
+            "quantity": 1,
+            "unitCents": 1499,
+            "interval": null,
+            "shippable": true
+          }
+        ],
+        "status": "sandbox_confirmed",
+        "shipping": {
+          "status": "configured",
+          "method": "Standard book shipping",
+          "handlingAndShippingCents": 799,
+          "components": [
+            {
+              "method": "Standard book shipping",
+              "cents": 799
+            }
+          ],
+          "selection": "standard",
+          "address": {
+            "line1": "123 Example Street",
+            "city": "Example City",
+            "region": "TX",
+            "postalCode": "00000",
+            "country": "US"
+          }
+        },
+        "payment": {
+          "mode": "sandbox",
+          "status": "test_approved",
+          "chargeCents": 0,
+          "simulatedAmountCents": 2298,
+          "quoteComplete": true,
+          "reference": "fixture-txn-SANDBOX-4ada1923-2359-4967-8bc7-e7c7256deeb4"
+        },
+        "subscription": null,
+        "fulfillment": "disabled"
+      }
+    },
+    {
+      "id": "SANDBOX-669dd1ea-1bf9-4ec9-9c41-1e40249f9d76",
+      "outcome": "confirmed",
+      "order": {
+        "items": [
+          {
+            "sku": "CLUB-FAMILY",
+            "name": "Adventure Club",
+            "option": "Family",
+            "quantity": 1,
+            "unitCents": 1999,
+            "interval": "month",
+            "shippable": false
+          }
+        ],
+        "status": "sandbox_confirmed",
+        "shipping": {
+          "status": "not_applicable",
+          "method": null,
+          "handlingAndShippingCents": null,
+          "components": [],
+          "selection": "standard",
+          "address": null
+        },
+        "payment": {
+          "mode": "sandbox",
+          "status": "test_approved",
+          "chargeCents": 0,
+          "simulatedAmountCents": 1999,
+          "quoteComplete": true,
+          "reference": "fixture-txn-SANDBOX-669dd1ea-1bf9-4ec9-9c41-1e40249f9d76"
+        },
+        "subscription": {
+          "id": "fixture-sub-SANDBOX-669dd1ea-1bf9-4ec9-9c41-1e40249f9d76",
+          "status": "sandbox_active",
+          "monthlyCents": 1999,
+          "interval": "month",
+          "nextBillingDate": "2026-12-30",
+          "clubAccess": "disabled"
+        },
+        "fulfillment": "disabled"
+      }
+    },
+    {
+      "id": "SANDBOX-67534c89-36a8-4854-b6a5-7cb0a6f09fcf",
+      "outcome": "confirmed",
+      "order": {
+        "items": [
+          {
+            "sku": "CLUB-CHILD",
+            "name": "Adventure Club",
+            "option": "Child",
+            "quantity": 1,
+            "unitCents": 999,
+            "interval": "month",
+            "shippable": false
+          }
+        ],
+        "status": "sandbox_confirmed",
+        "shipping": {
+          "status": "not_applicable",
+          "method": null,
+          "handlingAndShippingCents": null,
+          "components": [],
+          "selection": "standard",
+          "address": null
+        },
+        "payment": {
+          "mode": "sandbox",
+          "status": "test_approved",
+          "chargeCents": 0,
+          "simulatedAmountCents": 999,
+          "quoteComplete": true,
+          "reference": "fixture-txn-SANDBOX-67534c89-36a8-4854-b6a5-7cb0a6f09fcf"
+        },
+        "subscription": {
+          "id": "fixture-sub-SANDBOX-67534c89-36a8-4854-b6a5-7cb0a6f09fcf",
+          "status": "sandbox_active",
+          "monthlyCents": 999,
+          "interval": "month",
+          "nextBillingDate": "2026-12-30",
+          "clubAccess": "disabled"
+        },
+        "fulfillment": "disabled"
+      }
+    },
+    {
+      "id": "SANDBOX-68cb3000-1d65-4d20-a17d-71bf176254f9",
+      "outcome": "unknown",
+      "order": null
+    },
+    {
+      "id": "SANDBOX-9bfc3821-3c37-41e1-8eea-2e7dddfafbc8",
+      "outcome": "confirmed",
+      "order": {
+        "items": [
+          {
+            "sku": "CLUB-CHILD",
+            "name": "Adventure Club",
+            "option": "Child",
+            "quantity": 1,
+            "unitCents": 999,
+            "interval": "month",
+            "shippable": false
+          }
+        ],
+        "status": "sandbox_confirmed",
+        "shipping": {
+          "status": "not_applicable",
+          "method": null,
+          "handlingAndShippingCents": null,
+          "components": [],
+          "selection": "standard",
+          "address": null
+        },
+        "payment": {
+          "mode": "sandbox",
+          "status": "test_approved",
+          "chargeCents": 0,
+          "simulatedAmountCents": 999,
+          "quoteComplete": true,
+          "reference": "fixture-txn-SANDBOX-9bfc3821-3c37-41e1-8eea-2e7dddfafbc8"
+        },
+        "subscription": {
+          "id": "fixture-sub-SANDBOX-9bfc3821-3c37-41e1-8eea-2e7dddfafbc8",
+          "status": "sandbox_active",
+          "monthlyCents": 999,
+          "interval": "month",
+          "nextBillingDate": "2026-12-30",
+          "clubAccess": "disabled"
+        },
+        "fulfillment": "disabled"
+      }
+    },
+    {
+      "id": "SANDBOX-bf5aea93-6113-4d1f-9a12-395095b1571e",
+      "outcome": "unknown",
+      "order": null
+    },
+    {
+      "id": "SANDBOX-c319bc36-d5e0-4fc9-a511-49ebe481350f",
+      "outcome": "confirmed",
+      "order": {
+        "items": [
+          {
+            "sku": "BOOK1-HC",
+            "name": "The No-Fear Secret™",
+            "option": "Hardcover",
+            "quantity": 1,
+            "unitCents": 1999,
+            "interval": null,
+            "shippable": true
+          }
+        ],
+        "status": "sandbox_confirmed",
+        "shipping": {
+          "status": "configured",
+          "method": "Priority book shipping",
+          "handlingAndShippingCents": 1499,
+          "components": [
+            {
+              "method": "Priority book shipping",
+              "cents": 1499
+            }
+          ],
+          "selection": "priority",
+          "address": {
+            "line1": "123 Example Street",
+            "city": "Example City",
+            "region": "TX",
+            "postalCode": "00000",
+            "country": "US"
+          }
+        },
+        "payment": {
+          "mode": "sandbox",
+          "status": "test_approved",
+          "chargeCents": 0,
+          "simulatedAmountCents": 3498,
+          "quoteComplete": true,
+          "reference": "fixture-txn-SANDBOX-c319bc36-d5e0-4fc9-a511-49ebe481350f"
+        },
+        "subscription": null,
+        "fulfillment": "disabled"
+      }
+    },
+    {
+      "id": "SANDBOX-db14a6fe-b70e-4221-b30a-16cddac95dbc",
+      "outcome": "confirmed",
+      "order": {
+        "items": [
+          {
+            "sku": "BOOK1-PB",
+            "name": "The No-Fear Secret™",
+            "option": "Paperback",
+            "quantity": 1,
+            "unitCents": 1499,
+            "interval": null,
+            "shippable": true
+          }
+        ],
+        "status": "sandbox_confirmed",
+        "shipping": {
+          "status": "configured",
+          "method": "Standard book shipping",
+          "handlingAndShippingCents": 799,
+          "components": [
+            {
+              "method": "Standard book shipping",
+              "cents": 799
+            }
+          ],
+          "selection": "standard",
+          "address": {
+            "line1": "123 Example Street",
+            "city": "Example City",
+            "region": "TX",
+            "postalCode": "00000",
+            "country": "US"
+          }
+        },
+        "payment": {
+          "mode": "sandbox",
+          "status": "test_approved",
+          "chargeCents": 0,
+          "simulatedAmountCents": 2298,
+          "quoteComplete": true,
+          "reference": "fixture-txn-SANDBOX-db14a6fe-b70e-4221-b30a-16cddac95dbc"
+        },
+        "subscription": null,
+        "fulfillment": "disabled"
+      }
+    },
+    {
+      "id": "SANDBOX-ff4aec3f-a8ce-4994-8256-610d197ff35a",
+      "outcome": "declined",
+      "order": null
+    },
+    {
+      "id": "TEST-3f9936ec-3060-416a-8606-ee9d01501d61",
+      "outcome": "confirmed",
+      "order": {
+        "items": [
+          {
+            "sku": "SHIRT-KIDS",
+            "name": "No Fear Here! T-shirt",
+            "option": "Kids",
+            "quantity": 1,
+            "unitCents": 1999,
+            "interval": null,
+            "shippable": true
+          }
+        ],
+        "status": "synthetic_confirmed",
+        "shipping": {
+          "status": "pending_approval",
+          "method": "T-shirt shipping and handling",
+          "handlingAndShippingCents": null,
+          "components": [
+            {
+              "method": "T-shirt shipping and handling",
+              "cents": null
+            }
+          ],
+          "selection": "standard",
+          "address": {
+            "line1": "123 Example Street",
+            "city": "Example City",
+            "region": "TX",
+            "postalCode": "00000",
+            "country": "US"
+          }
+        },
+        "payment": {
+          "mode": "synthetic",
+          "status": "test_approved",
+          "chargeCents": 0,
+          "simulatedAmountCents": 1999,
+          "quoteComplete": false,
+          "reference": "synthetic-txn-TEST-3f9936ec-3060-416a-8606-ee9d01501d61"
+        },
+        "subscription": null,
+        "fulfillment": "disabled"
+      }
+    },
+    {
+      "id": "TEST-66447ee1-8090-44e1-b204-33e17b5f5dda",
+      "outcome": "confirmed",
+      "order": {
+        "items": [
+          {
+            "sku": "SHIRT-ADULT",
+            "name": "No Fear Here! T-shirt",
+            "option": "Adult",
+            "quantity": 1,
+            "unitCents": 2500,
+            "interval": null,
+            "shippable": true
+          }
+        ],
+        "status": "synthetic_confirmed",
+        "shipping": {
+          "status": "pending_approval",
+          "method": "T-shirt shipping and handling",
+          "handlingAndShippingCents": null,
+          "components": [
+            {
+              "method": "T-shirt shipping and handling",
+              "cents": null
+            }
+          ],
+          "selection": "standard",
+          "address": {
+            "line1": "123 Example Street",
+            "city": "Example City",
+            "region": "TX",
+            "postalCode": "00000",
+            "country": "US"
+          }
+        },
+        "payment": {
+          "mode": "synthetic",
+          "status": "test_approved",
+          "chargeCents": 0,
+          "simulatedAmountCents": 2500,
+          "quoteComplete": false,
+          "reference": "synthetic-txn-TEST-66447ee1-8090-44e1-b204-33e17b5f5dda"
+        },
+        "subscription": null,
+        "fulfillment": "disabled"
+      }
+    },
+    {
+      "id": "TEST-983a5ec6-29e0-4a1a-81cc-b14bd3674472",
+      "outcome": "confirmed",
+      "order": {
+        "items": [
+          {
+            "sku": "GIFT-BOX",
+            "name": "No-Fear Gift Box",
+            "option": null,
+            "quantity": 1,
+            "unitCents": 6999,
+            "interval": null,
+            "shippable": true
+          }
+        ],
+        "status": "synthetic_confirmed",
+        "shipping": {
+          "status": "pending_approval",
+          "method": "Gift Box shipping and handling",
+          "handlingAndShippingCents": null,
+          "components": [
+            {
+              "method": "Gift Box shipping and handling",
+              "cents": null
+            }
+          ],
+          "selection": "standard",
+          "address": {
+            "line1": "123 Example Street",
+            "city": "Example City",
+            "region": "TX",
+            "postalCode": "00000",
+            "country": "US"
+          }
+        },
+        "payment": {
+          "mode": "synthetic",
+          "status": "test_approved",
+          "chargeCents": 0,
+          "simulatedAmountCents": 6999,
+          "quoteComplete": false,
+          "reference": "synthetic-txn-TEST-983a5ec6-29e0-4a1a-81cc-b14bd3674472"
+        },
+        "subscription": null,
+        "fulfillment": "disabled"
+      }
+    }
+  ],
+  "dispatches": [
+    {
+      "action": "/payments/sale",
+      "orderId": "SANDBOX-db14a6fe-b70e-4221-b30a-16cddac95dbc",
+      "amount": 22.98,
+      "outcome": "approved"
+    },
+    {
+      "action": "/payments/sale",
+      "orderId": "SANDBOX-c319bc36-d5e0-4fc9-a511-49ebe481350f",
+      "amount": 34.98,
+      "outcome": "approved"
+    },
+    {
+      "action": "/subscriptions",
+      "orderId": "SANDBOX-67534c89-36a8-4854-b6a5-7cb0a6f09fcf",
+      "amount": 9.99,
+      "outcome": "approved"
+    },
+    {
+      "action": "/subscriptions",
+      "orderId": "SANDBOX-203ad8a3-9e60-49a6-a74e-58e7cdfd8f6e",
+      "amount": 19.99,
+      "outcome": "approved"
+    },
+    {
+      "action": "/subscriptions",
+      "orderId": "SANDBOX-1cef6d9a-c6c7-49fe-91ba-a2b71a41a0e2",
+      "amount": 49,
+      "outcome": "approved"
+    },
+    {
+      "action": "/subscriptions",
+      "orderId": "SANDBOX-ff4aec3f-a8ce-4994-8256-610d197ff35a",
+      "amount": 19.99,
+      "outcome": "declined"
+    },
+    {
+      "action": "/subscriptions",
+      "orderId": "SANDBOX-bf5aea93-6113-4d1f-9a12-395095b1571e",
+      "amount": 42.97,
+      "outcome": "failed"
+    },
+    {
+      "action": "/subscriptions",
+      "orderId": "SANDBOX-669dd1ea-1bf9-4ec9-9c41-1e40249f9d76",
+      "amount": 19.99,
+      "outcome": "approved"
+    },
+    {
+      "action": "/subscriptions",
+      "orderId": "SANDBOX-68cb3000-1d65-4d20-a17d-71bf176254f9",
+      "amount": 19.99,
+      "outcome": "unlinked"
+    },
+    {
+      "action": "/subscriptions",
+      "orderId": "SANDBOX-1a260167-9b78-4405-95d0-a272c22f0b5d",
+      "amount": 49.97,
+      "outcome": "approved"
+    },
+    {
+      "action": "/subscriptions",
+      "orderId": "SANDBOX-9bfc3821-3c37-41e1-8eea-2e7dddfafbc8",
+      "amount": 9.99,
+      "outcome": "approved"
+    },
+    {
+      "action": "/payments/sale",
+      "orderId": "SANDBOX-4ada1923-2359-4967-8bc7-e7c7256deeb4",
+      "amount": 22.98,
+      "outcome": "approved"
+    }
+  ],
+  "renewals": [
+    {
+      "subscriptionId": "fixture-sub-SANDBOX-67534c89-36a8-4854-b6a5-7cb0a6f09fcf",
+      "orderId": "SANDBOX-67534c89-36a8-4854-b6a5-7cb0a6f09fcf",
+      "firstChargeReference": "fixture-txn-SANDBOX-67534c89-36a8-4854-b6a5-7cb0a6f09fcf",
+      "reference": "fixture-renewal-fixture-sub-SANDBOX-67534c89-36a8-4854-b6a5-7cb0a6f09fcf",
+      "amount": 9.99,
+      "scheduledDate": "20261230",
+      "status": "approved"
+    },
+    {
+      "subscriptionId": "fixture-sub-SANDBOX-203ad8a3-9e60-49a6-a74e-58e7cdfd8f6e",
+      "orderId": "SANDBOX-203ad8a3-9e60-49a6-a74e-58e7cdfd8f6e",
+      "firstChargeReference": "fixture-txn-SANDBOX-203ad8a3-9e60-49a6-a74e-58e7cdfd8f6e",
+      "reference": "fixture-renewal-fixture-sub-SANDBOX-203ad8a3-9e60-49a6-a74e-58e7cdfd8f6e",
+      "amount": 19.99,
+      "scheduledDate": "20261230",
+      "status": "approved"
+    },
+    {
+      "subscriptionId": "fixture-sub-SANDBOX-1cef6d9a-c6c7-49fe-91ba-a2b71a41a0e2",
+      "orderId": "SANDBOX-1cef6d9a-c6c7-49fe-91ba-a2b71a41a0e2",
+      "firstChargeReference": "fixture-txn-SANDBOX-1cef6d9a-c6c7-49fe-91ba-a2b71a41a0e2",
+      "reference": "fixture-renewal-fixture-sub-SANDBOX-1cef6d9a-c6c7-49fe-91ba-a2b71a41a0e2",
+      "amount": 49,
+      "scheduledDate": "20261230",
+      "status": "approved"
+    }
+  ],
+  "actualNmiCalls": 0
+}
