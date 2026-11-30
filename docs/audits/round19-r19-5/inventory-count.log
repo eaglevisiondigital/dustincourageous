@@ -1,0 +1,4 @@
+$ python inventory-template.py inputs.json
+{"gate_total": 72, "verdict_counts": {"NOT READY": 43, "READY": 29}, "not_ready_by_owner": {"MERCHANT SIDE": 8, "DAVID": 23, "ENGINEER": 12}, "inventory": "docs/launch/2026-11-30-round19-launch-gate-inventory.md"}
+Validation: exact rows, closing list, returns placements, screenshots, source links and local evidence.
+PASS 72 unique named gates, all 43 unmet gates listed once with exact owners in closing statement, 14 verbatim returns placements, 10 screenshots and complete evidence files.

@@ -1,0 +1,91 @@
+$ python static-readback.py 57b37be469569b909095172de0cd5bc392a755b8 ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 e880e9da5fc385eea378bc6c108d10d1fad89d20 91f436295b71418cff4cf538303a59e437826777
+# Rulings ancestry
+git merge-base --is-ancestor 37aa25f56c94810abaa78fb01e10548f5b2a417b ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 -> 1
+git merge-base --is-ancestor 4e6c73ae9e98f143261c850ca04e11c994ed7dd5 ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 -> 1
+git merge-base --is-ancestor f1e6bea ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 -> 0
+git merge-base --is-ancestor 9389ba6 ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 -> 0
+git merge-base --is-ancestor c7d712c ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 -> 0
+git merge-base --is-ancestor d58e6e8 ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 -> 0
+git merge-base --is-ancestor c06b8f6 ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 -> 0
+git merge-base --is-ancestor 9aa30f4 ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 -> 1
+git merge-base --is-ancestor 02c1418 ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 -> 1
+git ls-tree -d --name-only ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 club-app -> club-app
+git merge-base --is-ancestor 37aa25f56c94810abaa78fb01e10548f5b2a417b e880e9da5fc385eea378bc6c108d10d1fad89d20 -> 1
+git merge-base --is-ancestor 4e6c73ae9e98f143261c850ca04e11c994ed7dd5 e880e9da5fc385eea378bc6c108d10d1fad89d20 -> 1
+git merge-base --is-ancestor f1e6bea e880e9da5fc385eea378bc6c108d10d1fad89d20 -> 1
+git merge-base --is-ancestor 9389ba6 e880e9da5fc385eea378bc6c108d10d1fad89d20 -> 1
+git merge-base --is-ancestor c7d712c e880e9da5fc385eea378bc6c108d10d1fad89d20 -> 1
+git merge-base --is-ancestor d58e6e8 e880e9da5fc385eea378bc6c108d10d1fad89d20 -> 1
+git merge-base --is-ancestor c06b8f6 e880e9da5fc385eea378bc6c108d10d1fad89d20 -> 1
+git merge-base --is-ancestor 9aa30f4 e880e9da5fc385eea378bc6c108d10d1fad89d20 -> 0
+git merge-base --is-ancestor 02c1418 e880e9da5fc385eea378bc6c108d10d1fad89d20 -> 0
+git ls-tree -d --name-only e880e9da5fc385eea378bc6c108d10d1fad89d20 club-app -> <empty>
+# Returns, membership and current copy
+PASS git show ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:shipping-returns.html #direct-order-returns-policy "All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded."
+PASS git show ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:dustin-courageous-netlify/shipping-returns.html #direct-order-returns-policy "All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded."
+PASS git show ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:shared/club-membership-tiers.json [["CLUB-CHILD", 999, "month"], ["CLUB-FAMILY", 1999, "month"], ["CLUB-MINISTRY", 4900, "month"]]
+PASS git show e880e9da5fc385eea378bc6c108d10d1fad89d20:shipping-returns.html #direct-order-returns-policy "All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded."
+PASS git show e880e9da5fc385eea378bc6c108d10d1fad89d20:dustin-courageous-netlify/shipping-returns.html #direct-order-returns-policy "All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded."
+PASS git show e880e9da5fc385eea378bc6c108d10d1fad89d20:shared/club-membership-tiers.json [["CLUB-CHILD", 999, "month"], ["CLUB-FAMILY", 1999, "month"], ["CLUB-MINISTRY", 4900, "month"]]
+PASS git show ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:shared/returns-policy.json "All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded."
+PASS git show e880e9da5fc385eea378bc6c108d10d1fad89d20:scripts/store-functions/store-preview/returns-policy.cjs "module.exports = 'All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.';"
+git grep -lFi 'Pre-Order Now' 57b37be469569b909095172de0cd5bc392a755b8 -- '*.html' -> 0, 25 matching paths
+57b37be469569b909095172de0cd5bc392a755b8:about.html
+57b37be469569b909095172de0cd5bc392a755b8:adventure-club.html
+57b37be469569b909095172de0cd5bc392a755b8:books.html
+57b37be469569b909095172de0cd5bc392a755b8:contact.html
+57b37be469569b909095172de0cd5bc392a755b8:dustin-courageous-netlify/about.html
+57b37be469569b909095172de0cd5bc392a755b8:dustin-courageous-netlify/adventure-club.html
+57b37be469569b909095172de0cd5bc392a755b8:dustin-courageous-netlify/books.html
+57b37be469569b909095172de0cd5bc392a755b8:dustin-courageous-netlify/contact.html
+57b37be469569b909095172de0cd5bc392a755b8:dustin-courageous-netlify/gear.html
+57b37be469569b909095172de0cd5bc392a755b8:dustin-courageous-netlify/gift-box.html
+57b37be469569b909095172de0cd5bc392a755b8:dustin-courageous-netlify/index.html
+57b37be469569b909095172de0cd5bc392a755b8:dustin-courageous-netlify/meet-dustin.html
+57b37be469569b909095172de0cd5bc392a755b8:dustin-courageous-netlify/parents.html
+57b37be469569b909095172de0cd5bc392a755b8:dustin-courageous-netlify/privacy.html
+57b37be469569b909095172de0cd5bc392a755b8:dustin-courageous-netlify/shipping-returns.html
+57b37be469569b909095172de0cd5bc392a755b8:dustin-courageous-netlify/terms.html
+57b37be469569b909095172de0cd5bc392a755b8:gear.html
+57b37be469569b909095172de0cd5bc392a755b8:gift-box.html
+57b37be469569b909095172de0cd5bc392a755b8:index.html
+57b37be469569b909095172de0cd5bc392a755b8:meet-dustin.html
+57b37be469569b909095172de0cd5bc392a755b8:parents-updated.html
+57b37be469569b909095172de0cd5bc392a755b8:parents.html
+57b37be469569b909095172de0cd5bc392a755b8:privacy.html
+57b37be469569b909095172de0cd5bc392a755b8:shipping-returns.html
+57b37be469569b909095172de0cd5bc392a755b8:terms.html
+git grep -lFi 'Pre-Order Now' ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 -- '*.html' -> 1, 0 matching paths
+git grep -lFi 'Pre-Order Now' e880e9da5fc385eea378bc6c108d10d1fad89d20 -- '*.html' -> 1, 0 matching paths
+# Club content wording
+git grep -IinE 'Dear (God|Jesus),' ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 -- club-app/src ':(exclude)*database.types.ts' -> 0
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/BookOneActivityZone.tsx:27:    tip: "Begin with 'Dear God,' and speak from your heart."
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/FaithContentAdmin.tsx:165:    setDayTitle(""); setDayBody(""); setDayPrayer("Dear God, "); setDayAction(""); setDayNumber(String(Number(dayNumber)+1));
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/FaithContentAdmin.tsx:183:    setPrayerTitle(""); setPrayerSlug(""); setPrayerText("Dear God, ");
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/FaithContentAdmin.tsx:277:              <label className="full">Prayer prompt <span className="optional">(must begin “Dear God,”)</span><textarea value={dayPrayer} onChange={e=>setDayPrayer(e.target.value)} placeholder="Dear God, ..." /></label>
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/FaithContentAdmin.tsx:294:            <label className="full">Prayer <span className="optional">(must begin “Dear God,”)</span><textarea required value={prayerText} onChange={e=>setPrayerText(e.target.value)} placeholder="Dear God, ..." /></label>
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/FamilyFaithAdmin.tsx:62:  const [prayer,setPrayer]=useState("Dear God, ");
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/FamilyFaithAdmin.tsx:135:    setPrayer("Dear God, ");
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/FamilyFaithAdmin.tsx:219:              Pray Together <span className="optional">(must begin “Dear God,”)</span>
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/FamilyFaithAdmin.tsx:220:              <textarea value={prayer} onChange={(event)=>setPrayer(event.target.value)} placeholder="Dear God, ..."/>
+git grep -IinE '\\b(occult|witchcraft|sorcery|horror|haunted|possessed|jump scare|scary|nightmare|devil|satan|demon|lucifer|beelzebub)\\b' ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 -- club-app/src ':(exclude)*database.types.ts' -> 1
+# Production publish and Club production guard
+git show 57b37be469569b909095172de0cd5bc392a755b8:netlify.toml -> {"publish": ".", "command": "node scripts/social-preview.cjs", "production": {}}
+git show ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:netlify.toml -> {"publish": "dist", "command": "npm ci --ignore-scripts && npm run build", "production": {"ignore": "exit 0", "command": "exit 1"}}
+git show ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/netlify.toml -> {"publish": "dist", "command": "npm run build", "production": {"ignore": "exit 0", "command": "exit 1"}}
+# Gift Box and book shipping configuration names
+git grep shipping checkout settings at ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 -> 1
+git grep shipping checkout settings at e880e9da5fc385eea378bc6c108d10d1fad89d20 -> 0
+e880e9da5fc385eea378bc6c108d10d1fad89d20:scripts/store-functions/store-preview/shipping.mjs:16:    bookStandardPerBookCents: 799,
+e880e9da5fc385eea378bc6c108d10d1fad89d20:scripts/store-functions/store-preview/shipping.mjs:17:    bookPriorityPerBookCents: 1499,
+e880e9da5fc385eea378bc6c108d10d1fad89d20:scripts/store-functions/store-preview/shipping.mjs:18:    giftBoxPerBoxCents: centsFromConfig(env('STORE_GIFT_BOX_SHIPPING_PER_BOX_CENTS')?.trim()),
+e880e9da5fc385eea378bc6c108d10d1fad89d20:scripts/store-functions/store-preview/shipping.mjs:28:    const rate = selection === 'priority' ? config.bookPriorityPerBookCents : config.bookStandardPerBookCents;
+e880e9da5fc385eea378bc6c108d10d1fad89d20:scripts/store-functions/store-preview/shipping.mjs:34:    const rate = config.giftBoxPerBoxCents;
+git grep shipping checkout settings at 91f436295b71418cff4cf538303a59e437826777 -> 0
+91f436295b71418cff4cf538303a59e437826777:scripts/store-functions/store-preview/shipping.mjs:12:const giftBoxPerBoxCents = Object.freeze({ standard: 1500, priority: 2299, overnight: 4500 });
+91f436295b71418cff4cf538303a59e437826777:scripts/store-functions/store-preview/shipping.mjs:24:    bookStandardPerBookCents: 799,
+91f436295b71418cff4cf538303a59e437826777:scripts/store-functions/store-preview/shipping.mjs:25:    bookPriorityPerBookCents: 1499,
+91f436295b71418cff4cf538303a59e437826777:scripts/store-functions/store-preview/shipping.mjs:26:    giftBoxPerBoxCents,
+91f436295b71418cff4cf538303a59e437826777:scripts/store-functions/store-preview/shipping.mjs:47:      ? config.bookPriorityPerBookCents
+91f436295b71418cff4cf538303a59e437826777:scripts/store-functions/store-preview/shipping.mjs:48:      : config.bookStandardPerBookCents * bookQuantity;
+91f436295b71418cff4cf538303a59e437826777:scripts/store-functions/store-preview/shipping.mjs:56:      cents: config.giftBoxPerBoxCents[giftBoxSelection] * boxQuantity,

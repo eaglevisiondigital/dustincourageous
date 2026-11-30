@@ -1,0 +1,15 @@
+$ node shipping-readback.mjs ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 e880e9da5fc385eea378bc6c108d10d1fad89d20 91f436295b71418cff4cf538303a59e437826777
+$ git show ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:scripts/store-functions/store-preview/shipping.mjs
+FAIL ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 standard {"configuredCents":null,"expectedCents":1500,"reason":"shipping module absent"}
+FAIL ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 priority {"configuredCents":null,"expectedCents":2299,"reason":"shipping module absent"}
+FAIL ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 overnight {"configuredCents":null,"expectedCents":4500,"reason":"shipping module absent"}
+$ git show e880e9da5fc385eea378bc6c108d10d1fad89d20:scripts/store-functions/store-preview/shipping.mjs
+e880e9da5fc385eea378bc6c108d10d1fad89d20 book shipping config {"standardPerBookCents":799,"priorityPerBookCents":1499}
+FAIL e880e9da5fc385eea378bc6c108d10d1fad89d20 standard {"configuredCents":null,"quotedCents":null,"expectedCents":1500,"quoteStatus":"pending_approval"}
+FAIL e880e9da5fc385eea378bc6c108d10d1fad89d20 priority {"configuredCents":null,"quotedCents":null,"expectedCents":2299,"quoteStatus":"pending_approval"}
+FAIL e880e9da5fc385eea378bc6c108d10d1fad89d20 overnight {"configuredCents":null,"quotedCents":null,"expectedCents":4500,"quoteStatus":"pending_approval"}
+$ git show 91f436295b71418cff4cf538303a59e437826777:scripts/store-functions/store-preview/shipping.mjs
+91f436295b71418cff4cf538303a59e437826777 book shipping config {"standardPerBookCents":799,"priorityPerBookCents":1499}
+PASS 91f436295b71418cff4cf538303a59e437826777 standard {"configuredCents":1500,"quotedCents":1500,"expectedCents":1500,"quoteStatus":"configured"}
+PASS 91f436295b71418cff4cf538303a59e437826777 priority {"configuredCents":2299,"quotedCents":2299,"expectedCents":2299,"quoteStatus":"configured"}
+PASS 91f436295b71418cff4cf538303a59e437826777 overnight {"configuredCents":4500,"quotedCents":4500,"expectedCents":4500,"quoteStatus":"configured"}
