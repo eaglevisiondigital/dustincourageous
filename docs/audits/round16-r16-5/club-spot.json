@@ -1,0 +1,118 @@
+{
+  "390": {
+    "shell": {
+      "family-overview": {
+        "viewport": 390,
+        "document": 390
+      },
+      "kid-home": {
+        "viewport": 390,
+        "document": 390
+      },
+      "scripture-scramble": {
+        "viewport": 390,
+        "document": 390
+      },
+      "picture-puzzle": {
+        "viewport": 390,
+        "document": 390
+      }
+    },
+    "placements": {
+      "order-history": "All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.",
+      "populated-cart": "All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.",
+      "checkout-return": "All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded."
+    },
+    "games": {
+      "scripture-scramble": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(244, 248, 255)"
+      },
+      "picture-puzzle": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(244, 248, 255)"
+      }
+    },
+    "errors": [],
+    "hero": {
+      "width": 366,
+      "layers": [
+        {
+          "image": "linear-gradient(90deg, rgba(2, 18, 41, 0.25), rgba(4, 19, 42, 0.16) 48%, rgba(0, 0, 0, 0) 70%)",
+          "size": "auto",
+          "position": "0% 0%"
+        },
+        {
+          "image": "none",
+          "size": "auto",
+          "position": "0% 0%"
+        },
+        {
+          "image": "radial-gradient(circle at 80% 5%, rgb(18, 84, 160), rgb(6, 20, 43) 62%)",
+          "size": "auto",
+          "position": "0% 0%"
+        }
+      ]
+    }
+  },
+  "1440": {
+    "shell": {
+      "family-overview": {
+        "viewport": 1440,
+        "document": 1440
+      },
+      "kid-home": {
+        "viewport": 1440,
+        "document": 1440
+      },
+      "scripture-scramble": {
+        "viewport": 1440,
+        "document": 1440
+      },
+      "picture-puzzle": {
+        "viewport": 1440,
+        "document": 1440
+      }
+    },
+    "placements": {
+      "order-history": "All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.",
+      "populated-cart": "All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.",
+      "checkout-return": "All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded."
+    },
+    "games": {
+      "scripture-scramble": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(244, 248, 255)"
+      },
+      "picture-puzzle": {
+        "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+        "borderTopColor": "rgb(52, 119, 187)",
+        "color": "rgb(244, 248, 255)"
+      }
+    },
+    "errors": [],
+    "hero": {
+      "width": 1148,
+      "layers": [
+        {
+          "image": "linear-gradient(90deg, rgba(2, 18, 41, 0.25), rgba(4, 19, 42, 0.16) 48%, rgba(0, 0, 0, 0) 70%)",
+          "size": "auto",
+          "position": "0% 0%"
+        },
+        {
+          "image": "none",
+          "size": "auto",
+          "position": "0% 0%"
+        },
+        {
+          "image": "radial-gradient(circle at 80% 5%, rgb(18, 84, 160), rgb(6, 20, 43) 62%)",
+          "size": "auto",
+          "position": "0% 0%"
+        }
+      ]
+    }
+  }
+}

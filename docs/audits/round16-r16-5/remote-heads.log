@@ -1,0 +1,9 @@
+$ git ls-remote origin refs/heads/main refs/heads/build/adventure-club-app refs/pull/2/head refs/pull/3/head 'refs/heads/r16-*'
+29301138b40644a9f38973048834c656b497b1a9	refs/heads/build/adventure-club-app
+57b37be469569b909095172de0cd5bc392a755b8	refs/heads/main
+8cc2e58742d5f4a82d6e6027be0fc9fe9177fd3a	refs/heads/r16-1
+75b0dec049b709110b9ef3a6bc900a7aeea9dae8	refs/heads/r16-2
+6ffeb688c446b28bf91e27d33d014b217aa427cb	refs/heads/r16-3
+41448a4257ec6515f2d4c721b769134fa607720f	refs/heads/r16-4
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2	refs/pull/2/head
+e880e9da5fc385eea378bc6c108d10d1fad89d20	refs/pull/3/head

@@ -1,0 +1,25 @@
+$ git rev-parse HEAD
+e880e9da5fc385eea378bc6c108d10d1fad89d20
+$ node scripts/social-preview.cjs && node scripts/build-store-preview.cjs
+[site-update] Paperback price set to $14.99 across 25 HTML pages.
+[social-preview] Approved 1200x630 artwork connected to 25 HTML pages.
+$ expectedStoreCommit=e880e9da5fc385eea378bc6c108d10d1fad89d20 PLAYWRIGHT_MODULE=/opt/codex/cua_node/lib/node_modules/playwright-core/index.mjs EVIDENCE_DIR=<audit screenshots> node /workspace/work/r16-5-tools/store-spot.mjs
+PASS exact build revision e880e9da5fc385eea378bc6c108d10d1fad89d20
+PASS API seller and shipping {"legalName":"Dustin Courageous LLC","tradeName":"Dustin Courageous"} {"bookStandardPerBookCents":799,"bookPriorityPerBookCents":1499,"giftBoxPerBoxCents":null,"other":null}
+PASS GET /api/store-preview policy.returns All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS exact returns /shipping-returns.html #direct-order-returns-policy All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS exact returns /dustin-courageous-netlify/shipping-returns.html #direct-order-returns-policy All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS exact returns /store-preview/policy.html #returns-policy All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+FAIL marketing homepage containment {"viewport":390,"document":434}
+PASS rendered price GIFT-BOX $69.99
+PASS rendered price SHIRT-KIDS $19.99
+PASS rendered price SHIRT-ADULT $25.00
+PASS rendered price CLUB-CHILD $9.99 / month
+PASS rendered price CLUB-FAMILY $19.99 / month
+PASS rendered price CLUB-MINISTRY $49.00 / month
+PASS Gift Box review Shipping and handling Pending Live payment step is gated All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS gated synthetic receipt and stored record HTTP 201 payment_gated chargeCents=0 fulfillment=disabled Pay disabled All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS two-book standard HTTP 201 cents=1598
+PASS one-book priority HTTP 201 cents=1499
+FAIL two-book priority must hold HTTP 201 cents=2998 status=configured
+PASS uncaught browser errors=0

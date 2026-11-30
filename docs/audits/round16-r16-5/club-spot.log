@@ -1,0 +1,32 @@
+$ git rev-parse HEAD
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2
+$ VITE_SUPABASE_URL=<fixture domain> npm run dev -- --host 127.0.0.1 --port 5198 --strictPort
+VITE v8.3.0 ready; local http://127.0.0.1:5198/
+$ FIXTURE_SITE=http://127.0.0.1:5198 PLAYWRIGHT_MODULE=/opt/codex/cua_node/lib/node_modules/playwright-core/index.mjs EVIDENCE_DIR=<audit screenshots> node /workspace/work/r16-5-tools/club-spot.mjs
+390 PASS shell family-overview viewport/document=390/390
+390 PASS Family Settings $9.99 / month, $19.99 / month, $49.00 / month Paid enrollment is not open yet. Offered by Dustin Courageous LLC, DBA Dustin Courageous.
+390 PASS exact returns order-history All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+390 PASS exact returns populated-cart All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+390 PASS Club checkout disabled Checkout coming soon
+390 PASS exact returns checkout-return All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+390 PASS shell kid-home viewport/document=390/390
+390 Primary hero rendered {"width":366,"layers":[{"image":"linear-gradient(90deg, rgba(2, 18, 41, 0.25), rgba(4, 19, 42, 0.16) 48%, rgba(0, 0, 0, 0) 70%)","size":"auto","position":"0% 0%"},{"image":"none","size":"auto","position":"0% 0%"},{"image":"radial-gradient(circle at 80% 5%, rgb(18, 84, 160), rgb(6, 20, 43) 62%)","size":"auto","position":"0% 0%"}]}
+390 PASS navy scripture-scramble {"backgroundImage":"linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))","borderTopColor":"rgb(52, 119, 187)","color":"rgb(244, 248, 255)"}
+390 PASS shell scripture-scramble viewport/document=390/390
+390 PASS navy picture-puzzle {"backgroundImage":"linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))","borderTopColor":"rgb(52, 119, 187)","color":"rgb(244, 248, 255)"}
+390 PASS shell picture-puzzle viewport/document=390/390
+390 PASS uncaught browser errors=0
+1440 PASS shell family-overview viewport/document=1440/1440
+1440 PASS Family Settings $9.99 / month, $19.99 / month, $49.00 / month Paid enrollment is not open yet. Offered by Dustin Courageous LLC, DBA Dustin Courageous.
+1440 PASS exact returns order-history All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+1440 PASS exact returns populated-cart All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+1440 PASS Club checkout disabled Checkout coming soon
+1440 PASS exact returns checkout-return All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+1440 PASS shell kid-home viewport/document=1440/1440
+1440 Primary hero rendered {"width":1148,"layers":[{"image":"linear-gradient(90deg, rgba(2, 18, 41, 0.25), rgba(4, 19, 42, 0.16) 48%, rgba(0, 0, 0, 0) 70%)","size":"auto","position":"0% 0%"},{"image":"none","size":"auto","position":"0% 0%"},{"image":"radial-gradient(circle at 80% 5%, rgb(18, 84, 160), rgb(6, 20, 43) 62%)","size":"auto","position":"0% 0%"}]}
+1440 PASS navy scripture-scramble {"backgroundImage":"linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))","borderTopColor":"rgb(52, 119, 187)","color":"rgb(244, 248, 255)"}
+1440 PASS shell scripture-scramble viewport/document=1440/1440
+1440 PASS navy picture-puzzle {"backgroundImage":"linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))","borderTopColor":"rgb(52, 119, 187)","color":"rgb(244, 248, 255)"}
+1440 PASS shell picture-puzzle viewport/document=1440/1440
+1440 PASS uncaught browser errors=0
+390 PASS public signup $9.99 / month, $19.99 / month, $49.00 / month Paid enrollment is not open yet. Offered by Dustin Courageous LLC, DBA Dustin Courageous. paid activation buttons=0

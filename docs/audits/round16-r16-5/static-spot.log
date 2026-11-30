@@ -1,0 +1,44 @@
+$ python /workspace/work/r16-5-tools/static-spot.py 57b37be469569b909095172de0cd5bc392a755b8 ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 e880e9da5fc385eea378bc6c108d10d1fad89d20 6ffeb688c446b28bf91e27d33d014b217aa427cb 8cc2e58742d5f4a82d6e6027be0fc9fe9177fd3a 75b0dec049b709110b9ef3a6bc900a7aeea9dae8
+37aa25f56c94810abaa78fb01e10548f5b2a417b Record exact returns policy on all checkout surfaces [skip netlify]
+git merge-base --is-ancestor 37aa25f56c94810abaa78fb01e10548f5b2a417b ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 -> exit=1
+git merge-base --is-ancestor 37aa25f56c94810abaa78fb01e10548f5b2a417b e880e9da5fc385eea378bc6c108d10d1fad89d20 -> exit=1
+4e6c73ae9e98f143261c850ca04e11c994ed7dd5 Record Round 3 navy game verification on desktop and phone [skip netlify]
+git merge-base --is-ancestor 4e6c73ae9e98f143261c850ca04e11c994ed7dd5 ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 -> exit=1
+git merge-base --is-ancestor 4e6c73ae9e98f143261c850ca04e11c994ed7dd5 e880e9da5fc385eea378bc6c108d10d1fad89d20 -> exit=1
+git merge-base --is-ancestor f1e6bea ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 -> exit=0
+git merge-base --is-ancestor 9389ba6 ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 -> exit=0
+git merge-base --is-ancestor c7d712c ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 -> exit=0
+git merge-base --is-ancestor d58e6e8 ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 -> exit=0
+git merge-base --is-ancestor c06b8f6 ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 -> exit=0
+git merge-base --is-ancestor 9aa30f4 e880e9da5fc385eea378bc6c108d10d1fad89d20 -> exit=0
+git merge-base --is-ancestor 02c1418 e880e9da5fc385eea378bc6c108d10d1fad89d20 -> exit=0
+git merge-base --is-ancestor ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 57b37be469569b909095172de0cd5bc392a755b8 -> exit=1
+git merge-base --is-ancestor e880e9da5fc385eea378bc6c108d10d1fad89d20 57b37be469569b909095172de0cd5bc392a755b8 -> exit=1
+git merge-base --is-ancestor 803bb1e 75b0dec049b709110b9ef3a6bc900a7aeea9dae8 -> exit=0
+git merge-base --is-ancestor 803bb1e e880e9da5fc385eea378bc6c108d10d1fad89d20 -> exit=1
+git merge-base --is-ancestor dd61e66 75b0dec049b709110b9ef3a6bc900a7aeea9dae8 -> exit=0
+git merge-base --is-ancestor dd61e66 e880e9da5fc385eea378bc6c108d10d1fad89d20 -> exit=1
+git merge-base --is-ancestor b195709 8cc2e58742d5f4a82d6e6027be0fc9fe9177fd3a -> exit=0
+git merge-base --is-ancestor b195709 e880e9da5fc385eea378bc6c108d10d1fad89d20 -> exit=1
+git merge-base --is-ancestor 613a87a 8cc2e58742d5f4a82d6e6027be0fc9fe9177fd3a -> exit=0
+git merge-base --is-ancestor 613a87a e880e9da5fc385eea378bc6c108d10d1fad89d20 -> exit=1
+PASS git show ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:shipping-returns.html #direct-order-returns-policy | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS git show ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:dustin-courageous-netlify/shipping-returns.html #direct-order-returns-policy | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS git show ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:shared/club-membership-tiers.json | [('CLUB-CHILD', 999, 'month'), ('CLUB-FAMILY', 1999, 'month'), ('CLUB-MINISTRY', 4900, 'month')]
+PASS git show e880e9da5fc385eea378bc6c108d10d1fad89d20:shipping-returns.html #direct-order-returns-policy | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS git show e880e9da5fc385eea378bc6c108d10d1fad89d20:dustin-courageous-netlify/shipping-returns.html #direct-order-returns-policy | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS git show e880e9da5fc385eea378bc6c108d10d1fad89d20:shared/club-membership-tiers.json | [('CLUB-CHILD', 999, 'month'), ('CLUB-FAMILY', 1999, 'month'), ('CLUB-MINISTRY', 4900, 'month')]
+PASS git show 6ffeb688c446b28bf91e27d33d014b217aa427cb:shipping-returns.html #direct-order-returns-policy | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS git show 6ffeb688c446b28bf91e27d33d014b217aa427cb:dustin-courageous-netlify/shipping-returns.html #direct-order-returns-policy | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS git show 6ffeb688c446b28bf91e27d33d014b217aa427cb:shared/club-membership-tiers.json | [('CLUB-CHILD', 999, 'month'), ('CLUB-FAMILY', 1999, 'month'), ('CLUB-MINISTRY', 4900, 'month')]
+PASS shared tier source byte parity | True
+PASS git show ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:shared/returns-policy.json | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS git show e880e9da5fc385eea378bc6c108d10d1fad89d20:scripts/store-functions/store-preview/returns-policy.cjs | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS git ls-tree -d --name-only e880e9da5fc385eea378bc6c108d10d1fad89d20 club-app | empty
+PASS git show 6ffeb688c446b28bf91e27d33d014b217aa427cb:scripts/store-functions/store-preview/returns-policy.cjs | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS git ls-tree -d --name-only 6ffeb688c446b28bf91e27d33d014b217aa427cb club-app | empty
+PASS git show ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:docs/audits/round6-r6-2/DAVID_TEST.md | 45 lines | SHA-256=ca45430595337d301280be0d871410b6fe1eb5a52cdbf14d18d3a6160fb44e7b
+git show 57b37be469569b909095172de0cd5bc392a755b8 marketing CTA review | main | about.html=Pre-Order Now, adventure-club.html=Pre-Order Now, books.html=Pre-Order Now, contact.html=Pre-Order Now, gear.html=Pre-Order Now, gift-box.html=Pre-Order Now, index.html=Pre-Order Now, meet-dustin.html=Pre-Order Now, parents-updated.html=Pre-Order Now, parents.html=Pre-Order Now
+git show ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 marketing CTA review | PR2 | no immediate-purchase labels found
+git show e880e9da5fc385eea378bc6c108d10d1fad89d20 marketing CTA review | PR3 | no immediate-purchase labels found
+git show 6ffeb688c446b28bf91e27d33d014b217aa427cb marketing CTA review | R16-3 Store candidate | no immediate-purchase labels found

@@ -1,0 +1,44 @@
+{
+  "actions": [
+    "GitHub get_pr_info for PR #2 and PR #3",
+    "Netlify project_get_projects by name",
+    "Netlify deploy_get_deploy_for_site by exact published deploy ID"
+  ],
+  "github": [
+    {
+      "number": 2,
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "base": "build/adventure-club-app",
+      "head": "handoff/02-club-merge-readiness",
+      "head_sha": "ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2"
+    },
+    {
+      "number": 3,
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "base": "main",
+      "head": "work/dustin-store-preview",
+      "head_sha": "e880e9da5fc385eea378bc6c108d10d1fad89d20"
+    }
+  ],
+  "netlify": {
+    "project": {
+      "id": "ef2fca5e-08b2-4c3d-960e-e5c2c4fad6be",
+      "name": "dustincourageous",
+      "deploy": "6aa23a457443fc00089deafe"
+    },
+    "published": {
+      "id": "6aa23a457443fc00089deafe",
+      "site_id": "ef2fca5e-08b2-4c3d-960e-e5c2c4fad6be",
+      "context": "production",
+      "state": "ready",
+      "branch": "main",
+      "commit_ref": "57b37be469569b909095172de0cd5bc392a755b8",
+      "available_functions": [],
+      "url": "https://dustincourageous.com"
+    }
+  }
+}
