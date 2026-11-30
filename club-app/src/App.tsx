@@ -9,6 +9,7 @@ import { registerCurrentInstallation } from "./lib/installations";
 import { childProfileInput, householdInput, createOnboardingAttempt } from "./lib/onboarding";
 import { readChildDashboard, type ChildSnapshot } from "./lib/childDashboard";
 import { PasswordField } from "./components/PasswordField";
+import { PaidMembershipTiers } from "./components/PaidMembershipTiers";
 import { familyControlLabel, familyRoleLabel, familyRoleLower, type FamilyRelationship } from "./lib/familyDisplay";
 import { parseAdventureEntry } from "./lib/adventureEntry";
 import { FamilyAccessOverview } from "./components/FamilyAccessOverview";
@@ -338,6 +339,13 @@ function AuthScreen({ initialMessage = "" }: { initialMessage?: string }) {
               </button>
             )}
           </div>
+
+          {mode === "signup" && !leaderInvitation && (
+            <section className="settings-card" aria-labelledby="signup-paid-membership">
+              <h2 id="signup-paid-membership">Adventure Club paid membership</h2>
+              <PaidMembershipTiers />
+            </section>
+          )}
 
           <p className="privacy-note">
             Dustin Courageous does not require children to create email accounts. Family access is controlled

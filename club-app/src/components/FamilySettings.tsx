@@ -5,7 +5,7 @@ import { saveNotificationPreferences } from "../lib/familyActions";
 import { revokeHouseholdInvite, saveHouseholdSettings } from "../lib/householdSettings";
 import { FamilyRelationshipSettings } from "./FamilyRelationshipSettings";
 import { familyRoleLabel, familyRoleLower } from "../lib/familyDisplay";
-import paidTiers from "../../../shared/club-membership-tiers.json";
+import { PaidMembershipTiers } from "./PaidMembershipTiers";
 
 type Plan = {
   id: string;
@@ -65,7 +65,6 @@ function price(cents: number | null, period: string) {
   return `$${(cents / 100).toFixed(2)}/${period}`;
 }
 
-const membershipMoney = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 
 const planFeatures: Record<string,string[]> = {
   free: [
@@ -390,15 +389,7 @@ export function FamilySettings({
           </div>
           <section className="settings-card">
             <h2>Adventure Club paid membership</h2>
-            <p className="settings-note">Paid enrollment is not open yet. Offered by Dustin Courageous LLC, DBA Dustin Courageous.</p>
-            <div className="membership-plan-grid">
-              {paidTiers.map(tier=>(
-                <article className="membership-plan-card" key={tier.sku}>
-                  <h3>{tier.option}</h3>
-                  <strong>{membershipMoney.format(tier.cents / 100)} / {tier.interval}</strong>
-                </article>
-              ))}
-            </div>
+            <PaidMembershipTiers />
             <p className="settings-note">Planned paid membership benefits</p>
             <ul className="membership-plan-features">
               {planFeatures.premium.map(feature=><li key={feature}>{feature}</li>)}
