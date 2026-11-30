@@ -1,0 +1,11 @@
+$ curl -fsSL https://github.com/eaglevisiondigital/dustincourageous/pull/2
+HTTP 200
+$ curl -fsSL https://github.com/eaglevisiondigital/dustincourageous/pull/3
+HTTP 200
+$ python docs/audits/round20-r20-5/github-pr-readback.py pr2.html pr3.html
+{"number":2,"state":"DRAFT","headSha":"ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2","headBranch":"handoff/02-club-merge-readiness","baseSha":"29301138b40644a9f38973048834c656b497b1a9","mergedTime":null,"mergeCommitSha":null}
+{"number":3,"state":"DRAFT","headSha":"e880e9da5fc385eea378bc6c108d10d1fad89d20","headBranch":"work/dustin-store-preview","baseSha":"57b37be469569b909095172de0cd5bc392a755b8","mergedTime":null,"mergeCommitSha":null}
+$ Netlify connector get_project ef2fca5e-08b2-4c3d-960e-e5c2c4fad6be
+{"name":"dustincourageous","currentDeploy":{"state":"current","currentDeploy":{"id":"6aa23a457443fc00089deafe","state":"ready"}}}
+$ Netlify connector get_deploy_for_site ef2fca5e-08b2-4c3d-960e-e5c2c4fad6be 6aa23a457443fc00089deafe
+{"id":"6aa23a457443fc00089deafe","state":"ready","branch":"main","commit_ref":"57b37be469569b909095172de0cd5bc392a755b8","context":"production","available_functions":[]}

@@ -1,0 +1,14 @@
+--- a/club-audit.mjs
++++ b/club-audit.mjs
+@@ -168,0 +169 @@
++    console.log(label, 'PASS seller and paid enrollment hold', name, 'Paid enrollment is not open yet. Offered by Dustin Courageous LLC, DBA Dustin Courageous.');
+@@ -240,0 +242,4 @@
++  const groupCard = page.locator('.family-groups-card');
++  await groupCard.getByRole('button', {name:'Preview Group', exact:true}).waitFor();
++  assert.equal(await groupCard.getByRole('button', {name:/chat|direct message|send message/i}).count(), 0);
++  console.log(label, 'PASS Family Groups shows a guardian group-preview control and no chat or direct-send controls');
+@@ -255,0 +261,4 @@
++  for (const role of ['link', 'button']) {
++    assert.equal(await page.getByRole(role, {name:/chat|direct message|send message/i}).count(), 0);
++  }
++  console.log(label, 'PASS Kid View has no chat or direct-send controls');

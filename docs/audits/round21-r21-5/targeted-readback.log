@@ -1,0 +1,181 @@
+$ bash docs/audits/round20-r20-5/targeted-readback.sh ade4bb8 e880e9d <supplied bundle> <Round 21 launch record>
+$ git grep -n -F Dustin\ Courageous\ LLC ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 -- club-app/src shared
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/PaidMembershipTiers.tsx:8:      <p className="settings-note">Paid enrollment is not open yet. Offered by Dustin Courageous LLC, DBA Dustin Courageous.</p>
+exit=0
+$ git grep -n -F Dustin\ Courageous\ LLC e880e9da5fc385eea378bc6c108d10d1fad89d20 -- scripts/store-preview scripts/store-functions shared
+e880e9da5fc385eea378bc6c108d10d1fad89d20:scripts/store-functions/store-preview/store.mjs:52:export const merchant = { legalName: 'Dustin Courageous LLC', tradeName: 'Dustin Courageous' };
+e880e9da5fc385eea378bc6c108d10d1fad89d20:scripts/store-preview/index.html:69:  <footer class="container store-footer">Dustin Courageous LLC, DBA Dustin Courageous</footer>
+e880e9da5fc385eea378bc6c108d10d1fad89d20:scripts/store-preview/policy.html:27:  <footer class="container store-footer">Dustin Courageous LLC, DBA Dustin Courageous</footer>
+exit=0
+$ git grep -IinE Dear\[\[:space:\]\]+God\[\[:punct:\]\] ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 -- club-app/src supabase/migrations :\(exclude\)\*database.types.ts
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/BookOneActivityZone.tsx:27:    tip: "Begin with 'Dear God,' and speak from your heart."
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/FaithContentAdmin.tsx:165:    setDayTitle(""); setDayBody(""); setDayPrayer("Dear God, "); setDayAction(""); setDayNumber(String(Number(dayNumber)+1));
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/FaithContentAdmin.tsx:183:    setPrayerTitle(""); setPrayerSlug(""); setPrayerText("Dear God, ");
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/FaithContentAdmin.tsx:277:              <label className="full">Prayer prompt <span className="optional">(must begin “Dear God,”)</span><textarea value={dayPrayer} onChange={e=>setDayPrayer(e.target.value)} placeholder="Dear God, ..." /></label>
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/FaithContentAdmin.tsx:294:            <label className="full">Prayer <span className="optional">(must begin “Dear God,”)</span><textarea required value={prayerText} onChange={e=>setPrayerText(e.target.value)} placeholder="Dear God, ..." /></label>
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/FamilyFaithAdmin.tsx:62:  const [prayer,setPrayer]=useState("Dear God, ");
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/FamilyFaithAdmin.tsx:135:    setPrayer("Dear God, ");
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/FamilyFaithAdmin.tsx:219:              Pray Together <span className="optional">(must begin “Dear God,”)</span>
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/FamilyFaithAdmin.tsx:220:              <textarea value={prayer} onChange={(event)=>setPrayer(event.target.value)} placeholder="Dear God, ..."/>
+exit=0
+$ git grep -IinE Dear\[\[:space:\]\]+Jesus\\b\|\\b\(occult\|witchcraft\|sorcery\|horror\|haunted\|possessed\|jump\ scare\|scary\|nightmare\|devil\|satan\|demon\|lucifer\|beelzebub\)\\b ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 -- club-app/src supabase/migrations :\(exclude\)\*database.types.ts
+exit=1
+$ git grep -IinE Fear\|afraid ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 -- club-app/src :\(exclude\)\*database.types.ts
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/BookOneActivityZone.tsx:38:  {id:"01",name:"When I Am Afraid, I Choose Faith!",theme:"Faith over fear",url:"01_When_I_Am_Afraid_I_Choose_Faith.pdf"},
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/BookOneActivityZone.tsx:39:  {id:"02",name:"No Fear Here! Climbing Wall",theme:"Stand strong in God's Word",url:"02_No_Fear_Here_Climbing_Wall.pdf"},
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/BookOneActivityZone.tsx:127:      <img src="/assets/images/book1-front.jpeg" alt="Dustin Courageous and the No-Fear Secret book cover" loading="lazy" />
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/lib/scriptureScramble.ts:18:    verse: "For God hath not given us the spirit of fear; but of power, and of love, and of a sound mind.",
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/lib/scriptureScramble.ts:19:    phrases: ["For God hath not given us", "the spirit of fear;", "but of power,", "and of love,", "and of a sound mind."]
+exit=0
+$ git grep -F -n article.dataset.amazonUrl\ =\ \'\' e880e9da5fc385eea378bc6c108d10d1fad89d20 -- scripts/store-preview/store.mjs
+e880e9da5fc385eea378bc6c108d10d1fad89d20:scripts/store-preview/store.mjs:51:    if (group === 'Book One') article.dataset.amazonUrl = '';
+exit=0
+$ git grep -F -n Source\ PDF:\ 39\ pages 2840e83 -- docs/book1/DIGITAL_EDITION_V04_SOURCE_PREPARATION.md
+2840e83:docs/book1/DIGITAL_EDITION_V04_SOURCE_PREPARATION.md:8:- Source PDF: 39 pages, 621 x 630 points per page, 341,983,012 bytes.
+exit=0
+$ git grep -F -n Final\ reader\ order\ has\ 40\ pages 2840e83 -- docs/book1/DIGITAL_EDITION_V04_SOURCE_PREPARATION.md
+2840e83:docs/book1/DIGITAL_EDITION_V04_SOURCE_PREPARATION.md:11:- Final reader order has 40 pages: cover plus source PDF pages 1 through 39, unchanged.
+exit=0
+$ git show 41448a4:docs/launch/2026-11-29-round7-book-one-checkpoint.md; extract Round 16 canonical verification
+## Round 16 checkpoint verification
+
+**STANDING VERIFIED-ARMED** for Thursday, December 3, 2026 at 11:59 p.m. Central. The [canonical intake and checkpoint log](#thursday-december-3-checkpoint) below is the record for delivery evidence and the deadline outcome. The Round 16 work refreshed the field-by-field read-back, listing search, Store shipping checks, and mid-round intake instructions.
+
+[Round 15's committed checkpoint][r16-r15] reads “**STANDING VERIFIED-ARMED** for Thursday, December 3, 2026 at 11:59 p.m. Central” and “**Book One items not found. Physical count blank.**” It explicitly says “Round 15 entered zero Q2 records.” Round 15 task `6b0dba57-6624-83ea-8d9e-6b4820143002` is **NOT ESTABLISHED** as a source for original task-final wording. The Round 16 bundle reproduces a finish summary that omits the itemized checkpoint. The [Round 16 foundation][r16-foundation] independently recovered the committed Round 15 results and records “**Q2 · No Round 15 arrival recorded.**” The [Round 13][r16-r13], [Round 14][r16-r14], and [Round 15][r16-r15] versions all use this same file.
+
+The starting heads were read from GitHub with `git ls-remote origin refs/heads/main refs/pull/2/head refs/pull/3/head refs/heads/build/adventure-club-app`:
+
+```text
+29301138b40644a9f38973048834c656b497b1a9	refs/heads/build/adventure-club-app
+57b37be469569b909095172de0cd5bc392a755b8	refs/heads/main
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2	refs/pull/2/head
+e880e9da5fc385eea378bc6c108d10d1fad89d20	refs/pull/3/head
+```
+
+| Canonical field | R13-3 / R14-3 / R15-3 entries | R16-4 entry and trigger |
+| --- | --- | --- |
+| Confirmation source | Blank | Blank pending David's order and shipment evidence and physical receipt confirmation |
+| Confirmation date and time received, Central | Blank | Blank pending receipt of evidence |
+| Edition or format | Blank | Blank pending reconciliation with the supplied record |
+| Count ordered | Blank | Blank pending the order confirmation |
+| Count shipped | Blank | Blank pending the shipment confirmation |
+| Expected or actual delivery date | Blank | Blank pending delivery evidence |
+| Count physically confirmed | Blank | Blank by design pending David's count in hand |
+| Evidence filing location and reference | Blank | Blank pending filing of the supplied record |
+| Status or flag | Blank | Blank pending the intake or deadline outcome |
+| Date and time checked, Central | Blank | Blank pending the intake or deadline check |
+| Missing evidence or confirmed shortfall | Blank | Blank pending the check |
+| Follow-up owner | Blank | Blank in the log pending the outcome. DAVID owns supply and physical count confirmation. ENGINEER owns intake and logging. |
+
+The read-back script loaded each historical file with `git show <sha>:docs/launch/2026-11-29-round7-book-one-checkpoint.md` and the edited canonical file. It asserted exact row labels and empty entry cells, one canonical checkpoint and Q2 intake, all three Q2 items awaiting David, both flags, the deadline, fulfillment-only hold, separate Gift Box hold, and merchant/VAR slip rule.
+
+```text
+$ python /workspace/work/r16-4-evidence/checkpoint.py worktree
+PASS R13-3: 1 canonical checkpoint, 8 blank intake fields, 4 blank log fields, 3 Q2 items awaiting David
+PASS R13-3: deadline, unconfirmed and shortfall flags, fulfillment-only hold, separate Gift Box hold, merchant/VAR slip
+PASS R14-3: 1 canonical checkpoint, 8 blank intake fields, 4 blank log fields, 3 Q2 items awaiting David
+PASS R14-3: deadline, unconfirmed and shortfall flags, fulfillment-only hold, separate Gift Box hold, merchant/VAR slip
+PASS R15-3: 1 canonical checkpoint, 8 blank intake fields, 4 blank log fields, 3 Q2 items awaiting David
+PASS R15-3: deadline, unconfirmed and shortfall flags, fulfillment-only hold, separate Gift Box hold, merchant/VAR slip
+PASS R16-4: 1 canonical checkpoint, 8 blank intake fields, 4 blank log fields, 3 Q2 items awaiting David
+PASS R16-4: deadline, unconfirmed and shortfall flags, fulfillment-only hold, separate Gift Box hold, merchant/VAR slip
+$ TZ=America/Chicago date --date='2026-12-03 23:59:00' '+%A, %B %d, %Y %I:%M %p %Z'
+Thursday, December 03, 2026 11:59 PM CST
+```
+
+### Inventory position and Thursday intake
+
+**Book One items not found. Physical count blank.** The Round 16 attachment and intake scan found only the engineer bundle. The 28 inline references are Club design images. The Book One ASIN/Amazon URL, KDP Bookshelf screenshots, and 100-copy order and shipment confirmation all await David. Round 16 has entered zero Q2 records. An order confirmation, dispatch notice, or delivery estimate populates its own stage. The count stays blank until David confirms physical receipt.
+
+```text
+$ rg --files --hidden --no-ignore /workspace/attachments /workspace/library-files /workspace/shared/downloads /workspace/scratch
+/workspace/attachments/307b23d4-73e9-4ea1-8fa2-92315c3ea3db/engineer-bundle-dustin-round16-20261130.md
+```
+
+- **Confirmation arrives.** DAVID supplies the 100-copy order and shipment evidence and confirms the actual physical count. ENGINEER reconciles edition and quantities, files the evidence, and updates confirmation source, date and time received in Central time, edition or format, count ordered, count shipped, expected or actual delivery date, physically confirmed count, and evidence filing location and reference in the canonical intake. ENGINEER records the outcome in its log. A verified physical count of at least 100 opens the on-hand claim and clears the inventory hold on dependent fulfillment promises. Payment activation follows the separate input pack, merchant and VAR setup, test-mode proof, and David's live-switch word.
+- **Confirmation is missing at 11:59 p.m. Central on Thursday, December 3.** ENGINEER records **Book One inventory unconfirmed**, the check time, the missing evidence or count, and DAVID as the follow-up owner. DAVID supplies the 100-copy order and shipment confirmation and confirms physical receipt. If the evidence verifies fewer than 100 copies in hand, ENGINEER records **Book One inventory shortfall**, the confirmed count and the shortage. Both flags hold on-hand claims and dependent fulfillment promises. Checkout activation follows its own gates.
+- **Q2 evidence arrives during Round 16.** ENGINEER enters it in the canonical intake or Q2 table in this file on `r16-4` and records the intake commit. R16-5 cites that entry from its inventory. The physical count requires David's confirmation in every case.
+
+### Amazon and KDP listing
+
+The committed source record describes the “Official submitted print master.” The Club reader documentation describes the interior as “submitted for final publication.” The prior Q2 record says “**Book One listing verification** — Awaiting Q2” and “The KDP 39-page master print-config flag remains open.” September 30 is the marketing Books page date for Book One. The production homepage also contains the August 31 date. Public orderability and current KDP publication and print acceptance are unestablished. The [R16-3 page-count disposition][r16-page-count] verifies 39 interior print pages and 40 reader images including the separate front cover. [Submitted master][r16-master] · [Reader documentation][r16-reader] · [Prior Q2 record][r15-q2-r3] · [Production Books][r16-main-books] · [Production homepage][r16-main-home]
+
+- **NAMED RECORD GAP — DAVID, listing identity and public URL.** Supply the Book One ASIN and matching Amazon product URL for the intended edition.
+- **NAMED RECORD GAP — DAVID, publication and public orderability.** Supply edition-specific KDP Bookshelf screenshots showing publication status and listing identity, with the matching public listing for orderability.
+- **NAMED RECORD GAP — DAVID, print-configuration acceptance.** Supply edition-specific KDP Bookshelf screenshots documenting configuration and acceptance of the submitted print master.
+
+The intake and tracked-text scan used Amazon-domain URLs, shortened Amazon URLs, populated ASIN fields and B0-format candidates. It checked the four current GitHub heads and all 17 Round 13–15 branches. Dependency lockfiles and binary PDFs were excluded from the tracked-text scan. No KDP or Amazon request was made. Listing and print evidence remain independently open while other launch work proceeds.
+
+```text
+$ python /workspace/work/r16-4-evidence/listing.py
+No match refs/heads/build/adventure-club-app 29301138b40644a9f38973048834c656b497b1a9
+No match refs/heads/main 57b37be469569b909095172de0cd5bc392a755b8
+No match refs/pull/2/head ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2
+No match refs/pull/3/head e880e9da5fc385eea378bc6c108d10d1fad89d20
+No match refs/heads/r13-1/foundation-activation-pack d73544a09ada2266cdf6fc8f3c16a89e7091b178
+No match refs/heads/r13-2/club-store 95a086c61fe0f2b493a08a07eb44c269eca17c89
+No match refs/heads/r13-3/book-one-checkpoint 0f4252de1bd44b0fa347da6c6b6028624d1c2731
+No match refs/heads/r13-4/launch-gate-inventory 570a49011f71a6625d8c3d4ac364a2c6b44c7706
+No match refs/heads/r13-5/activation-rehearsal 312a71609e64fda353f028b0ce48ac570d8a3cbe
+No match refs/heads/r13-6/final-verification 0f8636a6cbc53b43e8be18cf4276749e02d17f77
+No match refs/heads/r14-1 e534465c15d7e221ae0a143bcee0736eb2689f2b
+No match refs/heads/r14-2 80be83846eaf974cae7960f21859523924a42bf0
+No match refs/heads/r14-3 75b015e04e3043c81acbf5e473fd52e54ab6b533
+No match refs/heads/r14-4 34f65eaa97c3e7f57784ce55fb983d04447175ed
+No match refs/heads/r14-5 62691049b33d2f59e316a7129c121e34dac6199a
+No match refs/heads/r14-6 9aceddb293eb063c7f739d532a2294f35ac4363c
+No match refs/heads/r15-1 cc1c64125e08b711938d12836374d484c32f1eb9
+No match refs/heads/r15-2 f330a112c68e38b810b7ae26203acc7a464776ad
+No match refs/heads/r15-3 5e5b97b9be7e69abe10f1c9f922bed505a4d9ad0
+No match refs/heads/r15-4 bc0ae01bad3f7b59d27bfc4bac7669c1b62b7080
+No match refs/heads/r15-5 bff1a5f33dfb67a56f8d81e6b08795e5bab1871a
+Intake engineer-bundle-dustin-round16-20261130.md: no listing identifier or URL
+$ git grep -n -F "article.dataset.amazonUrl = ''" e880e9d -- scripts/store-preview/store.mjs
+e880e9d:scripts/store-preview/store.mjs:51:    if (group === 'Book One') article.dataset.amazonUrl = '';
+```
+
+### Gift Box shipping and merchant timing
+
+DAVID owns the rate for the named and unset `STORE_GIFT_BOX_SHIPPING_PER_BOX_CENTS` field. Gift Box checkout holds at the shipping quote. A mixed cart keeps the configured book component and the full shipping total remains pending. The Store source rejects a pending shipping quote before payment. If merchant and VAR setup slips past Wednesday, December 2, gated Store evidence, draft Club testing support, any supplied Q2 intake, and refreshed launch records all proceed this week. Live payment activation carries forward.
+
+Checked the exact [Store head][r16-store] with a focused Node assertion harness using the committed `readShippingConfig` and `quoteShipping` with an empty configuration. `npm test` ran the complete Store suite using local synthetic orders and stub transports. The first install failed with `ENOENT: no such file or directory, mkdir '/home/agent/.npm/_cacache'`. The resulting suite import failed with `ERR_MODULE_NOT_FOUND` for `@netlify/blobs`. **DIAGNOSED-AND-FIXED** by setting the package cache under the writable work directory, then reinstalling from the same committed lockfile and running the suite.
+
+```text
+$ git grep -n -F 'Shipping and handling must be configured before payment.' e880e9d -- scripts/store-functions/store-preview/nmi.mjs
+e880e9d:scripts/store-functions/store-preview/nmi.mjs:122:        throw new Error('Shipping and handling must be configured before payment.');
+$ node /workspace/work/r16-4-evidence/shipping.mjs
+PASS STORE_GIFT_BOX_SHIPPING_PER_BOX_CENTS unset -> giftBoxPerBoxCents=null
+PASS gift box only: [[null],null,"pending_approval"]
+PASS standard mixed: [[799,null],null,"pending_approval"]
+PASS priority mixed: [[1499,null],null,"pending_approval"]
+PASS standard one book: [[799],799,"configured"]
+PASS standard two books: [[1598],1598,"configured"]
+PASS priority one book: [[1499],1499,"configured"]
+$ npm ci --cache /workspace/work/r16-4-evidence/npm-cache --ignore-scripts --no-audit --no-fund
+added 48 packages in 1s
+$ npm --cache /workspace/work/r16-4-evidence/npm-cache test
+> node --test scripts/store-functions/store-preview/*.test.mjs
+✔ shipping fields follow the book ruling and leave the gift box rate unset (0.208553ms)
+✔ shipping quotes distinguish book rates from pending box shipping (1.263549ms)
+ℹ tests 28
+ℹ pass 28
+ℹ fail 0
+```
+
+[r16-r13]: https://github.com/eaglevisiondigital/dustincourageous/blob/0f4252de1bd44b0fa347da6c6b6028624d1c2731/docs/launch/2026-11-29-round7-book-one-checkpoint.md
+[r16-r14]: https://github.com/eaglevisiondigital/dustincourageous/blob/75b015e04e3043c81acbf5e473fd52e54ab6b533/docs/launch/2026-11-29-round7-book-one-checkpoint.md
+[r16-r15]: https://github.com/eaglevisiondigital/dustincourageous/blob/5e5b97b9be7e69abe10f1c9f922bed505a4d9ad0/docs/launch/2026-11-29-round7-book-one-checkpoint.md
+[r16-foundation]: https://github.com/eaglevisiondigital/dustincourageous/blob/e590e46cc3fc53014aa67d61d3f713db237a3a97/docs/launch/2026-11-30-round16-foundation.md
+[r16-page-count]: https://github.com/eaglevisiondigital/dustincourageous/blob/c173cde6e382ff7629c90d8f401264c82b672dbd/docs/audits/round16-r16-3/book-one-page-count.md
+[r16-master]: https://github.com/eaglevisiondigital/dustincourageous/blob/2840e83ab26a2fc80cf62675dc9af32c7cc2f838/docs/book1/DIGITAL_EDITION_V04_SOURCE_PREPARATION.md#L5-L11
+[r16-reader]: https://github.com/eaglevisiondigital/dustincourageous/blob/ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2/club-app/DIGITAL_BOOK_READER.md#L138-L145
+[r16-main-books]: https://github.com/eaglevisiondigital/dustincourageous/blob/57b37be469569b909095172de0cd5bc392a755b8/books.html#L7
+[r16-main-home]: https://github.com/eaglevisiondigital/dustincourageous/blob/57b37be469569b909095172de0cd5bc392a755b8/index.html#L46
+[r16-store]: https://github.com/eaglevisiondigital/dustincourageous/commit/e880e9da5fc385eea378bc6c108d10d1fad89d20
+
+$ TZ=America/Chicago date --date='2026-12-03 23:59:00' '+%A, %B %d, %Y %I:%M %p %Z'
+Thursday, December 03, 2026 11:59 PM CST
+$ Python exact child-safety and retention quotation comparison for attachment and Round 20 closing inventory
+PASS Hard child-safety rule: never any direct message between a child and any adult outside the family, ever, and no non-monitored adult-child conversation; child-targeted church content goes to the family thread with the child tagged.
+PASS Retention ruling: messages visible in the thread for 60 days; moderation and safety records archived 12 months; rewards and trophies permanent in the trophy room; full deletion on account deletion.
+PASS all 25 app decision-walk items carried as closed

@@ -1,0 +1,5 @@
+$ python docs/audits/round21-r21-5/inventory-check.py docs/launch/2026-11-30-round20-launch-gate-inventory.md docs/launch/2026-11-30-round21-launch-gate-inventory.md
+Round 20 baseline: 29 READY / 43 NOT READY, of 72. NOT READY owners: 12 ENGINEER / 23 DAVID / 8 MERCHANT SIDE.
+Round 21: 29 READY / 43 NOT READY, of 72. NOT READY owners: 12 ENGINEER / 23 DAVID / 8 MERCHANT SIDE.
+0 added, 0 dropped, 0 verdict changes, 0 owner changes, 0 ownerless, 72 cited dispositions.
+All 43 NOT READY gates appear once under their assigned owner in the closing statement.
