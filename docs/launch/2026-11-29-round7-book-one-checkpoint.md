@@ -1,6 +1,188 @@
 # Book One inventory checkpoint and Q2 intake
 
-Repository `eaglevisiondigital/dustincourageous` · remote `https://github.com/eaglevisiondigital/dustincourageous.git` · branch `r14-3`. Dates and deadlines use Central time.
+Repository `eaglevisiondigital/dustincourageous` · remote `https://github.com/eaglevisiondigital/dustincourageous.git` · branch `r15-3`. Dates and deadlines use Central time.
+
+## Round 15 checkpoint verification
+
+**STANDING VERIFIED-ARMED** for Thursday, December 3, 2026 at 11:59 p.m. Central. The [canonical intake and checkpoint log](#thursday-december-3-checkpoint) in this file is the record to update. The eight intake fields and four log fields are intact. This round added the read-back and decision record below.
+
+The [Round 15 foundation][r15-foundation] recovered the committed R14-3 verdict: “**STANDING VERIFIED-ARMED** for Thursday, December 3, 2026 at 11:59 p.m. Central.” Its second statement was “**Book One items not found. Physical count blank.**” The original task-final wording from Round 14 task `6b0d6fd7-d4f4-83ea-b8ce-467f9f7be020` is **NOT ESTABLISHED**. The foundation's lookup returned HTTP 403 `Domain forbidden`. The verdict and fields below were read directly from the committed records, including [R14-3 at `75b015e04e3043c81acbf5e473fd52e54ab6b533`][r15-r14-checkpoint] and [R13-3 at `0f4252de1bd44b0fa347da6c6b6028624d1c2731`][r15-r13-checkpoint]. All three versions use `docs/launch/2026-11-29-round7-book-one-checkpoint.md`.
+
+```text
+$ git ls-remote origin refs/heads/main refs/pull/2/head refs/pull/3/head refs/heads/build/adventure-club-app refs/heads/r14-3 refs/heads/r13-3/book-one-checkpoint
+29301138b40644a9f38973048834c656b497b1a9  refs/heads/build/adventure-club-app
+57b37be469569b909095172de0cd5bc392a755b8  refs/heads/main
+0f4252de1bd44b0fa347da6c6b6028624d1c2731  refs/heads/r13-3/book-one-checkpoint
+75b015e04e3043c81acbf5e473fd52e54ab6b533  refs/heads/r14-3
+c06b8f68c7f23d030444ff4aa373dc83b08f8aef  refs/pull/2/head
+3b3504de19719d7b0938a49e8c86ee7dc2a5529c  refs/pull/3/head
+```
+
+| Canonical field | Round 13 and Round 14 committed entries | Round 15 entry and trigger |
+| --- | --- | --- |
+| Confirmation source | Blank | Blank pending David's order and shipment evidence and physical receipt confirmation |
+| Confirmation date and time received, Central | Blank | Blank pending receipt of evidence |
+| Edition or format | Blank | Blank pending match to the supplied evidence |
+| Count ordered | Blank | Blank pending order confirmation |
+| Count shipped | Blank | Blank pending shipment confirmation |
+| Expected or actual delivery date | Blank | Blank pending delivery evidence |
+| Count physically confirmed | Blank | Blank by design pending David's confirmed physical count |
+| Evidence filing location and reference | Blank | Blank pending filing of supplied evidence |
+| Status or flag | Blank | Blank pending confirmation or the deadline outcome |
+| Date and time checked, Central | Blank | Blank pending the intake or deadline check |
+| Missing evidence or confirmed shortfall | Blank | Blank pending the check |
+| Follow-up owner | Blank | Blank in the log pending the outcome. DAVID owns the outstanding evidence and confirmation. ENGINEER owns intake and logging. |
+
+The Python read-back used `git show <commit>:docs/launch/2026-11-29-round7-book-one-checkpoint.md` for both prior versions and read the current file. It asserted each canonical row label and exact empty cell, the three Q2 rows' arrival state, the deadline and both flags, the scope of the hold, the gift-box field and the merchant/VAR slip rule.
+
+```text
+$ python /workspace/work/r15-3-evidence/checkpoint.py
+PASS R13-3: one canonical intake and log; 8 intake fields and 4 log fields blank; 3 Q2 slots awaiting David
+PASS R13-3: Central deadline, two stock flags, fulfillment-only hold, separate gift box hold, merchant/VAR slip rule
+PASS R14-3: one canonical intake and log; 8 intake fields and 4 log fields blank; 3 Q2 slots awaiting David
+PASS R14-3: Central deadline, two stock flags, fulfillment-only hold, separate gift box hold, merchant/VAR slip rule
+PASS R15-3: one canonical intake and log; 8 intake fields and 4 log fields blank; 3 Q2 slots awaiting David
+PASS R15-3: Central deadline, two stock flags, fulfillment-only hold, separate gift box hold, merchant/VAR slip rule
+$ TZ=America/Chicago date --date='2026-12-03 23:59:00' '+%A, %B %d, %Y %I:%M %p %Z'
+Thursday, December 03, 2026 11:59 PM CST
+```
+
+### Inventory position and Thursday execution
+
+**Book One items not found. Physical count blank.** Round 14 reported all three Q2 items awaiting David and zero entries. The Round 15 scan returned the engineer bundle as the only intake file. The inline references show Club screens. The Book One ASIN/Amazon URL, KDP Bookshelf screenshots, and 100-copy order and shipment confirmation all await David. Round 15 entered zero Q2 records. An order, dispatch notice or estimated delivery provides evidence for its own field. The physical count requires David's receipt confirmation.
+
+```text
+$ rg --files --hidden --no-ignore /workspace/attachments /workspace/library-files /workspace/shared/downloads /workspace/scratch
+/workspace/attachments/9cdd38b6-c961-4f9e-a91a-8dd60eeac2c9/engineer-bundle-dustin-round15-20261130.md
+```
+
+- **Confirmation arrives.** DAVID provides the order and shipment evidence and the physical receipt count. ENGINEER matches the supplied edition and quantities, files the evidence, and enters confirmation source, date and time received in Central time, edition or format, ordered count, shipped count, expected or actual delivery date, physical count, and evidence filing location and reference. ENGINEER records the outcome. A verified physical count of at least 100 unlocks the on-hand claim and dependent fulfillment promises. Payment activation follows the separate pack and merchant setup, test-mode proof, and David's live-switch word.
+- **Confirmation is missing at the deadline.** At 11:59 p.m. Central on Thursday, December 3, ENGINEER records **Book One inventory unconfirmed**, the Central check time, which order, shipment or receipt evidence is missing, and DAVID as follow-up owner. DAVID supplies the 100-copy order and shipment confirmation and the physical receipt count. If a confirmed count is below 100, ENGINEER records **Book One inventory shortfall**, the verified count and the shortage. Both flags hold the on-hand claim and dependent fulfillment promises. Checkout activation follows its separate gates.
+
+### Book One page-count closure
+
+**CLOSED — the submitted print interior is 39 pages.** The committed [source preparation checkpoint][r15-source] identifies “Official submitted print master: `DC_Book1_KDP_Interior_FINAL_39_Pages_v04.pdf`” and states “Source PDF: 39 pages, 621 x 630 points per page, 341,983,012 bytes.” It also states “Final reader order has 40 pages: cover plus source PDF pages 1 through 39, unchanged.” The verification used the authoritative source record's stated count. The underlying PDF remains private as the same record documents.
+
+| Record and location | Quoted count or claim | Disposition |
+| --- | --- | --- |
+| November 28 master go-live list, as cited in the Round 15 bundle, R15-3(4) | “the go-live list claims Book One's interior at 40 pages” | Superseded for the submitted interior by the committed source record above. **NAMED RECORD GAP — DAVID** holds the original list, which the [Round 3 Q2 record][r15-q2-r3] already reported as unavailable. The cited claim is the wording available to reconcile. |
+| [Reader plan, prior proof and final master][r15-reader] | “37 raster pages” and “the 39-page KDP interior submitted for final publication” | The reader plan explicitly states that the final master “supersedes the older 37-page production proof.” Historical proof retained as evidence of the prior file. |
+| [Book One activity art source][r15-activity-source] | “KDP interior PDF page 36 (39-page v04 master)” | Corroborates the source edition and count. |
+| [Round 2 Q2 intake][r15-q2-r2], [Round 3 Q2 intake][r15-q2-r3], [Round 4 Q2 intake][r15-q2-r4] | “The Round 1 H4 baseline is a 39-page interior verified on DT's side.” “Round 1 H4 recorded DT's verification of the 39-page interior.” “DT verified the interior at 39 pages.” | Corroborate the count and preserve the open print-acceptance check. |
+| [Round 5 launch week][r15-q2-r5], [Round 6 launch week][r15-q2-r6], and [Round 7–14 canonical Q2 intake][r15-r14-checkpoint] | “Round 1 H4 records DT's verification of a 39-page interior.” “Round 1 H4 records DT's verification of the 39-page interior.” “Round 1 H4 recorded DT's verification of a 39-page interior.” | Carry the same count and pending KDP evidence across the recorded rounds. |
+| [Round 14 checkpoint][r15-r14-checkpoint], [Round 14 inventory][r15-r14-inventory], [Round 14 close][r15-r14-final] | “The digital reader package is 40 images including the separate front cover.” “R14-3 confirmed the final 39-page master supersedes the earlier 37-page proof.” “Its recovered submitted print master is 39 pages.” | Reconcile the older proof and the cover-inclusive reader count. |
+| Main, PR #2, and PR #3 product pages and metadata | The numeric page-count scan returned no product-page or catalog declaration for the submitted print interior. | No product copy changed. The canonical checkpoint above records the corrected interior description for future use. |
+
+The file-and-line search used `git grep -IlinE '(3[79]|40)[ -](interior |raster |PDF |print |reader )?(page|image)|pages.{0,15}(3[79]|40)'` across the same 25 named GitHub refs used for the listing scan, then read the source files for scope. It found 47 ref/file matches, representing the paths below. The R14-2 match concerns publishing dates and is excluded from interior-count evidence.
+
+```text
+47 page-count ref/file matches
+club-app/DIGITAL_BOOK_READER.md
+docs/activity-zone/BOOK1_ACTIVITY_ZONE_FIRST_PLAYABLE.md
+docs/audits/round14-r14-2/README.md
+docs/audits/round14-r14-6/README.md
+docs/book1/DIGITAL_EDITION_V04_SOURCE_PREPARATION.md
+docs/launch/2026-11-29-q2-intake-and-launch-gates.md
+docs/launch/2026-11-29-round4-q2-intake-and-launch-gates.md
+docs/launch/2026-11-29-round5-launch-week.md
+docs/launch/2026-11-29-round6-launch-week.md
+docs/launch/2026-11-29-round7-book-one-checkpoint.md
+docs/launch/2026-11-30-round14-launch-gate-inventory.md
+$ git log --oneline origin/pr-2 -- docs/book1/DIGITAL_EDITION_V04_SOURCE_PREPARATION.md
+2840e83 Document final KDP Book 1 private digital source preparation checkpoint
+```
+
+### Amazon and KDP state
+
+The [source preparation checkpoint][r15-source] identifies an official submitted KDP print master. The [reader plan][r15-reader] calls it “submitted for final publication.” The [Round 3 Q2 record][r15-q2-r3] states “**Book One listing verification** — Awaiting Q2” and “The KDP 39-page master print-config flag remains open.” Main's homepage and legacy Books page retain August 31 marketing dates while main's Books page shows September 30. The [PR #3 Store candidate][r15-open-store] shows the September 30 Book One date and October 30 Book Two date. These are marketing dates. KDP acceptance and public orderability remain unestablished.
+
+- **NAMED RECORD GAP — DAVID, listing identity and public URL.** Supply the Book One ASIN or matching Amazon product URL for the intended edition. The Store's `#book-one` link target is empty.
+- **NAMED RECORD GAP — DAVID, current KDP publication status and orderability.** Supply edition-specific KDP Bookshelf screenshots that show publication status and listing identity, with the matching public listing for orderability.
+- **NAMED RECORD GAP — DAVID, KDP print-configuration acceptance.** Supply the edition-specific KDP Bookshelf setup and acceptance evidence for the submitted print master.
+
+The listing work awaits its evidence. The inventory flag governs stock claims and dependent fulfillment promises. Both are independent of checkout activation. Verification stayed in the workspace and GitHub records.
+
+The URL and identifier scan used `git grep -IlnE` for Amazon and shortened Amazon links, populated ten-character ASIN fields and B0-format ASIN candidates across tracked text, then `rg --files-with-matches` for the same pattern in intake folders. Exit 1 means no matched line. The 25 refs were main, the Club build, both PR heads, the Round 2–11 Q2/checkpoint branches listed below, and all Round 13 and Round 14 handoff branches.
+
+```text
+origin/build/adventure-club-app search exit=1
+origin/handoff/r2-6-q2-intake-launch-gates search exit=1
+origin/main search exit=1
+origin/pr-2 search exit=1
+origin/pr-3 search exit=1
+origin/r13-1/foundation-activation-pack search exit=1
+origin/r13-2/club-store search exit=1
+origin/r13-3/book-one-checkpoint search exit=1
+origin/r13-4/launch-gate-inventory search exit=1
+origin/r13-5/activation-rehearsal search exit=1
+origin/r13-6/final-verification search exit=1
+origin/r14-1 search exit=1
+origin/r14-2 search exit=1
+origin/r14-3 search exit=1
+origin/r14-4 search exit=1
+origin/r14-5 search exit=1
+origin/r14-6 search exit=1
+origin/round3/r3-6-q2-launch-gates search exit=1
+origin/round4/r4-6-q2-launch-gates search exit=1
+origin/round5/r5-6 search exit=1
+origin/round6/r6-6 search exit=1
+origin/round7/r7-5 search exit=1
+origin/round8/r8-3 search exit=1
+origin/round9/r9-3 search exit=1
+origin/round10/r10-3 search exit=1
+origin/round11/r11-3 search exit=1
+workspace intake content search exit=1
+$ git grep -n -F "article.dataset.amazonUrl = ''" origin/pr-3 -- scripts/store-preview/store.mjs
+origin/pr-3:scripts/store-preview/store.mjs:51:    if (group === 'Book One') article.dataset.amazonUrl = '';
+```
+
+### Gift-box hold and merchant timing
+
+DAVID owns `STORE_GIFT_BOX_SHIPPING_PER_BOX_CENTS`, which remains unset. The Gift Box holds at the shipping quote. A mixed cart keeps the applicable book component and the full shipping total stays pending. The [Store adapter][r15-shipping-adapter] throws “Shipping and handling must be configured before payment.” while `shipping.status === 'pending_approval'`.
+
+The focused Node check imported `readShippingConfig` and `quoteShipping` from an unchanged archive of PR #3 at `3b3504de19719d7b0938a49e8c86ee7dc2a5529c`. It passed empty configuration and asserted the component cents, total cents, and quote status per cart.
+
+```text
+$ node /workspace/work/r15-3-evidence/shipping.mjs
+PASS STORE_GIFT_BOX_SHIPPING_PER_BOX_CENTS unset -> giftBoxPerBoxCents=null
+PASS gift box only: [[null],null,"pending_approval"]
+PASS standard mixed: [[799,null],null,"pending_approval"]
+PASS priority mixed: [[1499,null],null,"pending_approval"]
+PASS standard one book: [[799],799,"configured"]
+PASS standard two books: [[1598],1598,"configured"]
+PASS priority one book: [[1499],1499,"configured"]
+```
+
+The first isolated Store test run exited with two `ERR_MODULE_NOT_FOUND` errors because the partial archive omitted `scripts/store-preview/nmi-hosted-fields.mjs` and `shared/club-membership-tiers.json`. **DIAGNOSED-AND-FIXED** by adding both committed directories from the same SHA to the test archive. The rerun used local synthetic orders and stub transports.
+
+```text
+$ git archive origin/pr-3 scripts/store-preview shared | tar -x -C /workspace/work/r15-3-evidence/store
+$ npm --prefix /workspace/work/r15-3-evidence/store --cache /workspace/work/r15-3-evidence/npm-cache test
+> node --test scripts/store-functions/store-preview/*.test.mjs
+✔ shipping fields follow the book ruling and leave the gift box rate unset (0.354592ms)
+✔ shipping quotes distinguish book rates from pending box shipping (1.85348ms)
+ℹ tests 28
+ℹ pass 28
+ℹ fail 0
+```
+
+If merchant account and VAR setup slips past Wednesday, December 2, gated Store evidence, draft Club test support, any Q2 intake, and refreshed launch records still proceed this week. Live payment activation carries forward.
+
+[r15-foundation]: https://github.com/eaglevisiondigital/dustincourageous/blob/2c768c976fad0f719779d1be856ed2fc7a836ec0/docs/launch/2026-11-30-round15-foundation.md
+[r15-r14-checkpoint]: https://github.com/eaglevisiondigital/dustincourageous/blob/75b015e04e3043c81acbf5e473fd52e54ab6b533/docs/launch/2026-11-29-round7-book-one-checkpoint.md
+[r15-r13-checkpoint]: https://github.com/eaglevisiondigital/dustincourageous/blob/0f4252de1bd44b0fa347da6c6b6028624d1c2731/docs/launch/2026-11-29-round7-book-one-checkpoint.md
+[r15-source]: https://github.com/eaglevisiondigital/dustincourageous/blob/2840e83ab26a2fc80cf62675dc9af32c7cc2f838/docs/book1/DIGITAL_EDITION_V04_SOURCE_PREPARATION.md#L5-L11
+[r15-reader]: https://github.com/eaglevisiondigital/dustincourageous/blob/c06b8f68c7f23d030444ff4aa373dc83b08f8aef/club-app/DIGITAL_BOOK_READER.md
+[r15-activity-source]: https://github.com/eaglevisiondigital/dustincourageous/blob/c06b8f68c7f23d030444ff4aa373dc83b08f8aef/docs/activity-zone/BOOK1_ACTIVITY_ZONE_FIRST_PLAYABLE.md#L7
+[r15-q2-r2]: https://github.com/eaglevisiondigital/dustincourageous/blob/948cf79ce582d8efac39fd20fdf03a8351baa768/docs/launch/2026-11-29-q2-intake-and-launch-gates.md
+[r15-q2-r3]: https://github.com/eaglevisiondigital/dustincourageous/blob/ebdcd0c2364c4073ae87ae648d80b3723d8d9965/docs/launch/2026-11-29-q2-intake-and-launch-gates.md
+[r15-q2-r4]: https://github.com/eaglevisiondigital/dustincourageous/blob/ab42875820ab618c93f4d6d9fedbb5fdf8e9192a/docs/launch/2026-11-29-round4-q2-intake-and-launch-gates.md
+[r15-q2-r5]: https://github.com/eaglevisiondigital/dustincourageous/blob/a4fc5abf58a276bc82299978c35582054fec42d2/docs/launch/2026-11-29-round5-launch-week.md
+[r15-q2-r6]: https://github.com/eaglevisiondigital/dustincourageous/blob/df61edb0fe13cfe3258c554e271d11aeb50c61a4/docs/launch/2026-11-29-round6-launch-week.md
+[r15-r14-inventory]: https://github.com/eaglevisiondigital/dustincourageous/blob/34f65eaa97c3e7f57784ce55fb983d04447175ed/docs/launch/2026-11-30-round14-launch-gate-inventory.md
+[r15-r14-final]: https://github.com/eaglevisiondigital/dustincourageous/blob/9aceddb293eb063c7f739d532a2294f35ac4363c/docs/audits/round14-r14-6/README.md
+[r15-open-store]: https://github.com/eaglevisiondigital/dustincourageous/blob/3b3504de19719d7b0938a49e8c86ee7dc2a5529c/books.html#L98-L99
+[r15-shipping-adapter]: https://github.com/eaglevisiondigital/dustincourageous/blob/3b3504de19719d7b0938a49e8c86ee7dc2a5529c/scripts/store-functions/store-preview/nmi.mjs#L121-L122
 
 ## Round 14 checkpoint verification
 
