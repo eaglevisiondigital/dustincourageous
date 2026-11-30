@@ -1,0 +1,13 @@
+Store exact head 02c141852c5d71665feffe0e977dd1546efb9b42
+/shipping-returns.html: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+/dustin-courageous-netlify/shipping-returns.html: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+/store-preview/policy.html: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+GET /api/store-preview: Dustin Courageous LLC, DBA Dustin Courageous {"bookStandardPerBookCents":799,"bookPriorityPerBookCents":1499,"giftBoxPerBoxCents":null,"other":null} All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+GIFT-BOX: $69.99
+SHIRT-KIDS: $19.99
+SHIRT-ADULT: $25.00
+CLUB-CHILD: $9.99 / month
+CLUB-FAMILY: $19.99 / month
+CLUB-MINISTRY: $49.00 / month
+Gift Box review shipping and handling Pending · All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+Gift Box confirmation HTTP 201 · Pay disabled · All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
