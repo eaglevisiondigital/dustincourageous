@@ -22,7 +22,14 @@ a4b030a4efe955cda803925db7fef792f9a77d03	refs/heads/round11/r11-5
 02c141852c5d71665feffe0e977dd1546efb9b42	refs/pull/3/head
 ```
 
-The GitHub PR connector returned `state=open`, `draft=true` and `merged=false` for both drafts. For #2, it returned `head=handoff/02-club-merge-readiness` and `head_sha=4a99cb6cf3ee9d96990f6781f45ec7063f51eaf5`. For #3, it returned `head=work/dustin-store-preview`, `head_sha=02c141852c5d71665feffe0e977dd1546efb9b42`, and `base=main` at `57b37be469569b909095172de0cd5bc392a755b8`. The Netlify comment on PR #3 reports “Latest commit | 02c141852c5d71665feffe0e977dd1546efb9b42”. [PR #2][pr2] · [PR #3][pr3] · [PR #3 Netlify comment][store-comment]
+At the original Round 12 intake, the GitHub PR connector returned `state=open`, `draft=true` and `merged=false` for both drafts. For #2, it returned `head=handoff/02-club-merge-readiness` and `head_sha=4a99cb6cf3ee9d96990f6781f45ec7063f51eaf5`. For #3, it returned `head=work/dustin-store-preview`, `head_sha=02c141852c5d71665feffe0e977dd1546efb9b42`, and `base=main` at `57b37be469569b909095172de0cd5bc392a755b8`. The Netlify comment on PR #3 reports “Latest commit | 02c141852c5d71665feffe0e977dd1546efb9b42”. [PR #2][pr2] · [PR #3][pr3] · [PR #3 Netlify comment][store-comment]
+
+The repeat read returned `state=open`, `draft=true` and `merged=false` for both drafts, `head_sha=0ac70289d27ecbb013d2ef2df1eb68b4bfcc85e3` for PR #2 and the same `head_sha=02c141852c5d71665feffe0e977dd1546efb9b42` for PR #3. Git confirms one descendant commit on the Club draft after the intake head. The only changed file is the signed-in walkthrough. The Round 11 determination below applies to its recorded head. R12-2 owns the walk on the successor. The full `6b0cdbb9` transcript remains **NOT ESTABLISHED** after a connected Pages search. [Club walkthrough commit][club-successor] · [PR #3][pr3]
+
+```text
+PASS 0ac7028 parent=4a99cb6; sole path docs/audits/round6-r6-2/DAVID_TEST.md
+PASS 0ac7028 has no Store checkout function destination
+```
 
 `git show -s --format='%H%n%P%n%cI%n%B' 02c1418` and `git diff --name-status 9aa30f4 02c1418` returned:
 
@@ -89,7 +96,17 @@ The comparison ran `git grep -nE 'DC_NMI_SANDBOX_ENABLED|createLiveNmiGateway|cr
 | Independent shipping gate | `shipping.mjs:12–20` reads the visibly unset Gift Box field `STORE_GIFT_BOX_SHIPPING_PER_BOX_CENTS` and the independent shirt fields `STORE_SHIPPING_METHOD`, `STORE_SHIPPING_HANDLING_CENTS`. David owns those merchandise decisions. `index.mjs:57–64` returns `422 sandbox_shipping_unset` before tokenized adapter dispatch when quotes are incomplete. The book rates already exist. [Shipping source][shipping] |
 | Live-only | `DC_NMI_MERCHANT_ID`, `DC_NMI_PRIVATE_API_KEY`, `DC_NMI_PUBLIC_TOKENIZATION_KEY` and `DC_NMI_LIVE` agree with `nmi.mjs:15–24`. The helper lacks a runtime call site. The account and VAR are merchant-side setup with no VAR environment field in this code. Production caller, durable payment recovery/reconciliation, fulfillment and Club entitlement/renewal integration remain engineer-owned. [Live helper][live] |
 
+The repeated comparison checked the verbatim annexes against all seven source excerpts, plus 30 lines from the two R11-2 logs. It also checked the exact locked policy in the three PR #3 Git blobs, the locally generated policy page, and the independent pending Gift Box quote. The R12-5 runtime candidate keeps the same sandbox and production field readers. The configured sandbox handler stays on the separate activation line. Its candidate read-back returned the following outputs. [Candidate Function][r12-sandbox-handler] · [Candidate adapter][r12-sandbox-adapter]
+
+```text
+PASS 42ad1527 and 87b710fb sandbox fields unchanged; 02c1418 has zero sandbox reads
+87b710fb:scripts/store-functions/store-preview/nmi.mjs:121:export function createLiveNmiGateway({ context, env, send = fetch }) {
+PASS shipping standard=799; priority=1499; gift box=null; mixed quote=pending_approval
+PASS 3f9dedb R11-2 per-insertion and authenticated placement excerpts, 30 source lines
+```
+
 [pr2]: https://github.com/eaglevisiondigital/dustincourageous/pull/2
+[club-successor]: https://github.com/eaglevisiondigital/dustincourageous/commit/0ac70289d27ecbb013d2ef2df1eb68b4bfcc85e3
 [pr3]: https://github.com/eaglevisiondigital/dustincourageous/pull/3
 [store-comment]: https://github.com/eaglevisiondigital/dustincourageous/pull/3#issuecomment-7256461661
 [pr3-head]: https://github.com/eaglevisiondigital/dustincourageous/commit/02c141852c5d71665feffe0e977dd1546efb9b42
@@ -107,6 +124,8 @@ The comparison ran `git grep -nE 'DC_NMI_SANDBOX_ENABLED|createLiveNmiGateway|cr
 [sandbox-request]: https://github.com/eaglevisiondigital/dustincourageous/blob/42ad1527f023ad1a0a7d61527d919034b11f4545/scripts/store-functions/store-preview/nmi.mjs#L53-L106
 [shipping]: https://github.com/eaglevisiondigital/dustincourageous/blob/42ad1527f023ad1a0a7d61527d919034b11f4545/scripts/store-functions/store-preview/shipping.mjs
 [live]: https://github.com/eaglevisiondigital/dustincourageous/blob/42ad1527f023ad1a0a7d61527d919034b11f4545/scripts/store-functions/store-preview/nmi.mjs#L121-L146
+[r12-sandbox-handler]: https://github.com/eaglevisiondigital/dustincourageous/blob/87b710fb1292f6fbc2a6f5b9d4c445b069f20395/scripts/store-functions/store-preview/index.mjs
+[r12-sandbox-adapter]: https://github.com/eaglevisiondigital/dustincourageous/blob/87b710fb1292f6fbc2a6f5b9d4c445b069f20395/scripts/store-functions/store-preview/nmi.mjs
 
 ## Verbatim evidence from the owning records
 
