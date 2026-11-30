@@ -8,7 +8,7 @@ Working repository `eaglevisiondigital/dustincourageous`, remote `https://github
 
 ## Round 18 close on the current Club candidate
 
-R19-4 read the committed owning record while R19-1 established the foundation. R19-1 independently read back the same PR heads, recovered the same owning record and established its fixture scope. The standalone Round 18 task-final wording is **NOT ESTABLISHED**. The supplied finish record and the committed R18-4 close agree on the candidate and the hold. [R19-1 foundation][r19-1]
+R19-4 read the committed owning record while R19-1 established the foundation. R19-1 independently read back the same PR heads, recovered the same owning record and established its fixture scope. Read-back of R19-1's pushed foundation at `990e3a3a11f78385afe91f93753078b9be3dd040` confirms the candidate, fixture scope, package and ownership here. The standalone Round 18 task-final wording is **NOT ESTABLISHED**. The supplied finish record and the committed R18-4 close agree on the candidate and the hold. [R19-1 foundation][r19-1]
 
 `git show 3507f05800e108b9bfdf0252f3c2a9e5ada18a05:docs/audits/round18-r18-4/README.md` read back the closing line: “**STEP ONE, THE ENGINEER WALKTHROUGH PASS — ENGINEER, DAVID-TEST-READY** at `ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2`.” Its next sentence states “The Club candidate on the PR #2 line stands walked end to end by the engineer in the documented exact-checkout fixture.” The record also quotes the prior evidence as “The engineering browser walkthrough used synthetic Auth, PIN, and household responses backed by no hosted account.” The following are historical results read from that record for the same candidate, with fresh package, transport, workflow and Netlify checks below. [R18-4 committed close][r18-4] [Owning R17-4 record][r17-4]
 
@@ -124,7 +124,7 @@ Netlify connector `get_projects` filtered to `dustin` returned `{"name":"dustinc
 
 **HOLD.** The merge stays HELD until the engineer walkthrough pass stands complete AND David's signed-in acceptance stands complete AND David gives his separate merge word. Both PRs remain open drafts at their verified heads. No merge, ready-for-review transition or production publication was executed in R19-4. [PR #2][club-pr] [PR #3][store-pr] [Production deploy][production]
 
-[r19-1]: https://github.com/eaglevisiondigital/dustincourageous/blob/r19-1/docs/launch/2026-11-30-round19-foundation.md
+[r19-1]: https://github.com/eaglevisiondigital/dustincourageous/blob/990e3a3a11f78385afe91f93753078b9be3dd040/docs/launch/2026-11-30-round19-foundation.md
 [r18-4]: https://github.com/eaglevisiondigital/dustincourageous/blob/3507f05800e108b9bfdf0252f3c2a9e5ada18a05/docs/audits/round18-r18-4/README.md
 [r17-4]: https://github.com/eaglevisiondigital/dustincourageous/blob/4d47e126de6df60f2c0a93f63bbaed18cab6dbd3/docs/audits/round17-r17-4/README.md
 [r16-3]: https://github.com/eaglevisiondigital/dustincourageous/tree/6ffeb688c446b28bf91e27d33d014b217aa427cb/docs/audits/round16-r16-3/club
