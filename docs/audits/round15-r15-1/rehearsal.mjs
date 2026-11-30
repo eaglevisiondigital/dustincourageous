@@ -75,6 +75,18 @@ async function recordedIds() {
     ...syntheticRecords.keys()];
 }
 
+async function checkoutCounts(id) {
+  const claims = (await recordedIds()).filter(recordedId => recordedId === id).length;
+  const result = await readLedgerFile(id, 'result');
+  return {
+    claims,
+    orders: Number(result?.status === 'confirmed' && result.order.id === id),
+    subscriptions: Number(Boolean(result?.order?.subscription)),
+    fixtureSubscriptions: [...schedules.values()].filter(schedule => schedule.orderId === id).length,
+    dispatches: gatewayCalls.filter(call => call.orderId === id).length,
+  };
+}
+
 async function route(request, pathname) {
   if (pathname === '/api/store-preview') {
     return storePreview(request, {});
@@ -445,22 +457,31 @@ try {
   const inProgress = submit(duplicate);
   const earlyResult = await Promise.race([heldDispatch.started.promise, inProgress]);
   assert.equal(earlyResult, undefined, 'The first checkout must reach the adapter');
-  const pendingReplay = await submit(duplicate);
-  heldDispatch.finished.resolve();
-  assert.equal(pendingReplay.status, 409);
-  assert.equal(pendingReplay.body.code, 'test_payment_pending');
+  let pendingReplays;
+  try {
+    pendingReplays = await Promise.all(Array.from({ length: 7 }, () => submit(duplicate)));
+  } finally {
+    heldDispatch.finished.resolve();
+  }
+  for (const pendingReplay of pendingReplays) {
+    assert.equal(pendingReplay.status, 409);
+    assert.equal(pendingReplay.body.code, 'test_payment_pending');
+  }
   const approved = await inProgress;
   assert.equal(approved.status, 201);
   const first = approved.body.order;
+  const confirmedCounts = await checkoutCounts(first.id);
+  assert.deepEqual(confirmedCounts, { claims: 1, orders: 1, subscriptions: 1, fixtureSubscriptions: 1, dispatches: 1 });
+  console.log(`Concurrent Club duplicate: eight identical submissions; winner HTTP ${approved.status} order=${first.id} subscription=${first.subscription.id}; losing responses=${JSON.stringify(pendingReplays)}; ledger and fixture read-back=${JSON.stringify(confirmedCounts)}`);
   const replay = await submit(duplicate);
   assert.equal(replay.status, 200);
   assert.deepEqual(replay.body.order, first);
-  assert.equal(gatewayCalls.filter(call => call.orderId === first.id).length, 1);
-  assert.equal([...schedules.values()].filter(schedule => schedule.orderId === first.id).length, 1);
+  const replayCounts = await checkoutCounts(first.id);
+  assert.deepEqual(replayCounts, confirmedCounts);
+  console.log(`Completed replay: HTTP ${replay.status} order=${replay.body.order.id} subscription=${replay.body.order.subscription.id}; response order equals original; ledger and fixture read-back=${JSON.stringify(replayCounts)}`);
   assert.equal(schedules.size, 4);
   assert.equal((await recordedIds()).length, 8);
   assert.equal(gatewayCalls.length, 8);
-  console.log('Concurrent Club duplicate: 201 confirmed + 409 processing; replay 200 same order/subscription; one adapter dispatch, one order, one subscription');
 
   const unlinked = makePayload('CLUB-FAMILY', 'standard', tokens.unlinked);
   const unlinkedId = `SANDBOX-${unlinked.requestId}`;
@@ -511,10 +532,11 @@ try {
   assert.equal(interruptedReplay.status, 200);
   assert.equal(interruptedReplay.body.order.id, heldDispatch.orderId);
   assert.equal(interruptedReplay.body.order.shipping.selection, 'priority');
-  assert.equal(gatewayCalls.filter(call => call.orderId === heldDispatch.orderId).length, 1);
+  const interruptedCounts = await checkoutCounts(heldDispatch.orderId);
+  assert.deepEqual(interruptedCounts, confirmedCounts);
   assert.equal(schedules.size, 5);
   await page.evaluate(() => sessionStorage.clear());
-  console.log('Reload while provider result was pending: held original checkout ID and cart; edit, add, shipping and token controls unavailable; same-ID replay HTTP 200; one dispatch');
+  console.log(`Reload while provider fixture was pending: held original checkout ID and cart; edit, add, shipping and token controls unavailable; same-ID replay HTTP ${interruptedReplay.status} order=${interruptedReplay.body.order.id} subscription=${interruptedReplay.body.order.subscription.id}; ledger and fixture read-back=${JSON.stringify(interruptedCounts)}`);
 
   await review('BOOK1-PB');
   await page.evaluate(value => {
@@ -558,8 +580,23 @@ try {
     assert.equal(gatewayCalls.length, 10);
     console.log(`${sku} separate synthetic mode: cart+review=visible; default caller POST=201; adapter=synthetic sale token; record=synthetic_confirmed; merchandise cents=${merchandiseCents}; shipping=unset; quote incomplete; synthetic receipt=visible; charge=0; fulfillment=disabled; account adapter=0`);
   }
+  // Two independently opened carts should proceed without suppressing either order.
+  env.set('DC_NMI_SANDBOX_ENABLED', 'true');
+  heldDispatch = undefined;
+  const controlPayloads = [makePayload('BOOK1-PB'), makePayload('CLUB-CHILD')];
+  const controls = await Promise.all(controlPayloads.map(submit));
+  assert.notEqual(controls[0].body.order.id, controls[1].body.order.id);
+  for (const [index, control] of controls.entries()) {
+    const sku = controlPayloads[index].items[0].sku;
+    assert.equal(control.status, 201);
+    assert.equal(control.body.order.items[0].sku, sku);
+    const subscriptions = Number(sku === 'CLUB-CHILD');
+    const counts = await checkoutCounts(control.body.order.id);
+    assert.deepEqual(counts, { claims: 1, orders: 1, subscriptions, fixtureSubscriptions: subscriptions, dispatches: 1 });
+    console.log(`Distinct cart ${sku}: HTTP ${control.status} order=${control.body.order.id}; ledger and fixture read-back=${JSON.stringify(counts)}`);
+  }
   const ids = await recordedIds();
-  assert.equal(ids.length, 13);
+  assert.equal(ids.length, 15);
   assert.deepEqual(pageErrors, []);
   assert.equal(blockedServerRequests, 0);
   assert.ok([...blockedBrowserHosts].every(host => host === 'fonts.googleapis.com'));
