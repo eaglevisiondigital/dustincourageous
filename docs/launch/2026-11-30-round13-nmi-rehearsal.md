@@ -74,7 +74,7 @@ No additional payment-pack field was found. Carry the inherited Sitting A compat
 
 ## One-pass statement
 
-The sequence below follows the R13-1 pack's order and prerequisites. The re-issued pack verifies the exact runtime SHA or an evidence-only successor and explicitly runs both price variants in step 6a. There was no authorized test-mode execution, and its post-credential record is outstanding. The three merchandise quote holds must be resolved with approved inputs for the affected test variants. [R13-1 pack][pack]
+The sequence below follows the R13-1 pack's order and prerequisites. The re-issued pack verifies the exact runtime SHA or an evidence-only successor and gives both distinct HTTP 400 messages in step 6a. The first R13-1 revision applied the total-field error to both checks. The corrected pack matches the executed output above for the separate total and cart-line checks, with no change to the runtime. There was no authorized test-mode execution, and its post-credential record is outstanding. The three merchandise quote holds must be resolved with approved inputs for the affected test variants. [R13-1 pack][pack]
 
 | Order | State | Closure step and evidence |
 | --- | --- | --- |
@@ -84,15 +84,15 @@ The sequence below follows the R13-1 pack's order and prerequisites. The re-issu
 | 3. Gift Box and shirts | **REHEARSED** to shipping hold and separate synthetic receipts. Provider proof **PACK-GATED A/B** and separate DAVID merchandise quotes | Validate all three approved test quotes from their named destinations. Run Gift Box, kids and adult shirt Sales with fresh order IDs and match each approved provider transaction to the order and receipt. Carry any remaining hold per case. |
 | 4. Club initial charges | **REHEARSED**, provider proof **PACK-GATED A/B/C** | Run all three Club tiers through the normal Store caller. Match the first test transaction and distinct subscription reference, tier amount, next date and visible confirmation. |
 | 5. Linked renewal | **REHEARSED** with loopback scheduler, provider proof **PACK-GATED C** | Execute or observe the authorized method. Retrieve one independent provider renewal per established subscription. Confirm the reference is distinct and reconcile original order, initial transaction, subscription, amount, status and timestamp. |
-| 6a. Tampered price | **REHEARSED** | Use the authorized local route and repeat the two shape checks. Quote HTTP 400 and zero provider dispatches and records. |
+| 6a. Tampered price | **REHEARSED** | Use the authorized local route and repeat the two shape checks. Quote HTTP 400 with `Send a preview request ID and a nonempty cart.` for the total field and `Choose a valid item and quantity for each cart line.` for the line field. Verify zero provider dispatches and records. |
 | 6b. Decline and ambiguous failure | **REHEARSED**, provider proof **PACK-GATED A/B** | Run the approved provider cases. Verify the buyer-facing state, no confirmed order or access, and link the result to the provider lookup. Preserve and reconcile the original ambiguous checkout. |
 | 6c. Duplicate submission | **REHEARSED**, provider proof **PACK-GATED A/B** | Run concurrent and identical replay on the same checkout. Use the authorized provider lookup plus local ledger to confirm one transaction, order and subscription. |
 | 7. Post-credential verification | **PACK-GATED A/B/C** | Reconcile runtime, provider and ledger outputs for every case, end the isolated session, and retain only sanitized case evidence and exact holds. |
 
 The isolated application code reached the account transport boundary for both REST paths with fixture inputs. Provider proof requires the matched authorization and token contract, scenario and lookup approvals, recurring first charge and linked-renewal method, the two kinds of merchandise quotes, and a fresh run through the authorized provider. Production also requires the separate ENGINEER runtime and operational work, MERCHANT SIDE production account/VAR, DAVID's secure production entry and his live-switch word last. [R13-1 pack][pack]
 
-[foundation]: https://github.com/eaglevisiondigital/dustincourageous/blob/52c214b24c38445509c93688bdd027befe7e7626/docs/launch/2026-11-30-round13-foundation.md
-[pack]: https://github.com/eaglevisiondigital/dustincourageous/blob/52c214b24c38445509c93688bdd027befe7e7626/docs/launch/2026-11-30-round13-activation-input-pack.md
+[foundation]: https://github.com/eaglevisiondigital/dustincourageous/blob/d73544a09ada2266cdf6fc8f3c16a89e7091b178/docs/launch/2026-11-30-round13-foundation.md
+[pack]: https://github.com/eaglevisiondigital/dustincourageous/blob/d73544a09ada2266cdf6fc8f3c16a89e7091b178/docs/launch/2026-11-30-round13-activation-input-pack.md
 [pr3]: https://github.com/eaglevisiondigital/dustincourageous/commit/02c141852c5d71665feffe0e977dd1546efb9b42
 [r12]: https://github.com/eaglevisiondigital/dustincourageous/blob/cf0fbcae609da2b0a5fb9ed7804b63443c4d6673/docs/launch/2026-11-30-round12-nmi-rehearsal.md
 [r12-log]: https://github.com/eaglevisiondigital/dustincourageous/blob/cf0fbcae609da2b0a5fb9ed7804b63443c4d6673/docs/evidence/round12-checkout/rehearsal.txt
