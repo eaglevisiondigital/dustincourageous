@@ -1,0 +1,22 @@
+PASS Store exact revision | 02c141852c5d71665feffe0e977dd1546efb9b42
+PASS Store API merchant | Dustin Courageous LLC, DBA Dustin Courageous
+PASS Store API returns | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS Store shipping config | bookStandardPerBookCents=799 bookPriorityPerBookCents=1499 giftBoxPerBoxCents=null
+PASS Store root policy | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS Store legacy mirror policy | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS Store preview policy | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS Store policy seller | Dustin Courageous LLC, DBA Dustin Courageous
+PASS Store catalog seller | Dustin Courageous LLC, DBA Dustin Courageous
+PASS Store CLUB-CHILD | $9.99 / month
+PASS Store CLUB-FAMILY | $19.99 / month
+PASS Store CLUB-MINISTRY | $49.00 / month
+PASS Store GIFT-BOX | $69.99
+PASS Store SHIRT-KIDS | $19.99
+PASS Store SHIRT-ADULT | $25.00
+PASS Store gift box catalog shipping | Plus shipping and handling
+PASS Store checkout review policy | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS Store gift box shipping hold | Gift Box shipping and handling · Pending approval
+PASS Store order-record policy | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS Store confirmation policy | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS Store buyer-facing payment status | Payment is disabled
+PASS Store Pay disabled | charge=0 fulfillment=disabled

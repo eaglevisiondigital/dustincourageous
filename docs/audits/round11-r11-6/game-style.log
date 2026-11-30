@@ -1,0 +1,4 @@
+desktop PASS game-scramble | linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57)) | rgb(244, 248, 255) | rgb(52, 119, 187)
+desktop PASS game-puzzle | linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57)) | rgb(244, 248, 255) | rgb(52, 119, 187)
+phone-390 PASS game-scramble | linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57)) | rgb(244, 248, 255) | rgb(52, 119, 187)
+phone-390 PASS game-puzzle | linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57)) | rgb(244, 248, 255) | rgb(52, 119, 187)
