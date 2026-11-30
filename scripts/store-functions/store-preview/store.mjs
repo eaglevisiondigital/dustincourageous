@@ -1,6 +1,6 @@
 import clubMembershipTiers from '../../../shared/club-membership-tiers.json' with { type: 'json' };
 import returnsPolicy from './returns-policy.cjs';
-import { bookShippingMethods, quoteShipping, readShippingConfig } from './shipping.mjs';
+import { bookShippingMethods, checkBookShippingQuantity, countBookItems, quoteShipping, readShippingConfig } from './shipping.mjs';
 
 const book = {
   group: 'Book One',
@@ -84,10 +84,10 @@ export function parseCart(payload) {
     throw new Error('Choose one Adventure Club tier per test order.');
   }
   const shippingMethod = payload.shippingMethod === undefined ? 'standard' : payload.shippingMethod;
-  if (typeof shippingMethod !== 'string' || !Object.hasOwn(bookShippingMethods, shippingMethod) ||
-      (shippingMethod === 'priority' && !items.some(item => item.sku.startsWith('BOOK1-')))) {
+  if (typeof shippingMethod !== 'string' || !Object.hasOwn(bookShippingMethods, shippingMethod)) {
     throw new Error('Choose a supported book shipping method.');
   }
+  checkBookShippingQuantity(shippingMethod, countBookItems(items));
   return { requestId: payload.requestId.toLowerCase(), items, shippingMethod };
 }
 

@@ -1,5 +1,5 @@
 import { mountNmiHostedFields } from './nmi-hosted-fields.mjs';
-import { bookShippingMethods, quoteShipping } from './shipping.mjs';
+import { bookShippingMethods, countBookItems, quoteShipping } from './shipping.mjs';
 
 const select = id => document.getElementById(id);
 const endpoint = '/api/store-preview';
@@ -16,6 +16,8 @@ let checkoutNeedsReview = false;
 let cart = new Map();
 let currentRequestId;
 let shippingMethod = 'standard';
+let priorPriorityAttempt = false;
+let canReplacePriorityAttempt = false;
 let reviewing = false;
 let saving = false;
 let receipt = null;
@@ -62,7 +64,11 @@ function renderCatalog() {
     if (first.contents) {
       const contents = element('ul', null);
       for (const item of first.contents) contents.append(element('li', item));
-      content.append(contents, element('p', 'Plus shipping and handling'));
+      content.append(contents);
+      const shippingNote = policy.shipping.giftBoxPerBoxCents === null
+        ? 'Plus shipping and handling. The shipping rate is pending approval.'
+        : 'Plus shipping and handling.';
+      content.append(element('p', shippingNote));
     }
 
     const list = element('ul', null, { class: 'store-options' });
@@ -82,7 +88,7 @@ function renderCatalog() {
 }
 
 function addProduct(product) {
-  if (saving || checkoutNeedsReview) return;
+  if (saving || checkoutNeedsReview || priorPriorityAttempt) return;
   const quantity = cart.get(product.sku) ?? 0;
   if (quantity >= (product.interval ? 1 : 20)) {
     select('cart-status').textContent = `${optionName(product)} is already at its test-order limit.`;
@@ -110,7 +116,11 @@ function saveCart() {
 
 function updateCart(message) {
   currentRequestId = undefined;
-  if (![...cart.keys()].some(sku => sku.startsWith('BOOK1-'))) shippingMethod = 'standard';
+  const bookQuantity = countBookItems([...cart].map(([sku, quantity]) => ({ sku, quantity })));
+  if (shippingMethod === 'priority' && bookQuantity !== 1) {
+    shippingMethod = 'standard';
+    if (bookQuantity > 1) message += ' Priority shipping is available for one book. Standard shipping was selected.';
+  }
   reviewing = false;
   receipt = null;
   saveCart();
@@ -123,10 +133,14 @@ function renderCart(message = '') {
   items.replaceChildren();
   totals.replaceChildren();
   select('cart-count').textContent = [...cart.values()].reduce((sum, quantity) => sum + quantity, 0);
-  select('review').hidden = reviewing || Boolean(receipt);
+  select('prior-priority-attempt').hidden = !priorPriorityAttempt;
+  select('prior-priority-reference').textContent = priorPriorityAttempt ? `Saved test order reference: ${checkoutNeedsReview ? 'SANDBOX' : 'TEST'}-${currentRequestId}` : '';
+  select('replace-priority-attempt').hidden = !canReplacePriorityAttempt;
+  for (const control of document.querySelectorAll('.store-option button')) control.disabled = checkoutNeedsReview || priorPriorityAttempt;
+  select('review').hidden = reviewing || Boolean(receipt) || priorPriorityAttempt;
   select('edit-cart').disabled = checkoutNeedsReview;
   select('review').disabled = cart.size === 0;
-  select('checkout').hidden = !reviewing;
+  select('checkout').hidden = !reviewing || priorPriorityAttempt;
   select('receipt').hidden = !receipt;
   select('cart-status').textContent = message;
 
@@ -145,7 +159,7 @@ function renderCart(message = '') {
     const title = optionName(product);
     const line = element('li', null, { class: 'store-cart-line' });
     line.append(element('span', title));
-    if (!reviewing && !receipt && !product.interval) {
+    if (!reviewing && !receipt && !priorPriorityAttempt && !product.interval) {
       const input = element('input', null, { type: 'number', min: '1', max: '20', value: quantity, 'aria-label': `Quantity of ${title}` });
       input.addEventListener('change', () => {
         if (!input.checkValidity() || !Number.isInteger(input.valueAsNumber)) {
@@ -160,7 +174,7 @@ function renderCart(message = '') {
     } else if (quantity > 1) {
       line.append(element('span', `× ${quantity}`));
     }
-    if (!reviewing && !receipt) {
+    if (!reviewing && !receipt && !priorPriorityAttempt) {
       line.append(button('Remove', `Remove ${title}`, 'return-link', () => {
         cart.delete(sku);
         updateCart(`${title} removed.`);
@@ -173,15 +187,19 @@ function renderCart(message = '') {
 
   }
   items.append(lines);
+  if (priorPriorityAttempt) return;
 
   const breakdown = element('ul', null, { class: 'store-totals' });
   if (merchandise) addTotal('Merchandise', money(merchandise));
   if (monthly) addTotal('Monthly membership', `${money(monthly)} / month`);
   const linesToQuote = [...cart].map(([sku, quantity]) => ({ sku, quantity }));
+  const bookQuantity = countBookItems(linesToQuote);
   const shipping = receipt?.shipping ?? quoteShipping(linesToQuote, policy.shipping, shippingMethod);
-  select('shipping-options').hidden = ![...cart.keys()].some(sku => sku.startsWith('BOOK1-'));
-  select('book-shipping').value = shippingMethod;
-  select('book-shipping').disabled = saving || checkoutNeedsReview;
+  select('shipping-options').hidden = bookQuantity === 0;
+  const shippingSelect = select('book-shipping');
+  shippingSelect.querySelector('[value="priority"]').disabled = bookQuantity !== 1;
+  shippingSelect.value = shippingMethod;
+  shippingSelect.disabled = saving || checkoutNeedsReview;
   if (shipping.status !== 'not_applicable') {
     addTotal('Shipping and handling', shipping.handlingAndShippingCents === null
       ? 'Pending approval'
@@ -260,6 +278,7 @@ select('book-shipping').addEventListener('change', event => {
 });
 
 select('review').addEventListener('click', () => {
+  if (priorPriorityAttempt) return;
   reviewing = true;
   renderCart();
   select('checkout-title').focus();
@@ -278,13 +297,63 @@ select('start-over').addEventListener('click', () => {
   document.querySelector('.store-option button').focus();
 });
 
+select('check-priority-attempt').addEventListener('click', async event => {
+  if (!priorPriorityAttempt) return;
+  const control = event.currentTarget;
+  control.disabled = true;
+  const status = select('prior-priority-status');
+  status.textContent = 'Checking the saved test order…';
+  canReplacePriorityAttempt = false;
+  select('replace-priority-attempt').hidden = true;
+  try {
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        requestId: currentRequestId,
+        items: [...cart].map(([sku, quantity]) => ({ sku, quantity })),
+        shippingMethod,
+        priorPriorityMode: checkoutNeedsReview ? 'sandbox' : 'synthetic',
+      }),
+    });
+    const { state } = await response.json();
+    const messages = {
+      confirmed: 'The local ledger confirms this test order.',
+      payment_gated: 'The local ledger has a saved test order with payment disabled.',
+      missing: 'The local ledger has no matching test order.',
+      processing: 'The saved test order is still marked as processing.',
+      declined: 'The local ledger marks this test order declined.',
+      failed: 'The local ledger marks this test order failed.',
+    };
+    status.textContent = response.ok && Object.hasOwn(messages, state)
+      ? messages[state] : 'The saved test order could not be verified.';
+    if (checkoutNeedsReview) status.textContent += ' Keep this checkout reference for reconciliation.';
+    canReplacePriorityAttempt = response.ok && !checkoutNeedsReview
+      && ['confirmed', 'payment_gated', 'missing', 'declined', 'failed'].includes(state);
+    select('replace-priority-attempt').hidden = !canReplacePriorityAttempt;
+  } catch {
+    status.textContent = 'The saved test order could not be checked. Keep this checkout reference for reconciliation.';
+  } finally {
+    control.disabled = false;
+  }
+});
+
+select('replace-priority-attempt').addEventListener('click', () => {
+  if (!canReplacePriorityAttempt || checkoutNeedsReview) return;
+  canReplacePriorityAttempt = false;
+  priorPriorityAttempt = false;
+  shippingMethod = 'standard';
+  updateCart('New test cart ready with standard shipping.');
+  select('review').focus();
+});
+
 select('checkout').addEventListener('submit', event => {
   event.preventDefault();
   if (payment?.mode === 'synthetic') void submitCheckout(select('payment-token').value, false);
 });
 
 async function submitCheckout(paymentToken, sandbox) {
-  if (saving || checkoutNeedsReview || !reviewing || cart.size === 0) return { state: 'unknown' };
+  if (saving || checkoutNeedsReview || priorPriorityAttempt || !reviewing || cart.size === 0) return { state: 'unknown' };
   saving = true;
   currentRequestId ??= crypto.randomUUID();
   if (sandbox) checkoutNeedsReview = true;
@@ -381,10 +450,10 @@ try {
       ({ mountNmiPayments: mountPaymentComponent } = await import('./nmi-payment-component.mjs'));
     } catch { /* The checkout displays a hosted-fields error. */ }
   }
-  for (const [method, label] of Object.entries(bookShippingMethods)) {
-    const cents = method === 'standard' ? policy.shipping.bookStandardPerBookCents : policy.shipping.bookPriorityPerBookCents;
-    select('book-shipping').append(element('option', `${label} · ${money(cents)} per book`, { value: method }));
-  }
+  select('book-shipping').append(
+    element('option', `${bookShippingMethods.standard} · ${money(policy.shipping.bookStandardPerBookCents)} per book`, { value: 'standard' }),
+    element('option', `${bookShippingMethods.priority} · ${money(policy.shipping.bookPriorityPerBookCents)} for one book`, { value: 'priority' }),
+  );
   if (data.payment?.mode === 'synthetic' && data.payment.live === false && data.payment.testTokens) {
     const outcomeLabels = { approved: 'Simulate approval', declined: 'Simulate decline', failed: 'Simulate a gateway failure' };
     for (const [outcome, token] of Object.entries(data.payment.testTokens)) {
@@ -410,8 +479,16 @@ try {
     if ([...select('payment-token').options].some(option => option.value === savedSyntheticToken)) {
       select('payment-token').value = savedSyntheticToken;
     }
-    if (stored.shippingMethod === 'priority' && [...cart.keys()].some(sku => sku.startsWith('BOOK1-'))) {
-      shippingMethod = 'priority';
+    if (stored.shippingMethod === 'priority') {
+      const bookQuantity = countBookItems([...cart].map(([sku, quantity]) => ({ sku, quantity })));
+      if (bookQuantity === 1) {
+        shippingMethod = 'priority';
+      } else if (currentRequestId && bookQuantity > 1) {
+        shippingMethod = 'priority';
+        priorPriorityAttempt = true;
+      } else if (!checkoutNeedsReview) {
+        saveCart();
+      }
     }
   } catch { /* Ignore unavailable or invalid saved cart data. */ }
   renderCatalog();

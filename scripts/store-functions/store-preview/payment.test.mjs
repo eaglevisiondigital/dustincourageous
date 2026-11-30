@@ -69,7 +69,7 @@ test('the deployment boundary exposes named test tokens only in preview and loca
 for (const [sku, initialCents, monthlyCents, shippingCents, shippingMethod = 'standard', quantity = 1] of [
   ['BOOK1-PB', 2298, 0, 799],
   ['BOOK1-HC', 3498, 0, 1499, 'priority'],
-  ['BOOK1-PB', 5996, 0, 2998, 'priority', 2],
+  ['BOOK1-PB', 4596, 0, 1598, 'standard', 2],
   ['GIFT-BOX', 6999, 0, null],
   ['SHIRT-KIDS', 1999, 0, null],
   ['SHIRT-ADULT', 2500, 0, null],
@@ -117,6 +117,49 @@ for (const [sku, initialCents, monthlyCents, shippingCents, shippingMethod = 'st
   });
 }
 
+test('multi-book priority is rejected before storage or synthetic dispatch', async () => {
+  for (const items of [
+    [{ sku: 'BOOK1-PB', quantity: 2 }],
+    [{ sku: 'BOOK1-PB', quantity: 1 }, { sku: 'BOOK1-HC', quantity: 1 }],
+  ]) {
+    const { call, records, requests } = setup();
+    const response = await call({
+      requestId: randomUUID(), items, shippingMethod: 'priority', paymentToken: testTokens.approved,
+    });
+    assert.equal(response.status, 400);
+    assert.deepEqual(await response.json(), {
+      error: 'Priority shipping is available only when the cart contains one book.',
+    });
+    assert.equal(records.size, 0);
+    assert.equal(requests.length, 0);
+  }
+});
+
+test('saved unsupported priority lookup is read-only and cart-bound', async () => {
+  const { call, records, requests } = setup();
+  const requestId = randomUUID();
+  const input = {
+    requestId, items: [{ sku: 'BOOK1-PB', quantity: 2 }],
+    shippingMethod: 'priority', priorPriorityMode: 'synthetic',
+  };
+  assert.deepEqual(await (await call(input)).json(), { state: 'missing' });
+  assert.equal(records.size, 0);
+
+  const { order } = await (await call({ requestId, items: input.items, shippingMethod: 'standard' })).json();
+  const previous = { ...order, shipping: { ...order.shipping, selection: 'priority' } };
+  records.set(order.id, { value: { status: 'confirmed', order: previous }, etag: 'historic' });
+  assert.deepEqual(await (await call(input)).json(), { state: 'confirmed' });
+  assert.deepEqual(await (await call({ ...input, items: [{ sku: 'BOOK1-PB', quantity: 3 }] })).json(), { state: 'mismatch' });
+  assert.equal((await call({ ...input, priorPriorityMode: 'sandbox' })).status, 409);
+  assert.equal((await call({ ...input, paymentToken: testTokens.approved })).status, 400);
+  assert.equal((await call({ ...input, clientTotalCents: 1 })).status, 400);
+  assert.equal((await call({ ...input, shippingMethod: 'standard' })).status, 400);
+  assert.equal((await call({ ...input, items: [{ sku: 'BOOK1-PB', quantity: 1 }] })).status, 400);
+  assert.equal((await call({ ...input, items: [{ sku: 'GIFT-BOX', quantity: 1 }] })).status, 400);
+  assert.deepEqual(records.get(order.id), { value: { status: 'confirmed', order: previous }, etag: 'historic' });
+  assert.equal(requests.length, 0);
+});
+
 test('a partial mixed quote includes configured shipping and separates the recurring amount', async () => {
   const { call, requests } = setup();
   const response = await call({
@@ -126,21 +169,21 @@ test('a partial mixed quote includes configured shipping and separates the recur
       { sku: 'GIFT-BOX', quantity: 1 },
       { sku: 'CLUB-FAMILY', quantity: 1 },
     ],
-    shippingMethod: 'priority',
+    shippingMethod: 'standard',
     paymentToken: testTokens.approved,
   });
   assert.equal(response.status, 201);
   const { order } = await response.json();
   assert.equal(order.shipping.status, 'pending_approval');
   assert.equal(order.shipping.handlingAndShippingCents, null);
-  assert.deepEqual(order.shipping.components.map(({ cents }) => cents), [2998, null]);
+  assert.deepEqual(order.shipping.components.map(({ cents }) => cents), [1598, null]);
   assert.equal(order.payment.quoteComplete, false);
   assert.equal(order.payment.chargeCents, 0);
-  assert.equal(order.payment.simulatedAmountCents, 14994);
+  assert.equal(order.payment.simulatedAmountCents, 13594);
   assert.equal(order.subscription.monthlyCents, 1999);
   assert.equal(order.subscription.clubAccess, 'disabled');
   assert.equal(requests[0].path, '/subscriptions');
-  assert.equal(requests[0].body.amount, 149.94);
+  assert.equal(requests[0].body.amount, 135.94);
   assert.equal(requests[0].body.plan_amount, 19.99);
 });
 
@@ -328,7 +371,7 @@ test('the NMI recurring transport sends JSON numbers and preserves both provider
     send: async (url, options) => {
       assert.equal(url, 'https://secure.nmi.com/api/v5/subscriptions');
       const payload = JSON.parse(options.body);
-      assert.equal(payload.amount, 79.95);
+      assert.equal(payload.amount, 65.95);
       assert.equal(payload.plan_amount, 19.99);
       assert.equal(payload.type, 'sale');
       assert.equal(payload.plan_payments, 0);
@@ -341,7 +384,7 @@ test('the NMI recurring transport sends JSON numbers and preserves both provider
   assert.deepEqual(await gateway.process({
     orderId: 'order-mixed', token: 'fixture-token',
     cart: {
-      requestId: randomUUID(), shippingMethod: 'priority',
+      requestId: randomUUID(), shippingMethod: 'standard',
       items: [{ sku: 'BOOK1-PB', quantity: 2 }, { sku: 'CLUB-FAMILY', quantity: 1 }],
     },
   }), { status: 'approved', transactionId: 'fixture-transaction', subscriptionId: 'fixture-subscription' });
