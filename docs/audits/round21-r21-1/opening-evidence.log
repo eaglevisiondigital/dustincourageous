@@ -1,0 +1,88 @@
+$ git ls-remote --symref origin HEAD refs/heads/main refs/heads/build/adventure-club-app refs/heads/r20-* refs/pull/2/head refs/pull/3/head
+ref: refs/heads/main	HEAD
+57b37be469569b909095172de0cd5bc392a755b8	HEAD
+29301138b40644a9f38973048834c656b497b1a9	refs/heads/build/adventure-club-app
+57b37be469569b909095172de0cd5bc392a755b8	refs/heads/main
+7ca56d708c63f9b594fde0a73ffe44d83471bad2	refs/heads/r20-1
+cb44a144a00eb4d197b7359fba4819c190dc6faf	refs/heads/r20-2
+9e37f7986e61015c26eb2062fa5867b499a93235	refs/heads/r20-3
+563e5d5a193549fd6c90710d8eb9998ebc9fe1ba	refs/heads/r20-4
+e5feb20ba1454be60648e3017f0279b147ce15a3	refs/heads/r20-5
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2	refs/pull/2/head
+e880e9da5fc385eea378bc6c108d10d1fad89d20	refs/pull/3/head
+$ python docs/audits/round20-r20-1/compare-gates.py
+Round 15: 20 sitting rows + 38 launch rows + 8 production activation rows = 66 unique; READY=24; NOT READY=42
+Round 16: 72 unique; READY=28; NOT READY=44; ENGINEER=11; DAVID=25; MERCHANT SIDE=8
+Round 17: 72 unique; READY=28; NOT READY=44; ENGINEER=11; DAVID=25; MERCHANT SIDE=8
+Round 18: 72 unique; READY=28; NOT READY=44; ENGINEER=11; DAVID=25; MERCHANT SIDE=8
+Round 19: 72 unique; READY=29; NOT READY=43; ENGINEER=12; DAVID=23; MERCHANT SIDE=8
+R15→R16: 66 original names mapped; 2 split parents; 4 additions; 0 retired; 0 merged; 0 mapped verdict or owner changes
+R16→R17→R18: exact name/verdict/owner records identical
+R19-1 established baseline vs R19-5: 72 exact names match; baseline-only=0; R19-5-only=0; ownerless=0
+Gift Box shipping and handling rate: NOT READY / DAVID → NOT READY / ENGINEER
+Gift Box isolated test quote: NOT READY / DAVID → READY / DAVID
+Other R18→R19 movements: verdict=0; owner=0; name=0
+$ python <R20-5 inventory-check.py> <exact R19-5 inventory> <exact R20-5 inventory>
+Round 19 matches the stated baseline on all 72 gate names with zero ownerless gates.
+Round 20 29 READY / 43 NOT READY, of 72. NOT READY: 12 ENGINEER / 23 DAVID / 8 MERCHANT SIDE.
+Added: 0. Dropped: 0. Verdict changes: 0. Owner changes: 0. Evidence citations: 72.
+All 43 unmet gate names appear in the closing statement under their respective owners.
+$ cmp <exact R19-3 input pack> <exact R20-3 input pack>
+exit=0 (byte-identical)
+$ sha256sum <exact R19-3 and R20-3 input packs>
+743e67c91f2a702022b5d93802bb4655663c9dfab0f7cf989539f7588f9f7e2d  round19-pack.md
+743e67c91f2a702022b5d93802bb4655663c9dfab0f7cf989539f7588f9f7e2d  round20-pack.md
+$ sha256sum <supplied document>
+55aeb2c7b0bad1f11223c3a70e77bccf875c5614b6c81b243cbbf16f59655d10  engineer-bundle-dustin-round21-20261130.md
+$ git ls-tree origin/r20-1 docs/launch/2026-11-30-round20-foundation.md
+100644 blob 1eaa57e31e0e9a076d4e53a78b2ae74766cb5f3a	docs/launch/2026-11-30-round20-foundation.md
+$ git ls-tree origin/r20-2 docs/audits/round20-r20-2/README.md
+100644 blob c5b44769eb4530637656e58e056062c4c13d1a3e	docs/audits/round20-r20-2/README.md
+$ git ls-tree origin/r20-3 docs/launch/2026-11-30-round20-{nmi-activation,activation-input-pack}.md
+100644 blob 69e4811de520b014cf1f4ea7fb59e1948fb0607f	docs/launch/2026-11-30-round20-activation-input-pack.md
+100644 blob 9d0b7d61d38154eceb2d79c26912e2bf8646acff	docs/launch/2026-11-30-round20-nmi-activation.md
+$ git ls-tree origin/r20-4 docs/audits/round20-r20-4/README.md
+100644 blob 48436c6acfda8c80ee09b2585e71eed2786395ce	docs/audits/round20-r20-4/README.md
+$ git ls-tree origin/r20-5 docs/launch/2026-11-30-round20-launch-gate-inventory.md
+100644 blob 81579405a1dfe998c8a78cdee64919cfae05ccb1	docs/launch/2026-11-30-round20-launch-gate-inventory.md
+$ Bash [[ -v $key ]] field presence and [[ -e $file ]] file presence in the available process and R21-1 worktree
+DC_NMI_SANDBOX_MERCHANT_ID=ABSENT
+DC_NMI_SANDBOX_PRIVATE_API_KEY=ABSENT
+DC_NMI_SANDBOX_PUBLIC_TOKENIZATION_KEY=ABSENT
+DC_NMI_MERCHANT_ID=ABSENT
+DC_NMI_PRIVATE_API_KEY=ABSENT
+DC_NMI_PUBLIC_TOKENIZATION_KEY=ABSENT
+DC_NMI_LIVE=ABSENT
+STORE_SHIPPING_METHOD=ABSENT
+STORE_SHIPPING_HANDLING_CENTS=ABSENT
+.env=ABSENT
+.env.local=ABSENT
+.netlify/state.json=ABSENT
+$ git grep -I -l -i -E <Amazon product URL or populated ASIN> <ref> -- "*.html" "*.md" "*.js" "*.mjs" "*.cjs" "*.json"
+Expression: https?://([[:alnum:]-]+\.)?amazon\.[[:alnum:].]+/(dp|gp/product)/[[:alnum:]]+|https?://amzn\.(to|eu)/[[:alnum:]]+|asin[[:space:][:punct:]]{0,4}[:=][[:space:][:punct:]]{0,4}[[:alnum:]]{10}([^[:alnum:]]|$)
+origin/main: files=0; exit=1
+origin/pr/2: files=0; exit=1
+origin/pr/3: files=0; exit=1
+origin/build/adventure-club-app: files=0; exit=1
+origin/r20-1: files=0; exit=1
+origin/r20-2: files=0; exit=1
+origin/r20-3: files=0; exit=1
+origin/r20-4: files=0; exit=1
+origin/r20-5: files=0; exit=1
+$ git grep -F -n "article.dataset.amazonUrl = " origin/pr/3 -- scripts/store-preview/store.mjs
+origin/pr/3:scripts/store-preview/store.mjs:51:    if (group === 'Book One') article.dataset.amazonUrl = '';
+$ git grep -F -n -e "Source PDF: 39 pages" -e "Final reader order has 40 pages" 2840e83 -- docs/book1/DIGITAL_EDITION_V04_SOURCE_PREPARATION.md
+2840e83:docs/book1/DIGITAL_EDITION_V04_SOURCE_PREPARATION.md:8:- Source PDF: 39 pages, 621 x 630 points per page, 341,983,012 bytes.
+2840e83:docs/book1/DIGITAL_EDITION_V04_SOURCE_PREPARATION.md:11:- Final reader order has 40 pages: cover plus source PDF pages 1 through 39, unchanged.
+$ git log -1 --format="%H %aI %s" origin/pr/2
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 2026-11-30T12:10:36-06:00 Label marketing links as release updates [skip netlify]
+$ git log -1 --format="%H %aI %s" origin/r20-4
+563e5d5a193549fd6c90710d8eb9998ebc9fe1ba 2026-11-30T16:06:40-06:00 Record Round 20 Club acceptance hold [skip netlify]
+$ git ls-remote origin refs/heads/r16-4
+41448a4257ec6515f2d4c721b769134fa607720f	refs/heads/r16-4
+$ git ls-tree 41448a4257ec6515f2d4c721b769134fa607720f docs/launch/2026-11-29-round7-book-one-checkpoint.md
+100644 blob f9f9fe4a318406472d889b71ae617ff2560abaad	docs/launch/2026-11-29-round7-book-one-checkpoint.md
+$ git log -1 --format="%H" origin/pr/2 -- docs/audits/round6-r6-2/DAVID_TEST.md
+0ac70289d27ecbb013d2ef2df1eb68b4bfcc85e3
+$ git show origin/pr/2:docs/audits/round6-r6-2/DAVID_TEST.md | sha256sum
+ca45430595337d301280be0d871410b6fe1eb5a52cdbf14d18d3a6160fb44e7b  -
