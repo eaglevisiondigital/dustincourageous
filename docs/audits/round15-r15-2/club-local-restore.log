@@ -1,0 +1,32 @@
+Isolated PR #2 restore. CLI status credentials are never included.
+$ git rev-parse HEAD
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2
+exit=0
+$ supabase --version
+2.118.0
+exit=0
+$ python3 supabase/recovery/generate.py
+Generated 121 tables, 25 views, 219 functions; SHA256 5f6b856a914919fff2d7462edda0f21f6f1453a0ac374541b4ef4336eeb986b5
+exit=0
+$ git diff --exit-code -- supabase/recovery/bootstrap.sql
+exit=0
+Error response from daemon: Get "https://public.ecr.aws/v2/": Forbidden
+$ docker image ls --format \{\{.Repository\}\}:\{\{.Tag\}\}\ \{\{.ID\}\} --filter reference=public.ecr.aws/supabase/\*
+exit=0
+$ supabase start --workdir supabase/recovery/local --ignore-health-check --exclude studio,postgres-meta,realtime,imgproxy,mailpit,edge-runtime,logflare,vector,supavisor,storage-api
+exit=0
+$ python3 supabase/recovery/run.py --supabase --port 55432
+PASS: full application catalog and effective ACL comparison (PostgreSQL 17.6; Supabase platform)
+PASS: full application catalog and effective ACL comparison (PostgreSQL 17.6; Supabase platform)
+PASS: isolated restoration, 14 SQL suites, PIN/checkout/handoff concurrency and post-test catalog verification
+exit=0
+$ python3 supabase/tests/client_http_regression.py
+PASS: 94 Auth/PostgREST checks; synthetic data remains only in disposable container for teardown
+exit=0
+$ python3 supabase/recovery/run.py --supabase --port 55432 --verify-only
+PASS: full application catalog and effective ACL comparison (PostgreSQL 17.6; Supabase platform)
+Catalog, security invariants and paused schedule verification passed
+exit=0
+$ supabase stop --workdir supabase/recovery/local --no-backup
+exit=0
+START=0 RESTORE=0 AUTH_POSTGREST=0 VERIFY=0 STOP=0

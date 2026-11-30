@@ -1,0 +1,21 @@
+29301138b40644a9f38973048834c656b497b1a9	refs/heads/build/adventure-club-app
+57b37be469569b909095172de0cd5bc392a755b8	refs/heads/main
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2	refs/pull/2/head
+e880e9da5fc385eea378bc6c108d10d1fad89d20	refs/pull/3/head
+
+https://deploy-preview-2--dustincourageous.netlify.app/
+curl: (56) CONNECT tunnel failed, response 403
+HTTP 000
+
+https://deploy-preview-3--dustincourageous.netlify.app/store-preview/revision.json
+curl: (56) CONNECT tunnel failed, response 403
+HTTP 000
+Local Club HTTP 200
+{"commit":"e880e9da5fc385eea378bc6c108d10d1fad89d20"}
+GitHub get_pr_info #2 {"state":"open","merged":false,"draft":true,"head_sha":"ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2"}
+GitHub get_pr_info #3 {"state":"open","merged":false,"draft":true,"head_sha":"e880e9da5fc385eea378bc6c108d10d1fad89d20"}
+GitHub workflow runs #2 {"id":46481667495,"name":"Adventure Club CI","status":"completed","conclusion":"success"}
+GitHub workflow runs #3 {"id":46482324659,"name":"Store Preview Evidence","status":"completed","conclusion":"success"}
+Netlify project current deploy {"id":"6aa23a457443fc00089deafe","state":"ready"}
+Netlify production deploy {"id":"6aa23a457443fc00089deafe","state":"ready","branch":"main","context":"production","commit_ref":"57b37be469569b909095172de0cd5bc392a755b8","available_functions":[]}
+Netlify Store preview {"id":"6b0dbd4aba8d6a3f48b6ba5d","state":"ready","branch":"work/dustin-store-preview","context":"deploy-preview","commit_ref":"e880e9da5fc385eea378bc6c108d10d1fad89d20","review_id":3}

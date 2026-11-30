@@ -1,0 +1,22 @@
+2026-11-30T18:12:15.1465033Z Generated 121 tables, 25 views, 219 functions; SHA256 5f6b856a914919fff2d7462edda0f21f6f1453a0ac374541b4ef4336eeb986b5
+2026-11-30T18:13:23.3346649Z PASS: full application catalog and effective ACL comparison (PostgreSQL 17.6; Supabase platform)
+2026-11-30T18:13:23.5111698Z Running guardian_pin_security_regression.sql
+2026-11-30T18:13:24.0455563Z Running guardian_rpc_security_regression.sql
+2026-11-30T18:13:24.4486867Z Running book_adventure_security_regression.sql
+2026-11-30T18:13:24.5826286Z Running admin_launch_security_regression.sql
+2026-11-30T18:13:24.6768747Z Running deployed_household_rls_regression.sql
+2026-11-30T18:13:24.7600452Z Running household_onboarding_regression.sql
+2026-11-30T18:13:24.8243586Z Running guardian_decision_regression.sql
+2026-11-30T18:13:24.8875373Z Running digital_book_reader_regression.sql
+2026-11-30T18:13:24.9792561Z Running reading_privacy_regression.sql
+2026-11-30T18:13:25.0644899Z Running digital_book_launch_gate_regression.sql
+2026-11-30T18:13:25.1290399Z Running client_privilege_regression.sql
+2026-11-30T18:13:25.2031477Z Running checkout_creation_regression.sql
+2026-11-30T18:13:25.3070221Z Running payment_checkout_lock_regression.sql
+2026-11-30T18:13:25.3828496Z Running provider_handoff_regression.sql
+2026-11-30T18:14:04.4706599Z PASS: full application catalog and effective ACL comparison (PostgreSQL 17.6; Supabase platform)
+2026-11-30T18:14:04.5336925Z PASS: isolated restoration, 14 SQL suites, PIN/checkout/handoff concurrency and post-test catalog verification
+2026-11-30T18:14:08.3660046Z PASS: 94 Auth/PostgREST checks; synthetic data remains only in disposable container for teardown
+2026-11-30T18:14:08.6328491Z PASS: full application catalog and effective ACL comparison (PostgreSQL 17.6; Supabase platform)
+2026-11-30T18:14:08.7498305Z Catalog, security invariants and paused schedule verification passed
+2026-11-30T18:14:09.9728993Z Stopped supabase local development setup.
