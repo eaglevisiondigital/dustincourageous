@@ -1,0 +1,36 @@
+$ python3 safety.py <Round 23 bundle>
+Hard child-safety rule (verbatim from Round 23 bundle): never any direct message between a child and any adult outside the family, ever, and no non-monitored adult-child conversation; child-targeted church content goes to the family thread with the child tagged.
+Retention ruling (verbatim from Round 23 bundle): messages visible in the thread for 60 days; moderation and safety records archived 12 months; rewards and trophies permanent in the trophy room; full deletion on account deletion.
+git diff --name-only 57b37be469569b909095172de0cd5bc392a755b8 790f2c893cf3c0db22da1f6fc5ddc03718d1f0f6: 1 paths, 0 served source paths, remainder under docs/.
+git diff --name-only 57b37be469569b909095172de0cd5bc392a755b8 89c342894529a94d0676a2c464e6c1982533e57e: 5 paths, 0 served source paths, remainder under docs/.
+git diff --name-only 57b37be469569b909095172de0cd5bc392a755b8 a1b3146fdb07f3b08a9c6c8293fb6f1a4704ec8c: 36 paths, 25 served source paths, remainder under docs/.
+git diff --name-only 57b37be469569b909095172de0cd5bc392a755b8 8708e897d3ecffbfb676df0e2920f4ccdc1bf8bd: 19 paths, 0 served source paths, remainder under docs/.
+git diff 57b37be469569b909095172de0cd5bc392a755b8 a1b3146fdb07f3b08a9c6c8293fb6f1a4704ec8c -- "*.html": 32 removed lines, 32 added lines; exact visible text groups:
+  $69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.
+  Explore Books Meet Dustin
+  Get Book #1 Updates
+  Get Pre-Order Updates
+  Shipping & Returns Direct website orders are currently closed. The following policy applies to future direct website orders. Book purchases through third-party retailers or publishing platforms follow their applicable shipping and return policies. All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded. For questions, email info@dustincourageous.com .
+git show 89c342894529a94d0676a2c464e6c1982533e57e:docs/audits/round23-r23-2/shield-icons.patch:
+  club-app/public/assets/approved-ui/faith-courage-victory-courage.png
+  club-app/public/assets/approved-ui/faith-courage-victory-faith.png
+  club-app/public/assets/approved-ui/faith-courage-victory-victory.png
+  club-app/src/App.tsx
+  club-app/src/approved-skin.css
+  club-app/tests/approvedSkin.test.mjs
+Shield accessibility labels: Faith. Courage. Victory. -> Faith. Courage. Victory.; no prayer, messaging, retention or forbidden-theme source addition.
+$ ['git', 'grep', '-IinE', 'Dear[[:space:]]+God,', 'ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2', '--', 'club-app/src', 'supabase/migrations', ':(exclude)*database.types.ts']
+exit=0; matches=9
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/BookOneActivityZone.tsx:27:    tip: "Begin with 'Dear God,' and speak from your heart."
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/FaithContentAdmin.tsx:165:    setDayTitle(""); setDayBody(""); setDayPrayer("Dear God, "); setDayAction(""); setDayNumber(String(Number(dayNumber)+1));
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/FaithContentAdmin.tsx:183:    setPrayerTitle(""); setPrayerSlug(""); setPrayerText("Dear God, ");
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/FaithContentAdmin.tsx:277:              <label className="full">Prayer prompt <span className="optional">(must begin “Dear God,”)</span><textarea value={dayPrayer} onChange={e=>setDayPrayer(e.target.value)} placeholder="Dear God, ..." /></label>
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/FaithContentAdmin.tsx:294:            <label className="full">Prayer <span className="optional">(must begin “Dear God,”)</span><textarea required value={prayerText} onChange={e=>setPrayerText(e.target.value)} placeholder="Dear God, ..." /></label>
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/FamilyFaithAdmin.tsx:62:  const [prayer,setPrayer]=useState("Dear God, ");
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/FamilyFaithAdmin.tsx:135:    setPrayer("Dear God, ");
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/FamilyFaithAdmin.tsx:219:              Pray Together <span className="optional">(must begin “Dear God,”)</span>
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/FamilyFaithAdmin.tsx:220:              <textarea value={prayer} onChange={(event)=>setPrayer(event.target.value)} placeholder="Dear God, ..."/>
+$ ['git', 'grep', '-IinE', 'Dear[[:space:]]+Jesus|occult|witchcraft|sorcery|horror|haunted|possessed|jump scare|scary|nightmare|devil|satan|demon|lucifer|beelzebub', 'ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2', '--', 'club-app/src', 'supabase/migrations', ':(exclude)*database.types.ts']
+exit=1; matches=0
+$ ['git', 'grep', '-IinE', '\\b(direct[-_ ]?messag(e|ing)|private[-_ ]?messag(e|ing)|group[-_ ]?chat|child[-_ ]?messag(e|ing)|family[-_ ]?thread)\\b', 'ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2', '--', 'club-app/src', 'supabase/migrations', ':(exclude)*database.types.ts']
+exit=1; matches=0

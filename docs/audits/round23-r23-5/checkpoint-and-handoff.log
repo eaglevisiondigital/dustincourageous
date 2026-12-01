@@ -1,0 +1,78 @@
+$ git show 41448a4257ec6515f2d4c721b769134fa607720f:docs/launch/2026-11-29-round7-book-one-checkpoint.md | sed -n "698,735p"
+## Thursday, December 3 checkpoint
+
+**Current status — Awaiting David's order and shipment evidence and physical receipt confirmation.** David supplies the records and confirms the physical count. Engineering matches the Book One edition and quantities across the records, then records receipt below. The 100-copy checkpoint passes when David confirms physical receipt of at least 100 Book One copies by the end of Thursday, December 3. An order, shipment or estimated delivery is evidence of its own stage only.
+
+| Field | Entry |
+| --- | --- |
+| Confirmation source | |
+| Confirmation date and time received, Central | |
+| Edition or format | |
+| Count ordered | |
+| Count shipped | |
+| Expected or actual delivery date | |
+| Count physically confirmed | |
+| Evidence filing location and reference | |
+
+This checkpoint is armed for Thursday, December 3, 2026 at 11:59 p.m. Central. At that time, enter **Book One inventory unconfirmed** in the checkpoint log if evidence or physical receipt is missing. Enter **Book One inventory shortfall** and the confirmed count and shortage if physical receipt is confirmed below 100 copies. Record which proof is missing, who owns the follow-up and when the count was checked. This flag gates claims that books are on hand and fulfillment promises. David owns physical count confirmation and the source evidence. The engineer records the flag and any follow-up. Checkout activation follows the merchant and gateway sequence independently.
+
+| Checkpoint log | Entry |
+| --- | --- |
+| Status or flag | |
+| Date and time checked, Central | |
+| Missing evidence or confirmed shortfall | |
+| Follow-up owner | |
+
+## Thursday readiness
+
+- **Confirmation arrives.** David supplies the 100-copy order and shipment evidence and confirms the physical receipt count. The engineer reconciles the edition and quantities, enters the confirmation source, date and time received, edition, order and shipment counts, delivery date, physical count, and evidence filing location and reference in the table above, then logs the outcome. A verified count of at least 100 by the deadline supports the claim that the books are on hand and clears the inventory hold on fulfillment promises. Checkout activation still follows the separate merchant and gateway sequence.
+- **Confirmation is missing at 11:59 p.m. Central.** The engineer enters **Book One inventory unconfirmed** in the checkpoint log with the time checked, missing evidence, and David as follow-up owner. The outstanding David supply is the 100-copy order and shipment confirmation together with David's physical receipt confirmation. Claims that copies are on hand and fulfillment promises stay closed. Checkout activation follows its own gates. A verified count below 100 is logged as **Book One inventory shortfall**, with the confirmed count and shortage.
+
+## Q2 intake
+
+The Round 5 plan at `a4fc5abf58a276bc82299978c35582054fec42d2` and the Round 6 execution at `df61edb0fe13cfe3258c554e271d11aeb50c61a4` establish the intake sequence and empty starting slots. The Round 7 file inventory of attachments, library files, shared downloads and scratch returned only `engineer-bundle-dustin-round7-20261129.md`. The inline previews depict Club screens and the Kids Home reference. No supplied Amazon listing, KDP Bookshelf evidence, or order/shipment confirmation was present.
+
+| Q2 item | Arrival | Named entry | Intake when David supplies it |
+| --- | --- | --- | --- |
+| Book One ASIN and Amazon URL | Awaiting David | ASIN ______ · Amazon URL ______ | Match the supplied target to the ASIN, title, format, cover and orderability. Set the verified link beside the purchase options in the Store's `#book-one` card, then verify the displayed link target and record the evidence. |
+| KDP Bookshelf screenshots | Awaiting David | Listing verification ______ | Record the evidence reference, date, ASIN, title, edition, cover, publication status and print setup. Round 1 H4 recorded DT's verification of a 39-page interior. The 39-page master print-configuration flag remains open until the supplied edition-specific KDP evidence establishes setup and acceptance. |
+| 100-copy order and shipment confirmation | Awaiting David | Checkpoint confirmation above | Match edition and quantities across the order and shipment records. Record the delivery date and the count David confirms in hand. |
+
+$ git show 790f2c893cf3c0db22da1f6fc5ddc03718d1f0f6:docs/audits/round23-r23-1/README.md | rg "NOT ARRIVED"
+The R22-3 execution opened `FORM AWAITING`. The authorized NMI sandbox account, approved payment scenarios, linked-renewal test method, and merchant account and VAR are **NOT ARRIVED** in the available records. The independent linked order and subscription record awaits an authorized first charge. The Book One ASIN/Amazon listing URL, edition-specific KDP Bookshelf screenshots, and 100-copy order/shipment evidence are also **NOT ARRIVED** in the available records. The physical count in the [canonical checkpoint](https://github.com/eaglevisiondigital/dustincourageous/blob/41448a4257ec6515f2d4c721b769134fa607720f/docs/launch/2026-11-29-round7-book-one-checkpoint.md) reads “Blank pending David’s actual receipt count” in the foundation’s field-by-field disposition. David supplies evidence and confirms the count. ENGINEER reconciles and enters the evidence in that checkpoint. The Round 23 intake exposed one document and zero of the 28 named Q1 previews. David’s separate shield-defect screenshot was also unavailable in this intake.
+
+$ git grep -n -F faith-courage-victory.webp ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 -- club-app/src
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/App.tsx:913:                    <img className="dc-approved-motto" src="/assets/approved-ui/faith-courage-victory.webp" alt="Faith. Courage. Victory." />
+
+$ git show 89c342894529a94d0676a2c464e6c1982533e57e:docs/audits/round23-r23-2/browser.log | rg "^PASS"
+PASS 1440px: two additional synthetic child profiles reuse all three shields through the same home template.
+PASS 1440px: shared Kid Adventure Home loaded in locked Kid View; labels in order; shield footprint and neighboring sections match within one CSS pixel; zero document overflow and uncaught page errors.
+PASS 390px: two additional synthetic child profiles reuse all three shields through the same home template.
+PASS 390px: shared Kid Adventure Home loaded in locked Kid View; labels in order; shield footprint and neighboring sections match within one CSS pixel; zero document overflow and uncaught page errors.
+
+$ git ls-tree --name-only 89c342894529a94d0676a2c464e6c1982533e57e:docs/audits/round23-r23-2/screenshots
+desktop-1440.png
+mobile-390.png
+
+$ git show 89c342894529a94d0676a2c464e6c1982533e57e:docs/audits/round23-r23-2/README.md | rg "maximum RGB difference|tests 348|pass 348|fail 0"
+Opaque-art maximum RGB difference: 0
+1440px hero outside shield box maximum RGB difference: 0
+390px hero outside shield box maximum RGB difference: 0
+ℹ tests 348
+ℹ pass 348
+ℹ fail 0
+
+$ git show 8708e897d3ecffbfb676df0e2920f4ccdc1bf8bd:docs/audits/round23-r23-4/exact-pr3-unit.log | rg "^(ℹ |# )(tests|pass|fail)"
+ℹ tests 35
+ℹ pass 35
+ℹ fail 0
+
+$ git show 8708e897d3ecffbfb676df0e2920f4ccdc1bf8bd:docs/audits/round23-r23-4/loopback.log | rg "^Concurrent Club duplicate|^LOOPBACK REHEARSAL PASS"
+Concurrent Club duplicate: 8 identical submissions -> 1 HTTP 201 and 7 HTTP 409 test_payment_pending; replay HTTP 200 same order/subscription; one adapter dispatch, one durable order, one subscription
+LOOPBACK REHEARSAL PASS: 8 account-path cases including 3 Gift Box shipping rates; 2 shirt shipping holds with separate synthetic receipts; 3 linked fixture renewals; decline/failure/duplicate covered; actual NMI calls=0
+
+$ cmp <(git show <Round 22 pack>) <(git show <Round 23 pack>)
+cmp exit=0
+
+$ git show 8708e897d3ecffbfb676df0e2920f4ccdc1bf8bd:docs/launch/2026-12-01-round23-activation-input-pack.md | sha256sum
+743e67c91f2a702022b5d93802bb4655663c9dfab0f7cf989539f7588f9f7e2d  -

@@ -1,0 +1,6 @@
+$ python3 docs/audits/round23-r23-5/reconcile.py docs/audits/round23-r23-5/launch-gate-inventory.md --verify
+Round 22: 72 unique gates, 34 READY / 38 NOT READY; 7 ENGINEER / 23 DAVID / 8 MERCHANT SIDE.
+Round 23: 72 unique gates, 36 READY / 36 NOT READY; 7 ENGINEER / 21 DAVID / 8 MERCHANT SIDE.
+Club signed-in acceptance walkthrough: NOT READY (DAVID) -> READY (DAVID); owner-supplied closure.
+Club merge decision: NOT READY (DAVID) -> READY (DAVID); owner-supplied closure.
+0 added, 0 dropped, 2 verdict changes, 0 owner changes, 0 ownerless. 7 ENGINEER dispositions, 23 historical DAVID rows (21 open, 2 closed), 8 MERCHANT SIDE rows.

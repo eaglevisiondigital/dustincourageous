@@ -1,0 +1,76 @@
+$ git remote -v
+origin	https://github.com/eaglevisiondigital/dustincourageous.git (fetch)
+origin	https://github.com/eaglevisiondigital/dustincourageous.git (push)
+
+$ git branch --show-current
+codex/r23-5
+
+$ git rev-parse HEAD
+57b37be469569b909095172de0cd5bc392a755b8
+
+$ git ls-remote --symref origin HEAD refs/heads/main refs/heads/codex/r23-1 refs/heads/round12/*
+ref: refs/heads/main	HEAD
+57b37be469569b909095172de0cd5bc392a755b8	HEAD
+790f2c893cf3c0db22da1f6fc5ddc03718d1f0f6	refs/heads/codex/r23-1
+57b37be469569b909095172de0cd5bc392a755b8	refs/heads/main
+395c828687d418b8b60dcbc665f1fe67617bcb68	refs/heads/round12/r12-1
+fc454fb537e6d876bfde0e8fe5054ddc40dab484	refs/heads/round12/r12-2
+746f87dcc8c3488f3ee0f885d88743152bbcd709	refs/heads/round12/r12-3
+45f9df2a7b62c5223cbbdb31dd24f638b6b5ce1f	refs/heads/round12/r12-4
+87c3af83bae675e4e68006dbaa48e3f9ed809826	refs/heads/round12/r12-5
+5eb4b73c5745034d8eadd646e906b0a8b5b829fd	refs/heads/round12/r12-6
+
+$ git status --short
+
+$ git merge-base --is-ancestor <each round12 remote-tracking ref> HEAD
+refs/remotes/origin/round12/r12-1 exit=1
+refs/remotes/origin/round12/r12-2 exit=1
+refs/remotes/origin/round12/r12-3 exit=1
+refs/remotes/origin/round12/r12-4 exit=1
+refs/remotes/origin/round12/r12-5 exit=1
+refs/remotes/origin/round12/r12-6 exit=1
+$ Netlify get_project(siteId=ef2fca5e-08b2-4c3d-960e-e5c2c4fad6be) currentDeploy [selected fields]
+{"state":"current","currentDeploy":{"id":"6aa23a457443fc00089deafe","state":"ready"}}
+$ GitHub get_pr_info(repository_full_name=eaglevisiondigital/dustincourageous, pr_number=2|3) [selected fields]
+{"number":2,"state":"open","draft":true,"merged":false,"merged_at":null,"head":"handoff/02-club-merge-readiness","head_sha":"ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2","base":"build/adventure-club-app","base_sha":"29301138b40644a9f38973048834c656b497b1a9","merge_commit_sha":"3ed6a5af4478f2669faabb8a3a535c45926d75c5"}
+{"number":3,"state":"open","draft":true,"merged":false,"merged_at":null,"head":"work/dustin-store-preview","head_sha":"512be6123f688b9cb82915f9d20aeadec6311198","base":"main","base_sha":"57b37be469569b909095172de0cd5bc392a755b8","merge_commit_sha":"0544324fde87574c8249fdb5befe363d3e7e5ca3"}
+$ Netlify get_deploy_for_site(deployId=6aa23a457443fc00089deafe) [selected fields]
+{"id":"6aa23a457443fc00089deafe","url":"https://dustincourageous.com","state":"ready","branch":"main","context":"production","commit_ref":"57b37be469569b909095172de0cd5bc392a755b8","available_functions":[]}
+$ git ls-remote origin refs/heads/main refs/heads/codex/r23-* refs/heads/r22-* refs/pull/2/head refs/pull/3/head refs/heads/build/adventure-club-app refs/heads/handoff/02-club-merge-readiness refs/heads/work/dustin-store-preview refs/heads/r16-4
+29301138b40644a9f38973048834c656b497b1a9	refs/heads/build/adventure-club-app
+790f2c893cf3c0db22da1f6fc5ddc03718d1f0f6	refs/heads/codex/r23-1
+89c342894529a94d0676a2c464e6c1982533e57e	refs/heads/codex/r23-2
+a1b3146fdb07f3b08a9c6c8293fb6f1a4704ec8c	refs/heads/codex/r23-3
+8708e897d3ecffbfb676df0e2920f4ccdc1bf8bd	refs/heads/codex/r23-4
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2	refs/heads/handoff/02-club-merge-readiness
+57b37be469569b909095172de0cd5bc392a755b8	refs/heads/main
+41448a4257ec6515f2d4c721b769134fa607720f	refs/heads/r16-4
+13a46c7edc94098e968071bb81f58d634e4f660b	refs/heads/r22-1
+fff09476fb650aab09ca670db58df37871453a6c	refs/heads/r22-2
+372b0ea7196b31d88615ba5e7f5f753f546f6d22	refs/heads/r22-3
+850cf5e65ee9acb57aecc28134aab5b794ec2bb6	refs/heads/r22-4
+bc7c7bf2cadc9c485c815b94ee67464a48382446	refs/heads/r22-5
+512be6123f688b9cb82915f9d20aeadec6311198	refs/heads/work/dustin-store-preview
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2	refs/pull/2/head
+512be6123f688b9cb82915f9d20aeadec6311198	refs/pull/3/head
+
+$ git merge-base --is-ancestor ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 57b37be469569b909095172de0cd5bc392a755b8
+exit=1
+
+$ git ls-tree -d --name-only 57b37be469569b909095172de0cd5bc392a755b8 club-app supabase netlify/functions
+
+$ curl -sS --connect-timeout 4 --max-time 8 -o /dev/null -w "%{http_code} %{url_effective}" https://dustincourageous.com/{,kids.html,adventure-club.html,club,club/sign-in}
+curl: (56) CONNECT tunnel failed, response 403
+000 https://dustincourageous.com/
+curl: (56) CONNECT tunnel failed, response 403
+000 https://dustincourageous.com/kids.html
+curl: (56) CONNECT tunnel failed, response 403
+000 https://dustincourageous.com/adventure-club.html
+curl: (56) CONNECT tunnel failed, response 403
+000 https://dustincourageous.com/club
+curl: (56) CONNECT tunnel failed, response 403
+000 https://dustincourageous.com/club/sign-in
+
+$ git ls-remote origin refs/pull/2/merge refs/pull/3/merge
+3ed6a5af4478f2669faabb8a3a535c45926d75c5	refs/pull/2/merge
+0544324fde87574c8249fdb5befe363d3e7e5ca3	refs/pull/3/merge
