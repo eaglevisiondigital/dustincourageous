@@ -1,5 +1,18 @@
 # Verified build state
 
+## December 1 Round 25 prayer validator candidate
+
+A forward migration validates the literal `Dear God,` prefix in write triggers,
+publication preflight and the launch check. The prayer administration forms and
+RPCs preserve leading whitespace for the validator. The migration contains only
+function replacements. It leaves stored prayer text alone and retains the
+deployed function ownership, privileges and security attributes.
+
+The isolated PostgreSQL regression passed for prayer prompts, devotional days
+and Family Faith, including case-sensitive and spacing checks. This candidate
+patch awaits Club landing and database approval. The isolated recovery baseline
+continues to represent the captured pre-migration schema.
+
 ## November 29 Round 9 Club candidate
 
 [Round 9 Club and Store evidence](docs/audits/round9-r9-2/README.md) records

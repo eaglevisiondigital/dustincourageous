@@ -114,7 +114,7 @@ export function FamilyFaithAdmin() {
       p_description:guideDescription.trim()||undefined,
       p_scripture_passage_id:scriptureId||undefined,
       p_discussion_prompt:discussion.trim()||undefined,
-      p_prayer_prompt:prayer.trim()||undefined,
+      p_prayer_prompt:prayer.trimEnd()||undefined,
       p_family_action:familyAction.trim()||undefined,
       p_access_level:guideAccess,
       p_status:guideStatus,
