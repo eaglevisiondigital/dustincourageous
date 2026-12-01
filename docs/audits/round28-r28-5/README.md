@@ -93,3 +93,27 @@ The canonical checkpoint is for 100 Book One copies due on hand Thursday, Decemb
 [prayer-sql]: https://github.com/eaglevisiondigital/dustincourageous/blob/cd2f4160625866f48831dd98ff25f238aa46e883/docs/audits/round28-r28-3/prayer-sql.log
 [historical-book]: https://github.com/eaglevisiondigital/dustincourageous/blob/5d6bf8c76125f2f46dae7cd15fd0b66e72a0a563/club-app/DIGITAL_BOOK_READER.md#L80
 [checkpoint]: https://github.com/eaglevisiondigital/dustincourageous/blob/41448a4257ec6515f2d4c721b769134fa607720f/docs/launch/2026-11-29-round7-book-one-checkpoint.md#thursday-december-3-checkpoint
+
+## December 1, 07:25 CST hero and shield addendum
+
+**FIXED ON EVIDENCE** on R28-2 at `a8797ce3c468ad1aa3136657da853661fdd573fb`, carrying hero code `94687ef0ca2dd4b23f1a1ff7acbd9b627c5322ab`. The current candidate at `http://127.0.0.1:45327/` returned HTTP 200, zero page and hero horizontal overflow, zero clipping of the greeting, intro and shields, and zero cropped artwork pixels at 390 × 844 and 1440 × 960. Each width exercised three synthetic profiles, including an 80-character name. The desktop and mobile shields retain the original artwork and label order. [Addendum report][hero-report] · [Browser measurements][hero-browser] · [Fresh read-back](hero-addendum-readback.log)
+
+| Viewport | Before | After |
+| --- | --- | --- |
+| 390 × 844 | [Mobile baseline][hero-before-mobile] | [Mobile candidate][hero-after-mobile] |
+| 1440 × 960 | [Desktop baseline][hero-before-desktop] | [Desktop candidate][hero-after-desktop] |
+| 1440 × 960, 80-character name | [Clipped baseline][hero-before-long] | [Complete candidate][hero-after-long] |
+
+The baseline at `http://127.0.0.1:45326/` used the exact hosted Club commit. It cropped 175 horizontal source pixels at 390px and 122 at 1440px. Its fixed-height desktop card clipped the long-name greeting, intro and shield row. The final diff names only `club-app/src/App.tsx`, `club-app/src/approved-skin.css` and `club-app/tests/approvedSkin.test.mjs`, covering the Adventure Home hero and existing regression. The artwork, shared code and Supabase paths diff exited 0. The existing 19-file child-safety set on the exact delivered tree returned `tests 142`, `pass 142`, `fail 0`, `skipped 0`. [Baseline browser output][hero-baseline] · [Scope and refs](hero-addendum-readback.log) · [Fresh child-safety output](safety-tests-hero-addendum.log)
+
+GitHub read-back confirms shared Club `5d6bf8c76125f2f46dae7cd15fd0b66e72a0a563` and main `57b37be469569b909095172de0cd5bc392a755b8`. Netlify identifies Club preview `6b0ec54853d9456d896ba5ed` at that shared Club revision. Direct hosted verification returned proxy HTTP 403, so the captures show local builds of the exact baseline and candidate. The fix awaits separate shared Club integration. Netlify production still serves main from `6aa23a457443fc00089deafe` with `available_functions:[]`. **The site cannot take a payment.** The addendum changed zero inventory verdicts or owners. The verdict remains **NOT READY**, 36 READY / 36 NOT READY of 72, with 7 ENGINEER, 21 DAVID and 8 MERCHANT SIDE owning the open gates. [GitHub, Netlify and inventory checks](hero-addendum-readback.log) · [Unchanged inventory](launch-gate-inventory.md)
+
+[hero-report]: https://github.com/eaglevisiondigital/dustincourageous/blob/a8797ce3c468ad1aa3136657da853661fdd573fb/docs/audits/round28-r28-2/hero-addendum/README.md
+[hero-browser]: https://github.com/eaglevisiondigital/dustincourageous/blob/a8797ce3c468ad1aa3136657da853661fdd573fb/docs/audits/round28-r28-2/hero-addendum/browser-after.log
+[hero-baseline]: https://github.com/eaglevisiondigital/dustincourageous/blob/a8797ce3c468ad1aa3136657da853661fdd573fb/docs/audits/round28-r28-2/hero-addendum/browser-before.log
+[hero-before-mobile]: https://github.com/eaglevisiondigital/dustincourageous/blob/a8797ce3c468ad1aa3136657da853661fdd573fb/docs/audits/round28-r28-2/hero-addendum/screenshots/before-390-avery.png
+[hero-after-mobile]: https://github.com/eaglevisiondigital/dustincourageous/blob/a8797ce3c468ad1aa3136657da853661fdd573fb/docs/audits/round28-r28-2/hero-addendum/screenshots/after-390-avery.png
+[hero-before-desktop]: https://github.com/eaglevisiondigital/dustincourageous/blob/a8797ce3c468ad1aa3136657da853661fdd573fb/docs/audits/round28-r28-2/hero-addendum/screenshots/before-1440-avery.png
+[hero-after-desktop]: https://github.com/eaglevisiondigital/dustincourageous/blob/a8797ce3c468ad1aa3136657da853661fdd573fb/docs/audits/round28-r28-2/hero-addendum/screenshots/after-1440-avery.png
+[hero-before-long]: https://github.com/eaglevisiondigital/dustincourageous/blob/a8797ce3c468ad1aa3136657da853661fdd573fb/docs/audits/round28-r28-2/hero-addendum/screenshots/before-1440-long-name.png
+[hero-after-long]: https://github.com/eaglevisiondigital/dustincourageous/blob/a8797ce3c468ad1aa3136657da853661fdd573fb/docs/audits/round28-r28-2/hero-addendum/screenshots/after-1440-long-name.png

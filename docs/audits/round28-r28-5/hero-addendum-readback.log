@@ -1,0 +1,54 @@
++ TZ=America/Chicago
++ date '+%Y-%m-%d %H:%M:%S %Z'
+2026-12-01 07:34:20 CST
++ git ls-remote origin refs/heads/main refs/heads/build/adventure-club-app refs/pull/2/head refs/pull/3/head 'refs/heads/codex/r28-*'
+5d6bf8c76125f2f46dae7cd15fd0b66e72a0a563	refs/heads/build/adventure-club-app
+e86fdc0f5f50287a29f7d35e797200314c3d8cce	refs/heads/codex/r28-1
+a8797ce3c468ad1aa3136657da853661fdd573fb	refs/heads/codex/r28-2
+cd2f4160625866f48831dd98ff25f238aa46e883	refs/heads/codex/r28-3
+ced38883f47bf2a11b6df45c4a7eb28e053ad92b	refs/heads/codex/r28-4
+8b4d859631f3016fb46c102dd4cad3837a78315f	refs/heads/codex/r28-5
+57b37be469569b909095172de0cd5bc392a755b8	refs/heads/main
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2	refs/pull/2/head
+512be6123f688b9cb82915f9d20aeadec6311198	refs/pull/3/head
++ git fetch --no-tags origin refs/heads/codex/r28-2:refs/remotes/origin/codex/r28-2
+From https://github.com/eaglevisiondigital/dustincourageous
+   2897588..a8797ce  codex/r28-2 -> origin/codex/r28-2
++ git rev-parse origin/codex/r28-2
+a8797ce3c468ad1aa3136657da853661fdd573fb
++ git diff --exit-code 94687ef0ca2dd4b23f1a1ff7acbd9b627c5322ab origin/codex/r28-2 -- club-app shared supabase
++ git diff --name-status 28975882a994837d956e84366d64f3a05e8794be origin/codex/r28-2 -- club-app shared supabase
+M	club-app/src/App.tsx
+M	club-app/src/approved-skin.css
+M	club-app/tests/approvedSkin.test.mjs
++ git diff --exit-code 28975882a994837d956e84366d64f3a05e8794be origin/codex/r28-2 -- club-app/public shared supabase
++ git ls-tree -r -l origin/codex/r28-2 -- docs/audits/round28-r28-2/hero-addendum
+100644 blob b582061728ed9f320a81ab91a836a6629a72d358    4219	docs/audits/round28-r28-2/hero-addendum/README.md
+100644 blob e2a60889e9ad33d934d505090790dc4eb276175a    3770	docs/audits/round28-r28-2/hero-addendum/browser-after.log
+100644 blob 631dd2b6aae20357673d2dcb4fe9911f5a5b1f59    2888	docs/audits/round28-r28-2/hero-addendum/browser-before.log
+100644 blob 3b70cd361aec5dc6436ced2e735a6042d94dbbf6     598	docs/audits/round28-r28-2/hero-addendum/build-and-tests.log
+100644 blob 0ddd4bfa52cab1c610f2eff47c1f1eb4682f4a70    9795	docs/audits/round28-r28-2/hero-addendum/capture-hero.cjs
+100644 blob f444b18f5c27f11b75b41ad5049279c4be5b0fd2  841378	docs/audits/round28-r28-2/hero-addendum/screenshots/after-1440-avery.png
+100644 blob 7bfcf10bb6df225994038e07aae3d5d6a627822d 1560999	docs/audits/round28-r28-2/hero-addendum/screenshots/after-1440-long-name.png
+100644 blob 25f6b0c1bffeff4013ac3b80b5c2cf3bdb715129  272142	docs/audits/round28-r28-2/hero-addendum/screenshots/after-390-avery.png
+100644 blob fd73e7988d0f90f753a153aea1ab578a290c2789  831478	docs/audits/round28-r28-2/hero-addendum/screenshots/before-1440-avery.png
+100644 blob 3a79a50ea76e12d160fc05aed78af33f23f13ca4  768808	docs/audits/round28-r28-2/hero-addendum/screenshots/before-1440-long-name.png
+100644 blob 151fe4455a2e1961a37e41c40a265435b91d1094  291266	docs/audits/round28-r28-2/hero-addendum/screenshots/before-390-avery.png
++ set +x
+$ Netlify get_projects
+[{"name":"dustincourageous","currentDeploy":{"state":"current","currentDeploy":{"id":"6aa23a457443fc00089deafe","state":"ready"}}}]
+$ Netlify get_deploy (production)
+{"id":"6aa23a457443fc00089deafe","state":"ready","context":"production","branch":"main","commit_ref":"57b37be469569b909095172de0cd5bc392a755b8","review_id":null,"deploy_ssl_url":"https://main--dustincourageous.netlify.app","available_functions":[],"summary":["5 new files uploaded","12 redirect rules processed","11 header rules processed","No functions deployed","No edge functions deployed"]}
+$ Netlify get_deploy (Club preview)
+{"id":"6b0ec54853d9456d896ba5ed","state":"ready","context":"deploy-preview","branch":"build/adventure-club-app","commit_ref":"5d6bf8c76125f2f46dae7cd15fd0b66e72a0a563","review_id":1,"deploy_ssl_url":"https://deploy-preview-1--dustincourageous.netlify.app","available_functions":[],"summary":["36 new files uploaded","1 redirect rule processed","No header rules processed","No functions deployed","No edge functions deployed"]}
+$ git diff --exit-code 8b4d859..working-tree -- docs/audits/round28-r28-5/launch-gate-inventory.md
+Inventory diff exit=0.
+$ python: inspect the six immutable PNG files and assert all recorded candidate geometry and route results
+screenshots/before-390-avery.png 366x457 PNG
+screenshots/after-390-avery.png 366x431 PNG
+screenshots/before-1440-avery.png 1148x378 PNG
+screenshots/after-1440-avery.png 1148x378 PNG
+screenshots/before-1440-long-name.png 1148x378 PNG
+screenshots/after-1440-long-name.png 1148x995 PNG
+1440x960: HTTP 200, profiles=3, 80-character cases=1, horizontal overflow=0; greeting, intro and shields clipped=0; source artwork crop=0
+390x844: HTTP 200, profiles=3, 80-character cases=1, horizontal overflow=0; greeting, intro and shields clipped=0; source artwork crop=0
