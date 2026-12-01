@@ -1,0 +1,50 @@
++ git archive 512be6123f688b9cb82915f9d20aeadec6311198 (exact source tree)
++ npm ci --ignore-scripts --no-audit --no-fund --cache /workspace/work/r28-5-prep/npm-cache
+npm warn deprecated @opentelemetry/sdk-trace-node@2.12.0: Use @opentelemetry/sdk-trace package
+npm warn deprecated @opentelemetry/sdk-trace-base@2.12.0: Use @opentelemetry/sdk-trace package
+
+added 52 packages in 6s
++ COMMIT_REF=512be6123f688b9cb82915f9d20aeadec6311198
++ node scripts/build-store-preview.cjs
++ node /workspace/work/r28-5-prep/check-rates.mjs /workspace/work/r28-5-prep/store-pr3 512be6123f688b9cb82915f9d20aeadec6311198
+Exact Store checkout: 512be6123f688b9cb82915f9d20aeadec6311198
+shipping.mjs:12: const giftBoxPerBoxCents = Object.freeze({ standard: 1500, priority: 2299, overnight: 4500 });
+standard: 1500; one box=1500; two boxes=3000 cents
+priority: 2299; one box=2299; two boxes=4598 cents
+overnight: 4500; one box=4500; two boxes=9000 cents
+Book shipping: standard one=799, two=1598; priority one=1499; priority two rejected
+Catalog GIFT-BOX: 6999 cents
+Catalog SHIRT-KIDS: 1999 cents
+Catalog SHIRT-ADULT: 2500 cents
+Catalog CLUB-CHILD: 999 cents per month
+Catalog CLUB-FAMILY: 1999 cents per month
+Catalog CLUB-MINISTRY: 4900 cents per month
+Store catalog and synthetic order locked returns exact match: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+Synthetic gated order: chargeCents=0; fulfillment=disabled; no API call
+Built store-preview/policy.html: 1 exact insertion
+Built books.html: Standard Book One shipping is $7.99 per book. Priority shipping for one book is $14.99.
++ git archive 91f436295b71418cff4cf538303a59e437826777 (exact source tree)
++ npm ci --ignore-scripts --no-audit --no-fund --cache /workspace/work/r28-5-prep/npm-cache
+npm warn deprecated @opentelemetry/sdk-trace-node@2.12.0: Use @opentelemetry/sdk-trace package
+npm warn deprecated @opentelemetry/sdk-trace-base@2.12.0: Use @opentelemetry/sdk-trace package
+
+added 52 packages in 6s
++ COMMIT_REF=91f436295b71418cff4cf538303a59e437826777
++ node scripts/build-store-preview.cjs
++ node /workspace/work/r28-5-prep/check-rates.mjs /workspace/work/r28-5-prep/store-activation 91f436295b71418cff4cf538303a59e437826777
+Exact Store checkout: 91f436295b71418cff4cf538303a59e437826777
+shipping.mjs:12: const giftBoxPerBoxCents = Object.freeze({ standard: 1500, priority: 2299, overnight: 4500 });
+standard: 1500; one box=1500; two boxes=3000 cents
+priority: 2299; one box=2299; two boxes=4598 cents
+overnight: 4500; one box=4500; two boxes=9000 cents
+Book shipping: standard one=799, two=1598; priority one=1499; priority two rejected
+Catalog GIFT-BOX: 6999 cents
+Catalog SHIRT-KIDS: 1999 cents
+Catalog SHIRT-ADULT: 2500 cents
+Catalog CLUB-CHILD: 999 cents per month
+Catalog CLUB-FAMILY: 1999 cents per month
+Catalog CLUB-MINISTRY: 4900 cents per month
+Store catalog and synthetic order locked returns exact match: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+Synthetic gated order: chargeCents=0; fulfillment=disabled; no API call
+Built store-preview/policy.html: 1 exact insertion
+Built books.html: Standard Book One shipping is $7.99 per book. Priority shipping for one book is $14.99.

@@ -1,0 +1,31 @@
+https://github.com/eaglevisiondigital/dustincourageous.git
+## codex/r28-5
+57b37be469569b909095172de0cd5bc392a755b8
+57b37be469569b909095172de0cd5bc392a755b8
+57b37be469569b909095172de0cd5bc392a755b8	HEAD
+29301138b40644a9f38973048834c656b497b1a9	refs/heads/build/adventure-club-app
+8d601c54a448cc86037c2f2e92c92f3f41fd9cf4	refs/heads/codex/r27-1
+23e30b21309a8b6eed44bf86a0e49cf56535f396	refs/heads/codex/r27-2
+a45595e823d37e3c19f8d6ebebb887c44db0efa1	refs/heads/codex/r27-3
+82640a3034c00caccb77a670a5eaad7aab0fe488	refs/heads/codex/r27-4
+cdf56a0c75e54f8970411bc42bffcfd731aec193	refs/heads/codex/r27-5
+57b37be469569b909095172de0cd5bc392a755b8	refs/heads/main
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2	refs/pull/2/head
+512be6123f688b9cb82915f9d20aeadec6311198	refs/pull/3/head
+57b37be469569b909095172de0cd5bc392a755b8
+0
+0
++ git ls-remote origin matching historical exclusion refs
+Identified exclusion tip identities=6
+git merge-base HEAD HEAD => 57b37be469569b909095172de0cd5bc392a755b8; excluded tip identities found by git rev-list=0
+git merge-base HEAD origin/main => 57b37be469569b909095172de0cd5bc392a755b8; excluded tip identities found by git rev-list=0
+git merge-base HEAD origin/build/adventure-club-app => 57b37be469569b909095172de0cd5bc392a755b8; excluded tip identities found by git rev-list=0
+git merge-base HEAD origin/pr/2 => 57b37be469569b909095172de0cd5bc392a755b8; excluded tip identities found by git rev-list=0
+git merge-base HEAD origin/pr/3 => 57b37be469569b909095172de0cd5bc392a755b8; excluded tip identities found by git rev-list=0
+git merge-base HEAD origin/codex/r27-1 => 57b37be469569b909095172de0cd5bc392a755b8; excluded tip identities found by git rev-list=0
+git merge-base HEAD origin/codex/r27-2 => 57b37be469569b909095172de0cd5bc392a755b8; excluded tip identities found by git rev-list=0
+git merge-base HEAD origin/codex/r27-3 => 57b37be469569b909095172de0cd5bc392a755b8; excluded tip identities found by git rev-list=0
+git merge-base HEAD origin/codex/r27-4 => 57b37be469569b909095172de0cd5bc392a755b8; excluded tip identities found by git rev-list=0
+git merge-base HEAD origin/codex/r27-5 => 57b37be469569b909095172de0cd5bc392a755b8; excluded tip identities found by git rev-list=0
++ git rev-parse origin/codex/r27-5:docs/audits/round27-r27-5/launch-gate-inventory.md
+73fcb3e0a8e3e27e5eedb6357519be5dc090f40b

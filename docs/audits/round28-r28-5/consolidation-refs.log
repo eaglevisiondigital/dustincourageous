@@ -1,0 +1,53 @@
++ TZ=America/Chicago
++ date '+%Y-%m-%d %H:%M:%S %Z'
+2026-12-01 07:15:47 CST
++ git remote get-url origin
+https://github.com/eaglevisiondigital/dustincourageous.git
++ git ls-remote origin HEAD refs/heads/main refs/heads/build/adventure-club-app refs/pull/2/head refs/pull/3/head 'refs/heads/codex/r28-*'
+57b37be469569b909095172de0cd5bc392a755b8	HEAD
+5d6bf8c76125f2f46dae7cd15fd0b66e72a0a563	refs/heads/build/adventure-club-app
+e86fdc0f5f50287a29f7d35e797200314c3d8cce	refs/heads/codex/r28-1
+28975882a994837d956e84366d64f3a05e8794be	refs/heads/codex/r28-2
+cd2f4160625866f48831dd98ff25f238aa46e883	refs/heads/codex/r28-3
+ced38883f47bf2a11b6df45c4a7eb28e053ad92b	refs/heads/codex/r28-4
+57b37be469569b909095172de0cd5bc392a755b8	refs/heads/main
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2	refs/pull/2/head
+512be6123f688b9cb82915f9d20aeadec6311198	refs/pull/3/head
++ git fetch --no-tags origin refs/heads/build/adventure-club-app:refs/remotes/origin/build/adventure-club-app refs/heads/codex/r28-1:refs/remotes/origin/codex/r28-1 refs/heads/codex/r28-2:refs/remotes/origin/codex/r28-2 refs/heads/codex/r28-3:refs/remotes/origin/codex/r28-3 refs/heads/codex/r28-4:refs/remotes/origin/codex/r28-4
+From https://github.com/eaglevisiondigital/dustincourageous
+ * [new branch]      codex/r28-1 -> origin/codex/r28-1
+ * [new branch]      codex/r28-2 -> origin/codex/r28-2
+ * [new branch]      codex/r28-3 -> origin/codex/r28-3
+ * [new branch]      codex/r28-4 -> origin/codex/r28-4
++ git show -s --format=%H%n%P%n%s origin/build/adventure-club-app
+5d6bf8c76125f2f46dae7cd15fd0b66e72a0a563
+29301138b40644a9f38973048834c656b497b1a9 ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2
+Merge pull request #2 from eaglevisiondigital/handoff/02-club-merge-readiness
++ git merge-base --is-ancestor origin/pr/2 origin/build/adventure-club-app
++ git merge-base --is-ancestor origin/main origin/build/adventure-club-app
++ git rev-parse origin/HEAD origin/main origin/build/adventure-club-app origin/pr/2 origin/pr/3 origin/codex/r28-1 origin/codex/r28-2 origin/codex/r28-3 origin/codex/r28-4
+fatal: ambiguous argument 'origin/HEAD': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+origin/HEAD
+DIAGNOSED-AND-FIXED: checkout has no local origin/HEAD symref. GitHub default HEAD was read from git ls-remote above. Local comparison now resolves origin/main explicitly.
++ git rev-parse origin/main origin/build/adventure-club-app origin/pr/2 origin/pr/3 origin/codex/r28-1 origin/codex/r28-2 origin/codex/r28-3 origin/codex/r28-4 HEAD
+57b37be469569b909095172de0cd5bc392a755b8
+5d6bf8c76125f2f46dae7cd15fd0b66e72a0a563
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2
+512be6123f688b9cb82915f9d20aeadec6311198
+e86fdc0f5f50287a29f7d35e797200314c3d8cce
+28975882a994837d956e84366d64f3a05e8794be
+cd2f4160625866f48831dd98ff25f238aa46e883
+ced38883f47bf2a11b6df45c4a7eb28e053ad92b
+57b37be469569b909095172de0cd5bc392a755b8
++ set +x
+Verified origin/main; merge-base against origin/main=57b37be469569b909095172de0cd5bc392a755b8; new merges=0; excluded historical tip identities=0
+Verified origin/build/adventure-club-app; merge-base against origin/main=57b37be469569b909095172de0cd5bc392a755b8; new merges=1; excluded historical tip identities=0
+Verified origin/pr/2; merge-base against origin/main=57b37be469569b909095172de0cd5bc392a755b8; new merges=0; excluded historical tip identities=0
+Verified origin/pr/3; merge-base against origin/main=57b37be469569b909095172de0cd5bc392a755b8; new merges=0; excluded historical tip identities=0
+Verified origin/codex/r28-1; merge-base against origin/main=57b37be469569b909095172de0cd5bc392a755b8; new merges=0; excluded historical tip identities=0
+Verified origin/codex/r28-2; merge-base against origin/build/adventure-club-app=5d6bf8c76125f2f46dae7cd15fd0b66e72a0a563; new merges=0; excluded historical tip identities=0
+Verified origin/codex/r28-3; merge-base against origin/build/adventure-club-app=5d6bf8c76125f2f46dae7cd15fd0b66e72a0a563; new merges=0; excluded historical tip identities=0
+Verified origin/codex/r28-4; merge-base against origin/main=57b37be469569b909095172de0cd5bc392a755b8; new merges=0; excluded historical tip identities=0
+Verified HEAD; merge-base against origin/main=57b37be469569b909095172de0cd5bc392a755b8; new merges=0; excluded historical tip identities=0

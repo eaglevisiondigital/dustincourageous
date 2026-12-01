@@ -1,0 +1,59 @@
+$ git diff --name-only origin/main origin/codex/r28-1
+R28-1 paths outside Round 28 audit/launch records: 0
+
+$ git diff --name-only origin/pr/2 origin/build/adventure-club-app
+Form A Club board paths outside Round 28 audit/launch records: 0
+
+  Club, shared and Supabase paths relative to exact draft: 0
+$ git diff --name-only origin/build/adventure-club-app origin/codex/r28-2
+R28-2 paths outside Round 28 audit/launch records: 7
+  CURRENT_BUILD_STATE.md
+  club-app/public/assets/approved-ui/faith-courage-victory-courage.png
+  club-app/public/assets/approved-ui/faith-courage-victory-faith.png
+  club-app/public/assets/approved-ui/faith-courage-victory-victory.png
+  club-app/src/App.tsx
+  club-app/src/approved-skin.css
+  club-app/tests/approvedSkin.test.mjs
+$ git diff --name-only origin/build/adventure-club-app origin/codex/r28-3
+R28-3 paths outside Round 28 audit/launch records: 5
+  club-app/src/components/FamilyFaithAdmin.tsx
+  dustin-courageous-netlify/gift-box.html
+  gift-box.html
+  supabase/migrations/20261201103739_enforce_exact_prayer_opening.sql
+  supabase/tests/prayer_opening_regression.sql
+$ git diff --name-only origin/main origin/codex/r28-4
+R28-4 paths outside Round 28 audit/launch records: 0
+
+R28-2 added UI and CSS lines:
+                    <div className="dc-approved-motto">
+                      <img src="/assets/approved-ui/faith-courage-victory-faith.png" width={108} height={122} alt="Faith." />
+                      <img src="/assets/approved-ui/faith-courage-victory-courage.png" width={108} height={122} alt="Courage." />
+                      <img src="/assets/approved-ui/faith-courage-victory-victory.png" width={108} height={122} alt="Victory." />
+                    </div>
+.dc-approved-skin .kid-hero-motto .dc-approved-motto {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+  width:min(310px,100%);
+}
+.dc-approved-skin .dc-approved-motto img {
+  display:block; width:100%; height:auto;
+  aspect-ratio:auto; object-fit:contain;
+  margin:0; border:0; border-radius:0; box-shadow:none; transform:none;
+  .dc-approved-skin .kid-hero-motto .dc-approved-motto { width:min(250px,100%); }
+.dc-approved-skin .kid-hero-motto .dc-approved-motto {
+  .dc-approved-skin .kid-hero-motto .dc-approved-motto {
+R28-3 changed Family Faith field lines:
+-      p_prayer_prompt:prayer.trim()||undefined,
++      p_prayer_prompt:prayer.trimEnd()||undefined,
+R28-3 exact SQL prefix predicates: 7
+  supabase/migrations/20261201103739_enforce_exact_prayer_opening.sql:24: if v_prayer is null or not starts_with(v_prayer, 'Dear God,') then
+  supabase/migrations/20261201103739_enforce_exact_prayer_opening.sql:157: or not starts_with(v_prayer, 'Dear God,') then
+  supabase/migrations/20261201103739_enforce_exact_prayer_opening.sql:207: or not starts_with(v_prayer, 'Dear God,') then
+  supabase/migrations/20261201103739_enforce_exact_prayer_opening.sql:287: and not starts_with(dd.prayer_prompt, 'Dear God,');
+  supabase/migrations/20261201103739_enforce_exact_prayer_opening.sql:487: select 1 from public.prayer_prompts where prompt_text is not null and not starts_with(prompt_text, 'Dear God,')
+  supabase/migrations/20261201103739_enforce_exact_prayer_opening.sql:489: select 1 from public.devotional_days where prayer_prompt is not null and btrim(prayer_prompt)<>'' and not starts_with(prayer_prompt, 'Dear God,')
+  supabase/migrations/20261201103739_enforce_exact_prayer_opening.sql:491: select 1 from public.family_faith_guides where prayer_prompt is not null and btrim(prayer_prompt)<>'' and not starts_with(prayer_prompt, 'Dear God,')
+  Historical content finding club-app/DIGITAL_BOOK_READER.md:80: The prayer on PDF page 37 opens with `Jesus,`. Final artwork must open with
+R28-3 changed approved artwork or recovery source paths: 0
+R28-3 changed legacy Gift Box visible text: $69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet. $69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.
+Shield changed JSX/CSS: child-safety or retention wording changes=0; content-rule keywords=0
+Gift Box changed text: child-safety or retention wording changes=0; content-rule keywords=0

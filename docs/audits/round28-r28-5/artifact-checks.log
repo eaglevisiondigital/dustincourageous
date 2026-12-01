@@ -1,0 +1,15 @@
++ git diff --exit-code 8c8fb40b234d243f2a1ff3cbde8d5dd9abf2e86b origin/codex/r28-2 -- club-app
++ git diff --exit-code 6225e06165c0fa46b32498cb69af6bc10cb246b7 origin/codex/r28-3 -- club-app supabase
++ git grep -n -F faith-courage-victory.webp origin/build/adventure-club-app -- club-app/src/App.tsx
+origin/build/adventure-club-app:club-app/src/App.tsx:913:                    <img className="dc-approved-motto" src="/assets/approved-ui/faith-courage-victory.webp" alt="Faith. Courage. Victory." />
++ git rev-parse origin/codex/r28-1:docs/audits/round28-r28-1/activation-input-pack.md origin/codex/r28-4:docs/audits/round28-r28-4/activation-input-pack.md
+69e4811de520b014cf1f4ea7fb59e1948fb0607f
+69e4811de520b014cf1f4ea7fb59e1948fb0607f
++ cmp /dev/fd/63 /dev/fd/62
+++ git show origin/codex/r28-1:docs/audits/round28-r28-1/activation-input-pack.md
+++ git show origin/codex/r28-4:docs/audits/round28-r28-4/activation-input-pack.md
++ git ls-tree -r -l origin/codex/r28-2 -- docs/audits/round28-r28-2/screenshots/after-1440.png docs/audits/round28-r28-2/screenshots/after-390.png
+100644 blob f6f3e461737b1907f3aca6b3bb031c9bc51d8f57   67437	docs/audits/round28-r28-2/screenshots/after-1440.png
+100644 blob 5030f7d0fe10d17d57331892db1f1a2f5d718067   41047	docs/audits/round28-r28-2/screenshots/after-390.png
++ set +x
+Both runtime comparisons and the exact activation pack byte comparison exited 0.

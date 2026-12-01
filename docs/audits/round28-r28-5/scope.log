@@ -1,0 +1,122 @@
+main origin/main
+  gift-box.html: exact insertions=0; lines=[]
+  shipping-returns.html: exact insertions=0; lines=[]
+  gear.html: kids $19.99=0; adult $25.00=0
+  dustin-courageous-netlify/gift-box.html: exact insertions=0; lines=[]
+  dustin-courageous-netlify/shipping-returns.html: exact insertions=0; lines=[]
+  dustin-courageous-netlify/gear.html: kids $19.99=0; adult $25.00=0
+  shared/club-membership-tiers.json: absent
+club-build origin/build/adventure-club-app
+  gift-box.html: exact insertions=0; lines=[]
+  shipping-returns.html: exact insertions=1; lines=[7]
+  Verbatim: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+  gear.html: kids $19.99=0; adult $25.00=0
+  dustin-courageous-netlify/gift-box.html: exact insertions=0; lines=[]
+  dustin-courageous-netlify/shipping-returns.html: exact insertions=1; lines=[6]
+  Verbatim: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+  dustin-courageous-netlify/gear.html: kids $19.99=0; adult $25.00=0
+  shared/club-membership-tiers.json: [('CLUB-CHILD', 999, 'month'), ('CLUB-FAMILY', 1999, 'month'), ('CLUB-MINISTRY', 4900, 'month')]
+  shared/returns-policy.json: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+  club-app/src/App.tsx:346: <PaidMembershipTiers />
+  club-app/src/components/FamilySettings.tsx:392: <PaidMembershipTiers />
+  club-app/src/components/FamilyStore.tsx:430: <p>{returnsPolicy}</p>
+  club-app/src/components/FamilyStore.tsx:645: <p className="privacy-note">{returnsPolicy}</p>
+  club-app/src/components/OrderHistoryCard.tsx:81: <p className="muted">{returnsPolicy}</p>
+pr2-merged-source origin/pr/2
+  gift-box.html: exact insertions=0; lines=[]
+  shipping-returns.html: exact insertions=1; lines=[7]
+  Verbatim: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+  gear.html: kids $19.99=0; adult $25.00=0
+  dustin-courageous-netlify/gift-box.html: exact insertions=0; lines=[]
+  dustin-courageous-netlify/shipping-returns.html: exact insertions=1; lines=[6]
+  Verbatim: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+  dustin-courageous-netlify/gear.html: kids $19.99=0; adult $25.00=0
+  shared/club-membership-tiers.json: [('CLUB-CHILD', 999, 'month'), ('CLUB-FAMILY', 1999, 'month'), ('CLUB-MINISTRY', 4900, 'month')]
+  shared/returns-policy.json: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+  club-app/src/App.tsx:346: <PaidMembershipTiers />
+  club-app/src/components/FamilySettings.tsx:392: <PaidMembershipTiers />
+  club-app/src/components/FamilyStore.tsx:430: <p>{returnsPolicy}</p>
+  club-app/src/components/FamilyStore.tsx:645: <p className="privacy-note">{returnsPolicy}</p>
+  club-app/src/components/OrderHistoryCard.tsx:81: <p className="muted">{returnsPolicy}</p>
+shield origin/codex/r28-2
+  gift-box.html: exact insertions=0; lines=[]
+  shipping-returns.html: exact insertions=1; lines=[7]
+  Verbatim: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+  gear.html: kids $19.99=0; adult $25.00=0
+  dustin-courageous-netlify/gift-box.html: exact insertions=0; lines=[]
+  dustin-courageous-netlify/shipping-returns.html: exact insertions=1; lines=[6]
+  Verbatim: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+  dustin-courageous-netlify/gear.html: kids $19.99=0; adult $25.00=0
+  shared/club-membership-tiers.json: [('CLUB-CHILD', 999, 'month'), ('CLUB-FAMILY', 1999, 'month'), ('CLUB-MINISTRY', 4900, 'month')]
+  shared/returns-policy.json: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+  club-app/src/App.tsx:346: <PaidMembershipTiers />
+  club-app/src/components/FamilySettings.tsx:392: <PaidMembershipTiers />
+  club-app/src/components/FamilyStore.tsx:430: <p>{returnsPolicy}</p>
+  club-app/src/components/FamilyStore.tsx:645: <p className="privacy-note">{returnsPolicy}</p>
+  club-app/src/components/OrderHistoryCard.tsx:81: <p className="muted">{returnsPolicy}</p>
+prayer origin/codex/r28-3
+  gift-box.html: exact insertions=1; lines=[25]
+  Verbatim: $69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.
+  shipping-returns.html: exact insertions=1; lines=[7]
+  Verbatim: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+  gear.html: kids $19.99=0; adult $25.00=0
+  dustin-courageous-netlify/gift-box.html: exact insertions=1; lines=[24]
+  Verbatim: $69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.
+  dustin-courageous-netlify/shipping-returns.html: exact insertions=1; lines=[6]
+  Verbatim: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+  dustin-courageous-netlify/gear.html: kids $19.99=0; adult $25.00=0
+  shared/club-membership-tiers.json: [('CLUB-CHILD', 999, 'month'), ('CLUB-FAMILY', 1999, 'month'), ('CLUB-MINISTRY', 4900, 'month')]
+  shared/returns-policy.json: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+  club-app/src/App.tsx:346: <PaidMembershipTiers />
+  club-app/src/components/FamilySettings.tsx:392: <PaidMembershipTiers />
+  club-app/src/components/FamilyStore.tsx:430: <p>{returnsPolicy}</p>
+  club-app/src/components/FamilyStore.tsx:645: <p className="privacy-note">{returnsPolicy}</p>
+  club-app/src/components/OrderHistoryCard.tsx:81: <p className="muted">{returnsPolicy}</p>
+reviewed-marketing 27bf7bb2eabfc1f58ed7f0bd68f99c4a7f33072a
+  gift-box.html: exact insertions=1; lines=[25]
+  Verbatim: $69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.
+  shipping-returns.html: exact insertions=1; lines=[7]
+  Verbatim: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+  gear.html: kids $19.99=0; adult $25.00=0
+  dustin-courageous-netlify/gift-box.html: exact insertions=1; lines=[24]
+  Verbatim: $69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.
+  dustin-courageous-netlify/shipping-returns.html: exact insertions=1; lines=[6]
+  Verbatim: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+  dustin-courageous-netlify/gear.html: kids $19.99=0; adult $25.00=0
+  shared/club-membership-tiers.json: absent
+pr3 origin/pr/3
+  gift-box.html: exact insertions=1; lines=[25]
+  Verbatim: $69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.
+  shipping-returns.html: exact insertions=1; lines=[7]
+  Verbatim: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+  gear.html: kids $19.99=1; adult $25.00=1
+  dustin-courageous-netlify/gift-box.html: exact insertions=1; lines=[24]
+  Verbatim: $69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.
+  dustin-courageous-netlify/shipping-returns.html: exact insertions=1; lines=[6]
+  Verbatim: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+  dustin-courageous-netlify/gear.html: kids $19.99=1; adult $25.00=1
+  shared/club-membership-tiers.json: [('CLUB-CHILD', 999, 'month'), ('CLUB-FAMILY', 1999, 'month'), ('CLUB-MINISTRY', 4900, 'month')]
+  scripts/store-functions/store-preview/returns-policy.cjs:1: module.exports = 'All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.';
+  scripts/store-functions/store-preview/store.mjs:57: returns: returnsPolicy,
+  scripts/store-functions/store-preview/store.mjs:128: returnsPolicy: policy.returns,
+  scripts/store-preview/store.mjs:221: policySummary.append(element('p', policy.returns, { class: 'store-policy-text' }));
+  scripts/store-preview/store.mjs:432: select('receipt-policy').textContent = receipt.returnsPolicy ?? '';
+  scripts/build-store-preview.cjs:34: fs.writeFileSync(policyPage, policyTemplate.replace('<!-- Returns policy is inserted by the preview build. -->', () => policyText));
+activation-pin 91f436295b71418cff4cf538303a59e437826777
+  gift-box.html: exact insertions=1; lines=[25]
+  Verbatim: $69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.
+  shipping-returns.html: exact insertions=1; lines=[7]
+  Verbatim: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+  gear.html: kids $19.99=1; adult $25.00=1
+  dustin-courageous-netlify/gift-box.html: exact insertions=1; lines=[24]
+  Verbatim: $69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.
+  dustin-courageous-netlify/shipping-returns.html: exact insertions=1; lines=[6]
+  Verbatim: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+  dustin-courageous-netlify/gear.html: kids $19.99=1; adult $25.00=1
+  shared/club-membership-tiers.json: [('CLUB-CHILD', 999, 'month'), ('CLUB-FAMILY', 1999, 'month'), ('CLUB-MINISTRY', 4900, 'month')]
+  scripts/store-functions/store-preview/returns-policy.cjs:1: module.exports = 'All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.';
+  scripts/store-functions/store-preview/store.mjs:57: returns: returnsPolicy,
+  scripts/store-functions/store-preview/store.mjs:128: returnsPolicy: policy.returns,
+  scripts/store-preview/store.mjs:221: policySummary.append(element('p', policy.returns, { class: 'store-policy-text' }));
+  scripts/store-preview/store.mjs:432: select('receipt-policy').textContent = receipt.returnsPolicy ?? '';
+  scripts/build-store-preview.cjs:34: fs.writeFileSync(policyPage, policyTemplate.replace('<!-- Returns policy is inserted by the preview build. -->', () => policyText));
