@@ -1,0 +1,9 @@
+$ git show origin/codex/r23-4:docs/launch/2026-12-01-round23-activation-input-pack.md > <comparison copy>
+$ cmp <comparison copy> docs/launch/2026-12-01-round24-activation-input-pack.md
+cmp exit=0
+$ sha256sum <carried pack> <reissued pack>
+743e67c91f2a702022b5d93802bb4655663c9dfab0f7cf989539f7588f9f7e2d  /workspace/work/r24-4-scratch/carried-pack.md
+743e67c91f2a702022b5d93802bb4655663c9dfab0f7cf989539f7588f9f7e2d  docs/launch/2026-12-01-round24-activation-input-pack.md
+$ git rev-parse <R23 pack path>; git hash-object <R24 pack path>
+69e4811de520b014cf1f4ea7fb59e1948fb0607f
+69e4811de520b014cf1f4ea7fb59e1948fb0607f

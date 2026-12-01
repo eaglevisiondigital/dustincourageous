@@ -1,0 +1,25 @@
+$ env -i <isolated environment> node ./rehearsal.mjs <pin checkout> <audit evidence> <Playwright> /usr/bin/chromium
+REHEARSAL | exact pinned runtime 91f436295b71418cff4cf538303a59e437826777 | http://127.0.0.1:34225/store-preview/ | synthetic app mode
+Boundary production GET=404
+Boundary branch-deploy GET=404
+Store test checkout result could not be recorded.
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+503 !== 201
+
+    at file:///workspace/work/r24-4/docs/audits/round24-r24-4/rehearsal.mjs:153:12
+    at runNextTicks (node:internal/process/task_queues:65:5)
+    at process.processImmediate (node:internal/timers:541:9) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 503,
+  expected: 201,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.3

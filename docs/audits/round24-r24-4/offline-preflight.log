@@ -1,0 +1,16 @@
+$ Read /proc/net/tcp and /proc/net/tcp6 for both isolated listeners
+Listener 127.0.0.1:48893; no IPv6 or wildcard listener on this port
+Listener 127.0.0.1:3999; no IPv6 or wildcard listener on this port
+$ node scripts/store-sandbox-preflight.mjs <git HEAD> sandbox_unavailable
+Sandbox preflight: loopback; HTTP 200; revision=91f436295b71418cff4cf538303a59e437826777; payment.mode=sandbox_unavailable; payment.live=false; public component field=ABSENT; no POST or provider calls
+$ node scripts/store-sandbox-preflight.mjs <git HEAD> sandbox
+Sandbox preflight rejected the revision, gate, or payment field set.
+Configured-mode assertion exit=1 (expected 1)
+$ Find isolated sandbox order directory before any approved checkout
+Ledger directory absent
+$ Recheck listener cleanup in /proc/net/tcp and /proc/net/tcp6
+Netlify Dev and static listeners closed (IPv4 and IPv6)
+$ Count the Netlify Dev request log by method
+Request from 127.0.0.1: GET /api/store-preview
+Request from 127.0.0.1: GET /api/store-preview
+Local checkout requests POST=0; provider calls=0

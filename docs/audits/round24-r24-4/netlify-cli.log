@@ -1,0 +1,5 @@
+npm warn deprecated @opentelemetry/sdk-trace-node@2.12.0: Use @opentelemetry/sdk-trace package
+npm warn deprecated @opentelemetry/sdk-trace-base@2.12.0: Use @opentelemetry/sdk-trace package
+npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+
+added 944 packages in 31s

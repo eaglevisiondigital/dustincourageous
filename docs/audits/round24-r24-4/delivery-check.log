@@ -1,0 +1,12 @@
+$ Check local activation report citations and generated evidence
+Execution form=FORM AWAITING; local citations resolved=17
+Per-case checkout rows=10; successful same-order replays=10; actual cents charged=0; printed checkout identifiers=0
+book1-pb-standard.png: 392x648 PNG
+club-family-standard.png: 392x651 PNG
+gift-box-overnight.png: 392x648 PNG
+gift-box-priority.png: 392x648 PNG
+gift-box-standard.png: 392x648 PNG
+shirt-kids-standard.png: 392x629 PNG
+Unique screenshot files=6
+$ node --check <rehearsal runner and preload>
+Both JavaScript checks exit=0

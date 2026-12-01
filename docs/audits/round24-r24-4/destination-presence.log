@@ -1,0 +1,75 @@
+$ date -u +%FT%TZ
+2026-12-01T09:47:29Z
+$ ls -1 <attached bundle directory>
+engineer-bundle-dustin-round24-20261201.md
+$ sha256sum <attached engineer bundle>
+db2865a3dac5cebbcab598ab001990ab58cf24bd2fc11323ee920ae59daac029  /workspace/attachments/7b5a7b24-2321-4b23-9c8e-6e48f34f0125/engineer-bundle-dustin-round24-20261201.md
+$ Check named environment fields with Bash [[ -v "$field" ]]
+DC_NMI_SANDBOX_MERCHANT_ID=ABSENT
+DC_NMI_SANDBOX_PRIVATE_API_KEY=ABSENT
+DC_NMI_SANDBOX_PUBLIC_TOKENIZATION_KEY=ABSENT
+DC_NMI_SANDBOX_ENABLED=ABSENT
+DC_NMI_MERCHANT_ID=ABSENT
+DC_NMI_PRIVATE_API_KEY=ABSENT
+DC_NMI_PUBLIC_TOKENIZATION_KEY=ABSENT
+DC_NMI_LIVE=ABSENT
+STORE_SHIPPING_METHOD=ABSENT
+STORE_SHIPPING_HANDLING_CENTS=ABSENT
+$ Check local configuration destinations by file existence only
+/workspace/dustincourageous
+  .env=ABSENT
+  .env.local=ABSENT
+  .env.development=ABSENT
+  .env.development.local=ABSENT
+  .netlify/state.json=ABSENT
+  netlify/config.json=ABSENT
+/workspace/work/dustincourageous
+  .env=ABSENT
+  .env.local=ABSENT
+  .env.development=ABSENT
+  .env.development.local=ABSENT
+  .netlify/state.json=ABSENT
+  netlify/config.json=ABSENT
+/workspace/work/r24-4
+  .env=ABSENT
+  .env.local=ABSENT
+  .env.development=ABSENT
+  .env.development.local=ABSENT
+  .netlify/state.json=ABSENT
+  netlify/config.json=ABSENT
+/workspace/work/r24-4-scratch/runtime
+  .env=ABSENT
+  .env.local=ABSENT
+  .env.development=ABSENT
+  .env.development.local=ABSENT
+  .netlify/state.json=PRESENT
+  netlify/config.json=ABSENT
+/workspace/work/r24-4-scratch/pr3
+  .env=ABSENT
+  .env.local=ABSENT
+  .env.development=ABSENT
+  .env.development.local=ABSENT
+  .netlify/state.json=ABSENT
+  netlify/config.json=ABSENT
+/workspace/work/r24-4-scratch/isolated-config
+  .env=ABSENT
+  .env.local=ABSENT
+  .env.development=ABSENT
+  .env.development.local=ABSENT
+  .netlify/state.json=ABSENT
+  netlify/config.json=PRESENT
+$ Read only authorization-relevant standing gates and supply gaps in attached document
+no Dustin merchant account or VAR exists yet
+No Dustin merchant account or VAR exists yet under Eagle Vision Payments
+no run has ever executed the live adapter's real runtime path against NMI in any mode
+$ R24-1 established per-input landing in current checkout
+$ Filter exact R24-1 input names and arrival status from establishment record
+Authorized Eagle Vision Payments NMI sandbox account and authority | NOT ARRIVED
+Approved payment scenarios | NOT ARRIVED
+Approved linked-renewal test method and authorized lookup | NOT ARRIVED
+Dustin Courageous merchant account and VAR setup | NOT ARRIVED
+Separate shirt shipping quote | NOT ARRIVED
+$ stat -c "%y %n" <generated CLI config and run log>
+2026-12-01 03:44:21.379762088 -0600 /workspace/work/r24-4-scratch/runtime/.netlify/state.json
+2026-12-01 03:44:17.399662937 -0600 /workspace/work/r24-4-scratch/isolated-config/netlify/config.json
+2026-12-01 03:44:21.367761790 -0600 /workspace/work/r24-4-scratch/evidence/netlify-dev.log

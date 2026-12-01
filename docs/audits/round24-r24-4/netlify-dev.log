@@ -1,0 +1,27 @@
+$ node --version; npm --version; chromium --version
+v24.22.3
+11.19.1
+Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)
+$ netlify --version (isolated configuration)
+netlify-cli/27.20.1 linux-x64 node-v24.22.3
+$ env -i <isolated config and loopback guard> netlify dev --offline --internal-disable-edge-functions --no-open --port 48893
+⬥ No app server detected. Using simple static server
+⬥ Running static server from "runtime/store-preview-dist"
+⬥ Setting up local dev server
+
+⬥ Static server listening to 3999
+⬥ Edge functions are disabled. Run without the --internal-disable-edge-functions flag to enable them.
+
+   ╭──────────────────────── ⬥  ────────────────────────╮
+   │                                                    │
+   │   Local dev server ready: http://localhost:48893   │
+   │                                                    │
+   ╰────────────────────────────────────────────────────╯
+
+⬥ Loaded function store-preview
+(node:5428) [DEP0060] DeprecationWarning: The `util._extend` API is deprecated. Please use Object.assign() instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Request from 127.0.0.1: GET /api/store-preview
+Response with status 200 in 164 ms.
+Request from 127.0.0.1: GET /api/store-preview
+Response with status 200 in 138 ms.
