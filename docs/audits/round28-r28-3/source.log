@@ -1,0 +1,72 @@
+$ git ls-remote origin refs/heads/main refs/heads/build/adventure-club-app refs/pull/2/head refs/pull/3/head
+5d6bf8c76125f2f46dae7cd15fd0b66e72a0a563	refs/heads/build/adventure-club-app
+57b37be469569b909095172de0cd5bc392a755b8	refs/heads/main
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2	refs/pull/2/head
+512be6123f688b9cb82915f9d20aeadec6311198	refs/pull/3/head
+$ git merge-base 57b37be 5d6bf8c; git rev-list --merges 5d6bf8c..HEAD
+57b37be469569b909095172de0cd5bc392a755b8
+New lane merges: 0. Main ancestry includes the authorized Club merge through the verified working descendant.
+$ git rev-parse HEAD; git diff --name-status 5d6bf8c HEAD
+708a63d131fbe0508ffa77777fc02169bcdae87e
+M	club-app/src/components/FamilyFaithAdmin.tsx
+M	dustin-courageous-netlify/gift-box.html
+M	gift-box.html
+A	supabase/migrations/20261201103739_enforce_exact_prayer_opening.sql
+A	supabase/tests/prayer_opening_regression.sql
+$ git cat-file -e 5d6bf8c:supabase/migrations/20261201103739_enforce_exact_prayer_opening.sql
+fatal: path 'supabase/migrations/20261201103739_enforce_exact_prayer_opening.sql' exists on disk, but not in '5d6bf8c'
+Merged Club exact migration check exit=128
+$ git show 5d6bf8c:supabase/recovery/bootstrap.sql | sed -n 4096,4110p
+  v_prayer text;
+begin
+  v_prayer := to_jsonb(new) ->> v_field;
+
+  if v_prayer is not null and btrim(v_prayer) <> '' then
+    if btrim(v_prayer) ~* '^Dear[[:space:]]+Jesus([,[:space:]]|$)' then
+      raise exception 'Dustin Courageous prayers must be addressed to God, not Jesus. Begin with "Dear God,".';
+    end if;
+
+    if btrim(v_prayer) !~* '^Dear[[:space:]]+God[[:space:]]*,' then
+      raise exception 'Dustin Courageous prayers must begin with "Dear God,".';
+    end if;
+  end if;
+
+  return new;
+$ git diff --exit-code 031d79e 6225e06 -- FamilyFaithAdmin, exact migration and prayer tests
+Exact three carried source/fixture file diff exit=0.
+$ git diff --exit-code 5d6bf8c HEAD -- club-app/public shared supabase/recovery; git diff --check 5d6bf8c HEAD
+Approved public artwork / shared policy / recovery content diff exit=0. Diff check exit=0.
+$ git grep, exact Family Faith submission and each strict prefix predicate
+HEAD:club-app/src/components/FamilyFaithAdmin.tsx:117:      p_prayer_prompt:prayer.trimEnd()||undefined,
+HEAD:supabase/migrations/20261201103739_enforce_exact_prayer_opening.sql:24:    if v_prayer is null or not starts_with(v_prayer, 'Dear God,') then
+HEAD:supabase/migrations/20261201103739_enforce_exact_prayer_opening.sql:157:       or not starts_with(v_prayer, 'Dear God,') then
+HEAD:supabase/migrations/20261201103739_enforce_exact_prayer_opening.sql:207:       or not starts_with(v_prayer, 'Dear God,') then
+HEAD:supabase/migrations/20261201103739_enforce_exact_prayer_opening.sql:287:      and not starts_with(dd.prayer_prompt, 'Dear God,');
+HEAD:supabase/migrations/20261201103739_enforce_exact_prayer_opening.sql:487:      select 1 from public.prayer_prompts where prompt_text is not null and not starts_with(prompt_text, 'Dear God,')
+HEAD:supabase/migrations/20261201103739_enforce_exact_prayer_opening.sql:489:      select 1 from public.devotional_days where prayer_prompt is not null and btrim(prayer_prompt)<>'' and not starts_with(prayer_prompt, 'Dear God,')
+HEAD:supabase/migrations/20261201103739_enforce_exact_prayer_opening.sql:491:      select 1 from public.family_faith_guides where prayer_prompt is not null and btrim(prayer_prompt)<>'' and not starts_with(prayer_prompt, 'Dear God,')
+$ git grep, exact shared policy and binding in signed-in Family Store and Order History
+"All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded."
+HEAD:club-app/src/components/FamilyStore.tsx:5:import returnsPolicy from "../../../shared/returns-policy.json";
+HEAD:club-app/src/components/FamilyStore.tsx:430:          <p>{returnsPolicy}</p>
+HEAD:club-app/src/components/FamilyStore.tsx:645:              <p className="privacy-note">{returnsPolicy}</p>
+HEAD:club-app/src/components/OrderHistoryCard.tsx:4:import returnsPolicy from "../../../shared/returns-policy.json";
+HEAD:club-app/src/components/OrderHistoryCard.tsx:81:      <p className="muted">{returnsPolicy}</p>
+$ git grep, tree search and attachment search for historical and superseding Book One proof
+5d6bf8c:club-app/DIGITAL_BOOK_READER.md:80:The prayer on PDF page 37 opens with `Jesus,`. Final artwork must open with
+5d6bf8c:club-app/DIGITAL_BOOK_READER.md:141:`DC_Book1_KDP_Interior_FINAL_39_Pages_v04.pdf`, the 39-page KDP interior
+5d6bf8c PDF hits: 0
+HEAD PDF hits: 0
+Attachment PDF hits: 0
+$ git show 57b37be:shipping-returns.html | rg -o -F "<legacy paragraph>"
+Shipping and return details will be published before direct website orders open. Until then, book purchases may be fulfilled through third-party retailers or publishing platforms under their applicable shipping and return policies.
+$ git show 57b37be:dustin-courageous-netlify/shipping-returns.html | rg -o -F "<legacy paragraph>"
+Shipping and return details will be published before direct website orders open. Until then, book purchases may be fulfilled through third-party retailers or publishing platforms under their applicable shipping and return policies.
+$ git show 5d6bf8c:gift-box.html | rg -o -F "<old Gift Box note>"
+Final package pricing and ordering will be announced before the fall launch.
+$ git show HEAD:gift-box.html | rg -o -F "<ruled Gift Box note>"
+$69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.
+$ git show 5d6bf8c:dustin-courageous-netlify/gift-box.html | rg -o -F "<old Gift Box note>"
+Final package pricing and ordering will be announced before the fall launch.
+$ git show HEAD:dustin-courageous-netlify/gift-box.html | rg -o -F "<ruled Gift Box note>"
+$69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.

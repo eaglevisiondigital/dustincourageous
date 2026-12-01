@@ -1,0 +1,82 @@
+Repository `eaglevisiondigital/dustincourageous` · remote `https://github.com/eaglevisiondigital/dustincourageous.git` · `codex/r28-3` from verified `main 57b37be469569b909095172de0cd5bc392a755b8`.
+
+# R28-3 engineering gates and exact prayer opening
+
+R28-1 closed PR #2 **MERGED AND VERIFIED · FORM A** into `build/adventure-club-app` at `5d6bf8c76125f2f46dae7cd15fd0b66e72a0a563`. The lane was created at the verified main head and advanced only in its isolated worktree to the exact merged Club descendant because main lacks the Club code. `git merge-base 57b37be 5d6bf8c` returned `57b37be469569b909095172de0cd5bc392a755b8`. The lane added two scoped code commits with zero merges of its own. The separate Store PR #3 remains an open draft at `512be6123f688b9cb82915f9d20aeadec6311198`. [Foundation][foundation] · [Executed source and ref read-back](source.log)
+
+**The site cannot take a payment.** R28-1 directly verified Netlify deploy `6aa23a457443fc00089deafe`, production `main` at `57b37be469569b909095172de0cd5bc392a755b8`, with `available_functions:[]`. No deploy, NMI call or hosted database change was made by this lane. [Production provider read-back][production]
+
+## Prayer validator exactness
+
+**FORM VERIFY STANDING → FORM EXECUTE**
+
+**FIXED ON EVIDENCE** on the isolated Club-bearing lane, code `6225e06165c0fa46b32498cb69af6bc10cb246b7`. The verified shared Club build retains the flexible validator. Club engineering owns promotion and installed validation on an authorized Club destination. [Code][prayer-code] · [Merged source and candidate comparison](source.log)
+
+R27-3 closed “**FIXED ON EVIDENCE on `codex/r27-3`.**” on code `031d79e943e332bd78ad20ecd4625e0555cab12a`, carrying `supabase/migrations/20261201103739_enforce_exact_prayer_opening.sql` in the isolated lane. Its baseline accepted lowercase, uppercase, double space, space before comma, leading space and embedded tab on each of the three save paths. Its fixed run reported `Fixed SQL exit=0; focused PASS cases=47` and `checks_passed 16`. The complete original case output is quoted from the committed record. [Original close][r27-prayer] · [Original SQL evidence][r27-sql]
+
+On current merged Club `5d6bf8c`, `git cat-file -e` exited `128` for that forward migration. The bootstrap still ran `btrim(v_prayer) !~* '^Dear[[:space:]]+God[[:space:]]*,'`. The fresh baseline run reproduced the permissive cases on all three save paths. **DIAGNOSED-AND-FIXED.** The baseline regex trimmed leading whitespace and allowed case and spacing variants. This lane carried the three exact code and regression files from `031d79e` with a scoped comparison exit of `0`, omitting its historical build-state prose. The forward migration checks the literal case-sensitive prefix in the write trigger, preflight and launch checks. The three save RPCs and the Family Faith form let the validator see leading whitespace. The recovery snapshot, shared data and public artwork diff exited `0`. [Source evidence](source.log) · [Full SQL run](prayer-sql.log)
+
+| Case | Fresh PostgreSQL 17.12 result on the three save paths |
+| --- | --- |
+| Literal `Dear God,` and literal followed by a prayer body | All three accepted both cases. |
+| Lowercase `dear God,` and uppercase `DEAR GOD,` | All three rejected both cases with `rejected exact opening`. |
+| Double space `Dear  God,`, space before comma `Dear God ,`, leading space ` Dear God,` | All three rejected each case with `rejected exact opening`. |
+| Embedded tab, leading tab, leading newline and nonbreaking space between words | All three rejected each case with `rejected exact opening`. |
+| Missing comma `Dear God` | All three returned `rejected exact opening`. |
+| `Dear Jesus,` | All three returned `rejected Jesus address`. |
+| Blank | Required prayer returned `rejected exact opening`. Optional devotional and Family Faith drafts stayed omittable. |
+| Literal and variant stored fixtures | Launch theology check accepted literal records and rejected variants. Preflight returned `prayer_opening (error)`, `devotional_prayer_opening (error)` and `family_prayer_opening (error)` on variants. |
+
+The isolated pinned container reported `network=none portBindings=0`. Migration output printed `BEGIN`, six `CREATE FUNCTION` lines and `COMMIT`. The owner, grants, security settings and trigger comparison returned `Metadata diff exit=0, functions and trigger rows=9`. The fresh validator run returned `Fixed SQL exit=0, focused PASS cases=47`. The existing admin regression returned `checks_passed 16`. Club `npm test` reported `tests 348; pass 348; fail 0; skipped 0`. The build passed with the existing bundle-size warning. Edge Function TypeScript syntax passed. Supabase documentation search located the Database Functions and function search-path guidance. Direct changelog and functions Markdown requests returned proxy `403` and HTTP `000`. The SQL check used the pinned actual engine and repository recovery procedures. [SQL output](prayer-sql.log) · [Club commands and quote](club-tests.log) · [Supabase guidance](https://supabase.com/docs/guides/database/functions)
+
+The isolated recovery database contained zero stored rows in `prayer_prompts.prompt_text`, `devotional_days.prayer_prompt` and `family_faith_guides.prayer_prompt` before and after the rolled-back regression. **NAMED RECORD GAP · Club database owner.** Run the approved read-only content check against the authorized database and identify each nonconforming approved row by record and field. The historical Book One proof record identifies PDF page 37 as beginning `Jesus,` and names a superseding final 39-page KDP interior. The two PDFs returned zero matches in both audited trees and supplied attachment filenames. **NAMED RECORD GAP · David and content production.** Supply the exact approved current prayer-page evidence. Club engineering compares the actual opening to `Dear God,` before release. No approved prayer text was altered. [Stored record count](prayer-sql.log) · [Tree and attachment probes](source.log) · [Book One source record][book]
+
+## Seven ENGINEER gate dispositions
+
+R28-1 established zero ownerless gates. Every gate below stays **NOT READY · ENGINEER · DIAGNOSED-AND-OWNED**. The four activation-verification entries cite R28-4's fresh execution and preserve the owner allocation. Zero gate verdict or owner changes. [R27 gate inventory][inventory] · [R28-1 foundation][foundation] · [R28-4 activation evidence][activation]
+
+| Canonical gate | Current evidence, cause and exact next action |
+| --- | --- |
+| Sitting C · Original order and subscription linkage | **ENGINEER, activation. PENDING FIRST AUTHORIZED CHARGE.** R28-4 reported one fixture dispatch and durable original claim/result, with one replay matching the original order and subscription. No authorized charges or provider renewals exist. Merchant Side supplies the supported first Sale contract, sanctioned methods, lookup actor, path and fields. David supplies tier approvals, linked-renewal method approval and access if needed. The activation engineer runs approved first Sales for each tier, reconciles each ledger order, first transaction and subscription, then correlates a separate renewal's distinct transaction, original subscription, amount, status and time. [Activation][activation] |
+| Production marketing copy and honesty | **ENGINEER, marketing release.** Direct production HTTP read-back returned proxy `403`, HTTP `000`, while the verified serving source still contains the pre-order placeholders. Fresh local HTTP checks returned `25/25` on reviewed main-based staging and `25/25` on this Club lane. This lane completed both Gift Box placements and verified both verbatim policy paragraphs and rollout update CTA targets. The marketing release engineer owns landing the reviewed marketing source through authorized release, confirming the serving revision and checking affected CTAs, the two Gift Box display copies and policy paragraphs directly on the served routes. [Fresh local and hosted checks](marketing.log) · [Main-based reviewed source][marketing-staging] |
+| Production and closed-session reconciliation | **ENGINEER, production order recovery.** Netlify production registers zero Functions. Exact Store PR #3 and the activation pin returned `HTTP 404` before any storage open in both production and branch-deploy contexts on GET and POST. R28-4 verified replay in an isolated fixture. The order-recovery engineer owns landing approved transactional claim/result storage and a buyer-authenticated and buyer-bound lookup on the authorized guarded runtime, then testing successful, unresolved and interrupted originals across independent deployed workers and closed sessions, cross-buyer denial and authoritative provider correlation. [Exact Store output](store.log) · [Activation][activation] |
+| Guarded Store production runtime and secret destination | **ENGINEER, production integration.** Exact Store PR #3 registers the handler in `[context.deploy-preview.functions]`. Exact production and branch contexts deny before storage. The live gateway is declared and exercised by existing local tests. The production integration engineer owns the approved candidate, storage and Functions-only secret destination, then the buyer-authenticated fail-closed entry and independent recovery, fulfillment, entitlement and signed-renewal acceptance checks. [Registration, callers and guards](store.log) |
+| Authorized provider test-mode proof | **ENGINEER, activation. FORM AWAITING.** R28-4's normal offline caller reported `sandbox_unavailable`, live false, and cardless checkout `HTTP 503 sandbox_configuration_missing`. Merchant Side supplies account, hosting capability and namespace, sanctioned methods, lookup and first-Sale and renewal contracts. David enters matched fields privately and supplies case approvals, linked-renewal approval and independent shirt quote inputs. The activation engineer then executes each eligible approved case against NMI test mode with the pinned caller and reconciles provider responses using the authorized lookup. [Activation][activation] |
+| Post-credential sandbox reconciliation | **ENGINEER, activation.** R28-4 executed zero real provider calls and zero independent provider renewals. A supported authorized run, authenticated lookup and renewal event are missing. The activation engineer compares eligible browser, Function, isolated ledger and sanctioned provider records, independently links each renewal, then ends isolated credential injection through the approved route. [Activation][activation] |
+| Post-credential production verification | **ENGINEER, production verification.** Current production has `available_functions:[]` and the guarded runtime, buyer-bound reconciliation, fulfillment, entitlements and signed renewal checks remain pending. Merchant Side supplies the Dustin merchant account and VAR. David privately enters matched fields after the authorized destination stands. The production verification engineer verifies presence by field name and the operational boundaries after dependencies close. David's separate live-switch word is last. [Production][production] · [Store guards](store.log) · [Activation][activation] |
+
+The duplicate safeguard stands on the exact Store draft. Source read-back found `onlyIfNew` claim and `onlyIfMatch` result on both exact revisions. The scoped source diff exited `0`. The focused module checks each reported `tests 2; pass 2; fail 0`. The local read-back submitted zero orders and opened zero storage, with zero outbound requests or provider calls. R28-4 separately exercised duplicate overlap and original replay against the pinned fixture. No newly re-owned pack prerequisites or amendments arose here. [Store evidence](store.log) · [Independent rehearsal][activation]
+
+## Rates and returns placements
+
+**CONFIGURED.** R28-1 and both independent exact Store module reads found `scripts/store-functions/store-preview/shipping.mjs:12` with `const giftBoxPerBoxCents = Object.freeze({ standard: 1500, priority: 2299, overnight: 4500 });`. Round 26's unset statement is stale. [R28-1 reconciliation][foundation] · [Fresh rate module results](store.log)
+
+| Ruled rate | Exact field | One box / two boxes |
+| --- | --- | --- |
+| Standard $15 per box | `standard: 1500` | 1500 / 3000 cents |
+| Priority $22.99 per box | `priority: 2299` | 2299 / 4598 cents |
+| Overnight $45 per box | `overnight: 4500` | 4500 / 9000 cents |
+
+The same read-back returned Book One standard `799/1598` cents for one and two books and priority `1499` cents for one. It rejected priority for two. Catalog results retained Gift Box `6999`, kids' shirt `1999`, adult shirt `2500`, and monthly tier values `999/1999/4900`, all in cents. This lane changed no price or rate configuration. [Exact module and catalog output](store.log)
+
+Both root and mirror Gift Box displays on the merged Club code read “Final package pricing and ordering will be announced before the fall launch.” The lane changed both to “$69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.” Both paths returned HTTP 200 with the new sentence in the fresh loopback read-back. The reviewed main-based staged source already carries the same copy. [Two-path code commit][gift-code] · [HTTP read-back](marketing.log)
+
+The locked text is **“All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.”** The affected future direct-order placements stand as follows. [Source bindings](source.log) · [Marketing read-back](marketing.log) · [Store read-back](store.log)
+
+| Placement | Executed evidence or open condition |
+| --- | --- |
+| Serving main marketing root and mirror shipping/returns | Source at `57b37be` still says “Shipping and return details will be published before direct website orders open. Until then, book purchases may be fulfilled through third-party retailers or publishing platforms under their applicable shipping and return policies.” Marketing release engineering owns authorized publication and hosted read-back. |
+| Reviewed main-based staging and Club candidate root and mirror shipping/returns | HTTP 200 with one exact locked paragraph on each. The preceding paragraph reads “Direct website orders are currently closed. The following policy applies to future direct website orders. Book purchases through third-party retailers or publishing platforms follow their applicable shipping and return policies.” The fresh 25-page runs also resolved the pre-order and books CTA destinations. |
+| Club Family Store and Order History | `shared/returns-policy.json:1` matches the exact text. `FamilyStore.tsx:430` renders the standalone policy and line `645` the checkout policy. `OrderHistoryCard.tsx:81` renders its order policy. |
+| Store PR #3 and activation pin | Static root and mirror policy pages match. The policy module, generated preview policy HTML and catalog all contain the exact text. The checkout summary, recorded order and receipt bind the same field. |
+
+[foundation]: https://github.com/eaglevisiondigital/dustincourageous/blob/e86fdc0f5f50287a29f7d35e797200314c3d8cce/docs/audits/round28-r28-1/README.md
+[production]: https://github.com/eaglevisiondigital/dustincourageous/blob/e86fdc0f5f50287a29f7d35e797200314c3d8cce/docs/audits/round28-r28-1/provider-readbacks.log
+[inventory]: https://github.com/eaglevisiondigital/dustincourageous/blob/cdf56a0c/docs/audits/round27-r27-5/launch-gate-inventory.md
+[r27-prayer]: https://github.com/eaglevisiondigital/dustincourageous/blob/a45595e8/docs/audits/round27-r27-3/README.md#prayer-validator-exactness
+[r27-sql]: https://github.com/eaglevisiondigital/dustincourageous/blob/a45595e8/docs/audits/round27-r27-3/prayer-sql.log
+[prayer-code]: https://github.com/eaglevisiondigital/dustincourageous/commit/6225e06165c0fa46b32498cb69af6bc10cb246b7
+[gift-code]: https://github.com/eaglevisiondigital/dustincourageous/commit/708a63d131fbe0508ffa77777fc02169bcdae87e
+[book]: https://github.com/eaglevisiondigital/dustincourageous/blob/5d6bf8c76125f2f46dae7cd15fd0b66e72a0a563/club-app/DIGITAL_BOOK_READER.md#L80
+[activation]: https://github.com/eaglevisiondigital/dustincourageous/blob/codex/r28-4/docs/audits/round28-r28-4/README.md
+[marketing-staging]: https://github.com/eaglevisiondigital/dustincourageous/commit/27bf7bb2eabfc1f58ed7f0bd68f99c4a7f33072a

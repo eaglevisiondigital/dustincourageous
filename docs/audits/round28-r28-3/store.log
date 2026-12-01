@@ -1,0 +1,130 @@
+R28-3 local, read-only Store source, configuration, and runtime readback
+$ git rev-parse <pinned PR #3>^{commit} <activation pin>^{commit}
+512be6123f688b9cb82915f9d20aeadec6311198
+91f436295b71418cff4cf538303a59e437826777
+$ git diff --exit-code <PR #3> <pin> -- scripts/store-functions scripts/store-preview scripts/build-store-preview.cjs package.json package-lock.json shared
+Scoped source diff exit=0
+$ git diff <PR #3> <pin> -- netlify.toml
+diff --git a/netlify.toml b/netlify.toml
+index 43a9e75..ac50a59 100644
+--- a/netlify.toml
++++ b/netlify.toml
+@@ -30,3 +30,7 @@
+
+ [context.deploy-preview.functions]
+   directory = "scripts/store-functions"
++
++[dev]
++  publish = "store-preview-dist"
++  functions = "scripts/store-functions"
+$ git ls-tree -r --name-only <main> -- scripts/store-functions scripts/store-preview scripts/build-store-preview.cjs package.json package-lock.json
+Main 57b37be469569b909095172de0cd5bc392a755b8 Store runtime, package and build path count=0
+$ rg -n deploy-preview function registration plus pinned shipping, ledger, policy bindings
+31:[context.deploy-preview.functions]
+32:  directory = "scripts/store-functions"
+12:const giftBoxPerBoxCents = Object.freeze({ standard: 1500, priority: 2299, overnight: 4500 });
+24:    bookStandardPerBookCents: 799,
+25:    bookPriorityPerBookCents: 1499,
+scripts/store-functions/store-preview/synthetic-payment.mjs:63:  const { modified } = await store.setJSON(draft.id, draft, { onlyIfNew: true });
+scripts/store-functions/store-preview/synthetic-payment.mjs:83:  const claim = await store.setJSON(draft.id, processing, { onlyIfNew: true });
+scripts/store-functions/store-preview/synthetic-payment.mjs:119:  const saved = await store.setJSON(draft.id, outcome, { onlyIfMatch: claim.etag });
+scripts/store-functions/store-preview/local-sandbox-ledger.mjs:67:    async setJSON(key, value, { onlyIfNew, onlyIfMatch }) {
+scripts/store-functions/store-preview/local-sandbox-ledger.mjs:69:      if (onlyIfNew === true && !onlyIfMatch) return publishRecord(paths.claim, JSON.stringify(value));
+scripts/store-functions/store-preview/local-sandbox-ledger.mjs:70:      if (onlyIfNew || !onlyIfMatch) throw new Error('Sandbox ledger writes require one condition.');
+scripts/store-functions/store-preview/local-sandbox-ledger.mjs:73:      if (claim === null || etag(claim) !== onlyIfMatch) return { modified: false };
+scripts/store-functions/store-preview/nmi.mjs:125:export function createLiveNmiGateway({ context, env, send = fetch }) {
+scripts/store-functions/store-preview/payment.test.mjs:7:import { createLiveNmiGateway, makeNmiPaymentRequest, readNmiActivation, simulateNmiPayment, testTokens } from './nmi.mjs';
+scripts/store-functions/store-preview/payment.test.mjs:304:    assert.equal(createLiveNmiGateway({ context, env: read }), null);
+scripts/store-functions/store-preview/payment.test.mjs:309:    assert.equal(createLiveNmiGateway({ context: 'production', env: read }), null);
+scripts/store-functions/store-preview/payment.test.mjs:323:  const gateway = createLiveNmiGateway({
+scripts/store-functions/store-preview/payment.test.mjs:351:  const uncertain = createLiveNmiGateway({
+scripts/store-functions/store-preview/payment.test.mjs:367:  const gateway = createLiveNmiGateway({
+scripts/build-store-preview.cjs:34:fs.writeFileSync(policyPage, policyTemplate.replace('<!-- Returns policy is inserted by the preview build. -->', () => policyText));
+scripts/store-functions/store-preview/store.mjs:57:    returns: returnsPolicy,
+scripts/store-functions/store-preview/store.mjs:128:    returnsPolicy: policy.returns,
+scripts/store-functions/store-preview/returns-policy.cjs:1:module.exports = 'All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.';
+scripts/store-preview/store.mjs:221:  policySummary.append(element('p', policy.returns, { class: 'store-policy-text' }));
+scripts/store-preview/store.mjs:432:    select('receipt-policy').textContent = receipt.returnsPolicy ?? '';
+scripts/store-preview/store.mjs:433:    select('receipt-policy').hidden = !receipt.returnsPolicy;
+
+=== pr3: 512be6123f688b9cb82915f9d20aeadec6311198 ===
+$ git archive 512be6123f688b9cb82915f9d20aeadec6311198 | tar -x -C <isolated pr3 directory>
+Archive extraction exit=0
+$ npm ci --ignore-scripts --no-audit --no-fund --cache <scratch cache>
+added 52 packages in 2s
+$ COMMIT_REF=512be6123f688b9cb82915f9d20aeadec6311198 node scripts/build-store-preview.cjs
+Build exit=0
+$ node ../check.mjs <isolated checkout> 512be6123f688b9cb82915f9d20aeadec6311198
+Build revision: 512be6123f688b9cb82915f9d20aeadec6311198
+production GET HTTP 404; storage opens=0; Store preview unavailable.
+production POST HTTP 404; storage opens=0; Store preview unavailable.
+branch-deploy GET HTTP 404; storage opens=0; Store preview unavailable.
+branch-deploy POST HTTP 404; storage opens=0; Store preview unavailable.
+deploy-preview GET HTTP 200; merchant=Dustin Courageous LLC, DBA Dustin Courageous
+deploy-preview GET policy.returns: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+GIFT-BOX: 6999 cents
+SHIRT-KIDS: 1999 cents
+SHIRT-ADULT: 2500 cents
+CLUB-CHILD: 999 cents monthly
+CLUB-FAMILY: 1999 cents monthly
+CLUB-MINISTRY: 4900 cents monthly
+Gift Box standard: configured=1500; one=1500; two=3000 cents
+Gift Box priority: configured=2299; one=2299; two=4598 cents
+Gift Box overnight: configured=4500; one=4500; two=9000 cents
+Book quotes: standard one/two=799/1598 cents; priority one=1499 cents; priority two rejected
+shipping-returns.html:7: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+dustin-courageous-netlify/shipping-returns.html:6: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+store-preview-dist/store-preview/policy.html:24: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+Local side effects: storage opens=0; outbound fetch attempts=0; orders submitted=0; real provider calls=0
+$ node --test --test-name-pattern="^(ordinary production and branch contexts cannot open preview order storage|shipping fields follow the separate book and Gift Box rulings)$" scripts/store-functions/store-preview/store.test.mjs
+✔ ordinary production and branch contexts cannot open preview order storage (27.128158ms)
+✔ shipping fields follow the separate book and Gift Box rulings (0.989791ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 131.148667
+
+=== pin: 91f436295b71418cff4cf538303a59e437826777 ===
+$ git archive 91f436295b71418cff4cf538303a59e437826777 | tar -x -C <isolated pin directory>
+Archive extraction exit=0
+$ npm ci --ignore-scripts --no-audit --no-fund --cache <scratch cache>
+added 52 packages in 2s
+$ COMMIT_REF=91f436295b71418cff4cf538303a59e437826777 node scripts/build-store-preview.cjs
+Build exit=0
+$ node ../check.mjs <isolated checkout> 91f436295b71418cff4cf538303a59e437826777
+Build revision: 91f436295b71418cff4cf538303a59e437826777
+production GET HTTP 404; storage opens=0; Store preview unavailable.
+production POST HTTP 404; storage opens=0; Store preview unavailable.
+branch-deploy GET HTTP 404; storage opens=0; Store preview unavailable.
+branch-deploy POST HTTP 404; storage opens=0; Store preview unavailable.
+deploy-preview GET HTTP 200; merchant=Dustin Courageous LLC, DBA Dustin Courageous
+deploy-preview GET policy.returns: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+GIFT-BOX: 6999 cents
+SHIRT-KIDS: 1999 cents
+SHIRT-ADULT: 2500 cents
+CLUB-CHILD: 999 cents monthly
+CLUB-FAMILY: 1999 cents monthly
+CLUB-MINISTRY: 4900 cents monthly
+Gift Box standard: configured=1500; one=1500; two=3000 cents
+Gift Box priority: configured=2299; one=2299; two=4598 cents
+Gift Box overnight: configured=4500; one=4500; two=9000 cents
+Book quotes: standard one/two=799/1598 cents; priority one=1499 cents; priority two rejected
+shipping-returns.html:7: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+dustin-courageous-netlify/shipping-returns.html:6: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+store-preview-dist/store-preview/policy.html:24: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+Local side effects: storage opens=0; outbound fetch attempts=0; orders submitted=0; real provider calls=0
+$ node --test --test-name-pattern="^(ordinary production and branch contexts cannot open preview order storage|shipping fields follow the separate book and Gift Box rulings)$" scripts/store-functions/store-preview/store.test.mjs
+✔ ordinary production and branch contexts cannot open preview order storage (29.2972ms)
+✔ shipping fields follow the separate book and Gift Box rulings (1.279267ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 228.961436
