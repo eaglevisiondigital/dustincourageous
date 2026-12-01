@@ -1,0 +1,31 @@
+$ git ls-remote origin refs/heads/main refs/pull/2/head refs/pull/3/head
+57b37be469569b909095172de0cd5bc392a755b8	refs/heads/main
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2	refs/pull/2/head
+512be6123f688b9cb82915f9d20aeadec6311198	refs/pull/3/head
+$ git diff --name-only 57b37be HEAD -- netlify.toml dustin-courageous-netlify/netlify.toml assets/js dustin-courageous-netlify/assets/js scripts shared package.json
+0 paths
+$ git ls-tree -r --name-only HEAD scripts/store-functions scripts/store-preview shared package.json
+0 paths
+$ git show 512be61:netlify.toml | sed -n 27,32p
+[context.deploy-preview]
+  command = "node scripts/social-preview.cjs && node scripts/build-store-preview.cjs"
+  publish = "store-preview-dist"
+
+[context.deploy-preview.functions]
+  directory = "scripts/store-functions"
+$ git show 512be61:scripts/store-functions/store-preview/index.mjs:3,13–16,104–109 (selected lines)
+import { openSandboxLedger } from './local-sandbox-ledger.mjs';
+export async function handleStorePreview(request, { deployContext, openStore, policy, simulate, sendFixture }) {
+  if (deployContext !== 'deploy-preview' && deployContext !== 'dev') {
+    return json({ error: 'Store preview unavailable.' }, 404);
+  }
+    openStore(mode) {
+      // The local Blobs emulator checks existence and writes separately. Real
+      // sandbox dispatch needs an atomic claim shared by all Function processes.
+      if (mode === 'sandbox') return openSandboxLedger(resolve('.netlify', 'store-sandbox-orders'));
+      return cliDev && deployContext === 'dev'
+        ? getStore('local-store-test-orders') : getDeployStore('synthetic-store-orders');
+$ git grep -n createLiveNmiGateway 512be61 -- "scripts/store-functions/store-preview/*.mjs" excluding tests
+512be61:scripts/store-functions/store-preview/nmi.mjs:125:export function createLiveNmiGateway({ context, env, send = fetch }) {
+$ git status --short --branch
+## codex/r23-3

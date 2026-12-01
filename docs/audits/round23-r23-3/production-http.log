@@ -1,0 +1,4 @@
+$ curl --silent --show-error --connect-timeout 4 --max-time 8 --output <scratch> --write-out "HTTP %{http_code}" https://dustincourageous.com/
+curl: (56) CONNECT tunnel failed, response 403
+HTTP 000
+curl exit=56

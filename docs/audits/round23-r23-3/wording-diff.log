@@ -1,0 +1,19 @@
+$ git diff --unified=0 57b37be ed3c0dd -- shipping-returns.html dustin-courageous-netlify/shipping-returns.html gift-box.html dustin-courageous-netlify/gift-box.html (selected quote matches)
+dustin-courageous-netlify/gift-box.html
+- Final package pricing and ordering will be announced before the fall launch.
++ $69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.
+dustin-courageous-netlify/shipping-returns.html
+- Shipping and return details will be published before direct website orders open. Until then, book purchases may be fulfilled through third-party retailers or publishing platforms under their applicable shipping and return policies.
++ Direct website orders are currently closed. The following policy applies to future direct website orders. Book purchases through third-party retailers or publishing platforms follow their applicable shipping and return policies.
++ All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+gift-box.html
+- Final package pricing and ordering will be announced before the fall launch.
++ $69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.
+shipping-returns.html
+- Shipping and return details will be published before direct website orders open. Until then, book purchases may be fulfilled through third-party retailers or publishing platforms under their applicable shipping and return policies.
++ Direct website orders are currently closed. The following policy applies to future direct website orders. Book purchases through third-party retailers or publishing platforms follow their applicable shipping and return policies.
++ All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+$ git grep -lFi "Pre-Order Now" 57b37be -- "*.html" | wc -l
+25
+$ git diff --check 57b37be ed3c0dd
+PASS (exit 0, no diagnostics)

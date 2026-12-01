@@ -1,0 +1,31 @@
+$ python3 check-marketing.py marketing <exact built marketing commit archive>
+PASS about.html: Get Pre-Order Updates -> index.html#preorder (target exists)
+PASS adventure-club.html: Get Pre-Order Updates -> index.html#preorder (target exists)
+PASS books.html: Get Pre-Order Updates -> index.html#preorder (target exists)
+PASS contact.html: Get Pre-Order Updates -> index.html#preorder (target exists)
+PASS dustin-courageous-netlify/about.html: Get Pre-Order Updates -> index.html#preorder (target exists)
+PASS dustin-courageous-netlify/adventure-club.html: Get Pre-Order Updates -> index.html#preorder (target exists)
+PASS dustin-courageous-netlify/books.html: Get Pre-Order Updates -> index.html#preorder (target exists)
+PASS dustin-courageous-netlify/contact.html: Get Pre-Order Updates -> index.html#preorder (target exists)
+PASS dustin-courageous-netlify/gear.html: Get Pre-Order Updates -> index.html#preorder (target exists)
+PASS dustin-courageous-netlify/gift-box.html: Get Pre-Order Updates -> index.html#preorder (target exists)
+PASS dustin-courageous-netlify/index.html: Get Pre-Order Updates -> index.html#preorder (target exists)
+PASS dustin-courageous-netlify/meet-dustin.html: Get Pre-Order Updates -> index.html#preorder (target exists)
+PASS dustin-courageous-netlify/parents.html: Get Pre-Order Updates -> index.html#preorder (target exists)
+PASS dustin-courageous-netlify/privacy.html: Get Pre-Order Updates -> index.html#preorder (target exists)
+PASS dustin-courageous-netlify/shipping-returns.html: Get Pre-Order Updates -> index.html#preorder (target exists)
+PASS dustin-courageous-netlify/terms.html: Get Pre-Order Updates -> index.html#preorder (target exists)
+PASS gear.html: Get Pre-Order Updates -> index.html#preorder (target exists)
+PASS gift-box.html: Get Pre-Order Updates -> index.html#preorder (target exists)
+PASS index.html: Get Pre-Order Updates -> index.html#preorder (target exists)
+PASS meet-dustin.html: Get Pre-Order Updates -> index.html#preorder (target exists)
+PASS parents-updated.html: Get Pre-Order Updates -> index.html#preorder (target exists)
+PASS parents.html: Get Pre-Order Updates -> index.html#preorder (target exists)
+PASS privacy.html: Get Pre-Order Updates -> index.html#preorder (target exists)
+PASS shipping-returns.html: Get Pre-Order Updates -> index.html#preorder (target exists)
+PASS terms.html: Get Pre-Order Updates -> index.html#preorder (target exists)
+PASS diff and build: 25 HTML pages; only approved CTA, direct-returns and Gift Box copy changes; 0 old CTA labels; all 25 output bodies match verified source after the existing build-time paperback rule.
+PASS R23-3 built shipping-returns.html #direct-order-returns-policy: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS R23-3 built dustin-courageous-netlify/shipping-returns.html #direct-order-returns-policy: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS R23-3 built gift-box.html .giftbox-page-note: $69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.
+PASS R23-3 built dustin-courageous-netlify/gift-box.html .giftbox-page-note: $69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.

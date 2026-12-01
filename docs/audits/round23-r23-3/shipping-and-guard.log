@@ -1,0 +1,35 @@
+$ cmp exact PR #3 shipping.mjs and exact activation-pin shipping.mjs
+PASS: identical configuration and quote code.
+$ nl -ba exact PR #3 shipping.mjs | sed -n "6,12p;20,28p;52,57p"
+     6	export const giftBoxShippingMethods = {
+     7	  standard: 'Standard',
+     8	  priority: 'Priority',
+     9	  overnight: 'Overnight',
+    10	};
+    11
+    12	const giftBoxPerBoxCents = Object.freeze({ standard: 1500, priority: 2299, overnight: 4500 });
+    20	export function readShippingConfig(env) {
+    21	  const otherMethod = env('STORE_SHIPPING_METHOD')?.trim();
+    22	  const otherCents = centsFromConfig(env('STORE_SHIPPING_HANDLING_CENTS')?.trim());
+    23	  return {
+    24	    bookStandardPerBookCents: 799,
+    25	    bookPriorityPerBookCents: 1499,
+    26	    giftBoxPerBoxCents,
+    27	    other: otherMethod && otherCents !== null ? { method: otherMethod, cents: otherCents } : null,
+    28	  };
+    52	  const boxQuantity = items.find(item => item.sku === 'GIFT-BOX')?.quantity;
+    53	  if (boxQuantity) {
+    54	    components.push({
+    55	      method: `${giftBoxShippingMethods[giftBoxSelection]} Gift Box shipping and handling`,
+    56	      cents: config.giftBoxPerBoxCents[giftBoxSelection] * boxQuantity,
+    57	    });
+$ node --input-type=module (pure Gift Box quotes from exact PR #3 and activation pin; draft guard and policy response on PR #3)
+PASS PR #3 512be61: standard config=1500 cents; one box=1500; two boxes=3000
+PASS PR #3 512be61: priority config=2299 cents; one box=2299; two boxes=4598
+PASS PR #3 512be61: overnight config=4500 cents; one box=4500; two boxes=9000
+PASS activation pin 91f4362: standard config=1500 cents; one box=1500; two boxes=3000
+PASS activation pin 91f4362: priority config=2299 cents; one box=2299; two boxes=4598
+PASS activation pin 91f4362: overnight config=4500 cents; one box=4500; two boxes=9000
+PASS PR #3 local production: HTTP 404, storage opens=0; response={"error":"Store preview unavailable."}
+PASS PR #3 local branch-deploy: HTTP 404, storage opens=0; response={"error":"Store preview unavailable."}
+PASS PR #3 local GET catalog policy.returns: HTTP 200, storage opens=0; All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
