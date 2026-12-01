@@ -1,0 +1,67 @@
+.books-page {
+  --book-preview-navy: #07172f;
+  --book-preview-panel: #0e315f;
+  --book-preview-border: #3477bb;
+  --book-preview-text: #f4f8ff;
+  --book-preview-muted: #d6e4f6;
+  --book-preview-gold: #ffd14c;
+  background: var(--book-preview-navy);
+  color: var(--book-preview-text);
+}
+
+.books-page .site-header,
+.books-page .page-hero,
+.books-page .book-image,
+.books-page .book-modal-cover {
+  background: var(--book-preview-navy);
+  border-color: var(--book-preview-border);
+}
+
+.books-page .book-feature,
+.books-page .book-modal-dialog {
+  background: linear-gradient(130deg, var(--book-preview-panel), #081a39);
+  border-color: var(--book-preview-border);
+  border-radius: 18px;
+}
+
+.books-page .book-modal-copy {
+  color: var(--book-preview-text);
+}
+
+.books-page .page-hero p,
+.books-page .book-copy p,
+.books-page .book-modal-copy p {
+  color: var(--book-preview-muted);
+}
+
+.books-page .book-copy .eyebrow,
+.books-page .book-modal-copy .eyebrow,
+.books-page .page-hero .eyebrow,
+.books-page .price-row strong,
+.books-page .book-modal-scriptures strong {
+  color: var(--book-preview-gold);
+}
+
+.books-page .book-copy .eyebrow {
+  --blue: var(--book-preview-gold);
+}
+
+.books-page .book-modal-scriptures {
+  background: var(--book-preview-navy);
+}
+
+.books-page .book-cta-hierarchy .book-text-link {
+  color: var(--book-preview-text);
+}
+
+.books-page .book-cta-hierarchy .preview-launch-button,
+.books-page .book-cta-hierarchy.book2-cta > a.button {
+  background: var(--book-preview-panel);
+  border-color: var(--book-preview-border);
+}
+
+.books-page .book-cta-hierarchy .preview-launch-button:hover,
+.books-page .book-cta-hierarchy.book2-cta > a.button:hover,
+.books-page .book-cta-hierarchy .book-text-link:hover {
+  color: var(--book-preview-gold);
+}

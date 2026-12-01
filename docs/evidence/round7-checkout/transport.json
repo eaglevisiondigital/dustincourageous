@@ -1,0 +1,108 @@
+{
+  "dispatches": [
+    {
+      "route": "/payments/sale",
+      "orderId": "TEST-dba46d02-7fc1-4a21-accf-03cbfd54cbf8",
+      "amount": 22.98,
+      "response": "1",
+      "firstChargeReference": "synthetic-txn-TEST-dba46d02-7fc1-4a21-accf-03cbfd54cbf8"
+    },
+    {
+      "route": "/payments/sale",
+      "orderId": "TEST-f5e1eb0b-b41c-4791-ae53-8d914473f24b",
+      "amount": 34.98,
+      "response": "1",
+      "firstChargeReference": "synthetic-txn-TEST-f5e1eb0b-b41c-4791-ae53-8d914473f24b"
+    },
+    {
+      "route": "/payments/sale",
+      "orderId": "TEST-033ef17b-98b2-44b8-96ed-516f0516b5ab",
+      "amount": 82.33,
+      "response": "1",
+      "firstChargeReference": "synthetic-txn-TEST-033ef17b-98b2-44b8-96ed-516f0516b5ab"
+    },
+    {
+      "route": "/payments/sale",
+      "orderId": "TEST-9c04da90-5145-4b1d-90b1-401ab322c490",
+      "amount": 24.55,
+      "response": "1",
+      "firstChargeReference": "synthetic-txn-TEST-9c04da90-5145-4b1d-90b1-401ab322c490"
+    },
+    {
+      "route": "/payments/sale",
+      "orderId": "TEST-46261d8e-137e-420c-970b-cee56708da9c",
+      "amount": 29.56,
+      "response": "1",
+      "firstChargeReference": "synthetic-txn-TEST-46261d8e-137e-420c-970b-cee56708da9c"
+    },
+    {
+      "route": "/subscriptions",
+      "orderId": "TEST-c5c1390f-a54d-4677-a62b-3df407a162fa",
+      "amount": 9.99,
+      "response": "1",
+      "firstChargeReference": "synthetic-txn-TEST-c5c1390f-a54d-4677-a62b-3df407a162fa"
+    },
+    {
+      "route": "/subscriptions",
+      "orderId": "TEST-f8893691-d620-4fe9-b5f4-c11aaab4fa7e",
+      "amount": 19.99,
+      "response": "1",
+      "firstChargeReference": "synthetic-txn-TEST-f8893691-d620-4fe9-b5f4-c11aaab4fa7e"
+    },
+    {
+      "route": "/subscriptions",
+      "orderId": "TEST-afc4c903-7506-43d9-b473-8d039a947535",
+      "amount": 49,
+      "response": "1",
+      "firstChargeReference": "synthetic-txn-TEST-afc4c903-7506-43d9-b473-8d039a947535"
+    },
+    {
+      "route": "/subscriptions",
+      "orderId": "TEST-890bf61a-b371-4f2a-8414-c9c2d3038904",
+      "amount": 19.99,
+      "response": "2",
+      "firstChargeReference": null
+    },
+    {
+      "route": "/subscriptions",
+      "orderId": "TEST-45d6df0a-544f-4bf1-a1fd-937dce21afbc",
+      "amount": 19.99,
+      "response": "3",
+      "firstChargeReference": null
+    }
+  ],
+  "tamper": [
+    {
+      "status": 400,
+      "error": "Send a preview request ID and a nonempty cart."
+    },
+    {
+      "status": 400,
+      "error": "Choose a valid item and quantity for each cart line."
+    }
+  ],
+  "firstRenewal": {
+    "subscriptionId": "synthetic-sub-TEST-f8893691-d620-4fe9-b5f4-c11aaab4fa7e",
+    "firstChargeReference": "synthetic-txn-TEST-f8893691-d620-4fe9-b5f4-c11aaab4fa7e",
+    "renewalReference": "synthetic-renewal-synthetic-sub-TEST-f8893691-d620-4fe9-b5f4-c11aaab4fa7e",
+    "scheduledDate": "20261229",
+    "simulatedAmountCents": 1999,
+    "actualChargeCents": 0,
+    "clubAccess": "disabled"
+  },
+  "attempts": 10,
+  "distinctSubscriptions": 3,
+  "distinctRenewals": 1,
+  "failedAttempts": [
+    {
+      "status": "declined",
+      "order": null,
+      "subscription": null
+    },
+    {
+      "status": "failed",
+      "order": null,
+      "subscription": null
+    }
+  ]
+}

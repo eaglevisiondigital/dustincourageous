@@ -1,0 +1,52 @@
+[
+  {
+    "sku": "BOOK1-PB",
+    "initialStatus": 201,
+    "duplicateStatus": 200
+  },
+  {
+    "sku": "BOOK1-HC",
+    "initialStatus": 201,
+    "duplicateStatus": 200
+  },
+  {
+    "sku": "GIFT-BOX",
+    "initialStatus": 201,
+    "duplicateStatus": 200
+  },
+  {
+    "sku": "SHIRT-KIDS",
+    "initialStatus": 201,
+    "duplicateStatus": 200
+  },
+  {
+    "sku": "SHIRT-ADULT",
+    "initialStatus": 201,
+    "duplicateStatus": 200
+  },
+  {
+    "sku": "CLUB-CHILD",
+    "initialStatus": 201,
+    "duplicateStatus": 200
+  },
+  {
+    "sku": "CLUB-FAMILY",
+    "initialStatus": 201,
+    "duplicateStatus": 200
+  },
+  {
+    "sku": "CLUB-MINISTRY",
+    "initialStatus": 201,
+    "duplicateStatus": 200
+  },
+  {
+    "sku": "CLUB-FAMILY",
+    "code": "test_payment_declined",
+    "status": 402
+  },
+  {
+    "sku": "CLUB-FAMILY",
+    "code": "test_payment_failed",
+    "status": 503
+  }
+]

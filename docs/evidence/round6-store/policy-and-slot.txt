@@ -1,0 +1,5 @@
+PASS local Store deploy revision f743c2cf982271f58efced4bddf054461ac315a7
+PASS #book-one has an explicit empty Amazon URL slot and zero links.
+PASS /store-preview/ footer: Dustin Courageous LLC, DBA Dustin Courageous
+PASS /store-preview/policy.html footer: Dustin Courageous LLC, DBA Dustin Courageous
+PASS rendered Store policy matches approved text. All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.

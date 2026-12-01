@@ -1,0 +1,50 @@
+[
+  {
+    "sku": "BOOK1-PB",
+    "id": "TEST-a368aecf-2d18-4f9a-9d4e-f01d47f82934",
+    "status": 201,
+    "retryStatus": 200
+  },
+  {
+    "sku": "BOOK1-HC",
+    "id": "TEST-6bb52edf-bd4e-4f9d-8f83-c254cdd6bdf6",
+    "status": 201,
+    "retryStatus": 200
+  },
+  {
+    "sku": "GIFT-BOX",
+    "id": "TEST-234a1039-6805-4ac3-906e-f0cf277d5f6f",
+    "status": 201,
+    "retryStatus": 200
+  },
+  {
+    "sku": "CLUB-CHILD",
+    "id": "TEST-303147a5-7e54-4866-ba0a-c3a739d088c5",
+    "status": 201,
+    "retryStatus": 200
+  },
+  {
+    "sku": "CLUB-FAMILY",
+    "id": "TEST-b508d438-5112-45d8-a5eb-e33fc22a5d65",
+    "status": 201,
+    "retryStatus": 200
+  },
+  {
+    "sku": "CLUB-MINISTRY",
+    "id": "TEST-ee10bed6-c505-4f42-817e-59da2895588b",
+    "status": 201,
+    "retryStatus": 200
+  },
+  {
+    "sku": "SHIRT-KIDS",
+    "id": "TEST-feee65a0-0b9c-48ce-8f35-a56d4a6dafb9",
+    "status": 201,
+    "retryStatus": 200
+  },
+  {
+    "sku": "SHIRT-ADULT",
+    "id": "TEST-042a891c-4a22-4fb7-91e0-00554d3bacf1",
+    "status": 201,
+    "retryStatus": 200
+  }
+]
