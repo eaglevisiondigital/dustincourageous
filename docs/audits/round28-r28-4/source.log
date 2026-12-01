@@ -1,0 +1,53 @@
+$ git rev-parse HEAD && git remote get-url origin
+57b37be469569b909095172de0cd5bc392a755b8
+https://github.com/eaglevisiondigital/dustincourageous.git
+$ git ls-remote origin refs/heads/main refs/pull/3/head refs/heads/codex/r28-1
+e86fdc0f5f50287a29f7d35e797200314c3d8cce	refs/heads/codex/r28-1
+57b37be469569b909095172de0cd5bc392a755b8	refs/heads/main
+512be6123f688b9cb82915f9d20aeadec6311198	refs/pull/3/head
+$ git rev-parse for exact pin and PR #3 checkout
+91f436295b71418cff4cf538303a59e437826777
+512be6123f688b9cb82915f9d20aeadec6311198
+$ git diff --exit-code <pin> <PR #3> -- scripts/store-preview scripts/store-functions scripts/build-store-preview.cjs scripts/store-sandbox-preflight.mjs package.json package-lock.json
+Scoped source diff exit=0
+$ diff -qr --exclude=revision.json <pin build>/store-preview <PR #3 build>/store-preview
+Store artifact diff exit=0
+$ git diff <PR #3> <pin> -- netlify.toml
+diff --git a/netlify.toml b/netlify.toml
+index 43a9e75..ac50a59 100644
+--- a/netlify.toml
++++ b/netlify.toml
+@@ -30,3 +30,7 @@
+
+ [context.deploy-preview.functions]
+   directory = "scripts/store-functions"
++
++[dev]
++  publish = "store-preview-dist"
++  functions = "scripts/store-functions"
+$ git ls-tree -r --name-only main -- scripts/store-functions scripts/store-preview package.json package-lock.json | wc -l
+0
+$ git grep -n giftBoxPerBoxCents over both exact revisions
+91f4362:scripts/store-functions/store-preview/shipping.mjs:12:const giftBoxPerBoxCents = Object.freeze({ standard: 1500, priority: 2299, overnight: 4500 });
+512be61:scripts/store-functions/store-preview/shipping.mjs:12:const giftBoxPerBoxCents = Object.freeze({ standard: 1500, priority: 2299, overnight: 4500 });
+$ git grep -n -F STORE_GIFT_BOX_SHIPPING_PER_BOX_CENTS over both runtime trees
+91f4362:scripts/store-functions/store-preview/store.test.mjs:110:  assert.deepEqual(readPolicy(key => ({ STORE_GIFT_BOX_SHIPPING_PER_BOX_CENTS: '456' })[key]), pendingPolicy);
+512be61:scripts/store-functions/store-preview/store.test.mjs:110:  assert.deepEqual(readPolicy(key => ({ STORE_GIFT_BOX_SHIPPING_PER_BOX_CENTS: '456' })[key]), pendingPolicy);
+Retired field grep exit=0 (1 means no match)
+$ git grep -n -F STORE_GIFT_BOX_SHIPPING_PER_BOX_CENTS over scoped Store executable paths
+Retired runtime field grep exit=1 (1 means no match)
+$ git grep -n -E conditional durable claim/result in synthetic-payment.mjs and local-sandbox-ledger.mjs
+91f4362:scripts/store-functions/store-preview/local-sandbox-ledger.mjs:67:    async setJSON(key, value, { onlyIfNew, onlyIfMatch }) {
+91f4362:scripts/store-functions/store-preview/local-sandbox-ledger.mjs:69:      if (onlyIfNew === true && !onlyIfMatch) return publishRecord(paths.claim, JSON.stringify(value));
+91f4362:scripts/store-functions/store-preview/local-sandbox-ledger.mjs:70:      if (onlyIfNew || !onlyIfMatch) throw new Error('Sandbox ledger writes require one condition.');
+91f4362:scripts/store-functions/store-preview/local-sandbox-ledger.mjs:73:      if (claim === null || etag(claim) !== onlyIfMatch) return { modified: false };
+91f4362:scripts/store-functions/store-preview/synthetic-payment.mjs:63:  const { modified } = await store.setJSON(draft.id, draft, { onlyIfNew: true });
+91f4362:scripts/store-functions/store-preview/synthetic-payment.mjs:83:  const claim = await store.setJSON(draft.id, processing, { onlyIfNew: true });
+91f4362:scripts/store-functions/store-preview/synthetic-payment.mjs:119:  const saved = await store.setJSON(draft.id, outcome, { onlyIfMatch: claim.etag });
+512be61:scripts/store-functions/store-preview/local-sandbox-ledger.mjs:67:    async setJSON(key, value, { onlyIfNew, onlyIfMatch }) {
+512be61:scripts/store-functions/store-preview/local-sandbox-ledger.mjs:69:      if (onlyIfNew === true && !onlyIfMatch) return publishRecord(paths.claim, JSON.stringify(value));
+512be61:scripts/store-functions/store-preview/local-sandbox-ledger.mjs:70:      if (onlyIfNew || !onlyIfMatch) throw new Error('Sandbox ledger writes require one condition.');
+512be61:scripts/store-functions/store-preview/local-sandbox-ledger.mjs:73:      if (claim === null || etag(claim) !== onlyIfMatch) return { modified: false };
+512be61:scripts/store-functions/store-preview/synthetic-payment.mjs:63:  const { modified } = await store.setJSON(draft.id, draft, { onlyIfNew: true });
+512be61:scripts/store-functions/store-preview/synthetic-payment.mjs:83:  const claim = await store.setJSON(draft.id, processing, { onlyIfNew: true });
+512be61:scripts/store-functions/store-preview/synthetic-payment.mjs:119:  const saved = await store.setJSON(draft.id, outcome, { onlyIfMatch: claim.etag });

@@ -1,0 +1,4 @@
+$ git rev-parse HEAD
+512be6123f688b9cb82915f9d20aeadec6311198
+$ COMMIT_REF=$(git rev-parse HEAD) node scripts/build-store-preview.cjs
+{"commit":"512be6123f688b9cb82915f9d20aeadec6311198"}

@@ -1,0 +1,8 @@
+GitHub get_pr_info(eaglevisiondigital/dustincourageous,3)
+{"state":"open","merged":false,"draft":true,"base":"main","head_sha":"512be6123f688b9cb82915f9d20aeadec6311198"}
+Netlify project_get_project (read only)
+{"state":"current","currentDeploy":{"id":"6aa23a457443fc00089deafe","state":"ready"}}
+Netlify deploy_get_deploy production (selected response fields)
+{"id":"6aa23a457443fc00089deafe","state":"ready","context":"production","branch":"main","commit_ref":"57b37be469569b909095172de0cd5bc392a755b8","available_functions":[]}
+Netlify deploy_get_deploy PR #3 (selected response fields)
+{"id":"6b0e27bdd909d2287fbd374d","state":"ready","context":"deploy-preview","branch":"work/dustin-store-preview","commit_ref":"512be6123f688b9cb82915f9d20aeadec6311198","review_id":3,"published_at":null,"available_functions":[{"name":"store-preview","routes":["/api/store-preview"]}]}

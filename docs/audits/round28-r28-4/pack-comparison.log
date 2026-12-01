@@ -1,0 +1,11 @@
+$ cmp current carried copy exact Round 27 R27-4 pack
+exit=0
+$ git hash-object current copy and git rev-parse canonical blob paths
+69e4811de520b014cf1f4ea7fb59e1948fb0607f
+69e4811de520b014cf1f4ea7fb59e1948fb0607f
+69e4811de520b014cf1f4ea7fb59e1948fb0607f
+$ sha256sum carried copy and R27-4 source
+743e67c91f2a702022b5d93802bb4655663c9dfab0f7cf989539f7588f9f7e2d  docs/audits/round28-r28-4/activation-input-pack.md
+743e67c91f2a702022b5d93802bb4655663c9dfab0f7cf989539f7588f9f7e2d  /workspace/work/r28-4-scratch/round27-activation-input-pack.md
+$ Count canonical A/B/C rows by the six-column markdown table in each section
+Sitting A=5; Sitting B=10; Sitting C=5; payment pack total=20

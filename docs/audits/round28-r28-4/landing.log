@@ -1,0 +1,65 @@
+$ sha256sum <supplied Round 28 bundle>
+803626893d3e645a5fa67e0ae324fbd38c92317c24ecccfaf6509e8d633a77c5  /workspace/attachments/8a3a2793-b73f-4dc5-9fee-68db45c0d881/engineer-bundle-dustin-round28-20261201.md
+$ git show e86fdc0:docs/audits/round28-r28-1/README.md (selected current activation intake rows)
+| Authorized Eagle Vision Payments NMI sandbox account and matching hosted component capability | **NOT ARRIVED.** Merchant Side confirms scope, supported Sale and recurring behavior, and hosted component compatibility. David enters matched fields through the approved private route. |
+| Approved payment scenarios, sanctioned methods and transaction lookup | **NOT ARRIVED.** David approves the named cases. Merchant Side supplies authorized methods, the reconciliation lookup and its authorized actor. |
+| First-Sale contract, linked-renewal method and any operator access | **NOT ARRIVED.** Merchant Side supplies the contract, operation or observation, lookup and mapping. David approves the method and arranges applicable access. |
+| Isolated shirt test shipping quote | **NOT ARRIVED.** David owns the approved method and handling amount. |
+| Dustin Courageous merchant account and VAR under Eagle Vision Payments | **NOT ARRIVED.** Merchant Side owns setup. Secure production entry and the separate final live-switch word remain with David after the applicable prerequisites. |
+$ Bash [[ -v "$field" ]] (presence only)
+DC_NMI_SANDBOX_MERCHANT_ID=ABSENT
+DC_NMI_SANDBOX_PRIVATE_API_KEY=ABSENT
+DC_NMI_SANDBOX_PUBLIC_TOKENIZATION_KEY=ABSENT
+DC_NMI_SANDBOX_ENABLED=ABSENT
+DC_NMI_MERCHANT_ID=ABSENT
+DC_NMI_PRIVATE_API_KEY=ABSENT
+DC_NMI_PUBLIC_TOKENIZATION_KEY=ABSENT
+DC_NMI_LIVE=ABSENT
+STORE_SHIPPING_METHOD=ABSENT
+STORE_SHIPPING_HANDLING_CENTS=ABSENT
+NETLIFY_AUTH_TOKEN=ABSENT
+NETLIFY_DEV=ABSENT
+$ Bash [[ -e "$candidate/$relative" ]] (only file metadata)
+/workspace/dustincourageous
+  .env=ABSENT
+  .env.local=ABSENT
+  .env.development=ABSENT
+  .env.development.local=ABSENT
+  .netlify/state.json=ABSENT
+  netlify/config.json=ABSENT
+  .config/netlify/config.json=ABSENT
+/workspace/work/r28-4
+  .env=ABSENT
+  .env.local=ABSENT
+  .env.development=ABSENT
+  .env.development.local=ABSENT
+  .netlify/state.json=ABSENT
+  netlify/config.json=ABSENT
+  .config/netlify/config.json=ABSENT
+/workspace/work/r28-4-scratch/pin
+  .env=ABSENT
+  .env.local=ABSENT
+  .env.development=ABSENT
+  .env.development.local=ABSENT
+  .netlify/state.json=PRESENT
+  netlify/config.json=ABSENT
+  .config/netlify/config.json=ABSENT
+/workspace/work/r28-4-scratch/pr3
+  .env=ABSENT
+  .env.local=ABSENT
+  .env.development=ABSENT
+  .env.development.local=ABSENT
+  .netlify/state.json=ABSENT
+  netlify/config.json=ABSENT
+  .config/netlify/config.json=ABSENT
+/workspace/work/r28-4-scratch/local-profile
+  .env=ABSENT
+  .env.local=ABSENT
+  .env.development=ABSENT
+  .env.development.local=ABSENT
+  .netlify/state.json=ABSENT
+  netlify/config.json=PRESENT
+  .config/netlify/config.json=ABSENT
+The authorized merchant channel, internal QA approval plan, and hosted Functions secret store were outside observed surfaces.
+No credential value was read. Runtime process used an explicitly empty inherited environment and an isolated CLI profile.
+The sole locally injected sandbox enable switch selected a preflight gate state. There were no named sandbox fields, hosted payment fields, or provider requests.

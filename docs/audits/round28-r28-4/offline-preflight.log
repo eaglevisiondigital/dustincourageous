@@ -1,0 +1,30 @@
+$ git rev-parse HEAD
+91f436295b71418cff4cf538303a59e437826777
+$ git diff --exit-code HEAD (tracked source)
+Tracked source diff exit=0
+$ netlify --version in isolated environment
+netlify-cli/27.20.1 linux-x64 node-v24.22.3
+$ ss -H -ltn for local ports 3999 and 48893
+Both ports unused
+$ env -i <isolated profile and loopback guard> DC_NMI_SANDBOX_ENABLED=true netlify dev --offline --internal-disable-edge-functions --no-open --port 48893
+⬥ Loaded function store-preview
+$ ss -H -ltn on CLI and static origin (all addresses)
+127.0.0.1:3999
+127.0.0.1:48893
+Both listeners loopback-only
+$ node scripts/store-sandbox-preflight.mjs <git HEAD> sandbox_unavailable
+Sandbox preflight: loopback; HTTP 200; revision=91f436295b71418cff4cf538303a59e437826777; payment.mode=sandbox_unavailable; payment.live=false; public component field=ABSENT; no POST or provider calls
+$ node scripts/store-sandbox-preflight.mjs <git HEAD> sandbox
+Sandbox preflight rejected the revision, gate, or payment field set.
+Configured-mode assertion exit=1 (expected 1)
+$ Check default local ledger path before requests
+Ledger directory absent
+$ node cardless.mjs (three same-origin POSTs, no payment token)
+client total: HTTP 400 "Send a preview request ID and a nonempty cart." • order absent
+line price: HTTP 400 "Choose a valid item and quantity for each cart line." • order absent
+valid cardless cart: HTTP 503 "sandbox_configuration_missing" • order absent
+Ledger directory remains absent
+$ node stock-browser.mjs (unconfigured normal caller)
+Browser REHEARSAL: document HTTP 200; Store calls=GET; hosted fields=0; synthetic save hidden; message="Sandbox checkout is unavailable until the authorized test configuration is provided."; external requests allowed=0; blocked hosts=fonts.googleapis.com
+Ledger directory remains absent after fresh Chromium review
+Netlify Dev and static listeners closed (IPv4 and IPv6)

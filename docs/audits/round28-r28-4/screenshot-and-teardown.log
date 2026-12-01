@@ -1,0 +1,16 @@
+screenshots/book1-pb-standard.png: 392x648 PNG, PNG validity PASS, synthetic-only status PASS, zero charge PASS, visible raw UUIDs or emails 0, SHA-256 7b8e8ceb7b08a291e03814a7e218bc2a14a91f728b5fa1fc40a525e5dc250a95
+screenshots/club-family-standard.png: 392x651 PNG, PNG validity PASS, synthetic-only status PASS, zero charge PASS, visible raw UUIDs or emails 0, SHA-256 6359416e571cf808885addd58fd12664b519d79dc3500bbe1f957a475b8fb472
+screenshots/gift-box-overnight.png: 392x648 PNG, PNG validity PASS, synthetic-only status PASS, zero charge PASS, visible raw UUIDs or emails 0, SHA-256 f2d1c828bdd1ebb8f97eaa6a34d62fa132e8e0dba7da1988ad6abd3c6fef2d2c
+screenshots/gift-box-priority.png: 392x648 PNG, PNG validity PASS, synthetic-only status PASS, zero charge PASS, visible raw UUIDs or emails 0, SHA-256 f870207a50282c540c3eceddac9a477cb3f416d7c9034fd46e15fe52c29d932f
+screenshots/gift-box-standard.png: 392x648 PNG, PNG validity PASS, synthetic-only status PASS, zero charge PASS, visible raw UUIDs or emails 0, SHA-256 f8fbd4a3098451e1eac6214b5ccc05679070323fdf992985d9d1c41c710498c4
+screenshots/shirt-kids-standard.png: 392x629 PNG, PNG validity PASS, synthetic-only status PASS, zero charge PASS, visible raw UUIDs or emails 0, SHA-256 cddf4d25024533b9331042cb140d601fcde374905e421b2bfab897b5b5b1672f
+Loopback probe after teardown 127.0.0.1:43877 connect_ex=111
+Local rehearsal ledger directories remaining=0
+$ python PIL Image.verify and SHA-256, normal unconfigured screenshot
+sandbox-unavailable.png: 392x821, PNG validity PASS, SHA-256 782c9b26f6a1bb7ce30f217e56722db1ffdab512260b0bfacb85b9cc9a506505
+$ tesseract <normal screenshot> stdout (only gated status line)
+Sandbox checkout is unavailable until the
+authorized test configuration is provided.
+$ ss -H -ltn for ports 3999 and 48893
+$ test ! -e <pin>/.netlify/store-sandbox-orders
+Default isolated ledger absence assertion exit=0

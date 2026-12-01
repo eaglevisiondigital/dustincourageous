@@ -1,0 +1,23 @@
+$ npm ci --ignore-scripts --no-audit --no-fund --cache <task cache> on both exact roots (shown selected output)
+pin
+added 52 packages in 2s
+pr3
+added 52 packages in 2s
+$ npm run build:store-preview on both roots (first invocation)
+pin
+npm error Missing script: "build:store-preview"
+pr3
+npm error Missing script: "build:store-preview"
+$ cat package.json scripts keys
+test
+DIAGNOSED-AND-FIXED. The two packages expose only the test npm alias. Their Netlify deploy-preview command points to scripts/build-store-preview.cjs. Using that checked-in command built both exact revisions and emitted matching revision markers. See pin-build.log and pr3-build.log.
+$ gh api repos/eaglevisiondigital/dustincourageous/pulls/3 --jq <selected metadata>
+Get "https://api.github.com/repos/eaglevisiondigital/dustincourageous/pulls/3": Forbidden
+DIAGNOSED-AND-FIXED for the check. Direct API access was denied in this executor. GitHub get_pr_info returned the required metadata. See service-readbacks.log.
+$ git ls-tree -r --name-only 9ecb5e799bf0761363014e372f9ad992daf6b5a3 -- docs/audits/round26-r26-4
+fatal: not a tree object
+$ git fetch origin refs/heads/codex/r26-4:refs/remotes/origin/codex/r26-4 && git rev-parse origin/codex/r26-4
+From https://github.com/eaglevisiondigital/dustincourageous
+ * [new branch]      codex/r26-4 -> origin/codex/r26-4
+9ecb5e799bf0761363014e372f9ad992daf6b5a3
+DIAGNOSED-AND-FIXED. The historical runner object was absent from the initial local Git object set. Fetching the exact allowed ref resolved it.
