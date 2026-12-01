@@ -1,0 +1,25 @@
+$ Inspect masked synthetic screenshot crops for receipt, redaction and zero charge with tesseract
+book1-pb-standard.png
+Synthetic payment test complete
+Synthetic order TEST-REDACTED recorded.
+Actual amount charged $0.00.
+club-family-standard.png
+Synthetic payment test complete
+Synthetic order TEST-REDACTED recorded.
+Actual amount charged $0.00.
+gift-box-overnight.png
+Synthetic payment test complete
+Synthetic order TEST-REDACTED recorded.
+Actual amount charged $0.00.
+gift-box-priority.png
+Synthetic payment test complete
+Synthetic order TEST-REDACTED recorded.
+Actual amount charged $0.00.
+gift-box-standard.png
+Synthetic payment test complete
+Synthetic order TEST-REDACTED recorded.
+Actual amount charged $0.00.
+shirt-kids-standard.png
+Synthetic payment test complete
+Synthetic order TEST-REDACTED recorded.
+Actual amount charged $0.00.

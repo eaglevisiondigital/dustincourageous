@@ -1,0 +1,8 @@
+$ cmp Round 24 Git blob against Round 25 carried pack
+cmp exit=0
+$ sha256sum Round 24 Git blob and Round 25 pack
+743e67c91f2a702022b5d93802bb4655663c9dfab0f7cf989539f7588f9f7e2d  -
+743e67c91f2a702022b5d93802bb4655663c9dfab0f7cf989539f7588f9f7e2d  docs/launch/2026-12-01-round25-activation-input-pack.md
+$ git rev-parse <Round 24 pack blob> and git hash-object <Round 25 pack>
+69e4811de520b014cf1f4ea7fb59e1948fb0607f
+69e4811de520b014cf1f4ea7fb59e1948fb0607f

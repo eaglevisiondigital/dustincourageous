@@ -1,0 +1,28 @@
+$ git remote get-url origin
+https://github.com/eaglevisiondigital/dustincourageous.git
+$ git ls-remote origin refs/heads/main refs/heads/codex/r24-4 refs/pull/3/head
+fbaa3eb6d66d7ce1918f12cac03851547b4c8b84	refs/heads/codex/r24-4
+57b37be469569b909095172de0cd5bc392a755b8	refs/heads/main
+512be6123f688b9cb82915f9d20aeadec6311198	refs/pull/3/head
+$ git rev-parse HEAD
+57b37be469569b909095172de0cd5bc392a755b8
+$ git -C <pack pin checkout> rev-parse HEAD
+91f436295b71418cff4cf538303a59e437826777
+$ git -C <exact PR #3 checkout> rev-parse HEAD
+512be6123f688b9cb82915f9d20aeadec6311198
+$ git ls-tree -r --name-only HEAD -- <Store paths> | wc -l
+0
+$ git diff --exit-code <pack pin> <exact PR #3 head> -- scripts/store-functions scripts/store-preview scripts/store-sandbox-preflight.mjs scripts/build-store-preview.cjs package.json package-lock.json
+Code/package diff exit=0
+$ git diff -U0 <pack pin> <exact PR #3 head> -- netlify.toml
+diff --git a/netlify.toml b/netlify.toml
+index ac50a59..43a9e75 100644
+--- a/netlify.toml
++++ b/netlify.toml
+@@ -33,4 +32,0 @@
+-
+-[dev]
+-  publish = "store-preview-dist"
+-  functions = "scripts/store-functions"
+$ git diff --exit-code HEAD in each detached source checkout
+Both tracked sources exact; diff exits=0

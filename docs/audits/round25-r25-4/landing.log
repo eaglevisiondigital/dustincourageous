@@ -1,0 +1,77 @@
+$ date -u +%FT%TZ
+2026-12-01T10:36:29Z
+$ ls -1 <Round 25 task attachments>
+engineer-bundle-dustin-round25-20261201.md
+$ sha256sum <Round 25 bundle>
+6ede14d8d9bd810a4c600479a008f9eb27194a53f2e1156cb8cabb9c7ee01b43  /workspace/attachments/27804d9b-afbd-4607-ab4c-1c226d66a8a5/engineer-bundle-dustin-round25-20261201.md
+$ Compare attachment lines to committed standing attestations without printing matching values
+Attestation present: No Dustin merchant account or VAR exists yet under Eagle Vision Payments
+Attestation present: no run has ever executed the live adapter
+Attestation present: Credentials never transit chat or any report
+$ Check named local environment fields with Bash [[ -v "$field" ]]
+DC_NMI_SANDBOX_MERCHANT_ID=ABSENT
+DC_NMI_SANDBOX_PRIVATE_API_KEY=ABSENT
+DC_NMI_SANDBOX_PUBLIC_TOKENIZATION_KEY=ABSENT
+DC_NMI_SANDBOX_ENABLED=ABSENT
+DC_NMI_MERCHANT_ID=ABSENT
+DC_NMI_PRIVATE_API_KEY=ABSENT
+DC_NMI_PUBLIC_TOKENIZATION_KEY=ABSENT
+DC_NMI_LIVE=ABSENT
+STORE_SHIPPING_METHOD=ABSENT
+STORE_SHIPPING_HANDLING_CENTS=ABSENT
+$ Test local configuration destinations by path metadata only
+/workspace/dustincourageous
+  .env=ABSENT
+  .env.local=ABSENT
+  .env.development=ABSENT
+  .env.development.local=ABSENT
+  .netlify/state.json=ABSENT
+  netlify/config.json=ABSENT
+  .config/netlify/config.json=ABSENT
+/workspace/work/r25-4
+  .env=ABSENT
+  .env.local=ABSENT
+  .env.development=ABSENT
+  .env.development.local=ABSENT
+  .netlify/state.json=ABSENT
+  netlify/config.json=ABSENT
+  .config/netlify/config.json=ABSENT
+/workspace/work/r25-4-scratch/runtime
+  .env=ABSENT
+  .env.local=ABSENT
+  .env.development=ABSENT
+  .env.development.local=ABSENT
+  .netlify/state.json=ABSENT
+  netlify/config.json=ABSENT
+  .config/netlify/config.json=ABSENT
+/workspace/work/r25-4-scratch/pr3
+  .env=ABSENT
+  .env.local=ABSENT
+  .env.development=ABSENT
+  .env.development.local=ABSENT
+  .netlify/state.json=ABSENT
+  netlify/config.json=ABSENT
+  .config/netlify/config.json=ABSENT
+/workspace/work/r25-4-scratch/isolated-home
+  .env=ABSENT
+  .env.local=ABSENT
+  .env.development=ABSENT
+  .env.development.local=ABSENT
+  .netlify/state.json=ABSENT
+  netlify/config.json=ABSENT
+  .config/netlify/config.json=ABSENT
+/workspace/work/r25-4-scratch/xdg
+  .env=ABSENT
+  .env.local=ABSENT
+  .env.development=ABSENT
+  .env.development.local=ABSENT
+  .netlify/state.json=ABSENT
+  netlify/config.json=ABSENT
+  .config/netlify/config.json=ABSENT
+$ Extract Round 24 form and landed status from committed activation record
+FORM AWAITING
+ **A · Authorized sandbox and matched fields** | **NOT LANDED.**
+ **B · Approved scenarios and lookup** | **NOT LANDED.**
+ **C · First Sale and linked-renewal method** | **NOT LANDED.**
+ **Separate shirt quote** | **NOT LANDED.**
+ **Dustin Courageous production merchant account and VAR** | **NOT LANDED.**
