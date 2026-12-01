@@ -1,0 +1,76 @@
+$ python3 /workspace/work/r26-5-scratch/safety.py 57b37be469569b909095172de0cd5bc392a755b8 ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 3ac4939887867106efba3e5d0c57b2f5091f0ae7 bd0d948e0697ad6f3520fbd3c260b6c80af40058 5c159be2c4feff99f18183957a10acadd9879ab1 72f98de88583c6c95f6ed7b14db2ceeef4f1b1b5 910003a73650643826038015011187e84d793a78 1cc1ac64f664bbfded1874aaa5838f153d652e09 9ecb5e799bf0761363014e372f9ad992daf6b5a3
+git diff --name-only 57b37be469569b909095172de0cd5bc392a755b8 72f98de88583c6c95f6ed7b14db2ceeef4f1b1b5: R26-1, 5 total paths, 0 source paths
+git diff --name-only 57b37be469569b909095172de0cd5bc392a755b8 910003a73650643826038015011187e84d793a78: R26-2, 12 total paths, 0 source paths
+git diff --name-only 57b37be469569b909095172de0cd5bc392a755b8 1cc1ac64f664bbfded1874aaa5838f153d652e09: R26-3, 33 total paths, 25 source paths
+about.html
+adventure-club.html
+books.html
+contact.html
+dustin-courageous-netlify/about.html
+dustin-courageous-netlify/adventure-club.html
+dustin-courageous-netlify/books.html
+dustin-courageous-netlify/contact.html
+dustin-courageous-netlify/gear.html
+dustin-courageous-netlify/gift-box.html
+dustin-courageous-netlify/index.html
+dustin-courageous-netlify/meet-dustin.html
+dustin-courageous-netlify/parents.html
+dustin-courageous-netlify/privacy.html
+dustin-courageous-netlify/shipping-returns.html
+dustin-courageous-netlify/terms.html
+gear.html
+gift-box.html
+index.html
+meet-dustin.html
+parents-updated.html
+parents.html
+privacy.html
+shipping-returns.html
+terms.html
+git diff --name-only 57b37be469569b909095172de0cd5bc392a755b8 9ecb5e799bf0761363014e372f9ad992daf6b5a3: R26-4, 25 total paths, 0 source paths
+Marketing changed visible copy x2: $69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.
+Marketing changed visible copy x2: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+Marketing changed visible copy x2: Direct website orders are currently closed. The following policy applies to future direct website orders. Book purchases through third-party retailers or publishing platforms follow their applicable shipping and return policies.
+Marketing changed visible copy x2: Explore Books
+Marketing changed visible copy x1: Get Book #1 Updates
+Marketing changed visible copy x25: Get Pre-Order Updates
+Marketing visible copy child-safety and retention check: 0 matches
+Marketing visible copy prohibited-theme check: 0 matches
+Club legacy candidate changed only dustin-courageous-netlify/gift-box.html
+Club legacy candidate changed only gift-box.html
+Club legacy Gift Box copy child-safety and retention check: 0 matches
+Club legacy Gift Box copy prohibited-theme check: 0 matches
+git diff --name-status ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 3ac4939887867106efba3e5d0c57b2f5091f0ae7
+A	club-app/public/assets/approved-ui/faith-courage-victory-courage.png
+A	club-app/public/assets/approved-ui/faith-courage-victory-faith.png
+A	club-app/public/assets/approved-ui/faith-courage-victory-victory.png
+M	club-app/src/App.tsx
+M	club-app/src/approved-skin.css
+M	club-app/tests/approvedSkin.test.mjs
+
+Shield accessibility labels in render order: ['Faith.', 'Courage.', 'Victory.']
+Shield app source child-safety and retention check: 0 matches
+Shield app source prohibited-theme check: 0 matches
+git diff --name-status ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 bd0d948e0697ad6f3520fbd3c260b6c80af40058
+M	CURRENT_BUILD_STATE.md
+M	club-app/src/components/FamilyFaithAdmin.tsx
+A	supabase/migrations/20261201103739_enforce_exact_prayer_opening.sql
+A	supabase/tests/prayer_opening_regression.sql
+
+supabase/migrations/20261201103739_enforce_exact_prayer_opening.sql:24: if v_prayer is null or not starts_with(v_prayer, 'Dear God,') then
+supabase/migrations/20261201103739_enforce_exact_prayer_opening.sql:157: or not starts_with(v_prayer, 'Dear God,') then
+supabase/migrations/20261201103739_enforce_exact_prayer_opening.sql:207: or not starts_with(v_prayer, 'Dear God,') then
+supabase/migrations/20261201103739_enforce_exact_prayer_opening.sql:287: and not starts_with(dd.prayer_prompt, 'Dear God,');
+supabase/migrations/20261201103739_enforce_exact_prayer_opening.sql:487: select 1 from public.prayer_prompts where prompt_text is not null and not starts_with(prompt_text, 'Dear God,')
+supabase/migrations/20261201103739_enforce_exact_prayer_opening.sql:489: select 1 from public.devotional_days where prayer_prompt is not null and btrim(prayer_prompt)<>'' and not starts_with(prayer_prompt, 'Dear God,')
+supabase/migrations/20261201103739_enforce_exact_prayer_opening.sql:491: select 1 from public.family_faith_guides where prayer_prompt is not null and btrim(prayer_prompt)<>'' and not starts_with(prayer_prompt, 'Dear God,')
+Prayer migration child-safety and retention check: 0 matches
+Prayer admin form addition club-app/src/components/FamilyFaithAdmin.tsx:
+      p_prayer_prompt:prayer.trimEnd()||undefined,
+Prayer admin form child-safety and retention check: 0 matches
+Prayer admin form prohibited-theme check: 0 matches
+Prayer candidate public artwork and seed paths: 0 changed files
+Historical Book One evidence: The prayer on PDF page 37 opens with `Jesus,`. Final artwork must open with
+Historical Book One evidence: - page 37: Dustin's Prayer + Catch Phrase page
+Exact Club Git tree: 0 copies of Dustin_Courageous_Book1_KDP_Production_Proof.pdf
+The scoped application deltas add no child/adult messaging, child tagging, moderation, retention, trophy or account deletion paths.

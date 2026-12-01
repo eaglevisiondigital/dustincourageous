@@ -1,0 +1,11 @@
+$ python3 tools/inventory.py /workspace/work/r26-5-scratch/prior-inventory.md /workspace/work/r26-5-scratch/delta.json launch-gate-inventory.md
+Baseline: ad4a91de000cd5b16b8d629fb902f99406b5afef
+Gate identities and order carried: 72/72
+R25 verdict and owner baseline: 72/72
+R26 verdict or owner changes: 0
+R26 verdicts: 36 READY / 36 NOT READY of 72
+Open owners: 7 ENGINEER / 21 DAVID / 8 MERCHANT SIDE
+Engineer closing dispositions updated: 7/7
+Ownerless NOT READY gates: 0
+Open David list: 24 named steps, including all 21 David gates, the separate target ruling, original go-live list and historical artwork
+Separate target decision: STILL WAITING / HELD AT DAVID TARGET RULING; outside the 72 gates

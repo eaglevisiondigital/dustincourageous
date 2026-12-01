@@ -1,0 +1,108 @@
+$ git show origin/codex/r26-3:docs/audits/round26-r26-3/prayer-sql.log | rg "PASS|Fixed SQL exit=|Metadata diff exit="
+NOTICE:  PASS prayer prompt save / literal "Dear God,": accepted
+NOTICE:  PASS devotional day save / literal "Dear God,": accepted
+NOTICE:  PASS Family Faith save / literal "Dear God,": accepted
+NOTICE:  PASS prayer prompt save / literal plus prayer body: accepted
+NOTICE:  PASS devotional day save / literal plus prayer body: accepted
+NOTICE:  PASS Family Faith save / literal plus prayer body: accepted
+NOTICE:  PASS prayer prompt save / lowercase "dear God,": accepted
+NOTICE:  PASS devotional day save / lowercase "dear God,": accepted
+NOTICE:  PASS Family Faith save / lowercase "dear God,": accepted
+NOTICE:  PASS prayer prompt save / upper-case "DEAR GOD,": accepted
+NOTICE:  PASS devotional day save / upper-case "DEAR GOD,": accepted
+NOTICE:  PASS Family Faith save / upper-case "DEAR GOD,": accepted
+NOTICE:  PASS prayer prompt save / double space "Dear  God,": accepted
+NOTICE:  PASS devotional day save / double space "Dear  God,": accepted
+NOTICE:  PASS Family Faith save / double space "Dear  God,": accepted
+NOTICE:  PASS prayer prompt save / space before comma "Dear God ,": accepted
+NOTICE:  PASS devotional day save / space before comma "Dear God ,": accepted
+NOTICE:  PASS Family Faith save / space before comma "Dear God ,": accepted
+NOTICE:  PASS prayer prompt save / leading space " Dear God,": accepted
+NOTICE:  PASS devotional day save / leading space " Dear God,": accepted
+NOTICE:  PASS Family Faith save / leading space " Dear God,": accepted
+NOTICE:  PASS prayer prompt save / embedded tab: accepted
+NOTICE:  PASS devotional day save / embedded tab: accepted
+NOTICE:  PASS Family Faith save / embedded tab: accepted
+NOTICE:  PASS prayer prompt save / leading tab: rejected exact opening
+NOTICE:  PASS devotional day save / leading tab: rejected exact opening
+NOTICE:  PASS Family Faith save / leading tab: rejected exact opening
+NOTICE:  PASS prayer prompt save / leading newline: rejected exact opening
+NOTICE:  PASS devotional day save / leading newline: rejected exact opening
+NOTICE:  PASS Family Faith save / leading newline: rejected exact opening
+NOTICE:  PASS prayer prompt save / missing comma "Dear God": rejected exact opening
+NOTICE:  PASS devotional day save / missing comma "Dear God": rejected exact opening
+NOTICE:  PASS Family Faith save / missing comma "Dear God": rejected exact opening
+NOTICE:  PASS prayer prompt save / different address "Dear Jesus,": rejected Jesus address
+NOTICE:  PASS devotional day save / different address "Dear Jesus,": rejected Jesus address
+NOTICE:  PASS Family Faith save / different address "Dear Jesus,": rejected Jesus address
+Metadata diff exit=0 (six function metadata records and three trigger definitions)
+NOTICE:  PASS prayer prompt save / literal "Dear God,": accepted
+NOTICE:  PASS devotional day save / literal "Dear God,": accepted
+NOTICE:  PASS Family Faith save / literal "Dear God,": accepted
+NOTICE:  PASS prayer prompt save / literal plus prayer body: accepted
+NOTICE:  PASS devotional day save / literal plus prayer body: accepted
+NOTICE:  PASS Family Faith save / literal plus prayer body: accepted
+NOTICE:  PASS prayer prompt save / lowercase "dear God,": rejected exact opening
+NOTICE:  PASS devotional day save / lowercase "dear God,": rejected exact opening
+NOTICE:  PASS Family Faith save / lowercase "dear God,": rejected exact opening
+NOTICE:  PASS prayer prompt save / upper-case "DEAR GOD,": rejected exact opening
+NOTICE:  PASS devotional day save / upper-case "DEAR GOD,": rejected exact opening
+NOTICE:  PASS Family Faith save / upper-case "DEAR GOD,": rejected exact opening
+NOTICE:  PASS prayer prompt save / double space "Dear  God,": rejected exact opening
+NOTICE:  PASS devotional day save / double space "Dear  God,": rejected exact opening
+NOTICE:  PASS Family Faith save / double space "Dear  God,": rejected exact opening
+NOTICE:  PASS prayer prompt save / space before comma "Dear God ,": rejected exact opening
+NOTICE:  PASS devotional day save / space before comma "Dear God ,": rejected exact opening
+NOTICE:  PASS Family Faith save / space before comma "Dear God ,": rejected exact opening
+NOTICE:  PASS prayer prompt save / leading space " Dear God,": rejected exact opening
+NOTICE:  PASS devotional day save / leading space " Dear God,": rejected exact opening
+NOTICE:  PASS Family Faith save / leading space " Dear God,": rejected exact opening
+NOTICE:  PASS prayer prompt save / embedded tab: rejected exact opening
+NOTICE:  PASS devotional day save / embedded tab: rejected exact opening
+NOTICE:  PASS Family Faith save / embedded tab: rejected exact opening
+NOTICE:  PASS prayer prompt save / leading tab: rejected exact opening
+NOTICE:  PASS devotional day save / leading tab: rejected exact opening
+NOTICE:  PASS Family Faith save / leading tab: rejected exact opening
+NOTICE:  PASS prayer prompt save / leading newline: rejected exact opening
+NOTICE:  PASS devotional day save / leading newline: rejected exact opening
+NOTICE:  PASS Family Faith save / leading newline: rejected exact opening
+NOTICE:  PASS prayer prompt save / nonbreaking space between words: rejected exact opening
+NOTICE:  PASS devotional day save / nonbreaking space between words: rejected exact opening
+NOTICE:  PASS Family Faith save / nonbreaking space between words: rejected exact opening
+NOTICE:  PASS prayer prompt save / missing comma "Dear God": rejected exact opening
+NOTICE:  PASS devotional day save / missing comma "Dear God": rejected exact opening
+NOTICE:  PASS Family Faith save / missing comma "Dear God": rejected exact opening
+NOTICE:  PASS prayer prompt save / different address "Dear Jesus,": rejected Jesus address
+NOTICE:  PASS devotional day save / different address "Dear Jesus,": rejected Jesus address
+NOTICE:  PASS Family Faith save / different address "Dear Jesus,": rejected Jesus address
+NOTICE:  PASS required prayer save / blank rejected: rejected exact opening
+NOTICE:  PASS optional devotional prayer remains omittable: accepted
+NOTICE:  PASS optional Family Faith draft prayer remains omittable: accepted
+NOTICE:  PASS launch theology check / literal prayers accepted
+NOTICE:  PASS preflight prayer_prompt / stored variant: prayer_opening (error)
+NOTICE:  PASS preflight devotional_series / stored variant: devotional_prayer_opening (error)
+NOTICE:  PASS preflight family_faith_guide / stored variant: family_prayer_opening (error)
+NOTICE:  PASS launch theology check / stored variants rejected
+Fixed SQL exit=0
+
+$ git show origin/codex/r26-3:docs/audits/round26-r26-3/prayer-sql.log | rg -A 5 checks_passed | sed "s/[[:blank:]]*$//"
+ checks_passed
+---------------
+            16
+(1 row)
+
+Admin launch security SQL exit=0
+
+$ git show origin/codex/r26-3:docs/audits/round26-r26-3/club-tests.log | rg "tests 348|pass 348|fail 0|build exit|Edge syntax"
+ℹ tests 348
+ℹ pass 348
+ℹ fail 0
+Install, Club test, build and Edge syntax command chain exit=0
+
+$ git rev-parse origin/codex/r26-1:docs/audits/round26-r26-1/activation-input-pack.md origin/codex/r26-4:docs/launch/2026-12-01-round26-activation-input-pack.md
+69e4811de520b014cf1f4ea7fb59e1948fb0607f
+69e4811de520b014cf1f4ea7fb59e1948fb0607f
+
+$ git show origin/codex/r26-4:docs/audits/round26-r26-4/rehearsal.log | rg "REHEARSAL PASS|Duplicate"
+Duplicate: 1 HTTP 201; 7 HTTP 409 test_payment_pending; replay HTTP 200 same order/subscription; one fixture dispatch; one durable order claim and result; one subscription; charged cents=0; fulfillment disabled; Club access disabled
+REHEARSAL PASS: checkout cases=10; local failure cases=2; cardless rejects=2; total fixture dispatches=13; independent provider renewals=0; real provider calls=0; blocked browser hosts=fonts.googleapis.com; external Node requests=0

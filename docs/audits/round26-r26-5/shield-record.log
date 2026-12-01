@@ -1,0 +1,26 @@
+$ git show origin/codex/r26-2:docs/audits/round26-r26-2/README.md | rg "FORM EXECUTE|NOT FIXED|43327|HTTP 200|2438160|1085397|after-hero"
+FORM EXECUTE · repository `eaglevisiondigital/dustincourageous` · remote `https://github.com/eaglevisiondigital/dustincourageous.git` · branch `codex/r26-2` from `main 57b37be469569b909095172de0cd5bc392a755b8`.
+**NOT FIXED.** The standing Kid Adventure Home on PR #2 and `build/adventure-club-app` still renders the rectangular scene behind all three shields. The required delivery base `main` has no Club renderer. The [portable patch](shield-icons.patch) and desktop and mobile screenshots establish the corrected rendering in a local preview of the Club candidate. David owns the PR #2 target ruling, and DT owns the target reconciliation. The engineer owns applying the patch to the authorized Club-bearing head and capturing its preview after landing. [R26-1 foundation](https://github.com/eaglevisiondigital/dustincourageous/blob/72f98de88583c6c95f6ed7b14db2ceeef4f1b1b5/docs/audits/round26-r26-1/README.md)
+R26-1 established the R25-2 close as **NOT FIXED**. `git ls-tree -d --name-only 57b37be club-app` returned exit 0 and no path. `git grep -n -F 'faith-courage-victory.webp' 57b37be -- '*.html' '*.ts' '*.tsx' '*.js' '*.css' '*.json'` returned exit 1 and no hits. The same source search at the Club-bearing refs returned one result each.
+Chromium rendered the actual Club route at `http://127.0.0.1:43327/` from the patched candidate above. The comparator at `http://127.0.0.1:43326/` rendered the original Club head. The two Vite previews used synthetic sign-in and household data supplied by the browser harness, the included local Club assets, and the public brand shield from the pinned marketing files. All browser traffic stayed local to the harness and previews. Each screenshot crop contains just the shield section and its surrounding background. At native scale the patch removes the rectangle and rocky texture, with no visible outline halo or fringe on any of the three shields.
+`npm run preview -- --host 127.0.0.1 --port 43327 --strictPort` returned `Local: http://127.0.0.1:43327/`. The same action with `--port 43326` returned `Local: http://127.0.0.1:43326/`. `NODE_PATH=render-tools/node_modules node shield-preview.cjs <screenshots> <scratch>` returned the following for the patched route. All three profiles at both widths loaded the three expected assets in the same label order, with each asset's native dimensions matching 108 × 122.
+after 1440x960 HTTP 200 http://127.0.0.1:43327/ template=dc-global-v1 profiles=3 pageErrors=0
+after 390x844 HTTP 200 http://127.0.0.1:43327/ template=dc-global-v1 profiles=3 pageErrors=0
+390px full Kid Adventure Home 390x2845: 1085397 pixels outside shield area identical. Change bounds=(33, 880, 278, 973).
+1440px full Kid Adventure Home 1440x1719: 2438160 pixels outside shield area identical. Change bounds=(319, 379, 624, 484).
+
+$ git ls-tree origin/codex/r26-2:docs/audits/round26-r26-2/screenshots
+100644 blob efdc5d0a5a4e37ead194051bd3f66ef721180d86	after-1440.png
+100644 blob 5030f7d0fe10d17d57331892db1f1a2f5d718067	after-390.png
+100644 blob f50f6c1e780c049b9c6cc8f17a9150d4e17b2fb4	before-1440.png
+100644 blob c507e37fcd71eb83f28ec59a8b61aa8e411986ff	before-390.png
+
+$ file /workspace/work/r26-2/docs/audits/round26-r26-2/screenshots/*.png
+/workspace/work/r26-2/docs/audits/round26-r26-2/screenshots/after-1440.png:  PNG image data, 318 x 110, 8-bit/color RGBA, non-interlaced
+/workspace/work/r26-2/docs/audits/round26-r26-2/screenshots/after-390.png:   PNG image data, 257 x 101, 8-bit/color RGBA, non-interlaced
+/workspace/work/r26-2/docs/audits/round26-r26-2/screenshots/before-1440.png: PNG image data, 318 x 110, 8-bit/color RGBA, non-interlaced
+/workspace/work/r26-2/docs/audits/round26-r26-2/screenshots/before-390.png:  PNG image data, 257 x 101, 8-bit/color RGBA, non-interlaced
+
+$ git grep -n -F faith-courage-victory.webp origin/build/adventure-club-app ade4bb83 -- club-app/src/App.tsx
+origin/build/adventure-club-app:club-app/src/App.tsx:905:                    <img className="dc-approved-motto" src="/assets/approved-ui/faith-courage-victory.webp" alt="Faith. Courage. Victory." />
+ade4bb83:club-app/src/App.tsx:913:                    <img className="dc-approved-motto" src="/assets/approved-ui/faith-courage-victory.webp" alt="Faith. Courage. Victory." />

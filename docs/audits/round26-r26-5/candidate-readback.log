@@ -1,0 +1,84 @@
+$ git rev-parse HEAD
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2
+
+$ git apply --check shield-icons.patch
+exit=0
+$ git apply --index shield-icons.patch
+$ git write-tree and git rev-parse 3ac4939887867106efba3e5d0c57b2f5091f0ae7^{tree}
+reproduced=9498044f44f888e9e8900aa4e329963fc15e9ea2 expected=9498044f44f888e9e8900aa4e329963fc15e9ea2
+git diff --cached --check exit=0
+
+$ node --experimental-strip-types --test tests/globalTemplate.test.mjs tests/approvedSkin.test.mjs tests/bookActions.test.mjs tests/parentApprovals.test.mjs tests/sessionTransitions.test.mjs tests/groupMembership.test.mjs
+✔ locked approved skin is applied only to Kid View (1.552685ms)
+✔ kid navigation appears once in the working header (0.430668ms)
+✔ approved hero remains personalized and never embeds static test names or mock progress (0.366982ms)
+✔ only exact approved screenshot crops, not full screen pictures, are reused for artwork (3.830572ms)
+✔ approved three-shield hero art keeps its landscape ratio and cannot push greeting off-screen (0.365219ms)
+✔ approved sidebar scenic artwork is cropped without repeating child names (0.222004ms)
+✔ Book 1 cover uses natural proportions and selected child's greeting is dynamic (0.282635ms)
+✔ October 16 hero refinement is decoration behind dynamic text only (0.301214ms)
+✔ approved UI polish is included after the locked skin and never hardcodes a child (0.613834ms)
+✔ Book 1 coloring retains approved printable completion and removes outdated copy (0.694915ms)
+✔ Bookshelf adventure and companion content span full width without changing auth logic (2.04773ms)
+✔ single-card Bible screens and activity shield stay within the approved skin (0.333992ms)
+✔ Bible Devotionals and Kid Challenge modal retain approved blue contrast (0.234653ms)
+✔ Challenge approval copy follows the parent or guardian preference (0.158659ms)
+✔ founder-approved rail gradient and scenic fade remain decorative (0.366502ms)
+✔ challenge badge reflects real count and no fictional challenge filler (0.197387ms)
+✔ prayer spacing and hero crop stay faithful and accessible (0.162385ms)
+✔ completed cannot be downgraded by starting reading (1.605395ms)
+✔ adventure_completed cannot be downgraded by starting reading (0.198759ms)
+✔ book completion guards prior status and preserves start time (1.839266ms)
+✔ new reading progress does not overwrite a competing completion (0.742101ms)
+✔ unconfirmed book completion cannot return success (0.871451ms)
+✔ failed book lookup cannot send a write (0.298719ms)
+✔ full adventure requires true RPC response and saved completion (2.388864ms)
+✔ adventure reads scope both RPCs and reject missing summary (0.277046ms)
+✔ identity step verifies the child, source, and learned state (0.706573ms)
+✔ prayer completion preserves existing completion and verifies the saved record (0.414593ms)
+✔ unrecognized steps never report a successful save (0.265239ms)
+✔ QR invitation is display-only and never selects a household or child (2.490756ms)
+✔ one global version is used by all households and all children (0.57195ms)
+✔ parent shows household book access without requesting private book pages (0.53206ms)
+✔ QR flow retains real Auth, guardian PIN, and RLS-based family access (0.335284ms)
+✔ approval is bound to the exact previewed code and child (1.122839ms)
+✔ join confirms the approved group and reads only the approved child's membership (1.1572ms)
+✔ join cannot report success with different group (0.430668ms)
+✔ join cannot report success with missing group (0.222605ms)
+✔ join cannot report success with RPC failure (0.163356ms)
+✔ join cannot report success with missing membership (0.152489ms)
+✔ join cannot report success with inactive membership (0.210367ms)
+✔ join cannot report success with verification failure (0.134192ms)
+✔ withdrawal verifies the exact child and group before confirming (1.337732ms)
+✔ an active or unreadable membership cannot appear withdrawn (0.547734ms)
+✔ approval queue checks active household, pending status and deduplicated children (1.578905ms)
+✔ approval queue has explicit lookahead instead of silently omitting a large queue (0.286021ms)
+✔ empty roster performs no approval request (0.147301ms)
+✔ foreign, inactive, missing and duplicate approval rows fail closed (0.508625ms)
+✔ decision confirmation requires exact child, progress and expected final state (1.810253ms)
+✔ same-adult token refresh, metadata update and repeated sign-in preserve mounted workspace (1.239525ms)
+✔ different adults always replace the workspace even for routine event names (0.231789ms)
+✔ initial sessions, sign-outs, recovery and unknown events retain full transition behavior (0.198208ms)
+✔ missing session identity never preserves previous family state (0.232299ms)
+ℹ tests 51
+ℹ suites 0
+ℹ pass 51
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 350.23135
+
+$ git apply --check prayer-validator.patch
+exit=0
+$ git apply --index prayer-validator.patch
+$ git write-tree and git rev-parse bd0d948e0697ad6f3520fbd3c260b6c80af40058^{tree}
+reproduced=4d48411113682d25af4195795c4ca7d5f86cf073 expected=4d48411113682d25af4195795c4ca7d5f86cf073
+git diff --cached --check exit=0
+
+$ git apply --check club-legacy-gift-box.patch
+exit=0
+$ git apply --index club-legacy-gift-box.patch
+$ git write-tree and git rev-parse 5c159be2c4feff99f18183957a10acadd9879ab1^{tree}
+reproduced=e5e034ab1bffc8c31c0ec128289a3976957d95c8 expected=e5e034ab1bffc8c31c0ec128289a3976957d95c8
+git diff --cached --check exit=0

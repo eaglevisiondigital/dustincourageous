@@ -1,0 +1,34 @@
+$ GitHub connector get_pr_info repository=eaglevisiondigital/dustincourageous pr_number=2 and pr_number=3 (selected returned fields)
+{"number":2,"state":"open","draft":true,"merged":false,"base":"build/adventure-club-app","base_sha":"29301138b40644a9f38973048834c656b497b1a9","head":"handoff/02-club-merge-readiness","head_sha":"ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2"}
+{"number":3,"state":"open","draft":true,"merged":false,"base":"main","base_sha":"57b37be469569b909095172de0cd5bc392a755b8","head":"work/dustin-store-preview","head_sha":"512be6123f688b9cb82915f9d20aeadec6311198"}
+$ Netlify connector get_projects projectNameSearchValue=dustincourageous (selected returned fields)
+{"id":"ef2fca5e-08b2-4c3d-960e-e5c2c4fad6be","name":"dustincourageous","currentDeploy":{"state":"current","currentDeploy":{"id":"6aa23a457443fc00089deafe","state":"ready"}}}
+$ Netlify connector get_deploy_for_site siteId=ef2fca5e-08b2-4c3d-960e-e5c2c4fad6be deployId=6aa23a457443fc00089deafe (selected returned fields)
+{"id":"6aa23a457443fc00089deafe","state":"ready","context":"production","branch":"main","commit_ref":"57b37be469569b909095172de0cd5bc392a755b8","available_functions":[],"url":"https://dustincourageous.com"}
+$ git ls-remote origin 'refs/heads/main' 'refs/heads/build/adventure-club-app' 'refs/heads/codex/r26-*' 'refs/pull/[23]/head'
+29301138b40644a9f38973048834c656b497b1a9	refs/heads/build/adventure-club-app
+72f98de88583c6c95f6ed7b14db2ceeef4f1b1b5	refs/heads/codex/r26-1
+910003a73650643826038015011187e84d793a78	refs/heads/codex/r26-2
+1cc1ac64f664bbfded1874aaa5838f153d652e09	refs/heads/codex/r26-3
+9ecb5e799bf0761363014e372f9ad992daf6b5a3	refs/heads/codex/r26-4
+57b37be469569b909095172de0cd5bc392a755b8	refs/heads/main
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2	refs/pull/2/head
+512be6123f688b9cb82915f9d20aeadec6311198	refs/pull/3/head
+
+$ git ls-tree -r --name-only origin/main -- club-app supabase scripts/store-functions netlify/functions
+0 source paths
+
+$ git rev-list --parents origin/main..<each verified R26 handoff>
+origin/codex/r26-1
+72f98de88583c6c95f6ed7b14db2ceeef4f1b1b5 57b37be469569b909095172de0cd5bc392a755b8
+Common base 57b37be469569b909095172de0cd5bc392a755b8; commits=1; merge commits=0
+origin/codex/r26-2
+910003a73650643826038015011187e84d793a78 57b37be469569b909095172de0cd5bc392a755b8
+Common base 57b37be469569b909095172de0cd5bc392a755b8; commits=1; merge commits=0
+origin/codex/r26-3
+1cc1ac64f664bbfded1874aaa5838f153d652e09 27bf7bb2eabfc1f58ed7f0bd68f99c4a7f33072a
+27bf7bb2eabfc1f58ed7f0bd68f99c4a7f33072a 57b37be469569b909095172de0cd5bc392a755b8
+Common base 57b37be469569b909095172de0cd5bc392a755b8; commits=2; merge commits=0
+origin/codex/r26-4
+9ecb5e799bf0761363014e372f9ad992daf6b5a3 57b37be469569b909095172de0cd5bc392a755b8
+Common base 57b37be469569b909095172de0cd5bc392a755b8; commits=1; merge commits=0

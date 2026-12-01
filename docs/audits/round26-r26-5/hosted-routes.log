@@ -1,0 +1,20 @@
+
+$ curl --connect-timeout 5 --max-time 8 --silent --show-error --output /dev/null --write-out "HTTP %{http_code}\n" https://dustincourageous.com/
+curl: (56) CONNECT tunnel failed, response 403
+HTTP 000
+curl exit=56
+
+$ curl --connect-timeout 5 --max-time 8 --silent --show-error --output /dev/null --write-out "HTTP %{http_code}\n" https://dustincourageous.com/shipping-returns.html
+curl: (56) CONNECT tunnel failed, response 403
+HTTP 000
+curl exit=56
+
+$ curl --connect-timeout 5 --max-time 8 --silent --show-error --output /dev/null --write-out "HTTP %{http_code}\n" https://dustincourageous.com/gift-box.html
+curl: (56) CONNECT tunnel failed, response 403
+HTTP 000
+curl exit=56
+
+$ curl --connect-timeout 5 --max-time 8 --silent --show-error --output /dev/null --write-out "HTTP %{http_code}\n" https://dustincourageous.com/gear.html
+curl: (56) CONNECT tunnel failed, response 403
+HTTP 000
+curl exit=56

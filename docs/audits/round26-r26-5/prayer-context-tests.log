@@ -1,0 +1,53 @@
+$ git apply --index prayer-validator.patch
+4d48411113682d25af4195795c4ca7d5f86cf073
+$ node --experimental-strip-types --test tests/adminOperations.test.mjs tests/parentApprovals.test.mjs tests/sessionTransitions.test.mjs tests/groupMembership.test.mjs tests/familyActions.test.mjs
+✔ priority changes preserve resolution time and guard the loaded ticket version (2.90122ms)
+✔ reopening clears resolution time (0.29202ms)
+✔ closing a resolved ticket preserves its resolution time (0.362406ms)
+✔ stale, inaccessible, or mismatched updates cannot report success (0.652052ms)
+✔ valid launch results preserve failed blockers (0.372381ms)
+✔ launch results fail closed for empty (0.261984ms)
+✔ launch results fail closed for missing (0.203667ms)
+✔ launch results fail closed for truthy pass string (0.218569ms)
+✔ launch results fail closed for unknown severity (0.234664ms)
+✔ launch results fail closed for missing detail (2.879107ms)
+✔ launch results fail closed for duplicate checks (0.123386ms)
+✔ quiet hours support off, same-day, and overnight windows (13.499757ms)
+✔ rejects one missing time (0.484921ms)
+✔ rejects invalid hour (0.166741ms)
+✔ rejects equal times (0.160922ms)
+✔ rejects invalid timezone (0.355926ms)
+✔ rejects empty timezone (0.206411ms)
+✔ preference save confirms the current user and keeps marketing opt-out (0.585152ms)
+✔ preference save cannot succeed with a missing or wrong-user response (0.642929ms)
+✔ Family Faith confirms whole-family scope (2.71472ms)
+✔ Family Faith confirms child-a scope (0.208394ms)
+✔ unconfirmed Family Faith completion rejects (0.225991ms)
+✔ read notification mutation is scoped to its user and confirms saved status (2.523961ms)
+✔ approval is bound to the exact previewed code and child (1.210103ms)
+✔ join confirms the approved group and reads only the approved child's membership (1.332837ms)
+✔ join cannot report success with different group (0.406002ms)
+✔ join cannot report success with missing group (0.182164ms)
+✔ join cannot report success with RPC failure (0.642488ms)
+✔ join cannot report success with missing membership (8.996882ms)
+✔ join cannot report success with inactive membership (0.439593ms)
+✔ join cannot report success with verification failure (0.301574ms)
+✔ withdrawal verifies the exact child and group before confirming (0.381936ms)
+✔ an active or unreadable membership cannot appear withdrawn (0.41154ms)
+✔ approval queue checks active household, pending status and deduplicated children (2.79463ms)
+✔ approval queue has explicit lookahead instead of silently omitting a large queue (0.504781ms)
+✔ empty roster performs no approval request (0.302877ms)
+✔ foreign, inactive, missing and duplicate approval rows fail closed (0.999786ms)
+✔ decision confirmation requires exact child, progress and expected final state (2.471273ms)
+✔ same-adult token refresh, metadata update and repeated sign-in preserve mounted workspace (0.961639ms)
+✔ different adults always replace the workspace even for routine event names (0.185339ms)
+✔ initial sessions, sign-outs, recovery and unknown events retain full transition behavior (0.201173ms)
+✔ missing session identity never preserves previous family state (0.222034ms)
+ℹ tests 42
+ℹ suites 0
+ℹ pass 42
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 398.051079

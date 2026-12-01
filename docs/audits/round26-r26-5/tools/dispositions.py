@@ -1,0 +1,48 @@
+"""Prepare the reviewed R26 inventory evidence and immutable links."""
+import json
+import sys
+
+r1, r2, r3, r4, deploy, main = sys.argv[1:]
+host = 'https://github.com/eaglevisiondigital/dustincourageous/blob/'
+links = {
+    'r26-1': host + r1 + '/docs/audits/round26-r26-1/README.md',
+    'r26-2': host + r2 + '/docs/audits/round26-r26-2/README.md',
+    'r26-3': host + r3 + '/docs/audits/round26-r26-3/README.md',
+    'r26-4': host + r4 + '/docs/launch/2026-12-01-round26-nmi-activation.md',
+    'r26-quotes': 'store-standing.log',
+    'r26-standing': 'standing.log',
+    'r26-heads': 'provider-and-refs.log',
+    'r26-safety': 'safety.log',
+    'r26-checkpoint': 'checkpoint.log',
+}
+links['r26-activation-gates'] = links['r26-4'] + '#launch-gate-dispositions'
+rows = {
+    'Sitting C · Original order and subscription linkage': '**DIAGNOSED-AND-OWNED · ENGINEER, activation.** Original linkage is **PENDING FIRST AUTHORIZED CHARGE**. Three first charges and independently linked renewals await A/B authority and approvals, C’s first-Sale and renewal contract and access, and sanctioned lookup and field mapping. Local same-order replay exercised the shape of these records. Once the inputs land, match each approved original order, first transaction, subscription and separate renewal in the authorized records. [R26-3 evidence][r26-3] · [R26-4 execution][r26-activation-gates]',
+    'Production marketing copy and honesty': '**DIAGNOSED-AND-OWNED · ENGINEER, marketing release.** The R26-3 staged source passes the local 25/25 route review and contains both Gift Box placements and verbatim returns inserts. Production still serves the previous rendering. Carry the reviewed source through a separately authorized marketing release, then read back the serving revision, CTA destinations, both Gift Box displays and both policy insertions. [R26-3 evidence][r26-3] · [Serving ref][r26-heads] · [Per-placement read-back][r26-standing]',
+    'Production and closed-session reconciliation': '**DIAGNOSED-AND-OWNED · ENGINEER, production order recovery.** Current production registers zero Functions. PR #3 production and branch contexts are gated. The isolated rehearsal persisted a local claim and result and replayed the same order and subscription. On a separately authorized guarded Store candidate, implement approved transactional claim/result storage and authenticated buyer-bound original lookup. Verify successful, unresolved and interrupted originals across independent deployed workers and closed browser sessions with cross-buyer denial and authoritative provider correlation. [R26-3 evidence][r26-3] · [R26-4 replay][r26-4] · [Serving ref][r26-heads]',
+    'Guarded Store production runtime and secret destination': '**DIAGNOSED-AND-OWNED · ENGINEER, production integration.** The Store Function is registered under deploy-preview configuration, with production and branch contexts rejected. The live constructor lacks a production request caller. Establish the approved Functions secret destination and transactional storage on a separately authorized candidate, then wire the buyer-authenticated, fail-closed checkout entry. Verify recovery, fulfillment, entitlement and signed-renewal boundaries there. [R26-3 evidence][r26-3] · [R26-4 boundary][r26-4]',
+    'Authorized provider test-mode proof': '**DIAGNOSED-AND-OWNED · ENGINEER, activation.** The normal isolated caller returned `sandbox_unavailable` and zero NMI calls. Matched secure fields, hosted namespace and authorized capability, sanctioned methods, per-case approvals and lookup are still open. Club adds the first-Sale and independent renewal method. Shirts need approved quotes. Run each eligible case through the normal caller after its inputs land. [R26-3 evidence][r26-3] · [R26-4 execution][r26-activation-gates]',
+    'Post-credential sandbox reconciliation': '**DIAGNOSED-AND-OWNED · ENGINEER, activation.** No eligible provider run or sanctioned transaction and renewal lookup was available. After authorized runs, verify original browser, Function and ledger results against provider evidence, independently link each renewal and terminate isolated secure injection. [R26-3 evidence][r26-3] · [R26-4 execution][r26-activation-gates]',
+    'Post-credential production verification': '**DIAGNOSED-AND-OWNED · ENGINEER, production verification.** Production registers zero Functions. Approved guarded runtime and destination, durable buyer-bound recovery and provider correlation, fulfillment, entitlements and signed renewal, merchant setup and David’s secure entry remain open. Once those close, verify named field presence and each operational safeguard. David’s separate live-switch word remains last. [R26-3 evidence][r26-3] · [R26-4 execution][r26-activation-gates] · [Production status][r26-heads]',
+    'Production marketing hold and both draft PRs': 'R26 confirms both PRs open draft and unmerged. Netlify serves `main` with `available_functions:[]`. R26-1 closed **HELD AT DAVID TARGET RULING** and recorded zero merges. [R26-1 foundation][r26-1] · [Current provider read-back][r26-heads]',
+    'Store Club tiers': 'The exact PR #3 isolated catalog returned `999/1999/4900` cents monthly for child, family and ministry or homeschool. [Current quote and catalog check][r26-quotes]',
+    'Club signup monthly prices': 'The exact PR #2 signup uses the shared tier JSON through `PaidMembershipTiers` with `999/1999/4900` monthly cents. The unmerged build target lacks the ruled share. [Current placement check][r26-standing]',
+    'Family Settings monthly prices': 'The exact PR #2 Family Settings uses `PaidMembershipTiers` with `999/1999/4900` monthly cents. The unmerged build target lacks the ruled share. [Current placement check][r26-standing]',
+    'Gift Box price and pending shipping presentation': 'The exact PR #3 isolated catalog returned `GIFT-BOX: 6999 cents`. Root and mirror PR #3 and both R26-3 candidates state $69.99 plus shipping and handling and keep website ordering closed. Production main and the current Club refs have two legacy placeholders each. [Current source and quote check][r26-standing] · [Catalog][r26-quotes]',
+    'Gift Box shipping and handling rate': 'The exact Store and activation revisions return `1500/2299/4500` cents per box. Both R26-3 staged displays agree. Serving main lacks Store shipping configuration. [Per-rate source lines][r26-standing] · [Quote output][r26-quotes]',
+    'Gift Box isolated test quote': 'RULED AND CONFIGURED. The exact Store and activation quotes return `1500/2299/4500` cents. David’s linked Sitting B case approvals remain open. [Current quote output][r26-quotes]',
+    'T-shirt regulated prices': 'The exact PR #3 catalog and both static pages show `1999` kids and `2500` adult cents. Serving main and Club legacy sources have no advertised shirt prices. [Current placement check][r26-standing] · [Catalog][r26-quotes]',
+    'Book shipping rates and quotes': 'The exact Store and activation revisions return one and two standard books at `799/1598` cents and one priority book at `1499` cents. Two priority books are rejected. [Current executed quote checks][r26-quotes]',
+    'Locked returns text': 'David’s verbatim ruling stands. Exact candidate and staged placement checks passed. Production marketing’s two serving-main placement gaps remain open under its release gate. [Current per-placement checks][r26-standing]',
+    'All returns placements, including PR #3 legacy mirror': 'Six exact PR #2 and eight exact PR #3 placements verified. Both R26-3 marketing candidates carry the exact text. Serving main and the unmerged Club base have two legacy placement gaps each. [Current per-placement checks][r26-standing] · [R26-3 evidence][r26-3]',
+    'Published content rules': 'Scoped R26 changed-source and candidate reproduction checks found no introduced child-safety, retention or content violation. Exact PR #2’s present prayer enforcement gap and the historical Book One proof defect remain separately owned. [Current source review][r26-safety] · [Validator and source proof][r26-3]',
+    'December 3 canonical checkpoint': 'The sole canonical record is armed. The physical count and confirmation source remain blank. David supplies physical receipt and count evidence. Engineering reconciles and records that evidence using the canonical closing step. [Current field check][r26-checkpoint] · [Checkpoint][checkpoint]',
+    'Reviewed guard landing on draft PR #3': 'Current GitHub read-back kept PR #3 open draft at `512be61`. The duplicate guard stands on the exact draft. The activation-pin rehearsal produced one fixture dispatch, one durable original and an identical replay. [Current read-back][r26-heads] · [R26-3 guard][r26-3] · [R26-4 duplicate rehearsal][r26-4]',
+    'Isolated sandbox startup and rehearsal': 'The exact PR #3 and activation pin each returned `tests 35`, `pass 35`, `fail 0`. Stock offline preflight returned `sandbox_unavailable`. Browser and disk REHEARSAL returned 10 checkout cases, 2 local failure cases, 2 cardless rejects and zero real provider calls. [R26-4 execution][r26-activation-gates]',
+}
+record = {
+    'payment': f'**The site cannot take a payment.** Netlify production `{deploy}` serves `main {main}` with `available_functions:[]`. Club, Storefront and Payments are **NOT READY**. R26-4 closed **FORM AWAITING** with zero NMI calls and zero test-mode steps proven. [Production read-back][r26-heads] · [Activation record][r26-4]',
+    'rows': {name: {'evidence': evidence} for name, evidence in rows.items()},
+    'links': links,
+}
+print(json.dumps(record, indent=2, ensure_ascii=False))
