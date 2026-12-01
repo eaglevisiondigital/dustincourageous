@@ -1,0 +1,16 @@
+$ curl --silent --show-error --max-time 15 --output /dev/null --write-out "HTTP %{http_code}\n" https://dustincourageous.com/
+curl: (56) CONNECT tunnel failed, response 403
+HTTP 000
+curl exit=56
+$ curl --silent --show-error --max-time 15 --output /dev/null --write-out "HTTP %{http_code}\n" https://dustincourageous.com/gift-box.html
+curl: (56) CONNECT tunnel failed, response 403
+HTTP 000
+curl exit=56
+$ curl --silent --show-error --max-time 15 --output /dev/null --write-out "HTTP %{http_code}\n" https://dustincourageous.com/shipping-returns.html
+curl: (56) CONNECT tunnel failed, response 403
+HTTP 000
+curl exit=56
+$ curl --silent --show-error --max-time 15 --output /dev/null --write-out "HTTP %{http_code}\n" https://6aa23a457443fc00089deafe--dustincourageous.netlify.app/shipping-returns.html
+curl: (56) CONNECT tunnel failed, response 403
+HTTP 000
+curl exit=56

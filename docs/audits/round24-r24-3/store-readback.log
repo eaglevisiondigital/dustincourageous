@@ -1,0 +1,25 @@
+$ node /workspace/work/r24-3-verify/check-store.mjs
+512be6123f688b9cb82915f9d20aeadec6311198 Gift Box standard configured/one/two cents: 1500 1500 3000
+512be6123f688b9cb82915f9d20aeadec6311198 Gift Box priority configured/one/two cents: 2299 2299 4598
+512be6123f688b9cb82915f9d20aeadec6311198 Gift Box overnight configured/one/two cents: 4500 4500 9000
+512be6123f688b9cb82915f9d20aeadec6311198 Book standard one/two=799/1598 cents, priority one=1499 cents, priority two rejected
+512be6123f688b9cb82915f9d20aeadec6311198 returns-policy.cjs: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+91f436295b71418cff4cf538303a59e437826777 Gift Box standard configured/one/two cents: 1500 1500 3000
+91f436295b71418cff4cf538303a59e437826777 Gift Box priority configured/one/two cents: 2299 2299 4598
+91f436295b71418cff4cf538303a59e437826777 Gift Box overnight configured/one/two cents: 4500 4500 9000
+91f436295b71418cff4cf538303a59e437826777 Book standard one/two=799/1598 cents, priority one=1499 cents, priority two rejected
+91f436295b71418cff4cf538303a59e437826777 returns-policy.cjs: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+production GET HTTP 404 storage opens= 0 response: {"error":"Store preview unavailable."}
+production POST HTTP 404 storage opens= 0 response: {"error":"Store preview unavailable."}
+branch-deploy GET HTTP 404 storage opens= 0 response: {"error":"Store preview unavailable."}
+branch-deploy POST HTTP 404 storage opens= 0 response: {"error":"Store preview unavailable."}
+GET preview catalog HTTP 200 storage opens= 0 policy.returns: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+GET preview catalog GIFT-BOX 6999 cents one-time
+GET preview catalog SHIRT-KIDS 1999 cents one-time
+GET preview catalog SHIRT-ADULT 2500 cents one-time
+GET preview catalog CLUB-CHILD 999 cents month
+GET preview catalog CLUB-FAMILY 1999 cents month
+GET preview catalog CLUB-MINISTRY 4900 cents month
+POST synthetic Gift Box HTTP 201 payment_gated charge cents= 0 fulfillment= disabled receipt and saved order returnsPolicy: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+outbound fetch attempts= 0
+Store verifier exit=0

@@ -1,0 +1,43 @@
+$ python /workspace/work/r24-3-verify/check-marketing.py
+PASS 25 built HTML files match the baseline build with the named copy updates alone
+PASS baseline old header CTA count=25; corrected build old header CTA count=0
+Marketing screenshot origin: http://127.0.0.1:36701
+PASS HTTP 200 /about.html · GET PRE-ORDER UPDATES -> /index.html#preorder
+PASS HTTP 200 /adventure-club.html · GET PRE-ORDER UPDATES -> /index.html#preorder
+PASS HTTP 200 /books.html · GET PRE-ORDER UPDATES -> /index.html#preorder
+PASS HTTP 200 /contact.html · GET PRE-ORDER UPDATES -> /index.html#preorder
+PASS HTTP 200 /dustin-courageous-netlify/about.html · GET PRE-ORDER UPDATES -> /dustin-courageous-netlify/index.html#preorder
+PASS HTTP 200 /dustin-courageous-netlify/adventure-club.html · GET PRE-ORDER UPDATES -> /dustin-courageous-netlify/index.html#preorder
+PASS HTTP 200 /dustin-courageous-netlify/books.html · GET PRE-ORDER UPDATES -> /dustin-courageous-netlify/index.html#preorder
+PASS HTTP 200 /dustin-courageous-netlify/contact.html · GET PRE-ORDER UPDATES -> /dustin-courageous-netlify/index.html#preorder
+PASS HTTP 200 /dustin-courageous-netlify/gear.html · GET PRE-ORDER UPDATES -> /dustin-courageous-netlify/index.html#preorder
+PASS HTTP 200 /dustin-courageous-netlify/gift-box.html · GET PRE-ORDER UPDATES -> /dustin-courageous-netlify/index.html#preorder
+PASS HTTP 200 /dustin-courageous-netlify/index.html · GET PRE-ORDER UPDATES -> /dustin-courageous-netlify/index.html#preorder
+PASS HTTP 200 /dustin-courageous-netlify/meet-dustin.html · GET PRE-ORDER UPDATES -> /dustin-courageous-netlify/index.html#preorder
+PASS HTTP 200 /dustin-courageous-netlify/parents.html · GET PRE-ORDER UPDATES -> /dustin-courageous-netlify/index.html#preorder
+PASS HTTP 200 /dustin-courageous-netlify/privacy.html · GET PRE-ORDER UPDATES -> /dustin-courageous-netlify/index.html#preorder
+PASS HTTP 200 /dustin-courageous-netlify/shipping-returns.html · GET PRE-ORDER UPDATES -> /dustin-courageous-netlify/index.html#preorder
+PASS HTTP 200 /dustin-courageous-netlify/terms.html · GET PRE-ORDER UPDATES -> /dustin-courageous-netlify/index.html#preorder
+PASS HTTP 200 /gear.html · GET PRE-ORDER UPDATES -> /index.html#preorder
+PASS HTTP 200 /gift-box.html · GET PRE-ORDER UPDATES -> /index.html#preorder
+PASS HTTP 200 /index.html · GET PRE-ORDER UPDATES -> /index.html#preorder
+PASS HTTP 200 /meet-dustin.html · GET PRE-ORDER UPDATES -> /index.html#preorder
+PASS HTTP 200 /parents-updated.html · GET PRE-ORDER UPDATES -> /index.html#preorder
+PASS HTTP 200 /parents.html · GET PRE-ORDER UPDATES -> /index.html#preorder
+PASS HTTP 200 /privacy.html · GET PRE-ORDER UPDATES -> /index.html#preorder
+PASS HTTP 200 /shipping-returns.html · GET PRE-ORDER UPDATES -> /index.html#preorder
+PASS HTTP 200 /terms.html · GET PRE-ORDER UPDATES -> /index.html#preorder
+PASS /index.html#preorder exists; Explore Books -> books.html
+PASS /index.html Get Book #1 Updates -> #preorder
+PASS /gift-box.html .giftbox-page-note · $69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.
+PASS /shipping-returns.html #direct-order-returns-policy · All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS /dustin-courageous-netlify/index.html#preorder exists; Explore Books -> books.html
+PASS /dustin-courageous-netlify/gift-box.html .giftbox-page-note · $69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.
+PASS /dustin-courageous-netlify/shipping-returns.html #direct-order-returns-policy · All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS PR #3 exact built /shipping-returns.html #direct-order-returns-policy · All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS PR #3 exact built /store-preview/policy.html #returns-policy · All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PR #3 preview distribution legacy mirror /dustin-courageous-netlify/shipping-returns.html: HTTP 404; builder omits mirror directory
+PASS PR #3 legacy mirror under source serving /dustin-courageous-netlify/shipping-returns.html HTTP 200: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+Captured local Chromium 1440x900 root Gift Box and Shipping & Returns screenshots.
+Non-loopback requests aborted by Chromium test (hostnames): fonts.googleapis.com
+marketing read-back exit=0

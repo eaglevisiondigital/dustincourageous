@@ -1,0 +1,44 @@
+$ git show -s --format="%H %P %T" HEAD ed3c0dd
+a2e5653007d20629b36e8661f4e138fe19eab0bb 57b37be469569b909095172de0cd5bc392a755b8 3b59d21a93c99232fd704ef19afd9cf7ebd0dbde
+ed3c0dd9c6ccb74682c8f9c2e22181bbbee2a1b0 57b37be469569b909095172de0cd5bc392a755b8 3b59d21a93c99232fd704ef19afd9cf7ebd0dbde
+$ git diff --shortstat 57b37be HEAD
+ 25 files changed, 32 insertions(+), 32 deletions(-)
+$ git diff --unified=0 57b37be HEAD -- gift-box.html dustin-courageous-netlify/gift-box.html shipping-returns.html dustin-courageous-netlify/shipping-returns.html
+diff --git a/dustin-courageous-netlify/gift-box.html b/dustin-courageous-netlify/gift-box.html
+index 87ef367..367d053 100644
+--- a/dustin-courageous-netlify/gift-box.html
++++ b/dustin-courageous-netlify/gift-box.html
+@@ -5 +5 @@
+-      <a class="button small" href="index.html#preorder" data-preorder>Pre-Order Now</a>
++      <a class="button small" href="index.html#preorder" data-preorder>Get Pre-Order Updates</a>
+@@ -24 +24 @@
+-        <p class="muted giftbox-page-note">Final package pricing and ordering will be announced before the fall launch.</p>
++        <p class="muted giftbox-page-note">$69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.</p>
+diff --git a/dustin-courageous-netlify/shipping-returns.html b/dustin-courageous-netlify/shipping-returns.html
+index 6c76de7..42540fe 100644
+--- a/dustin-courageous-netlify/shipping-returns.html
++++ b/dustin-courageous-netlify/shipping-returns.html
+@@ -5,2 +5,2 @@
+-      <a class="button small" href="index.html#preorder" data-preorder>Pre-Order Now</a>
+-    </div></header><main><section class="page-hero"><div class="container"><h1 class="display">Shipping & Returns</h1></div></section><section class="section"><div class="container" style="max-width:850px"><p>Shipping and return details will be published before direct website orders open. Until then, book purchases may be fulfilled through third-party retailers or publishing platforms under their applicable shipping and return policies.</p><p>For questions, email <a href="mailto:info@dustincourageous.com">info@dustincourageous.com</a>.</p></div></section></main><footer class="site-footer"><div class="container">
++      <a class="button small" href="index.html#preorder" data-preorder>Get Pre-Order Updates</a>
++    </div></header><main><section class="page-hero"><div class="container"><h1 class="display">Shipping & Returns</h1></div></section><section class="section"><div class="container" style="max-width:850px"><p>Direct website orders are currently closed. The following policy applies to future direct website orders. Book purchases through third-party retailers or publishing platforms follow their applicable shipping and return policies.</p><p id="direct-order-returns-policy">All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.</p><p>For questions, email <a href="mailto:info@dustincourageous.com">info@dustincourageous.com</a>.</p></div></section></main><footer class="site-footer"><div class="container">
+diff --git a/gift-box.html b/gift-box.html
+index ade0e6d..9b1e63f 100644
+--- a/gift-box.html
++++ b/gift-box.html
+@@ -6 +6 @@
+-      <a class="button small" href="index.html#preorder" data-preorder>Pre-Order Now</a>
++      <a class="button small" href="index.html#preorder" data-preorder>Get Pre-Order Updates</a>
+@@ -25 +25 @@
+-        <p class="muted giftbox-page-note">Final package pricing and ordering will be announced before the fall launch.</p>
++        <p class="muted giftbox-page-note">$69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.</p>
+diff --git a/shipping-returns.html b/shipping-returns.html
+index 93f70d4..b4ed31e 100644
+--- a/shipping-returns.html
++++ b/shipping-returns.html
+@@ -6,2 +6,2 @@
+-      <a class="button small" href="index.html#preorder" data-preorder>Pre-Order Now</a>
+-    </div></header><main><section class="page-hero"><div class="container"><h1 class="display">Shipping & Returns</h1></div></section><section class="section"><div class="container" style="max-width:850px"><p>Shipping and return details will be published before direct website orders open. Until then, book purchases may be fulfilled through third-party retailers or publishing platforms under their applicable shipping and return policies.</p><p>For questions, email <a href="mailto:info@dustincourageous.com">info@dustincourageous.com</a>.</p></div></section></main><footer class="site-footer"><div class="container">
++      <a class="button small" href="index.html#preorder" data-preorder>Get Pre-Order Updates</a>
++    </div></header><main><section class="page-hero"><div class="container"><h1 class="display">Shipping & Returns</h1></div></section><section class="section"><div class="container" style="max-width:850px"><p>Direct website orders are currently closed. The following policy applies to future direct website orders. Book purchases through third-party retailers or publishing platforms follow their applicable shipping and return policies.</p><p id="direct-order-returns-policy">All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.</p><p>For questions, email <a href="mailto:info@dustincourageous.com">info@dustincourageous.com</a>.</p></div></section></main><footer class="site-footer"><div class="container">

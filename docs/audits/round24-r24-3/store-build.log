@@ -1,0 +1,7 @@
+$ COMMIT_REF=512be6123f688b9cb82915f9d20aeadec6311198 node scripts/social-preview.cjs
+[site-update] Paperback price set to $14.99 across 25 HTML pages.
+[social-preview] Approved 1200x630 artwork connected to 25 HTML pages.
+$ COMMIT_REF=512be6123f688b9cb82915f9d20aeadec6311198 node scripts/build-store-preview.cjs
+preview build exit=0
+$ cat store-preview-dist/store-preview/revision.json
+{"commit":"512be6123f688b9cb82915f9d20aeadec6311198"}

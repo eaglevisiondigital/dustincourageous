@@ -1,0 +1,28 @@
+$ python /workspace/work/r24-3-verify/check-records.py
+da663a402e89415213ff95b29bebfd59da3a176a: 72 distinct gates; verdict={'NOT READY': 36, 'READY': 36}; NOT READY owners={'MERCHANT SIDE': 8, 'DAVID': 21, 'ENGINEER': 7}
+Sitting C · Original order and subscription linkage | NOT READY | ENGINEER
+Production marketing copy and honesty | NOT READY | ENGINEER
+Production and closed-session reconciliation | NOT READY | ENGINEER
+Guarded Store production runtime and secret destination | NOT READY | ENGINEER
+Authorized provider test-mode proof | NOT READY | ENGINEER
+Post-credential sandbox reconciliation | NOT READY | ENGINEER
+Post-credential production verification | NOT READY | ENGINEER
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:shipping-returns.html#direct-order-returns-policy: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:dustin-courageous-netlify/shipping-returns.html#direct-order-returns-policy: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+512be6123f688b9cb82915f9d20aeadec6311198:shipping-returns.html#direct-order-returns-policy: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+512be6123f688b9cb82915f9d20aeadec6311198:dustin-courageous-netlify/shipping-returns.html#direct-order-returns-policy: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+91f436295b71418cff4cf538303a59e437826777:shipping-returns.html#direct-order-returns-policy: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+91f436295b71418cff4cf538303a59e437826777:dustin-courageous-netlify/shipping-returns.html#direct-order-returns-policy: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:shared/returns-policy.json: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/FamilyStore.tsx:430:          <p>{returnsPolicy}</p>
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/FamilyStore.tsx:645:              <p className="privacy-note">{returnsPolicy}</p>
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/OrderHistoryCard.tsx:81:      <p className="muted">{returnsPolicy}</p>
+512be6123f688b9cb82915f9d20aeadec6311198:scripts/store-preview/store.mjs:221:  policySummary.append(element('p', policy.returns, { class: 'store-policy-text' }));
+512be6123f688b9cb82915f9d20aeadec6311198:scripts/store-preview/store.mjs:432:    select('receipt-policy').textContent = receipt.returnsPolicy ?? '';
+512be6123f688b9cb82915f9d20aeadec6311198:scripts/store-functions/store-preview/store.mjs:128:    returnsPolicy: policy.returns,
+512be6123f688b9cb82915f9d20aeadec6311198:scripts/build-store-preview.cjs:31:const policyPage = path.join(output, 'store-preview', 'policy.html');
+91f436295b71418cff4cf538303a59e437826777:scripts/store-preview/store.mjs:221:  policySummary.append(element('p', policy.returns, { class: 'store-policy-text' }));
+91f436295b71418cff4cf538303a59e437826777:scripts/store-preview/store.mjs:432:    select('receipt-policy').textContent = receipt.returnsPolicy ?? '';
+91f436295b71418cff4cf538303a59e437826777:scripts/store-functions/store-preview/store.mjs:128:    returnsPolicy: policy.returns,
+91f436295b71418cff4cf538303a59e437826777:scripts/build-store-preview.cjs:31:const policyPage = path.join(output, 'store-preview', 'policy.html');
+record inventory and placements exit=0

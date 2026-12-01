@@ -1,0 +1,2 @@
+$ Netlify connector get_deploy(deployId=6aa23a457443fc00089deafe) (selected fields)
+{"id":"6aa23a457443fc00089deafe","state":"ready","site":"dustincourageous","branch":"main","context":"production","commit_ref":"57b37be469569b909095172de0cd5bc392a755b8","available_functions":[]}

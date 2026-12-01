@@ -1,0 +1,31 @@
+$ git ls-remote origin refs/heads/main refs/pull/2/head refs/pull/3/head refs/heads/codex/r23-3 refs/heads/codex/r23-5
+a1b3146fdb07f3b08a9c6c8293fb6f1a4704ec8c	refs/heads/codex/r23-3
+da663a402e89415213ff95b29bebfd59da3a176a	refs/heads/codex/r23-5
+57b37be469569b909095172de0cd5bc392a755b8	refs/heads/main
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2	refs/pull/2/head
+512be6123f688b9cb82915f9d20aeadec6311198	refs/pull/3/head
+$ git ls-tree -r --name-only 57b37be -- scripts/store-functions scripts/store-preview shared package.json netlify/functions
+matching production source paths=0
+$ git show 512be61:netlify.toml | sed -n "27,32p"
+[context.deploy-preview]
+  command = "node scripts/social-preview.cjs && node scripts/build-store-preview.cjs"
+  publish = "store-preview-dist"
+
+[context.deploy-preview.functions]
+  directory = "scripts/store-functions"
+$ git grep -n createLiveNmiGateway 512be61 -- scripts/store-functions/store-preview/nmi.mjs scripts/store-functions/store-preview/index.mjs
+512be61:scripts/store-functions/store-preview/nmi.mjs:125:export function createLiveNmiGateway({ context, env, send = fetch }) {
+$ git diff --exit-code 512be61 91f4362 -- scripts/store-functions scripts/store-preview scripts/build-store-preview.cjs package.json package-lock.json
+candidate/pin Store source diff exit=0
+$ git diff --unified=0 512be61 91f4362 -- netlify.toml
+diff --git a/netlify.toml b/netlify.toml
+index 43a9e75..ac50a59 100644
+--- a/netlify.toml
++++ b/netlify.toml
+@@ -32,0 +33,4 @@
++
++[dev]
++  publish = "store-preview-dist"
++  functions = "scripts/store-functions"
+$ git diff --check 57b37be HEAD
+marketing diff check exit=0

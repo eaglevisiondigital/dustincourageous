@@ -1,0 +1,31 @@
+Marketing probe 1, executed on the staged revision before verifier correction.
+PASS 25 built HTML files match the baseline build with the named copy updates alone
+PASS baseline old header CTA count=25; corrected build old header CTA count=0
+Traceback (most recent call last):
+  File "/workspace/work/r24-3-verify/check-marketing.py", line 143, in <module>
+    check_built_pages(check_exact_built_output())
+  File "/workspace/work/r24-3-verify/check-marketing.py", line 94, in check_built_pages
+    assert cta.inner_text() == "Get Pre-Order Updates", path
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: about.html
+marketing read-back exit=1
+
+Marketing probe 2, executed before distinguishing Store build output and source serving.
+PASS PR #3 exact built /shipping-returns.html #direct-order-returns-policy · All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+Traceback (most recent call last):
+  File "/workspace/work/r24-3-verify/check-marketing.py", line 145, in <module>
+    check_built_pages(check_exact_built_output())
+  File "/workspace/work/r24-3-verify/check-marketing.py", line 135, in check_built_pages
+    assert response.status == 200, pathname
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: /dustin-courageous-netlify/shipping-returns.html
+marketing read-back exit=1
+
+Source probe, executed before narrowing the checkout policy string match.
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/OrderHistoryCard.tsx:81:      <p className="muted">{returnsPolicy}</p>
+Traceback (most recent call last):
+  File "/workspace/work/r24-3-verify/check-records.py", line 54, in <module>
+    assert len(match) == 1, (ref, expression)
+           ^^^^^^^^^^^^^^^
+AssertionError: ('512be6123f688b9cb82915f9d20aeadec6311198', 'policySummary.append')
+record inventory and placements exit=1

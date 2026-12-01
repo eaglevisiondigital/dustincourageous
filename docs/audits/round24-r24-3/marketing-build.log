@@ -1,0 +1,8 @@
+$ node scripts/social-preview.cjs (R24-3 marketing source)
+[site-update] Paperback price set to $14.99 across 25 HTML pages.
+[social-preview] Approved 1200x630 artwork connected to 25 HTML pages.
+marketing build exit=0
+$ node scripts/social-preview.cjs (unchanged main baseline)
+[site-update] Paperback price set to $14.99 across 25 HTML pages.
+[social-preview] Approved 1200x630 artwork connected to 25 HTML pages.
+baseline build exit=0
