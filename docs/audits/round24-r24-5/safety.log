@@ -1,0 +1,207 @@
+Repository eaglevisiondigital/dustincourageous | https://github.com/eaglevisiondigital/dustincourageous.git
+R24-5 | High-thinking child-safety and content-rule source verification
+
+$ python3 /workspace/work/r24-5-safety.py
+Bundle line 24: CONTENT RULES (standing, Dustin Courageous): prayers begin exactly "Dear God," (never "Dear Jesus"); no occult, horror, or fear-as-entertainment content; the devil is never presented as admirable or victorious. Any surface found violating a content rule is named as a defect with its location, never silently rewritten in a way that changes approved copy beyond bringing it under the rule, and any copy change a rule requires is quoted before and after.
+Bundle line 26: The HARD CHILD-SAFETY RULE stands as decided: never any direct message between a child and any adult outside the family, ever, and no non-monitored adult-child conversation; child-targeted church content goes to the family thread with the child tagged. RETENTION RULED (David, 2026-11-30): messages visible in the thread for 60 days; moderation and safety records archived 12 months; rewards and trophies permanent in the trophy room; full deletion on account deletion. The app build itself is a separate line and is NOT in this bundle's scope; no handoff in this round builds app surfaces.
+The scope is the final-head source deltas and the isolated R24-2 shield patch. The app build is a separate line under bundle line 26.
+
+$ git ls-remote origin refs/heads/main refs/heads/codex/r24-1 refs/heads/codex/r24-2 refs/heads/codex/r24-3 refs/heads/codex/r24-4 refs/pull/2/head refs/pull/3/head
+f9b13913d1dda74755904a68299c63da6bf7727b	refs/heads/codex/r24-1
+1ccfb6226f1d81287260aa808567face4451f402	refs/heads/codex/r24-2
+3c5f1f5ac8dc9e87c230168d064e9a47f3313780	refs/heads/codex/r24-3
+fbaa3eb6d66d7ce1918f12cac03851547b4c8b84	refs/heads/codex/r24-4
+57b37be469569b909095172de0cd5bc392a755b8	refs/heads/main
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2	refs/pull/2/head
+512be6123f688b9cb82915f9d20aeadec6311198	refs/pull/3/head
+exit=0
+$ git ls-tree -d --name-only 57b37be469569b909095172de0cd5bc392a755b8 club-app supabase
+(no paths)
+$ git ls-tree -d --name-only ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 club-app supabase
+club-app
+supabase
+$ git ls-tree -d --name-only 512be6123f688b9cb82915f9d20aeadec6311198 club-app supabase
+(no paths)
+$ git ls-tree -d --name-only f9b13913d1dda74755904a68299c63da6bf7727b club-app supabase
+(no paths)
+$ git ls-tree -d --name-only 1ccfb6226f1d81287260aa808567face4451f402 club-app supabase
+(no paths)
+$ git ls-tree -d --name-only 3c5f1f5ac8dc9e87c230168d064e9a47f3313780 club-app supabase
+(no paths)
+$ git ls-tree -d --name-only fbaa3eb6d66d7ce1918f12cac03851547b4c8b84 club-app supabase
+(no paths)
+
+$ git diff --name-only 57b37be469569b909095172de0cd5bc392a755b8 f9b13913d1dda74755904a68299c63da6bf7727b
+R24-1: 3 total paths, 0 application/marketing source paths, 3 documentation/evidence paths
+$ git diff --name-only 57b37be469569b909095172de0cd5bc392a755b8 1ccfb6226f1d81287260aa808567face4451f402
+R24-2: 12 total paths, 0 application/marketing source paths, 12 documentation/evidence paths
+$ git diff --name-only 57b37be469569b909095172de0cd5bc392a755b8 3c5f1f5ac8dc9e87c230168d064e9a47f3313780
+R24-3: 39 total paths, 25 application/marketing source paths, 14 documentation/evidence paths
+$ git diff --name-only 57b37be469569b909095172de0cd5bc392a755b8 fbaa3eb6d66d7ce1918f12cac03851547b4c8b84
+R24-4: 21 total paths, 0 application/marketing source paths, 21 documentation/evidence paths
+
+$ git diff --shortstat 57b37be469569b909095172de0cd5bc392a755b8 3c5f1f5ac8dc9e87c230168d064e9a47f3313780 -- '*.html'
+ 25 files changed, 32 insertions(+), 32 deletions(-)
+exit=0
+$ git diff --no-color --unified=0 57b37be469569b909095172de0cd5bc392a755b8 3c5f1f5ac8dc9e87c230168d064e9a47f3313780 -- '*.html' (parsed changed lines; unchanged neighboring text cancels within each file)
+Removed
+  2 × Final package pricing and ordering will be announced before the fall launch.
+  1 × Pre-Order Book #1
+  25 × Pre-Order Now
+  2 × Shipping and return details will be published before direct website orders open. Until then, book purchases may be fulfilled through third-party retailers or publishing platforms under their applicable shipping and return policies.
+  2 × Shop Books
+Added
+  2 × $69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.
+  2 × All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+  2 × Direct website orders are currently closed. The following policy applies to future direct website orders. Book purchases through third-party retailers or publishing platforms follow their applicable shipping and return policies.
+  2 × Explore Books
+  1 × Get Book #1 Updates
+  25 × Get Pre-Order Updates
+
+R24-3 added HTML source check /\b(?:dear\s+jesus|occult|witchcraft|sorcery|horror|haunted|possessed|jump scare|scary|nightmare|devil|satan|demons?|lucifer|beelzebub|fear.as.entertainment)\b/i: 0 matches in 32 added lines
+R24-3 added HTML source check /\b(?:prayer|pray|dear\s+god|direct[-_ ]?messag(?:e|ing)|private[-_ ]?messag(?:e|ing)|group[-_ ]?chat|child[-_ ]?messag(?:e|ing)|family[-_ ]?thread|moderation records|60.days|12.months)\b/i: 0 matches in 32 added lines
+Manual reading of the added/removed visible text above: updates CTAs, gift-box pricing/shipping and returns policy only. No prayer, prohibited theme, child-adult messaging path or retention change.
+
+$ git show 1ccfb6226f1d81287260aa808567face4451f402:docs/audits/round24-r24-2/shield-icons.patch | sha256sum
+f11c46c346412ce88d03215de7f3a3b17e3812d4536b47d632f07188342d090f
+$ git show 1ccfb6226f1d81287260aa808567face4451f402:docs/audits/round24-r24-2/shield-icons.patch | git apply --numstat
+-	-	club-app/public/assets/approved-ui/faith-courage-victory-courage.png
+-	-	club-app/public/assets/approved-ui/faith-courage-victory-faith.png
+-	-	club-app/public/assets/approved-ui/faith-courage-victory-victory.png
+5	1	club-app/src/App.tsx
+11	11	club-app/src/approved-skin.css
+14	2	club-app/tests/approvedSkin.test.mjs
+$ git show 1ccfb6226f1d81287260aa808567face4451f402:docs/audits/round24-r24-2/shield-icons.patch | git apply --check (cwd /workspace/work/r24-2-scratch/before)
+exit=0
+$ git show 1ccfb6226f1d81287260aa808567face4451f402:docs/audits/round24-r24-2/shield-icons.patch | git apply --reverse --check (cwd /workspace/work/r24-2-scratch/after)
+exit=0
+App.tsx changed lines from that patch
+-                    <img className="dc-approved-motto" src="/assets/approved-ui/faith-courage-victory.webp" alt="Faith. Courage. Victory." />
++                    <div className="dc-approved-motto">
++                      <img src="/assets/approved-ui/faith-courage-victory-faith.png" width={108} height={122} alt="Faith." />
++                      <img src="/assets/approved-ui/faith-courage-victory-courage.png" width={108} height={122} alt="Courage." />
++                      <img src="/assets/approved-ui/faith-courage-victory-victory.png" width={108} height={122} alt="Victory." />
++                    </div>
+Concatenated accessibility labels: 'Faith. Courage. Victory.' -> 'Faith. Courage. Victory.'
+approved-skin.css changed lines from that patch (layout/style only)
+-.dc-approved-skin .kid-hero-motto img.dc-approved-motto {
+-  width: min(310px,100%); height:auto; object-fit: contain;
+-  margin:0; display:block; border:0; border-radius:0; box-shadow:none; transform:none;
++.dc-approved-skin .kid-hero-motto .dc-approved-motto {
++  display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
++  width:min(310px,100%);
++}
++.dc-approved-skin .dc-approved-motto img {
++  display:block; width:100%; height:auto;
++  aspect-ratio:auto; object-fit:contain;
++  margin:0; border:0; border-radius:0; box-shadow:none; transform:none;
+-  .dc-approved-skin .kid-hero-motto img.dc-approved-motto { width:min(250px,100%); }
++  .dc-approved-skin .kid-hero-motto .dc-approved-motto { width:min(250px,100%); }
+-.dc-approved-skin .kid-hero-motto img.dc-approved-motto {
+-  display: block;
++.dc-approved-skin .kid-hero-motto .dc-approved-motto {
+-  height: auto;
+-  object-fit: contain;
+-  object-position: left top;
+-  padding: 0;
+-  .dc-approved-skin .kid-hero-motto img.dc-approved-motto {
++  .dc-approved-skin .kid-hero-motto .dc-approved-motto {
+R24-2 changed renderer/CSS check /\b(?:dear\s+jesus|occult|witchcraft|sorcery|horror|haunted|possessed|jump scare|scary|nightmare|devil|satan|demons?|lucifer|beelzebub|fear.as.entertainment)\b/i: 0 matches
+R24-2 changed renderer/CSS check /\b(?:prayer|pray|dear\s+god|direct[-_ ]?messag(?:e|ing)|private[-_ ]?messag(?:e|ing)|group[-_ ]?chat|child[-_ ]?messag(?:e|ing)|family[-_ ]?thread|moderation records|60.days|12.months)\b/i: 0 matches
+$ git ls-tree -r ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 club-app/src supabase (compare each tracked blob ID with both rehearsal trees)
+Exact PR #2 tracked files in candidate Club frontend/database scope: 257
+Before-rehearsal differences: []
+After-rehearsal differences: ['club-app/src/App.tsx', 'club-app/src/approved-skin.css']
+
+$ git grep -IinF 'Dear God,' ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 -- club-app/src supabase/migrations ':(exclude)*database.types.ts'
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/BookOneActivityZone.tsx:27:    tip: "Begin with 'Dear God,' and speak from your heart."
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/FaithContentAdmin.tsx:165:    setDayTitle(""); setDayBody(""); setDayPrayer("Dear God, "); setDayAction(""); setDayNumber(String(Number(dayNumber)+1));
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/FaithContentAdmin.tsx:183:    setPrayerTitle(""); setPrayerSlug(""); setPrayerText("Dear God, ");
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/FaithContentAdmin.tsx:277:              <label className="full">Prayer prompt <span className="optional">(must begin “Dear God,”)</span><textarea value={dayPrayer} onChange={e=>setDayPrayer(e.target.value)} placeholder="Dear God, ..." /></label>
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/FaithContentAdmin.tsx:294:            <label className="full">Prayer <span className="optional">(must begin “Dear God,”)</span><textarea required value={prayerText} onChange={e=>setPrayerText(e.target.value)} placeholder="Dear God, ..." /></label>
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/FamilyFaithAdmin.tsx:62:  const [prayer,setPrayer]=useState("Dear God, ");
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/FamilyFaithAdmin.tsx:135:    setPrayer("Dear God, ");
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/FamilyFaithAdmin.tsx:219:              Pray Together <span className="optional">(must begin “Dear God,”)</span>
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/FamilyFaithAdmin.tsx:220:              <textarea value={prayer} onChange={(event)=>setPrayer(event.target.value)} placeholder="Dear God, ..."/>
+exit=0
+$ git grep -IinE '\b(dear[[:space:]]+jesus|occult|witchcraft|sorcery|horror|haunted|possessed|jump scare|scary|nightmare|devil|satan|demons?|lucifer|beelzebub|fear.as.entertainment)\b' ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 -- club-app/src supabase/migrations supabase/functions ':(exclude)*database.types.ts'
+exit=1
+No literal prohibited-opening or banned-theme keyword matches in the scoped exact PR #2 frontend and migrations/functions search above. The broader safety conclusion comes from the targeted delta review, including shield artwork and existing-label readback.
+$ git show ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:supabase/recovery/bootstrap.sql (selected opening-validator, publication-check and trigger lines)
+supabase/recovery/bootstrap.sql:2200: select 1 from public.prayer_prompts where prompt_text is not null and btrim(prompt_text) !~* '^Dear[[:space:]]+God[[:space:]]*,'
+supabase/recovery/bootstrap.sql:2202: select 1 from public.devotional_days where prayer_prompt is not null and btrim(prayer_prompt)<>'' and btrim(prayer_prompt) !~* '^Dear[[:space:]]+God[[:space:]]*,'
+supabase/recovery/bootstrap.sql:2204: select 1 from public.family_faith_guides where prayer_prompt is not null and btrim(prayer_prompt)<>'' and btrim(prayer_prompt) !~* '^Dear[[:space:]]+God[[:space:]]*,'
+supabase/recovery/bootstrap.sql:4089: CREATE OR REPLACE FUNCTION private.enforce_dc_prayer_opening()
+supabase/recovery/bootstrap.sql:4101: if btrim(v_prayer) ~* '^Dear[[:space:]]+Jesus([,[:space:]]|$)' then
+supabase/recovery/bootstrap.sql:4105: if btrim(v_prayer) !~* '^Dear[[:space:]]+God[[:space:]]*,' then
+supabase/recovery/bootstrap.sql:8646: or btrim(v_prayer) !~* '^Dear[[:space:]]+God[[:space:]]*,' then
+supabase/recovery/bootstrap.sql:8649: 'prayer_opening','error',
+supabase/recovery/bootstrap.sql:8696: or btrim(v_prayer) !~* '^Dear[[:space:]]+God[[:space:]]*,' then
+supabase/recovery/bootstrap.sql:8699: 'family_prayer_opening','error',
+supabase/recovery/bootstrap.sql:8777: !~* '^Dear[[:space:]]+God[[:space:]]*,';
+supabase/recovery/bootstrap.sql:8782: 'devotional_prayer_opening','error',
+supabase/recovery/bootstrap.sql:13843: CREATE TRIGGER enforce_devotional_prayer_opening BEFORE INSERT OR UPDATE OF prayer_prompt ON public.devotional_days FOR EACH ROW EXECUTE FUNCTION private.enforce_dc_prayer_opening('prayer_prompt');
+supabase/recovery/bootstrap.sql:13869: CREATE TRIGGER enforce_family_faith_prayer_opening BEFORE INSERT OR UPDATE OF prayer_prompt ON public.family_faith_guides FOR EACH ROW EXECUTE FUNCTION private.enforce_dc_prayer_opening('prayer_prompt');
+supabase/recovery/bootstrap.sql:13961: CREATE TRIGGER enforce_prayer_prompt_opening BEFORE INSERT OR UPDATE OF prompt_text ON public.prayer_prompts FOR EACH ROW EXECUTE FUNCTION private.enforce_dc_prayer_opening('prompt_text');
+Existing Club source control gap, present on the exact PR #2 baseline: the recovered SQL strips leading spaces and uses case-insensitive, flexible-space matching. This is weaker than the ruled literal prefix “Dear God,”. The UI examples/defaults observed above use the correct literal. No violating prayer copy was identified in the changed surfaces. This diagnostic describes source semantics. Rendered or database-backed prayer bodies and deployed validation were outside this delta verification.
+Owner for pre-existing exact-prefix enforcement: Club engineer on the separate Club work line. Next action: align both the Club save and publication opening validators with the literal rule and regression-test the exact opening under that work line.
+
+$ git grep -IinE '\b(direct[-_ ]?messag(e|ing)|private[-_ ]?messag(e|ing)|group[-_ ]?chat|child[-_ ]?messag(e|ing)|family[-_ ]?thread|adult.child conversation|moderation records|60.days|12.months)\b' ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 -- club-app/src supabase/migrations supabase/functions supabase/recovery ':(exclude)*database.types.ts'
+exit=1
+This terminology search is limited to tracked source. Parent monitoring, child-tagged church posts, 60-day thread visibility, 12-month moderation/safety archives, permanent trophies and full deletion on account deletion are the ruled app requirements above. Separate app implementation and runtime acceptance remain unverified by this work. The round's reviewed changes introduce no new messaging, moderation, retention, trophy, deletion or tagging code.
+
+$ git show 1ccfb6226f1d81287260aa808567face4451f402:docs/audits/round24-r24-2/browser.log (R24-2 prior executed browser rehearsal; extract shield labels)
+['Faith. Courage. Victory.']
+['Faith.', 'Courage.', 'Victory.']
+['Faith. Courage. Victory.']
+['Faith.', 'Courage.', 'Victory.']
+
+$ git show 1ccfb6226f1d81287260aa808567face4451f402:docs/audits/round24-r24-2/npm-test.log (prior R24-2 full candidate rehearsal test summary)
+ℹ tests 348
+ℹ pass 348
+ℹ fail 0
+
+$ node --test tests/globalTemplate.test.mjs tests/approvedSkin.test.mjs tests/bookActions.test.mjs (cwd /workspace/work/r24-2-scratch/after/club-app)
+✔ locked approved skin is applied only to Kid View (2.346385ms)
+✔ kid navigation appears once in the working header (0.416428ms)
+✔ approved hero remains personalized and never embeds static test names or mock progress (0.463859ms)
+✔ only exact approved screenshot crops, not full screen pictures, are reused for artwork (4.551156ms)
+✔ approved three-shield hero art keeps its landscape ratio and cannot push greeting off-screen (0.40454ms)
+✔ approved sidebar scenic artwork is cropped without repeating child names (0.323738ms)
+✔ Book 1 cover uses natural proportions and selected child's greeting is dynamic (0.390749ms)
+✔ October 16 hero refinement is decoration behind dynamic text only (0.414875ms)
+✔ approved UI polish is included after the locked skin and never hardcodes a child (0.802339ms)
+✔ Book 1 coloring retains approved printable completion and removes outdated copy (1.018976ms)
+✔ Bookshelf adventure and companion content span full width without changing auth logic (4.458467ms)
+✔ single-card Bible screens and activity shield stay within the approved skin (0.397569ms)
+✔ Bible Devotionals and Kid Challenge modal retain approved blue contrast (0.286301ms)
+✔ Challenge approval copy follows the parent or guardian preference (0.204068ms)
+✔ founder-approved rail gradient and scenic fade remain decorative (0.427253ms)
+✔ challenge badge reflects real count and no fictional challenge filler (0.255515ms)
+✔ prayer spacing and hero crop stay faithful and accessible (0.216125ms)
+✔ completed cannot be downgraded by starting reading (2.978327ms)
+✔ adventure_completed cannot be downgraded by starting reading (0.267072ms)
+✔ book completion guards prior status and preserves start time (2.109929ms)
+✔ new reading progress does not overwrite a competing completion (0.456578ms)
+✔ unconfirmed book completion cannot return success (1.081269ms)
+✔ failed book lookup cannot send a write (0.355326ms)
+✔ full adventure requires true RPC response and saved completion (2.776332ms)
+✔ adventure reads scope both RPCs and reject missing summary (0.43786ms)
+✔ identity step verifies the child, source, and learned state (0.674667ms)
+✔ prayer completion preserves existing completion and verifies the saved record (0.496277ms)
+✔ unrecognized steps never report a successful save (0.337969ms)
+✔ QR invitation is display-only and never selects a household or child (2.047535ms)
+✔ one global version is used by all households and all children (0.436067ms)
+✔ parent shows household book access without requesting private book pages (0.339932ms)
+✔ QR flow retains real Auth, guardian PIN, and RLS-based family access (0.265821ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 216.20634
+exit=0
+The targeted tests cover family/child template boundaries, approved shield/skin rendering and prayer-progress handling. They do not exercise the app messaging/retention requirements or the database prayer-prefix validator.
+Conclusion: no child-safety, retention or content-rule violation introduced within the reviewed Round 24 source changes or the separate shield rehearsal. The pre-existing exact-prefix control gap remains open with the Club engineer. No app work landed during this check.

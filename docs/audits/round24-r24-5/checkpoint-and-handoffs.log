@@ -1,0 +1,73 @@
+$ git show 1ccfb622:docs/audits/round24-r24-2/browser.log | rg "^after |^PASS"
+after 1440px HTTP 200 http://127.0.0.1:43225/ template=dc-global-v1 profileCount=3 pageErrors=0
+PASS 1440px: three profiles per render use the shared Adventure Home; label order, native dimensions, and layout within 1 CSS pixel.
+after 390px HTTP 200 http://127.0.0.1:43225/ template=dc-global-v1 profileCount=3 pageErrors=0
+PASS 390px: three profiles per render use the shared Adventure Home; label order, native dimensions, and layout within 1 CSS pixel.
+
+$ git ls-tree -l 1ccfb622 -- docs/audits/round24-r24-2/screenshots/after-1440.png docs/audits/round24-r24-2/screenshots/after-390.png
+100644 blob f4604410001db3288743d7b6b93a85d323b5b811   57596	docs/audits/round24-r24-2/screenshots/after-1440.png
+100644 blob a4ac8044933a68df1bb81893ddf65e04792f0034   37806	docs/audits/round24-r24-2/screenshots/after-390.png
+
+$ git show 1ccfb622:docs/audits/round24-r24-2/shield-icons.patch | sha256sum
+f11c46c346412ce88d03215de7f3a3b17e3812d4536b47d632f07188342d090f  -
+
+$ git diff --name-only 57b37be 1ccfb622 -- club-app supabase
+matched paths=0
+
+$ git show 3c5f1f5:docs/audits/round24-r24-3/marketing-readback.log | tail -12
+PASS /gift-box.html .giftbox-page-note · $69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.
+PASS /shipping-returns.html #direct-order-returns-policy · All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS /dustin-courageous-netlify/index.html#preorder exists; Explore Books -> books.html
+PASS /dustin-courageous-netlify/gift-box.html .giftbox-page-note · $69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.
+PASS /dustin-courageous-netlify/shipping-returns.html #direct-order-returns-policy · All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS PR #3 exact built /shipping-returns.html #direct-order-returns-policy · All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS PR #3 exact built /store-preview/policy.html #returns-policy · All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PR #3 preview distribution legacy mirror /dustin-courageous-netlify/shipping-returns.html: HTTP 404; builder omits mirror directory
+PASS PR #3 legacy mirror under source serving /dustin-courageous-netlify/shipping-returns.html HTTP 200: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+Captured local Chromium 1440x900 root Gift Box and Shipping & Returns screenshots.
+Non-loopback requests aborted by Chromium test (hostnames): fonts.googleapis.com
+marketing read-back exit=0
+
+$ git show fbaa3eb:docs/launch/2026-12-01-round24-nmi-activation.md | head -5
+FORM AWAITING
+
+Repository `eaglevisiondigital/dustincourageous` · remote `https://github.com/eaglevisiondigital/dustincourageous.git` · branch `codex/r24-4` from verified `main 57b37be469569b909095172de0cd5bc392a755b8`. R24-1 closed the Club merge **HELD AT DAVID TARGET RULING**. [Round 24 foundation][foundation]
+
+**The site cannot take a payment.** Netlify returned production deploy `6aa23a457443fc00089deafe` on `main 57b37be469569b909095172de0cd5bc392a755b8` with `available_functions:[]`. Zero calls reached NMI in any mode. Zero steps are **PROVEN IN TEST MODE**. GitHub returned PR #3 `state:"open",draft:true,merged:false` at `512be6123f688b9cb82915f9d20aeadec6311198` into `main`. [Executed source and service read-backs][source] · [Production deploy][production] · [PR #3][pr3]
+
+$ git show <exact R24-4 or R23-4 head>:docs/launch/2026-12-01-round<N>-activation-input-pack.md | sha256sum (R24 / R23 respectively)
+743e67c91f2a702022b5d93802bb4655663c9dfab0f7cf989539f7588f9f7e2d  -
+743e67c91f2a702022b5d93802bb4655663c9dfab0f7cf989539f7588f9f7e2d  -
+
+$ git show 41448a4257ec6515f2d4c721b769134fa607720f:docs/launch/2026-11-29-round7-book-one-checkpoint.md | sed -n "/^## Thursday, December 3 checkpoint/,/^## Thursday readiness/p"
+## Thursday, December 3 checkpoint
+
+**Current status — Awaiting David's order and shipment evidence and physical receipt confirmation.** David supplies the records and confirms the physical count. Engineering matches the Book One edition and quantities across the records, then records receipt below. The 100-copy checkpoint passes when David confirms physical receipt of at least 100 Book One copies by the end of Thursday, December 3. An order, shipment or estimated delivery is evidence of its own stage only.
+
+| Field | Entry |
+| --- | --- |
+| Confirmation source | |
+| Confirmation date and time received, Central | |
+| Edition or format | |
+| Count ordered | |
+| Count shipped | |
+| Expected or actual delivery date | |
+| Count physically confirmed | |
+| Evidence filing location and reference | |
+
+This checkpoint is armed for Thursday, December 3, 2026 at 11:59 p.m. Central. At that time, enter **Book One inventory unconfirmed** in the checkpoint log if evidence or physical receipt is missing. Enter **Book One inventory shortfall** and the confirmed count and shortage if physical receipt is confirmed below 100 copies. Record which proof is missing, who owns the follow-up and when the count was checked. This flag gates claims that books are on hand and fulfillment promises. David owns physical count confirmation and the source evidence. The engineer records the flag and any follow-up. Checkout activation follows the merchant and gateway sequence independently.
+
+| Checkpoint log | Entry |
+| --- | --- |
+| Status or flag | |
+| Date and time checked, Central | |
+| Missing evidence or confirmed shortfall | |
+| Follow-up owner | |
+
+## Thursday readiness
+
+$ TZ=America/Chicago date --date="2026-12-03 23:59:00" "+%A, %B %d, %Y %I:%M %p %Z"
+Thursday, December 03, 2026 11:59 PM CST
+
+$ rg --files --hidden --no-ignore /workspace/attachments /workspace/library-files /workspace/shared/downloads /workspace/scratch
+/workspace/attachments/7b5a7b24-2321-4b23-9c8e-6e48f34f0125/engineer-bundle-dustin-round24-20261201.md

@@ -1,0 +1,50 @@
+$ node docs/audits/round24-r24-5/store-standing.mjs /workspace/work/r24-5 /workspace/work/r24-5-verify/store
+512be6123f688b9cb82915f9d20aeadec6311198 Gift Box standard: configured=1500 cents; one box=1500; two boxes=3000
+512be6123f688b9cb82915f9d20aeadec6311198 Gift Box priority: configured=2299 cents; one box=2299; two boxes=4598
+512be6123f688b9cb82915f9d20aeadec6311198 Gift Box overnight: configured=4500 cents; one box=4500; two boxes=9000
+512be6123f688b9cb82915f9d20aeadec6311198 Book standard: configured=799 cents; one book=799; two books=1598
+512be6123f688b9cb82915f9d20aeadec6311198 Book priority: configured=1499 cents; one book=1499; two books rejected: Priority shipping is available only when the cart contains one book.
+91f436295b71418cff4cf538303a59e437826777 Gift Box standard: configured=1500 cents; one box=1500; two boxes=3000
+91f436295b71418cff4cf538303a59e437826777 Gift Box priority: configured=2299 cents; one box=2299; two boxes=4598
+91f436295b71418cff4cf538303a59e437826777 Gift Box overnight: configured=4500 cents; one box=4500; two boxes=9000
+91f436295b71418cff4cf538303a59e437826777 Book standard: configured=799 cents; one book=799; two books=1598
+91f436295b71418cff4cf538303a59e437826777 Book priority: configured=1499 cents; one book=1499; two books rejected: Priority shipping is available only when the cart contains one book.
+node:internal/modules/package_json_reader:331
+  throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);
+        ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@netlify/blobs' imported from /workspace/work/r24-5-verify/store/scripts/store-functions/store-preview/index.mjs
+    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:331:9)
+    at packageResolve (node:internal/modules/esm/resolve:784:25)
+    at moduleResolve (node:internal/modules/esm/resolve:873:18)
+    at defaultResolve (node:internal/modules/esm/resolve:1006:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:705:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:725:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:763:56)
+    at #resolve (node:internal/modules/esm/loader:687:17)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:607:35)
+    at ModuleJob.syncLink (node:internal/modules/esm/module_job:276:33) {
+  code: 'ERR_MODULE_NOT_FOUND'
+}
+
+Node.js v24.22.3
+
+DIAGNOSED-AND-FIXED: exact archive lacked dependencies. The same lockfile dependency link used by the Store build restores @netlify/blobs.
+$ node docs/audits/round24-r24-5/store-standing.mjs /workspace/work/r24-5 /workspace/work/r24-5-verify/store
+512be6123f688b9cb82915f9d20aeadec6311198 Gift Box standard: configured=1500 cents; one box=1500; two boxes=3000
+512be6123f688b9cb82915f9d20aeadec6311198 Gift Box priority: configured=2299 cents; one box=2299; two boxes=4598
+512be6123f688b9cb82915f9d20aeadec6311198 Gift Box overnight: configured=4500 cents; one box=4500; two boxes=9000
+512be6123f688b9cb82915f9d20aeadec6311198 Book standard: configured=799 cents; one book=799; two books=1598
+512be6123f688b9cb82915f9d20aeadec6311198 Book priority: configured=1499 cents; one book=1499; two books rejected: Priority shipping is available only when the cart contains one book.
+91f436295b71418cff4cf538303a59e437826777 Gift Box standard: configured=1500 cents; one box=1500; two boxes=3000
+91f436295b71418cff4cf538303a59e437826777 Gift Box priority: configured=2299 cents; one box=2299; two boxes=4598
+91f436295b71418cff4cf538303a59e437826777 Gift Box overnight: configured=4500 cents; one box=4500; two boxes=9000
+91f436295b71418cff4cf538303a59e437826777 Book standard: configured=799 cents; one book=799; two books=1598
+91f436295b71418cff4cf538303a59e437826777 Book priority: configured=1499 cents; one book=1499; two books rejected: Priority shipping is available only when the cart contains one book.
+512be6123f688b9cb82915f9d20aeadec6311198 local GET HTTP 200, mode=synthetic, live=false, policy.returns: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+512be6123f688b9cb82915f9d20aeadec6311198 local GET GIFT-BOX: 6999 cents
+512be6123f688b9cb82915f9d20aeadec6311198 local GET SHIRT-KIDS: 1999 cents
+512be6123f688b9cb82915f9d20aeadec6311198 local GET SHIRT-ADULT: 2500 cents
+512be6123f688b9cb82915f9d20aeadec6311198 local GET CLUB-CHILD: 999 cents / month
+512be6123f688b9cb82915f9d20aeadec6311198 local GET CLUB-FAMILY: 1999 cents / month
+512be6123f688b9cb82915f9d20aeadec6311198 local GET CLUB-MINISTRY: 4900 cents / month

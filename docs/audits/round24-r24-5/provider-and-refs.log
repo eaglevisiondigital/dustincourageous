@@ -1,0 +1,45 @@
+$ Netlify project get_project(siteId="dustincourageous")
+{"error_code":"INVALID_ARGUMENT"}
+Corrected site lookup via get_projects(projectNameSearchValue="dustin"), selected fields:
+{"id":"ef2fca5e-08b2-4c3d-960e-e5c2c4fad6be","name":"dustincourageous"}
+
+$ GitHub connector get_pr_info(repository_full_name="eaglevisiondigital/dustincourageous", pr_number=2), selected fields
+{"url":"https://github.com/eaglevisiondigital/dustincourageous/pull/2","number":2,"state":"open","draft":true,"merged":false,"merged_at":null,"head":"handoff/02-club-merge-readiness","head_sha":"ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2","base":"build/adventure-club-app","base_sha":"29301138b40644a9f38973048834c656b497b1a9"}
+$ GitHub connector get_pr_info(repository_full_name="eaglevisiondigital/dustincourageous", pr_number=3), selected fields
+{"url":"https://github.com/eaglevisiondigital/dustincourageous/pull/3","number":3,"state":"open","draft":true,"merged":false,"merged_at":null,"head":"work/dustin-store-preview","head_sha":"512be6123f688b9cb82915f9d20aeadec6311198","base":"main","base_sha":"57b37be469569b909095172de0cd5bc392a755b8"}
+$ Netlify project get_project(siteId="ef2fca5e-08b2-4c3d-960e-e5c2c4fad6be"), selected fields
+{"name":"dustincourageous","currentDeploy":{"state":"current","currentDeploy":{"id":"6aa23a457443fc00089deafe","state":"ready"}}}
+$ Netlify deploy get_deploy(deployId="6aa23a457443fc00089deafe"), selected fields
+{"id":"6aa23a457443fc00089deafe","state":"ready","context":"production","branch":"main","commit_ref":"57b37be469569b909095172de0cd5bc392a755b8","available_functions":[],"url":"https://dustincourageous.com"}
+
+$ git ls-remote origin refs/heads/main refs/heads/build/adventure-club-app refs/heads/r16-4 refs/heads/codex/r23-5 refs/heads/codex/r24-* refs/pull/2/head refs/pull/3/head
+29301138b40644a9f38973048834c656b497b1a9	refs/heads/build/adventure-club-app
+da663a402e89415213ff95b29bebfd59da3a176a	refs/heads/codex/r23-5
+f9b13913d1dda74755904a68299c63da6bf7727b	refs/heads/codex/r24-1
+1ccfb6226f1d81287260aa808567face4451f402	refs/heads/codex/r24-2
+3c5f1f5ac8dc9e87c230168d064e9a47f3313780	refs/heads/codex/r24-3
+fbaa3eb6d66d7ce1918f12cac03851547b4c8b84	refs/heads/codex/r24-4
+57b37be469569b909095172de0cd5bc392a755b8	refs/heads/main
+41448a4257ec6515f2d4c721b769134fa607720f	refs/heads/r16-4
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2	refs/pull/2/head
+512be6123f688b9cb82915f9d20aeadec6311198	refs/pull/3/head
+
+$ git ls-tree -r --name-only 57b37be -- club-app supabase netlify/functions scripts/store-functions
+matched paths=0
+
+$ git merge-base --is-ancestor ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 57b37be469569b909095172de0cd5bc392a755b8
+exit=1
+
+$ git show -s --format=%P <each R24 handoff head>
+f9b13913d1dda74755904a68299c63da6bf7727b 57b37be469569b909095172de0cd5bc392a755b8
+1ccfb6226f1d81287260aa808567face4451f402 57b37be469569b909095172de0cd5bc392a755b8
+3c5f1f5ac8dc9e87c230168d064e9a47f3313780 a2e5653007d20629b36e8661f4e138fe19eab0bb
+fbaa3eb6d66d7ce1918f12cac03851547b4c8b84 57b37be469569b909095172de0cd5bc392a755b8
+
+$ git merge-base --is-ancestor <each stopped Round 12 ref> <Round 24 base>
+origin/round12/r12-1 exit=1
+origin/round12/r12-2 exit=1
+origin/round12/r12-3 exit=1
+origin/round12/r12-4 exit=1
+origin/round12/r12-5 exit=1
+origin/round12/r12-6 exit=1

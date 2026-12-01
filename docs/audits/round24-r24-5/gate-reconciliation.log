@@ -1,0 +1,4 @@
+$ python docs/audits/round24-r24-5/reconcile.py
+PASS exact named gates=72; verdicts={'NOT READY': 36, 'READY': 36}; NOT READY owners={'MERCHANT SIDE': 8, 'DAVID': 21, 'ENGINEER': 7}
+PASS verdict or owner movements=0; R24 engineering dispositions=7
+PASS 21 open David gates; 8 open Merchant Side gates; separate PR #2 target decision row outside the count
