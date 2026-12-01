@@ -1,0 +1,157 @@
+$ git remote get-url origin; git branch --show-current; git rev-parse HEAD
+https://github.com/eaglevisiondigital/dustincourageous.git
+codex/r25-1
+57b37be469569b909095172de0cd5bc392a755b8
+
+$ git ls-remote origin refs/heads/main refs/heads/build/adventure-club-app "refs/heads/codex/r24-*" "refs/pull/*/head"
+29301138b40644a9f38973048834c656b497b1a9	refs/heads/build/adventure-club-app
+f9b13913d1dda74755904a68299c63da6bf7727b	refs/heads/codex/r24-1
+1ccfb6226f1d81287260aa808567face4451f402	refs/heads/codex/r24-2
+3c5f1f5ac8dc9e87c230168d064e9a47f3313780	refs/heads/codex/r24-3
+fbaa3eb6d66d7ce1918f12cac03851547b4c8b84	refs/heads/codex/r24-4
+c95b26e91291096c9794abb98e464a1fa19f2a7b	refs/heads/codex/r24-5
+57b37be469569b909095172de0cd5bc392a755b8	refs/heads/main
+29301138b40644a9f38973048834c656b497b1a9	refs/pull/1/head
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2	refs/pull/2/head
+512be6123f688b9cb82915f9d20aeadec6311198	refs/pull/3/head
+
+$ git show -s --format="%H %P %s" origin/codex/r24-{1,2,3,4,5}
+f9b13913d1dda74755904a68299c63da6bf7727b 57b37be469569b909095172de0cd5bc392a755b8 Record Round 24 foundation and held Club merge [skip netlify]
+1ccfb6226f1d81287260aa808567face4451f402 57b37be469569b909095172de0cd5bc392a755b8 Record Round 24 shield transparency evidence
+3c5f1f5ac8dc9e87c230168d064e9a47f3313780 a2e5653007d20629b36e8661f4e138fe19eab0bb Record Round 24 engineer gate dispositions [skip netlify]
+fbaa3eb6d66d7ce1918f12cac03851547b4c8b84 57b37be469569b909095172de0cd5bc392a755b8 Record Round 24 activation hold and rehearsal evidence [skip netlify]
+c95b26e91291096c9794abb98e464a1fa19f2a7b 57b37be469569b909095172de0cd5bc392a755b8 Document Round 24 launch verification and open gates
+
+$ git merge-base --is-ancestor <ref> origin/main for PR #2, Club build and each stopped Round 12 ref
+origin/pr/2 exit=1
+origin/build/adventure-club-app exit=1
+origin/round12/r12-1 exit=1
+origin/round12/r12-2 exit=1
+origin/round12/r12-3 exit=1
+origin/round12/r12-4 exit=1
+origin/round12/r12-5 exit=1
+origin/round12/r12-6 exit=1
+
+$ git ls-tree -r --name-only <ref> -- club-app supabase netlify/functions scripts/store-functions | wc -l
+origin/main 0
+origin/codex/r24-2 0
+origin/pr/2 340
+
+$ curl -sSL --max-time 12 -o /dev/null -w "%{http_code}" https://chatgpt.com/codex/tasks/task_6b0e94e4-5e94-83e8-998c-b40f51832002
+HTTP 403
+exit=0
+
+$ curl -sSL --max-time 12 -o /dev/null -w "%{http_code}" https://dustincourageous.com/
+curl: (56) CONNECT tunnel failed, response 403
+HTTP 000
+exit=56
+
+$ rg --files --hidden --no-ignore /workspace/attachments /workspace/library-files /workspace/shared/downloads /workspace/scratch | xargs -r -n1 basename | sort
+engineer-bundle-dustin-round25-20261201.md
+
+$ python /workspace/work/r25-1-establish.py
+R24 versus R23: exact gate names=72; verdict/owner changes=0
+R24 verdicts: {'NOT READY': 36, 'READY': 36}
+R24 open owners: {'DAVID': 21, 'ENGINEER': 7, 'MERCHANT SIDE': 8}; ownerless=0
+R24-3 exact per-gate dispositions=7; prayer validator references in R24-3=0
+DIAGNOSED-AND-OWNED | Authorized provider test-mode proof
+DIAGNOSED-AND-OWNED | Guarded Store production runtime and secret destination
+DIAGNOSED-AND-OWNED | Post-credential production verification
+DIAGNOSED-AND-OWNED | Post-credential sandbox reconciliation
+DIAGNOSED-AND-OWNED | Production and closed-session reconciliation
+DIAGNOSED-AND-OWNED | Production marketing copy and honesty
+DIAGNOSED-AND-OWNED | Sitting C · Original order and subscription linkage
+Bundle document=engineer-bundle-dustin-round25-20261201.md; sha256=6ede14d8d9bd810a4c600479a008f9eb27194a53f2e1156cb8cabb9c7ee01b43
+Bundle manifest: expected Q1 unique filenames=28; expected separate defect=Screenshot_2026-12-01_at_12.52.50_AM.png
+Screenshot_2026-11-28_at_11.56.03_PM.jpg
+Screenshot_2026-11-28_at_11.56.14_PM.jpg
+Screenshot_2026-11-28_at_11.56.19_PM.jpg
+Screenshot_2026-11-28_at_11.56.23_PM.jpg
+Screenshot_2026-11-28_at_11.56.27_PM.jpg
+Screenshot_2026-11-28_at_11.57.22_PM.jpg
+Screenshot_2026-11-28_at_11.57.27_PM.jpg
+Screenshot_2026-11-28_at_11.57.31_PM.jpg
+Screenshot_2026-11-28_at_11.57.39_PM.jpg
+Screenshot_2026-11-28_at_11.57.54_PM.png
+Screenshot_2026-11-28_at_11.58.03_PM.jpg
+Screenshot_2026-11-28_at_11.58.07_PM.jpg
+Screenshot_2026-11-28_at_11.58.09_PM.jpg
+Screenshot_2026-11-28_at_11.58.17_PM.jpg
+Screenshot_2026-11-28_at_11.58.21_PM.jpg
+Screenshot_2026-11-28_at_11.58.25_PM.jpg
+Screenshot_2026-11-28_at_11.58.46_PM.jpg
+Screenshot_2026-11-28_at_11.58.50_PM.jpg
+Screenshot_2026-11-28_at_11.58.53_PM.jpg
+Screenshot_2026-11-28_at_11.58.56_PM.jpg
+Screenshot_2026-11-28_at_11.59.17_PM.jpg
+Screenshot_2026-11-28_at_11.59.20_PM.jpg
+Screenshot_2026-11-29_at_12.00.24_AM.jpg
+Screenshot_2026-11-29_at_12.00.28_AM.jpg
+Screenshot_2026-11-29_at_12.00.59_AM.jpg
+Screenshot_2026-11-29_at_12.01.06_AM.jpg
+Screenshot_2026-11-29_at_12.01.10_AM.jpg
+adventure-club-kids-home-approved-20261128.png
+Wrote 7 verbatim sections to docs/audits/round25-r25-1/round24-quotations.md
+
+$ git show origin/r16-4:docs/launch/2026-11-29-round7-book-one-checkpoint.md | sed -n "/^## Thursday, December 3 checkpoint/,$p" | rg <canonical fields>
+| Count physically confirmed | |
+This checkpoint is armed for Thursday, December 3, 2026 at 11:59 p.m. Central. At that time, enter **Book One inventory unconfirmed** in the checkpoint log if evidence or physical receipt is missing. Enter **Book One inventory shortfall** and the confirmed count and shortage if physical receipt is confirmed below 100 copies. Record which proof is missing, who owns the follow-up and when the count was checked. This flag gates claims that books are on hand and fulfillment promises. David owns physical count confirmation and the source evidence. The engineer records the flag and any follow-up. Checkout activation follows the merchant and gateway sequence independently.
+- **Confirmation is missing at 11:59 p.m. Central.** The engineer enters **Book One inventory unconfirmed** in the checkpoint log with the time checked, missing evidence, and David as follow-up owner. The outstanding David supply is the 100-copy order and shipment confirmation together with David's physical receipt confirmation. Claims that copies are on hand and fulfillment promises stay closed. Checkout activation follows its own gates. A verified count below 100 is logged as **Book One inventory shortfall**, with the confirmed count and shortage.
+| Book One ASIN and Amazon URL | Awaiting David | ASIN ______ · Amazon URL ______ | Match the supplied target to the ASIN, title, format, cover and orderability. Set the verified link beside the purchase options in the Store's `#book-one` card, then verify the displayed link target and record the evidence. |
+| KDP Bookshelf screenshots | Awaiting David | Listing verification ______ | Record the evidence reference, date, ASIN, title, edition, cover, publication status and print setup. Round 1 H4 recorded DT's verification of a 39-page interior. The 39-page master print-configuration flag remains open until the supplied edition-specific KDP evidence establishes setup and acceptance. |
+| 100-copy order and shipment confirmation | Awaiting David | Checkpoint confirmation above | Match edition and quantities across the order and shipment records. Record the delivery date and the count David confirms in hand. |
+
+$ git show <each pinned file> | sha256sum; git rev-parse <each pinned file>
+origin/codex/r23-4:docs/launch/2026-12-01-round23-activation-input-pack.md
+743e67c91f2a702022b5d93802bb4655663c9dfab0f7cf989539f7588f9f7e2d  -
+69e4811de520b014cf1f4ea7fb59e1948fb0607f
+origin/codex/r24-4:docs/launch/2026-12-01-round24-activation-input-pack.md
+743e67c91f2a702022b5d93802bb4655663c9dfab0f7cf989539f7588f9f7e2d  -
+69e4811de520b014cf1f4ea7fb59e1948fb0607f
+cmp of exact R23 and R24 pack blobs exit=0
+
+$ git ls-tree origin/codex/r24-2:docs/audits/round24-r24-2/screenshots
+100644 blob f4604410001db3288743d7b6b93a85d323b5b811	after-1440.png
+100644 blob a4ac8044933a68df1bb81893ddf65e04792f0034	after-390.png
+100644 blob 2c130652938fb1db3509bdce7b4c380436b62638	before-1440.png
+100644 blob 1de7e253d9b4f6b3bb5657ac9ae22d40e84b167e	before-390.png
+
+$ git show origin/codex/r24-4:docs/audits/round24-r24-4/exact-pr3-unit.log | rg "ℹ (tests|pass|fail) "
+ℹ tests 35
+ℹ pass 35
+ℹ fail 0
+
+$ git show origin/codex/r24-5:docs/audits/round24-r24-5/safety.log | rg "ℹ (tests|pass|fail) "
+ℹ tests 348
+ℹ pass 348
+ℹ fail 0
+ℹ tests 32
+ℹ pass 32
+ℹ fail 0
+
+$ git show origin/pr/2:supabase/recovery/bootstrap.sql | rg -n "Dear\[\[|CREATE OR REPLACE FUNCTION private.enforce_dc_prayer_opening"
+2200:      select 1 from public.prayer_prompts where prompt_text is not null and btrim(prompt_text) !~* '^Dear[[:space:]]+God[[:space:]]*,'
+2202:      select 1 from public.devotional_days where prayer_prompt is not null and btrim(prayer_prompt)<>'' and btrim(prayer_prompt) !~* '^Dear[[:space:]]+God[[:space:]]*,'
+2204:      select 1 from public.family_faith_guides where prayer_prompt is not null and btrim(prayer_prompt)<>'' and btrim(prayer_prompt) !~* '^Dear[[:space:]]+God[[:space:]]*,'
+4089:CREATE OR REPLACE FUNCTION private.enforce_dc_prayer_opening()
+4101:    if btrim(v_prayer) ~* '^Dear[[:space:]]+Jesus([,[:space:]]|$)' then
+4105:    if btrim(v_prayer) !~* '^Dear[[:space:]]+God[[:space:]]*,' then
+8633:  if v_text ~* 'Dear[[:space:]]+Jesus([,[:space:]]|$)' then
+8646:       or btrim(v_prayer) !~* '^Dear[[:space:]]+God[[:space:]]*,' then
+8696:       or btrim(v_prayer) !~* '^Dear[[:space:]]+God[[:space:]]*,' then
+8777:        !~* '^Dear[[:space:]]+God[[:space:]]*,';
+
+$ GitHub connector search_prs(repository_full_name="eaglevisiondigital/dustincourageous", state="all", query="", topn=100) [selected response fields]
+[{"number":3,"state":"open","draft":true,"head":"work/dustin-store-preview","base":"main"},{"number":2,"state":"open","draft":true,"head":"handoff/02-club-merge-readiness","base":"build/adventure-club-app"},{"number":1,"state":"open","draft":true,"head":"build/adventure-club-app","base":"main"}]
+
+$ GitHub connector get_pr_info(repository_full_name="eaglevisiondigital/dustincourageous", pr_number=2) [selected response fields]
+{"number":2,"url":"https://github.com/eaglevisiondigital/dustincourageous/pull/2","state":"open","draft":true,"merged":false,"merged_at":null,"head":"handoff/02-club-merge-readiness","head_sha":"ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2","base":"build/adventure-club-app","base_sha":"29301138b40644a9f38973048834c656b497b1a9"}
+
+$ GitHub connector get_pr_info(repository_full_name="eaglevisiondigital/dustincourageous", pr_number=3) [selected response fields]
+{"number":3,"url":"https://github.com/eaglevisiondigital/dustincourageous/pull/3","state":"open","draft":true,"merged":false,"merged_at":null,"head":"work/dustin-store-preview","head_sha":"512be6123f688b9cb82915f9d20aeadec6311198","base":"main","base_sha":"57b37be469569b909095172de0cd5bc392a755b8"}
+
+$ Netlify connector get_project(siteId="ef2fca5e-08b2-4c3d-960e-e5c2c4fad6be") [selected response fields]
+{"id":"ef2fca5e-08b2-4c3d-960e-e5c2c4fad6be","name":"dustincourageous","currentDeploy":{"state":"current","currentDeploy":{"id":"6aa23a457443fc00089deafe","state":"ready"}}}
+
+$ Netlify connector get_deploy(deployId="6aa23a457443fc00089deafe") [selected response fields]
+{"id":"6aa23a457443fc00089deafe","state":"ready","context":"production","branch":"main","commit_ref":"57b37be469569b909095172de0cd5bc392a755b8","available_functions":[],"url":"https://dustincourageous.com"}
