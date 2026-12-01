@@ -1,0 +1,55 @@
+$ git ls-remote origin refs/heads/main refs/heads/build/adventure-club-app refs/pull/2/head refs/pull/3/head refs/heads/codex/r25-2
+29301138b40644a9f38973048834c656b497b1a9	refs/heads/build/adventure-club-app
+2737ee941484f7df4eaa525648643dad7015820f	refs/heads/codex/r25-2
+57b37be469569b909095172de0cd5bc392a755b8	refs/heads/main
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2	refs/pull/2/head
+512be6123f688b9cb82915f9d20aeadec6311198	refs/pull/3/head
+
+$ git ls-tree -d --name-only 57b37be club-app
+[Exit 0, no path]
+
+$ git grep -n -F faith-courage-victory.webp 57b37be -- *.html *.ts *.tsx *.js *.css *.json
+[Exit 1]
+
+$ git grep -n -F faith-courage-victory.webp 29301138 ade4bb83 -- *.html *.ts *.tsx *.js *.css *.json
+29301138:club-app/src/App.tsx:905:                    <img className="dc-approved-motto" src="/assets/approved-ui/faith-courage-victory.webp" alt="Faith. Courage. Victory." />
+ade4bb83:club-app/src/App.tsx:913:                    <img className="dc-approved-motto" src="/assets/approved-ui/faith-courage-victory.webp" alt="Faith. Courage. Victory." />
+
+$ git diff-tree --stat -r ade4bb83 3ac4939
+ .../approved-ui/faith-courage-victory-courage.png  | Bin 0 -> 13804 bytes
+ .../approved-ui/faith-courage-victory-faith.png    | Bin 0 -> 12041 bytes
+ .../approved-ui/faith-courage-victory-victory.png  | Bin 0 -> 13685 bytes
+ club-app/src/App.tsx                               |   6 +++++-
+ club-app/src/approved-skin.css                     |  22 ++++++++++-----------
+ club-app/tests/approvedSkin.test.mjs               |  16 +++++++++++++--
+ 6 files changed, 30 insertions(+), 14 deletions(-)
+
+$ git diff --check ade4bb83 3ac4939
+[Exit 0]
+
+$ git show -s --format=%H,%T,%P 3ac4939
+3ac4939887867106efba3e5d0c57b2f5091f0ae7 9498044f44f888e9e8900aa4e329963fc15e9ea2 ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2
+
+$ sha256sum Round 25 patch, source WebP and three PNGs
+f11c46c346412ce88d03215de7f3a3b17e3812d4536b47d632f07188342d090f  Round 25 original patch
+4fbaff02c695457a12c1e8c755a85ef1d482726b49d6783c8b0eddbcc4051f3e  /workspace/work/r26-2-scratch/after/club-app/public/assets/approved-ui/faith-courage-victory.webp
+c57a623a110f298f3db8385040f3439b065d3f3ecfbfe3d190d045e5c52d6f38  /workspace/work/r26-2-scratch/after/club-app/public/assets/approved-ui/faith-courage-victory-courage.png
+5461d1b4ae93646184e049af35a1c996fed68a9c8ab83ff8319fe6b0d9ec2704  /workspace/work/r26-2-scratch/after/club-app/public/assets/approved-ui/faith-courage-victory-faith.png
+a8fe2e8b58997d10974d3ef8151a1f81c51fda2ce4ed691e09aeb73f8aaf49c7  /workspace/work/r26-2-scratch/after/club-app/public/assets/approved-ui/faith-courage-victory-victory.png
+
+$ git apply --index --check <Round 25 patch> on build/adventure-club-app 29301138 (initial portability check)
+error: patch failed: club-app/src/approved-skin.css:472
+error: club-app/src/approved-skin.css: patch does not apply
+
+$ git diff --binary --unified=1 ade4bb8 3ac4939 -- club-app > shield-icons.patch
+
+$ git read-tree <base>; git apply --cached --check shield-icons.patch; git apply --cached shield-icons.patch; git write-tree; git diff --cached --check <base> (separate temporary index per base)
+Base ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2
+9498044f44f888e9e8900aa4e329963fc15e9ea2
+PASS git apply --cached --check, git apply --cached and git diff --cached --check
+Base 29301138b40644a9f38973048834c656b497b1a9
+551924e4f5850fd444d4db1deef670de642d9a92
+PASS git apply --cached --check, git apply --cached and git diff --cached --check
+
+$ sha256sum shield-icons.patch
+e8109a9a7e8a62609e41c22596f2c92bbba5961fb3c6470be3d2e84bbd30b7ce  /workspace/work/r26-2/docs/audits/round26-r26-2/shield-icons.patch
