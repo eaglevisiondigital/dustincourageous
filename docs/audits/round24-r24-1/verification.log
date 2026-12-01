@@ -1,0 +1,176 @@
+$ GitHub connector search_prs(query="repo:eaglevisiondigital/dustincourageous", state="all", topn=100)
+[3,2,1]
+$ GitHub connector get_pr_info(1, 2, 3), selected exact output fields
+{"number":1,"state":"open","merged":false,"draft":true,"base":"main","base_sha":"57b37be469569b909095172de0cd5bc392a755b8","head":"build/adventure-club-app","head_sha":"29301138b40644a9f38973048834c656b497b1a9","closed_at":null,"merged_at":null}
+{"number":2,"state":"open","merged":false,"draft":true,"base":"build/adventure-club-app","base_sha":"29301138b40644a9f38973048834c656b497b1a9","head":"handoff/02-club-merge-readiness","head_sha":"ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2","closed_at":null,"merged_at":null}
+{"number":3,"state":"open","merged":false,"draft":true,"base":"main","base_sha":"57b37be469569b909095172de0cd5bc392a755b8","head":"work/dustin-store-preview","head_sha":"512be6123f688b9cb82915f9d20aeadec6311198","closed_at":null,"merged_at":null}
+$ Netlify connector get_projects(projectNameSearchValue="dustin"), selected exact output fields
+{"name":"dustincourageous","currentDeploy":{"state":"current","currentDeploy":{"id":"6aa23a457443fc00089deafe","state":"ready"}}}
+$ Netlify connector get_deploy(deployId="6aa23a457443fc00089deafe"), selected exact output fields
+{"id":"6aa23a457443fc00089deafe","state":"ready","context":"production","branch":"main","commit_ref":"57b37be469569b909095172de0cd5bc392a755b8","available_functions":[],"url":"https://dustincourageous.com"}
+$ git ls-remote --symref origin HEAD refs/heads/main refs/heads/build/adventure-club-app refs/heads/codex/r23-\* refs/pull/\*/head
+ref: refs/heads/main	HEAD
+57b37be469569b909095172de0cd5bc392a755b8	HEAD
+29301138b40644a9f38973048834c656b497b1a9	refs/heads/build/adventure-club-app
+790f2c893cf3c0db22da1f6fc5ddc03718d1f0f6	refs/heads/codex/r23-1
+89c342894529a94d0676a2c464e6c1982533e57e	refs/heads/codex/r23-2
+a1b3146fdb07f3b08a9c6c8293fb6f1a4704ec8c	refs/heads/codex/r23-3
+8708e897d3ecffbfb676df0e2920f4ccdc1bf8bd	refs/heads/codex/r23-4
+da663a402e89415213ff95b29bebfd59da3a176a	refs/heads/codex/r23-5
+57b37be469569b909095172de0cd5bc392a755b8	refs/heads/main
+29301138b40644a9f38973048834c656b497b1a9	refs/pull/1/head
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2	refs/pull/2/head
+512be6123f688b9cb82915f9d20aeadec6311198	refs/pull/3/head
+$ git merge-base --is-ancestor origin/handoff/02-club-merge-readiness origin/main
+exit=1
+$ git ls-tree --name-only origin/main -- club-app supabase netlify/functions
+exit=0
+$ git merge-base --is-ancestor origin/round12/r12-<1..6> HEAD
+round12/r12-1 exit=1
+round12/r12-2 exit=1
+round12/r12-3 exit=1
+round12/r12-4 exit=1
+round12/r12-5 exit=1
+round12/r12-6 exit=1
+
+$ curl -sSL --max-time 12 -o /dev/null -w HTTP_CODE https://dustincourageous.com/
+curl: (56) CONNECT tunnel failed, response 403
+HTTP 000
+exit=56
+
+$ curl -sSL --max-time 12 -o /dev/null -w HTTP_CODE https://dustincourageous.com/kids
+curl: (56) CONNECT tunnel failed, response 403
+HTTP 000
+exit=56
+
+$ curl -sSL --max-time 12 -o /dev/null -w HTTP_CODE https://dustincourageous.com/adventure-club.html
+curl: (56) CONNECT tunnel failed, response 403
+HTTP 000
+exit=56
+
+$ curl -sSL --max-time 12 -o /dev/null -w HTTP_CODE https://dustincourageous.com/club/
+curl: (56) CONNECT tunnel failed, response 403
+HTTP 000
+exit=56
+
+$ curl -sSL --max-time 12 -o /dev/null -w HTTP_CODE https://dustincourageous.com/club/kids
+curl: (56) CONNECT tunnel failed, response 403
+HTTP 000
+exit=56
+
+$ curl -sSL --max-time 12 -o /dev/null -w HTTP_CODE https://chatgpt.com/codex/tasks/task_6b0e8021-cf54-83ea-96c6-eaf0d799b031
+HTTP 403
+exit=0
+$ rg --files --hidden --no-ignore /workspace/attachments /workspace/library-files /workspace/shared/downloads /workspace/scratch
+/workspace/attachments/<bundle-folder>/engineer-bundle-dustin-round24-20261201.md
+$ sha256sum <bundle file>
+db2865a3dac5cebbcab598ab001990ab58cf24bd2fc11323ee920ae59daac029  /workspace/attachments/<bundle-folder>/engineer-bundle-dustin-round24-20261201.md
+$ git diff --exit-code <R23 activation pack blob> <R22 activation pack blob>
+exit=0
+$ git rev-parse <R23 activation pack blob>
+69e4811de520b014cf1f4ea7fb59e1948fb0607f
+$ git show <R23 activation pack blob> | sha256sum
+743e67c91f2a702022b5d93802bb4655663c9dfab0f7cf989539f7588f9f7e2d  -
+$ python3 /workspace/work/build-r24-1-evidence.py
+PASS R23: 72 named unique rows; 36 READY / 36 NOT READY; 7 ENGINEER / 21 DAVID / 8 MERCHANT SIDE.
+PASS The seven named R23-3 engineer closing rows match the R23-5 inventory.
+MERCHANT SIDE | Sitting A · Authorized sandbox Sale and recurring capability | NOT READY
+MERCHANT SIDE | Sitting A · Hosted-field test namespace and sandbox redemption compatibility | NOT READY
+MERCHANT SIDE | Sitting B · Sandbox approval, decline and ambiguous/failure scenario methods | NOT READY
+MERCHANT SIDE | Sitting B · Authorized provider test transaction reconciliation lookup | NOT READY
+MERCHANT SIDE | Sitting C · Card-hosted-fields first Sale and response contract | NOT READY
+MERCHANT SIDE | Sitting C · Authorized linked-renewal operation or observation plus lookup | NOT READY
+MERCHANT SIDE | Sitting C · Provider renewal record's distinct reference, subscription link, amount, status and time | NOT READY
+MERCHANT SIDE | Dustin Courageous merchant account and VAR | NOT READY
+PASS manifest only: 28 unique Q1 filenames plus one separately listed defect filename.
+Q1 manifest | adventure-club-kids-home-approved-20261128.png
+Q1 manifest | Screenshot_2026-11-28_at_11.56.03_PM.jpg
+Q1 manifest | Screenshot_2026-11-28_at_11.56.14_PM.jpg
+Q1 manifest | Screenshot_2026-11-28_at_11.56.19_PM.jpg
+Q1 manifest | Screenshot_2026-11-28_at_11.56.23_PM.jpg
+Q1 manifest | Screenshot_2026-11-28_at_11.56.27_PM.jpg
+Q1 manifest | Screenshot_2026-11-28_at_11.57.22_PM.jpg
+Q1 manifest | Screenshot_2026-11-28_at_11.57.27_PM.jpg
+Q1 manifest | Screenshot_2026-11-28_at_11.57.31_PM.jpg
+Q1 manifest | Screenshot_2026-11-28_at_11.57.39_PM.jpg
+Q1 manifest | Screenshot_2026-11-28_at_11.57.54_PM.png
+Q1 manifest | Screenshot_2026-11-28_at_11.58.03_PM.jpg
+Q1 manifest | Screenshot_2026-11-28_at_11.58.07_PM.jpg
+Q1 manifest | Screenshot_2026-11-28_at_11.58.09_PM.jpg
+Q1 manifest | Screenshot_2026-11-28_at_11.58.17_PM.jpg
+Q1 manifest | Screenshot_2026-11-28_at_11.58.21_PM.jpg
+Q1 manifest | Screenshot_2026-11-28_at_11.58.25_PM.jpg
+Q1 manifest | Screenshot_2026-11-28_at_11.58.46_PM.jpg
+Q1 manifest | Screenshot_2026-11-28_at_11.58.50_PM.jpg
+Q1 manifest | Screenshot_2026-11-28_at_11.58.53_PM.jpg
+Q1 manifest | Screenshot_2026-11-28_at_11.58.56_PM.jpg
+Q1 manifest | Screenshot_2026-11-28_at_11.59.17_PM.jpg
+Q1 manifest | Screenshot_2026-11-28_at_11.59.20_PM.jpg
+Q1 manifest | Screenshot_2026-11-29_at_12.00.24_AM.jpg
+Q1 manifest | Screenshot_2026-11-29_at_12.00.28_AM.jpg
+Q1 manifest | Screenshot_2026-11-29_at_12.00.59_AM.jpg
+Q1 manifest | Screenshot_2026-11-29_at_12.01.06_AM.jpg
+Q1 manifest | Screenshot_2026-11-29_at_12.01.10_AM.jpg
+Defect manifest | Screenshot_2026-12-01_at_12.52.50_AM.png
+Traceback (most recent call last):
+  File "/workspace/work/build-r24-1-evidence.py", line 58, in <module>
+    assert "| Count physically confirmed |  |" in frame
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+DIAGNOSED-AND-FIXED: The first canonical-checkpoint matcher expected two spaces between empty cell separators. Git read-back showed the exact committed empty row uses one space:
+| Count physically confirmed | |
+$ python3 /workspace/work/build-r24-1-evidence.py
+PASS R23: 72 named unique rows; 36 READY / 36 NOT READY; 7 ENGINEER / 21 DAVID / 8 MERCHANT SIDE.
+PASS The seven named R23-3 engineer closing rows match the R23-5 inventory.
+MERCHANT SIDE | Sitting A · Authorized sandbox Sale and recurring capability | NOT READY
+MERCHANT SIDE | Sitting A · Hosted-field test namespace and sandbox redemption compatibility | NOT READY
+MERCHANT SIDE | Sitting B · Sandbox approval, decline and ambiguous/failure scenario methods | NOT READY
+MERCHANT SIDE | Sitting B · Authorized provider test transaction reconciliation lookup | NOT READY
+MERCHANT SIDE | Sitting C · Card-hosted-fields first Sale and response contract | NOT READY
+MERCHANT SIDE | Sitting C · Authorized linked-renewal operation or observation plus lookup | NOT READY
+MERCHANT SIDE | Sitting C · Provider renewal record's distinct reference, subscription link, amount, status and time | NOT READY
+MERCHANT SIDE | Dustin Courageous merchant account and VAR | NOT READY
+PASS manifest only: 28 unique Q1 filenames plus one separately listed defect filename.
+Q1 manifest | adventure-club-kids-home-approved-20261128.png
+Q1 manifest | Screenshot_2026-11-28_at_11.56.03_PM.jpg
+Q1 manifest | Screenshot_2026-11-28_at_11.56.14_PM.jpg
+Q1 manifest | Screenshot_2026-11-28_at_11.56.19_PM.jpg
+Q1 manifest | Screenshot_2026-11-28_at_11.56.23_PM.jpg
+Q1 manifest | Screenshot_2026-11-28_at_11.56.27_PM.jpg
+Q1 manifest | Screenshot_2026-11-28_at_11.57.22_PM.jpg
+Q1 manifest | Screenshot_2026-11-28_at_11.57.27_PM.jpg
+Q1 manifest | Screenshot_2026-11-28_at_11.57.31_PM.jpg
+Q1 manifest | Screenshot_2026-11-28_at_11.57.39_PM.jpg
+Q1 manifest | Screenshot_2026-11-28_at_11.57.54_PM.png
+Q1 manifest | Screenshot_2026-11-28_at_11.58.03_PM.jpg
+Q1 manifest | Screenshot_2026-11-28_at_11.58.07_PM.jpg
+Q1 manifest | Screenshot_2026-11-28_at_11.58.09_PM.jpg
+Q1 manifest | Screenshot_2026-11-28_at_11.58.17_PM.jpg
+Q1 manifest | Screenshot_2026-11-28_at_11.58.21_PM.jpg
+Q1 manifest | Screenshot_2026-11-28_at_11.58.25_PM.jpg
+Q1 manifest | Screenshot_2026-11-28_at_11.58.46_PM.jpg
+Q1 manifest | Screenshot_2026-11-28_at_11.58.50_PM.jpg
+Q1 manifest | Screenshot_2026-11-28_at_11.58.53_PM.jpg
+Q1 manifest | Screenshot_2026-11-28_at_11.58.56_PM.jpg
+Q1 manifest | Screenshot_2026-11-28_at_11.59.17_PM.jpg
+Q1 manifest | Screenshot_2026-11-28_at_11.59.20_PM.jpg
+Q1 manifest | Screenshot_2026-11-29_at_12.00.24_AM.jpg
+Q1 manifest | Screenshot_2026-11-29_at_12.00.28_AM.jpg
+Q1 manifest | Screenshot_2026-11-29_at_12.00.59_AM.jpg
+Q1 manifest | Screenshot_2026-11-29_at_12.01.06_AM.jpg
+Q1 manifest | Screenshot_2026-11-29_at_12.01.10_AM.jpg
+Defect manifest | Screenshot_2026-12-01_at_12.52.50_AM.png
+PASS canonical checkpoint: Thursday, December 3, 2026 at 11:59 p.m. Central; count field blank.
+| Count physically confirmed | |
+PASS six committed source files captured verbatim in the Round 23 annex.
+$ rg -n "^\(1\) CLUB TEST|^\(2\) THE PENDING|^FORM [AB],|^If no ruling stands" <bundle>
+13:(1) CLUB TEST PASSED AND MERGE WORD GIVEN (David, 2026-12-01). David walked the Club pages himself on the PR #2 candidate preview and reported at 01:55 CST on 202
+15:(2) THE PENDING DECISION: THE PR #2 TARGET RECONCILIATION (David's to rule; the ruling, when it lands, arrives in the task inputs as David's word, quoted). Round
+16:FORM A, MERGE AS TARGETED: PR #2 merges into build/adventure-club-app, its stated base, exactly as the PR stands. David's word executes against the target the PR
+17:FORM B, RETARGET FIRST: the Club code is sequenced to main before or as part of the merge, in the exact sequence David's ruling names (for example, retargeting PR
+18:If no ruling stands in the task inputs when R24-1 runs, the merge portion of R24-1 closes in exactly the form HELD AT DAVID TARGET RULING: no merge attempted, no
+Manual task-input review: David’s 01:56 CST merge word is present. No subsequent task-input message or attachment selects FORM A or FORM B.
+$ git show origin/r22-4:docs/audits/round22-r22-4/README.md | rg -m 1 DAVID-TEST-READY
+**STEP ONE, THE ENGINEER WALKTHROUGH PASS — DAVID-TEST-READY, ENGINEER.** The Club candidate on the PR #2 line stands walked end to end by the engineer. The Club test package executed in full on the final candidate head, every step PASS with its evidence, the Club authenticated placements passing, the Club restore standing, Family Settings showing the three ruled paid tiers at their ruled prices, the full checks passing on the final head, and the Netlify preserve-production configuration verified. The candidate stands DAVID-TEST-READY with nothing engineer-side standing in front of David's own pass. The evidence is from the exact-checkout synthetic fixture and the exact-head checks cited below.
+The attachment-folder identifier is redacted in the filesystem output above.
+DIAGNOSED-AND-FIXED: git diff --cached --check reported trailing whitespace on three line excerpts truncated by cut. Trimmed the excerpt ending whitespace and repeated the staged check.
