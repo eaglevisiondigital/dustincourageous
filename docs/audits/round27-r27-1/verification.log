@@ -1,0 +1,86 @@
+$ git ls-remote origin HEAD refs/heads/main refs/heads/build/adventure-club-app refs/pull/2/head refs/pull/3/head refs/heads/codex/r26-*
+57b37be469569b909095172de0cd5bc392a755b8	HEAD
+29301138b40644a9f38973048834c656b497b1a9	refs/heads/build/adventure-club-app
+72f98de88583c6c95f6ed7b14db2ceeef4f1b1b5	refs/heads/codex/r26-1
+910003a73650643826038015011187e84d793a78	refs/heads/codex/r26-2
+1cc1ac64f664bbfded1874aaa5838f153d652e09	refs/heads/codex/r26-3
+9ecb5e799bf0761363014e372f9ad992daf6b5a3	refs/heads/codex/r26-4
+9cad699838f721bea37b2f6d3d3b7b7bc481998e	refs/heads/codex/r26-5
+57b37be469569b909095172de0cd5bc392a755b8	refs/heads/main
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2	refs/pull/2/head
+512be6123f688b9cb82915f9d20aeadec6311198	refs/pull/3/head
+$ git ls-remote origin refs/pull/*/head
+29301138b40644a9f38973048834c656b497b1a9	refs/pull/1/head
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2	refs/pull/2/head
+512be6123f688b9cb82915f9d20aeadec6311198	refs/pull/3/head
+$ git log -1 and git rev-list --parents for each R26 delivery branch, with main as lower bound
+72f98de88583c6c95f6ed7b14db2ceeef4f1b1b5 Record Round 26 foundation and held Club merge [skip netlify]
+72f98de88583c6c95f6ed7b14db2ceeef4f1b1b5 57b37be469569b909095172de0cd5bc392a755b8
+910003a73650643826038015011187e84d793a78 Record Round 26 shield transparency candidate and screenshots
+910003a73650643826038015011187e84d793a78 57b37be469569b909095172de0cd5bc392a755b8
+1cc1ac64f664bbfded1874aaa5838f153d652e09 Record Round 26 engineering gates and tested validator [skip netlify]
+1cc1ac64f664bbfded1874aaa5838f153d652e09 27bf7bb2eabfc1f58ed7f0bd68f99c4a7f33072a
+27bf7bb2eabfc1f58ed7f0bd68f99c4a7f33072a 57b37be469569b909095172de0cd5bc392a755b8
+9ecb5e799bf0761363014e372f9ad992daf6b5a3 Record Round 26 Store activation rehearsal [skip netlify]
+9ecb5e799bf0761363014e372f9ad992daf6b5a3 57b37be469569b909095172de0cd5bc392a755b8
+9cad699838f721bea37b2f6d3d3b7b7bc481998e Consolidate Round 26 launch-gate evidence [skip netlify]
+9cad699838f721bea37b2f6d3d3b7b7bc481998e 57b37be469569b909095172de0cd5bc392a755b8
+$ git merge-base --is-ancestor origin/main <ref> and git merge-base origin/main <ref>
+origin/pr/2: exit=0
+57b37be469569b909095172de0cd5bc392a755b8
+origin/build/adventure-club-app: exit=0
+57b37be469569b909095172de0cd5bc392a755b8
+origin/pr/3: exit=0
+57b37be469569b909095172de0cd5bc392a755b8
+$ git ls-tree -r --name-only origin/main -- club-app supabase netlify/functions scripts/store-functions
+[no matching paths]
+$ git grep -n -F giftBoxPerBoxCents <head> -- scripts/store-functions/store-preview/shipping.mjs
+512be6123f688b9cb82915f9d20aeadec6311198:scripts/store-functions/store-preview/shipping.mjs:12:const giftBoxPerBoxCents = Object.freeze({ standard: 1500, priority: 2299, overnight: 4500 });
+512be6123f688b9cb82915f9d20aeadec6311198:scripts/store-functions/store-preview/shipping.mjs:26:    giftBoxPerBoxCents,
+512be6123f688b9cb82915f9d20aeadec6311198:scripts/store-functions/store-preview/shipping.mjs:56:      cents: config.giftBoxPerBoxCents[giftBoxSelection] * boxQuantity,
+91f436295b71418cff4cf538303a59e437826777:scripts/store-functions/store-preview/shipping.mjs:12:const giftBoxPerBoxCents = Object.freeze({ standard: 1500, priority: 2299, overnight: 4500 });
+91f436295b71418cff4cf538303a59e437826777:scripts/store-functions/store-preview/shipping.mjs:26:    giftBoxPerBoxCents,
+91f436295b71418cff4cf538303a59e437826777:scripts/store-functions/store-preview/shipping.mjs:56:      cents: config.giftBoxPerBoxCents[giftBoxSelection] * boxQuantity,
+$ sha256sum <attachment> ; wc -c <attachment>
+82531fdb4359e09a7f537d64e8eb0c2475962bf1b9929d25116355035b650f77  /workspace/attachments/2383abdc-e230-4d92-8e04-e2430dde0c27/engineer-bundle-dustin-round27-20261201.md
+65201 /workspace/attachments/2383abdc-e230-4d92-8e04-e2430dde0c27/engineer-bundle-dustin-round27-20261201.md
+$ codex cloud status 6b0eac88-78d8-83ea-8e05-88792d4b0007
+WARNING: proceeding, even though we could not create PATH aliases: Read-only file system (os error 30)
+Error: http error: get_task_details failed: GET https://chatgpt.com/backend-api/wham/tasks/6b0eac88-78d8-83ea-8e05-88792d4b0007 failed: 403 Forbidden; content-type=text/plain; body=Domain forbidden
+task status exit=1
+$ curl -sS -I --max-time 12 https://dustincourageous.com/
+curl: (56) CONNECT tunnel failed, response 403
+HTTP/1.1 403 Forbidden
+content-length: 16
+content-type: text/plain
+date: Tue, 01 Dec 2026 12:06:34 GMT
+server: envoy
+connection: close
+
+production homepage HEAD exit=56
+$ git rev-parse and cmp the two exact Round 26 pack sources
+69e4811de520b014cf1f4ea7fb59e1948fb0607f
+69e4811de520b014cf1f4ea7fb59e1948fb0607f
+Pack comparison exit=0
+743e67c91f2a702022b5d93802bb4655663c9dfab0f7cf989539f7588f9f7e2d  docs/audits/round27-r27-1/activation-input-pack.md
+$ git show canonical checkpoint | sed -n ... | rg
+$ git fetch --no-tags origin <canonical checkpoint> <Round 25 inventory> resolved both pins; check active fields
+**Current status — Awaiting David's order and shipment evidence and physical receipt confirmation.** David supplies the records and confirms the physical count. Engineering matches the Book One edition and quantities across the records, then records receipt below. The 100-copy checkpoint passes when David confirms physical receipt of at least 100 Book One copies by the end of Thursday, December 3. An order, shipment or estimated delivery is evidence of its own stage only.
+| Confirmation source | |
+| Count physically confirmed | |
+This checkpoint is armed for Thursday, December 3, 2026 at 11:59 p.m. Central. At that time, enter **Book One inventory unconfirmed** in the checkpoint log if evidence or physical receipt is missing. Enter **Book One inventory shortfall** and the confirmed count and shortage if physical receipt is confirmed below 100 copies. Record which proof is missing, who owns the follow-up and when the count was checked. This flag gates claims that books are on hand and fulfillment promises. David owns physical count confirmation and the source evidence. The engineer records the flag and any follow-up. Checkout activation follows the merchant and gateway sequence independently.
+| Book One ASIN and Amazon URL | Awaiting David | ASIN ______ · Amazon URL ______ | Match the supplied target to the ASIN, title, format, cover and orderability. Set the verified link beside the purchase options in the Store's `#book-one` card, then verify the displayed link target and record the evidence. |
+| KDP Bookshelf screenshots | Awaiting David | Listing verification ______ | Record the evidence reference, date, ASIN, title, edition, cover, publication status and print setup. Round 1 H4 recorded DT's verification of a 39-page interior. The 39-page master print-configuration flag remains open until the supplied edition-specific KDP evidence establishes setup and acceptance. |
+| 100-copy order and shipment confirmation | Awaiting David | Checkpoint confirmation above | Match edition and quantities across the order and shipment records. Record the delivery date and the count David confirms in hand. |
+$ node <inline assertion comparing parsed Round 25 and Round 26 tables>
+72/72 gate names, order, owner and status compared; Round 25 to Round 26 changes=0
+36 READY, 36 NOT READY; open 7 ENGINEER / 21 DAVID / 8 MERCHANT SIDE; ownerless=0
+$ node <inline gift-box quote assertion against exact PR #3 and activation pin modules>
+512be6123f688b9cb82915f9d20aeadec6311198 standard configured=1500 cents; one box=1500; two boxes=3000
+512be6123f688b9cb82915f9d20aeadec6311198 priority configured=2299 cents; one box=2299; two boxes=4598
+512be6123f688b9cb82915f9d20aeadec6311198 overnight configured=4500 cents; one box=4500; two boxes=9000
+91f436295b71418cff4cf538303a59e437826777 standard configured=1500 cents; one box=1500; two boxes=3000
+91f436295b71418cff4cf538303a59e437826777 priority configured=2299 cents; one box=2299; two boxes=4598
+91f436295b71418cff4cf538303a59e437826777 overnight configured=4500 cents; one box=4500; two boxes=9000
+$ Python manifest scan of the attached bundle (document filename declarations)
+Q1 manifest unique filenames=28; separate defect manifest entry=Screenshot_2026-12-01_at_12.52.50_AM.png

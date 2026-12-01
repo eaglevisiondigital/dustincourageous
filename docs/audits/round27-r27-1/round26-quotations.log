@@ -1,0 +1,432 @@
+$ git show origin/codex/r26-1:docs/audits/round26-r26-1/README.md
+Working repository `eaglevisiondigital/dustincourageous` · remote `https://github.com/eaglevisiondigital/dustincourageous.git` · `codex/r26-1` · verified base `main 57b37be469569b909095172de0cd5bc392a755b8`.
+
+# R26-1 · Round 25 foundation and Club merge decision
+
+**HELD AT DAVID TARGET RULING.** I reviewed the current user request, the bundle authorization and its intake rules, and the inline reference and defect images. The user asks to execute the bundle. The bundle quotes David's permission to merge PR #2 and gives two possible target rulings. The inputs contain no ruling selecting either form. Parts C, D and E remained gated. Zero merges, retargets or anticipatory branch moves were attempted. R26-2, R26-3 and R26-4 use the verified `main` base on the first line. The R26-1 branch records the establishment only.
+
+David's Club walkthrough passed at **01:55 CST on December 1, 2026**. His sole exception concerned the separately tracked kids-page shield icons. His separate merge word at **01:56 CST** was **“Club test passed, merge PR #2”**. Round 22's committed engineering record says **“STEP ONE, THE ENGINEER WALKTHROUGH PASS — DAVID-TEST-READY, ENGINEER.”** [Round 22 record][engineering-pass] · [R25-1 committed authorization read-back][r25-1]
+
+The target decision is **STILL WAITING**, owned by David. **FORM A, MERGE AS TARGETED** merges PR #2 into `build/adventure-club-app`. Moving the build branch to main is a separate step awaiting a later word. **FORM B, RETARGET FIRST** sequences the Club code to `main` before or as part of the merge, in the exact order David rules. DT owns any unspecified mechanical step. The decision sits outside the 72-gate inventory. [Round 25 decision and owner record][inventory]
+
+**The site cannot take a payment.** The current Netlify production deploy is `6aa23a457443fc00089deafe`, with `"context":"production","branch":"main","commit_ref":"57b37be469569b909095172de0cd5bc392a755b8","available_functions":[]`. The source read-back returned zero Club, Supabase and Store Functions paths on main. The marketing build printed `[site-update] Paperback price set to $14.99 across 25 HTML pages.` and `[social-preview] Approved 1200x630 artwork connected to 25 HTML pages.`, exit 0. Direct read-only probes for the production marketing and Store checkout routes each returned `curl: (56) CONNECT tunnel failed, response 403`, `HTTP 000`, exit 56. DT owns the independent HTTP route observation gap. [Netlify deploy][deploy] · [Provider outputs](provider-readbacks.log) · [Executed Git, build and HTTP outputs](verification.log)
+
+## Round 25 records and transcript access
+
+`codex cloud status 6b0ea215-109c-83e9-b0e5-4c9249bc5033` returned `403 Forbidden; content-type=text/plain; body=Domain forbidden`, exit 1. Task-only final wording and any transcript-only evidence are **NOT ESTABLISHED**, owned by DT. The supplied bundle independently records the December 1 finish at 04:56:02 CST, 23m 58s, three subagents done, 0 of 5 sub-rounds production-ready, and 36 READY / 36 NOT READY. The established handoff conclusions below come from GitHub. R25-1 likewise reported that the Round 24 standalone transcript returned `HTTP 403` and carried the limitation from the Round 19/22/23/24 records. [R25-1 transcript record][r25-1] · [Verbatim source records](round25-quotations.md) · [Executed access check](verification.log)
+
+| Handoff | GitHub head | Established close |
+| --- | --- | --- |
+| R25-1 | `74e824b7f40296ee4789e47c36d012b1c1a5571a` | **HELD AT DAVID TARGET RULING**. Exact ruling check and establishment quoted below and in the verbatim record. [Committed foundation][r25-1] |
+| R25-2 | `2737ee941484f7df4eaa525648643dad7015820f` | **NOT FIXED** on either standing Club-bearing ref. The branch carries the portable patch and local candidate screenshots. R26-2 takes **FORM EXECUTE**. [Committed shield record][r25-2] |
+| R25-3 | `1a6d150061879c4782f9432b91793be9daabf097` | Seven **DIAGNOSED-AND-OWNED** gates. The prayer fix passed in isolation and awaits landing. R26-3 takes **FORM EXECUTE** for that item. [Committed gate and validator record][r25-3] |
+| R25-4 | `8d635c7590a2affa61368f41a272afe43f53dc25` | **FORM AWAITING**. Pack re-issued byte-for-byte. Zero proven test-mode steps and zero real NMI calls. R26-4 must use its own landing check. [Committed execution][r25-4] · [Exact input pack][r25-pack] |
+| R25-5 | `ad4a91de000cd5b16b8d629fb902f99406b5afef` | **NOT READY**. 36 READY / 36 NOT READY of 72, open owners 7 ENGINEER / 21 DAVID / 8 MERCHANT SIDE. Complete inventory and David list are quoted in full. [Committed consolidation][r25-5] · [Inventory][inventory] |
+
+The R25-5 closing table agrees with all four upstream R25 heads. The R25-5 closing commit is established directly by `git ls-remote`. GitHub's all-state search and Git pull head refs returned only PRs #1, #2 and #3. Each round branch is outside the PR head set. PR #2 was open draft, `merged:false`, with head `ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2` into `build/adventure-club-app` at `29301138b40644a9f38973048834c656b497b1a9`. PR #3 was open draft, `merged:false`, with head `512be6123f688b9cb82915f9d20aeadec6311198` into main. Both heads match the bundle. Git returned ancestor exit 1 when tested for PR #2 and the Club build branch in main. A separate ancestry comparison found zero excluded stopped Round 12 duplicate ref identities among main's ancestors. [GitHub refs and ancestry](verification.log) · [Exact PR metadata](provider-readbacks.log) · [PR #2][pr2] · [PR #3][pr3]
+
+R25-1's ruling check reads verbatim.
+
+> **HELD AT DAVID TARGET RULING.** I reviewed the current task request, the Round 25 bundle's authorization block and its inline design and defect images. The bundle contains David's Club test pass, his merge word, and two proposed forms for his target decision. The task inputs contain no word selecting a form. Parts C, D and E were gated. Zero merges or retargets were attempted. The verified partition base for R25-2, R25-3 and R25-4 is the main revision above.
+
+[R25-1 original close][r25-1] · [Verbatim establishment](round25-quotations.md#r25-1-foundation-transcript-access-chain-and-ruling-check)
+
+R25-2's close begins verbatim.
+
+> **NOT FIXED.** The shared Kid Adventure Home still renders the rectangular rocky scene around Faith, Courage and Victory on PR #2 and on `build/adventure-club-app`. The required `main` base has no Club renderer to receive the patch.
+
+R25-2 tested a portable patch over the exact archived PR #2 at `http://127.0.0.1:43225/`. Both 1440 px and 390 px runs recorded `HTTP 200`, `template=dc-global-v1 profileCount=3 pageErrors=0`, and `PASS` on shared layout and label order across three profiles. Its committed report explicitly calls the screenshots a local candidate rehearsal. The renderer remains on the two Club-bearing refs and absent from the main partition base. [Desktop rehearsal][shield-desktop] · [Mobile rehearsal][shield-mobile] · [Portable patch][shield-patch] · [Verbatim R25-2 record](round25-quotations.md#r25-2-shield-closing-form-and-local-preview-record)
+
+R25-3 closed the prayer item as **“DIAGNOSED-AND-FIXED on the isolated candidate. Landing is pending.”** The original validator is at `supabase/recovery/bootstrap.sql` on PR #2. The tested detached candidate `c9487688007089334910d9d37ddf19e170526c48` produced tree `4d48411113682d25af4195795c4ca7d5f86cf073`; the main-based R25-3 branch carries the portable source patch. R25-3's PostgreSQL output recorded 47 cases including exact acceptance and rejection of case, whitespace and `Dear Jesus,` variants on all three save paths, and `Fixed SQL exit=0`. It also reported 16 admin security checks and `tests 348`, `pass 348`, `fail 0`, `skipped 0`. The migration ran in the isolated test instance. The authorized Club deployment and database migration still await landing. Separate historical content defect: `club-app/DIGITAL_BOOK_READER.md` records that source PDF page 37 previously opened with `Jesus,`. David/content production supplies the corrected edition. The Club engineer verifies its exact page. [Verbatim closing table](round25-quotations.md#r25-3-engineering-dispositions-and-prayer-validator-staging) · [Exact SQL case output](round25-quotations.md#r25-3-prayer-validator-case-by-case-output) · [Portable patch][prayer-patch]
+
+The inventory comparison returned `Gate identities and order verified: 72`, `Round 24 to Round 25 owner or state changes: 0`, `Round 25 states: {'NOT READY': 36, 'READY': 36}` and `Ownerless NOT READY gates: 0`. Seven ENGINEER rows reconcile to the closing table: Sitting C · Original order and subscription linkage, Production marketing copy and honesty, Production and closed-session reconciliation, Guarded Store production runtime and secret destination, Authorized provider test-mode proof, Post-credential sandbox reconciliation, and Post-credential production verification. [Executed comparison](verification.log) · [All 72 rows, eight merchant-side owners and complete David list](round25-quotations.md#r25-5-inventory-complete-david-list-and-target-decision)
+
+## Current intake
+
+The current task supplies the bundle and 29 inline images. The manifest has 28 unique Q1 filenames and names the separate shield screenshot `Screenshot_2026-12-01_at_12.52.50_AM.png`. The only download filename exposed was the bundle. Per-image filename correspondence is **NOT ESTABLISHED**, owned by DT. Image hashes were outside the receipt rule. The downloaded bundle SHA-256 was `62ec4cdec491b46b06cff5689805cdd8341794b4389826e0aa53d274f862bbba`. [Executed manifest and document receipt](verification.log)
+
+The following arrival states reflect the supplied task inputs and committed evidence. R26-4 owns the independent landing check at the actual destinations. Values were not accessed or requested.
+
+| Input | State and owner |
+| --- | --- |
+| Authorized Eagle Vision Payments NMI sandbox account, Sale/recurring capability and hosted tokenization compatibility | **NOT ARRIVED**. Merchant Side confirms account scope and compatibility. David enters the matching fields through the approved private route after that confirmation. |
+| Approved payment scenarios, provider outcome methods and permissible lookup | **NOT ARRIVED**. David owns the named case approvals. Merchant Side supplies the authorized methods, actor and lookup fields. |
+| Supported first-Sale contract, independent linked-renewal method and related access | **NOT ARRIVED**. Merchant Side supplies the contract, method and lookup. David approves the method and arranges any required access. Original order and subscription linkage remains **PENDING FIRST AUTHORIZED CHARGE**. |
+| Separate shirt test quote | **NOT ARRIVED**. David owns the isolated two-field quote. |
+| Dustin Courageous merchant account and VAR under Eagle Vision Payments | **NOT ARRIVED**. Merchant Side owns setup. David's secure production entry and separate live-switch word remain gated. |
+| Book One edition-matched ASIN or Amazon listing URL | **NOT ARRIVED**. David supplies the edition-matched listing. |
+| Book One edition-specific KDP Bookshelf screenshots | **NOT ARRIVED**. David supplies the screenshots. |
+| Book One 100-copy order and shipment evidence | **NOT ARRIVED**. David supplies the order and shipment evidence. |
+| Book One actual physical receipt and count | **NOT ARRIVED**. The sole checkpoint reads `\| Count physically confirmed \| \|` and is armed for 100 copies Thursday, December 3, 2026 at 11:59 p.m. Central. David verifies the physical count. Engineering reconciles the evidence and enters it in the existing checkpoint under its closing step. |
+
+The R25-4 opening is **FORM AWAITING**. The exact landing rows and one-pass execution are in the quotations. The carried R24/R25 pack matched byte-for-byte with Git blob `69e4811de520b014cf1f4ea7fb59e1948fb0607f` and SHA-256 `743e67c91f2a702022b5d93802bb4655663c9dfab0f7cf989539f7588f9f7e2d`. [Exact byte copy](activation-input-pack.md) · [Verbatim activation record](round25-quotations.md#r25-4-execution-form-and-landing-per-input) · [Canonical checkpoint][checkpoint] · [Evidence read-back](verification.log)
+
+[engineering-pass]: https://github.com/eaglevisiondigital/dustincourageous/blob/850cf5e65ee9acb57aecc28134aab5b794ec2bb6/docs/audits/round22-r22-4/README.md
+[r25-1]: https://github.com/eaglevisiondigital/dustincourageous/blob/74e824b7f40296ee4789e47c36d012b1c1a5571a/docs/audits/round25-r25-1/README.md
+[r25-2]: https://github.com/eaglevisiondigital/dustincourageous/blob/2737ee941484f7df4eaa525648643dad7015820f/docs/audits/round25-r25-2/README.md
+[r25-3]: https://github.com/eaglevisiondigital/dustincourageous/blob/1a6d150061879c4782f9432b91793be9daabf097/docs/audits/round25-r25-3/README.md
+[r25-4]: https://github.com/eaglevisiondigital/dustincourageous/blob/8d635c7590a2affa61368f41a272afe43f53dc25/docs/launch/2026-12-01-round25-nmi-activation.md
+[r25-pack]: https://github.com/eaglevisiondigital/dustincourageous/blob/8d635c7590a2affa61368f41a272afe43f53dc25/docs/launch/2026-12-01-round25-activation-input-pack.md
+[r25-5]: https://github.com/eaglevisiondigital/dustincourageous/blob/ad4a91de000cd5b16b8d629fb902f99406b5afef/docs/audits/round25-r25-5/README.md
+[inventory]: https://github.com/eaglevisiondigital/dustincourageous/blob/ad4a91de000cd5b16b8d629fb902f99406b5afef/docs/audits/round25-r25-5/launch-gate-inventory.md
+[deploy]: https://app.netlify.com/projects/dustincourageous/deploys/6aa23a457443fc00089deafe
+[pr2]: https://github.com/eaglevisiondigital/dustincourageous/pull/2
+[pr3]: https://github.com/eaglevisiondigital/dustincourageous/pull/3
+[shield-desktop]: https://github.com/eaglevisiondigital/dustincourageous/blob/2737ee941484f7df4eaa525648643dad7015820f/docs/audits/round25-r25-2/screenshots/after-hero-1440.png
+[shield-mobile]: https://github.com/eaglevisiondigital/dustincourageous/blob/2737ee941484f7df4eaa525648643dad7015820f/docs/audits/round25-r25-2/screenshots/after-hero-390.png
+[shield-patch]: https://github.com/eaglevisiondigital/dustincourageous/blob/2737ee941484f7df4eaa525648643dad7015820f/docs/audits/round25-r25-2/shield-icons.patch
+[prayer-patch]: https://github.com/eaglevisiondigital/dustincourageous/blob/1a6d150061879c4782f9432b91793be9daabf097/docs/audits/round25-r25-3/prayer-validator.patch
+[checkpoint]: https://github.com/eaglevisiondigital/dustincourageous/blob/41448a4257ec6515f2d4c721b769134fa607720f/docs/launch/2026-11-29-round7-book-one-checkpoint.md
+$ git show origin/codex/r26-2:docs/audits/round26-r26-2/README.md
+FORM EXECUTE · repository `eaglevisiondigital/dustincourageous` · remote `https://github.com/eaglevisiondigital/dustincourageous.git` · branch `codex/r26-2` from `main 57b37be469569b909095172de0cd5bc392a755b8`.
+
+# Round 26 handoff R26-2
+
+**NOT FIXED.** The standing Kid Adventure Home on PR #2 and `build/adventure-club-app` still renders the rectangular scene behind all three shields. The required delivery base `main` has no Club renderer. The [portable patch](shield-icons.patch) and desktop and mobile screenshots establish the corrected rendering in a local preview of the Club candidate. David owns the PR #2 target ruling, and DT owns the target reconciliation. The engineer owns applying the patch to the authorized Club-bearing head and capturing its preview after landing. [R26-1 foundation](https://github.com/eaglevisiondigital/dustincourageous/blob/72f98de88583c6c95f6ed7b14db2ceeef4f1b1b5/docs/audits/round26-r26-1/README.md)
+
+## Source and scope
+
+R26-1 established the R25-2 close as **NOT FIXED**. `git ls-tree -d --name-only 57b37be club-app` returned exit 0 and no path. `git grep -n -F 'faith-courage-victory.webp' 57b37be -- '*.html' '*.ts' '*.tsx' '*.js' '*.css' '*.json'` returned exit 1 and no hits. The same source search at the Club-bearing refs returned one result each.
+
+```text
+29301138:club-app/src/App.tsx:905:                    <img className="dc-approved-motto" src="/assets/approved-ui/faith-courage-victory.webp" alt="Faith. Courage. Victory." />
+ade4bb83:club-app/src/App.tsx:913:                    <img className="dc-approved-motto" src="/assets/approved-ui/faith-courage-victory.webp" alt="Faith. Courage. Victory." />
+```
+
+`FamilyPortal` renders this single section inside the shared `dc-global-v1` Kid Adventure Home. Every child selected in that view uses the same section. The source artwork is `club-app/public/assets/approved-ui/faith-courage-victory.webp` at 324 × 122 native pixels. [Source and ref read-back](source.log)
+
+## Transparent artwork and patch
+
+The three separate PNGs reuse the hand-traced alpha masks carried by R25-2. Each occupies one 108 × 122-pixel slot of the original, with Faith, Courage and Victory in order. The PNGs preserve the original visible RGB pixels in the shields and labels, including the antialiased edges. Pixels outside the traced artwork are fully transparent. The shared template places the three PNGs in a grid at the existing coordinates and size.
+
+The detached Club candidate commit is `3ac4939887867106efba3e5d0c57b2f5091f0ae7`, with tree `9498044f44f888e9e8900aa4e329963fc15e9ea2` and parent `ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2`. `git diff-tree --stat -r ade4bb83 3ac4939` reported six files, 30 insertions and 14 deletions. The files are the three shield assets, `club-app/src/App.tsx`, `club-app/src/approved-skin.css` and `club-app/tests/approvedSkin.test.mjs`. `git diff --check ade4bb83 3ac4939` exited 0.
+
+**DIAGNOSED-AND-FIXED on the portable patch.** The first check of the R25-2 patch against `build/adventure-club-app` returned `error: patch failed: club-app/src/approved-skin.css:472`. Its three-line context included a mobile hero positioning line that differs across the Club branches. Exporting the identical candidate changes with one unaffected context line gives a single patch for both bases. Git applied it in separate temporary indexes and returned the following. The rebuilt PR #2 tree matches the rendered candidate tree.
+
+```text
+Base ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2
+9498044f44f888e9e8900aa4e329963fc15e9ea2
+PASS git apply --cached --check, git apply --cached and git diff --cached --check
+Base 29301138b40644a9f38973048834c656b497b1a9
+551924e4f5850fd444d4db1deef670de642d9a92
+PASS git apply --cached --check, git apply --cached and git diff --cached --check
+```
+
+`sha256sum shield-icons.patch` returned `e8109a9a7e8a62609e41c22596f2c92bbba5961fb3c6470be3d2e84bbd30b7ce`. [R25-2 mask provenance](https://github.com/eaglevisiondigital/dustincourageous/blob/2737ee941484f7df4eaa525648643dad7015820f/docs/audits/round25-r25-2/README.md) · [Complete patch checks](source.log)
+
+## Rendered screenshots and keep-as-is checks
+
+Chromium rendered the actual Club route at `http://127.0.0.1:43327/` from the patched candidate above. The comparator at `http://127.0.0.1:43326/` rendered the original Club head. The two Vite previews used synthetic sign-in and household data supplied by the browser harness, the included local Club assets, and the public brand shield from the pinned marketing files. All browser traffic stayed local to the harness and previews. Each screenshot crop contains just the shield section and its surrounding background. At native scale the patch removes the rectangle and rocky texture, with no visible outline halo or fringe on any of the three shields.
+
+| Viewport | Original | Patched |
+| --- | --- | --- |
+| 1440 × 960 | [Desktop before](screenshots/before-1440.png) | [Desktop after](screenshots/after-1440.png) |
+| 390 × 844 | [Mobile before](screenshots/before-390.png) | [Mobile after](screenshots/after-390.png) |
+
+`npm run preview -- --host 127.0.0.1 --port 43327 --strictPort` returned `Local: http://127.0.0.1:43327/`. The same action with `--port 43326` returned `Local: http://127.0.0.1:43326/`. `NODE_PATH=render-tools/node_modules node shield-preview.cjs <screenshots> <scratch>` returned the following for the patched route. All three profiles at both widths loaded the three expected assets in the same label order, with each asset's native dimensions matching 108 × 122.
+
+```text
+after 1440x960 HTTP 200 http://127.0.0.1:43327/ template=dc-global-v1 profiles=3 pageErrors=0
+PASS 1440px geometry: hero, greeting, intro, shields and next section within 1 CSS pixel.
+after 390x844 HTTP 200 http://127.0.0.1:43327/ template=dc-global-v1 profiles=3 pageErrors=0
+PASS 390px geometry: hero, greeting, intro, shields and next section within 1 CSS pixel.
+```
+
+The capture harness initially hit `page.screenshot: Clipped area is either empty or outside the resulting image` because the mobile shield starts below the viewport. Capturing the full page and cropping the native pixels fixed the viewport limit. The first implementation of that crop hit `TypeError: frame.bitblt is not a function` because the synchronous PNG decoder returns plain pixel data. Using the PNG library's static bit-block transfer function fixed that error and produced all four captures in the run quoted above. [Browser command output](browser.log) · [Capture harness](shield-preview.cjs)
+
+`python verify-shields.py <candidate> <scratch>` compared the original WebP and the three replacement PNGs. It also compared complete page captures outside a two-pixel rounding allowance around the shield section. The entire rest of each page remained pixel-identical.
+
+```text
+faith 108x122 alpha {'clear': 8766, 'partial': 375, 'opaque': 4035} RGB differences {'clear': 0, 'partial': 0, 'opaque': 0}
+courage 108x122 alpha {'clear': 8318, 'partial': 419, 'opaque': 4439} RGB differences {'clear': 0, 'partial': 0, 'opaque': 0}
+victory 108x122 alpha {'clear': 8476, 'partial': 400, 'opaque': 4300} RGB differences {'clear': 0, 'partial': 0, 'opaque': 0}
+390px full Kid Adventure Home 390x2845: 1085397 pixels outside shield area identical. Change bounds=(33, 880, 278, 973).
+1440px full Kid Adventure Home 1440x1719: 2438160 pixels outside shield area identical. Change bounds=(319, 379, 624, 484).
+```
+
+[Pixel verification output](pixels.log) · [Pixel verification command](verify-shields.py)
+
+## Build and tests
+
+`npm ci --ignore-scripts --cache /workspace/work/r26-2-scratch/npm-cache` returned `added 37 packages in 2s` for each Club checkout. `npm run build` with the local fixture route and dummy browser configuration exited 0 for each checkout. Both Vite runs returned `✓ 176 modules transformed.` and the existing chunk-size warning. The original returned `✓ built in 462ms` and the patched candidate returned `✓ built in 513ms`.
+
+`npm test` on the patched candidate exited 0.
+
+```text
+✔ approved hero remains personalized and never embeds static test names or mock progress (0.379381ms)
+✔ only exact approved screenshot crops, not full screen pictures, are reused for artwork (1.867379ms)
+✔ approved three-shield hero art keeps its landscape ratio and cannot push greeting off-screen (0.304648ms)
+ℹ tests 348
+ℹ pass 348
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+```
+
+[Build and test command output](build-and-tests.log)
+$ git show origin/codex/r26-3:docs/audits/round26-r26-3/README.md
+**FORM EXECUTE** · Working repository `eaglevisiondigital/dustincourageous` · remote `https://github.com/eaglevisiondigital/dustincourageous.git` · `codex/r26-3` from R26-1’s verified `main 57b37be469569b909095172de0cd5bc392a755b8`.
+
+# R26-3 engineering gates and exact prayer opening
+
+R26-1 closed the merge **HELD AT DAVID TARGET RULING**. The Round 25 inventory query returned `gate count: 7` for ENGINEER-owned NOT READY gates and R26-1 established zero ownerless gates. Each of the seven remains **NOT READY**, **DIAGNOSED-AND-OWNED** by ENGINEER. The validator item passed on the reconstructed Club candidate. The production marketing and Club legacy copy candidates are staged. [Foundation][foundation] · [Round 25 inventory][inventory] · [Git and selection output](source-and-refs.log)
+
+**The site cannot take a payment.** R26-1 observed Netlify production deploy `6aa23a457443fc00089deafe` with `"context":"production","branch":"main","commit_ref":"57b37be469569b909095172de0cd5bc392a755b8","available_functions":[]`. The local source inspection returned `0` for those Store Function, commerce and Club paths on main. `curl` for the public returns page returned `CONNECT tunnel failed, response 403`, `HTTP 000`, exit 56. The marketing release engineer owns a hosted read-back from a reachable route after an authorized release. [Netlify read-back][netlify] · [Executed source and HTTP output](source-and-refs.log)
+
+## Seven closing records
+
+| Gate | Round 26 evidence, owner and exact next action |
+| --- | --- |
+| Sitting C · Original order and subscription linkage | **DIAGNOSED-AND-OWNED · ENGINEER, activation (R26-4 execution). PENDING FIRST AUTHORIZED CHARGE.** The authorized account and hosted first-Sale contract, David’s matching access and three case approvals, an independent linked-renewal method, and sanctioned lookup/field mapping are unlanded. R26-4’s rehearsal on `91f4362` returned one durable original order and subscription and HTTP `200` replay of that same order/subscription. After Merchant Side and David land their named inputs, run each approved first Sale through the pinned runtime. Reconcile the original ledger order, transaction and subscription. Reconcile the separate renewal’s distinct transaction, original subscription, amount, status and time through the approved provider lookup. [R26-4 execution][activation] |
+| Production marketing copy and honesty | **DIAGNOSED-AND-OWNED · ENGINEER, marketing release.** Main-based source `27bf7bb2eabfc1f58ed7f0bd68f99c4a7f33072a` reproduced the reviewed R25 tree and returned `25/25 marketing pages passed`. The root and mirror Gift Box labels and verbatim returns placements passed. Netlify still serves `57b37be` and the hosted route check returned HTTP `000`. Carry the staged source through an authorized marketing release, then match Netlify’s serving commit and recheck the affected CTA destinations, both Gift Box displays and both returns placements on the hosted site. [Marketing source][marketing] · [Executed routes and placement output](marketing.log) · [Production basis][netlify] |
+| Production and closed-session reconciliation | **DIAGNOSED-AND-OWNED · ENGINEER, production order recovery.** Production lists zero functions. The exact PR #3 Function returned HTTP `404` with `storage opens=0` for production and branch GET and POST. The activation rehearsal preserved one durable original in the isolated local ledger. A guarded candidate needs approved transactional claim/result storage and an authenticated buyer-bound lookup. Implement those on the authorized guarded candidate and verify successful, unresolved and interrupted originals across independent deployed workers and closed browser sessions, including cross-buyer denial and authoritative provider correlation. [Exact draft local output](store.log) · [R26-4 execution][activation] |
+| Guarded Store production runtime and secret destination | **DIAGNOSED-AND-OWNED · ENGINEER, production integration.** The Store Function is registered under `[context.deploy-preview.functions]`. The production and branch contexts returned HTTP `404` before attempting storage. The exact draft references `createLiveNmiGateway` only in its declaration and unit tests. Establish approval for the guarded candidate, transactional storage and the approved Functions secret destination. Then wire the buyer-authenticated, fail-closed entry on the authorized candidate and verify order, fulfillment, entitlement and signed-renewal boundaries there. [Exact runtime paths](source-and-refs.log) · [Gate responses](store.log) |
+| Authorized provider test-mode proof | **DIAGNOSED-AND-OWNED · ENGINEER, activation (R26-4 execution). FORM AWAITING.** The authorized sandbox, matching secure inputs, compatible hosted tokenization, sanctioned methods and lookup, and David’s case approvals are unlanded. Club charges need the confirmed first-Sale contract and the independently approved linked-renewal method. Shirt Sales also need the separate approved test quote. R26-4 observed `sandbox_unavailable`, cardless HTTP `503 sandbox_configuration_missing`, and `real provider calls=0`. Run each approved scenario using the actual pinned caller against the authorized NMI test endpoint after its input gates close, then reconcile the provider result through the sanctioned lookup. [R26-4 execution][activation] |
+| Post-credential sandbox reconciliation | **DIAGNOSED-AND-OWNED · ENGINEER, activation (R26-4 execution).** Authorized account and scenario/renewal lookups are unlanded. The rehearsal recorded zero real provider calls and zero independent provider renewals. After authorized real test-mode runs, reconcile browser, Function, isolated ledger and sanctioned provider results, including distinct linked renewals, then terminate the isolated injection through the approved route. [R26-4 execution][activation] |
+| Post-credential production verification | **DIAGNOSED-AND-OWNED · ENGINEER, production verification.** Production registers zero functions. Approved guarded runtime and secret destination, durable buyer-bound recovery, merchant account and VAR setup, and David’s secure production entry are open prerequisites. After they close, verify field presence by name through the approved route, paid-state buyer-bound recovery, provider correlation, fulfillment, entitlement and signed renewals. David’s separate live-switch word remains last. [Production basis][netlify] · [R26-4 execution][activation] |
+
+### Duplicate submission guard
+
+The reviewed implementation stands on the exact open Store draft `512be6123f688b9cb82915f9d20aeadec6311198`. The scoped source comparison against activation pin `91f436295b71418cff4cf538303a59e437826777` returned exit `0` for the Function, storefront, builder and package paths. The Netlify config diff displayed only the pin’s local `[dev]` registration. `recordTestPayment` claims with `onlyIfNew`, commits the result with `onlyIfMatch`, and the isolated ledger retains its claim after completion. The exact draft’s `npm test` returned `tests 35`, `pass 35`, `fail 0`. [Code, diff and config lines](source-and-refs.log) · [Exact Store suite](store.log)
+
+R26-4’s REHEARSAL on the pin returned `1 HTTP 201; 7 HTTP 409 test_payment_pending; replay HTTP 200 same order/subscription; one fixture dispatch; one durable order claim and result; one subscription; charged cents=0; fulfillment disabled; Club access disabled`. The already-landed draft safeguard required no further landing. Real-provider overlap and replay remain gated by David’s case approval and the Merchant Side lookup. Zero provider calls occurred in the R26-4 rehearsal. [R26-4 execution][activation]
+
+## Prayer validator exactness
+
+**DIAGNOSED-AND-FIXED on the isolated candidate. Landing is pending.** R25-3’s detached staged candidate `c9487688007089334910d9d37ddf19e170526c48` and R26-3’s reconstructed detached candidate `bd0d948e0697ad6f3520fbd3c260b6c80af40058` share tree `4d48411113682d25af4195795c4ca7d5f86cf073`. R26-3 reconstructed the same patch byte-for-byte against exact PR #2 `ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2` after `git apply --check`. The old `private.enforce_dc_prayer_opening` in `supabase/recovery/bootstrap.sql` trimmed whitespace and matched case-insensitively. The forward migration uses PostgreSQL `starts_with` for the literal prefix in the write trigger, preflight and production theology check. The three save RPCs and the Family Faith form keep leading whitespace visible. The candidate preserves trailing whitespace normalization and optional draft blanks, and recovery and artwork inputs have an empty diff. The branch carries the single verified patch for the Club engineer to land and migrate through the authorized target after David’s ruling and DT’s target reconciliation. The standing PR #2 read-back remains `ade4bb83`, with the original validator. [Round 25 stage][r25] · [Portable validator patch](prayer-validator.patch) · [Source read-back](source-and-refs.log)
+
+The selected PostgreSQL image digest was `sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9`. The isolated container returned `network=none portBindings=0` and PostgreSQL `17.12`. The before-run reproduced lowercase, uppercase, double space, space before comma, leading space and embedded tab acceptances on every actual save path. The forward migration returned `BEGIN`, six `CREATE FUNCTION` entries and `COMMIT`. Comparing the six function metadata records and three trigger definitions with only function body text excluded returned `Metadata diff exit=0`. The focused run produced 47 `PASS` notices and `Fixed SQL exit=0`. The admin launch security regression printed `checks_passed 16`, exit `0`. [Full case-by-case SQL output](prayer-sql.log)
+
+| Opening or condition | After migration, each actual prayer prompt, devotional and Family Faith save path |
+| --- | --- |
+| `Dear God,` and `Dear God,` followed by prayer body | Each case `accepted` |
+| `dear God,` and `DEAR GOD,` | Each case `rejected exact opening` |
+| `Dear  God,`, `Dear God ,`, ` Dear God,` | Each case `rejected exact opening` |
+| Embedded tab, leading tab, leading newline, nonbreaking space between words, missing comma | Each case `rejected exact opening` |
+| `Dear Jesus,` | Each case `rejected Jesus address` |
+| Blank | Required prayer `rejected exact opening`. Optional devotional and Family Faith draft inputs remain omittable. |
+| Pre-existing synthetic stored variants | `prayer_opening`, `devotional_prayer_opening` and `family_prayer_opening`, each an `error`. Launch check passed with exact prayers and failed with stored variants. |
+
+`npm test` returned `tests 348`, `pass 348`, `fail 0` and `skipped 0`. `npm run build` and the repository’s Edge TypeScript syntax command completed with exit `0`. Vite reported the existing >500 kB chunk warning. The initial npm attempt encountered unwritable `/home/agent/.npm/_cacache` and emitted tarball warnings. A workspace-scoped cache fixed the cause and kept the lockfile intact. Supabase documentation requests returned HTTP `403`. The isolated verifier used the repository’s captured schema and actual PostgreSQL. [Executed application output](club-tests.log) · [Repository recovery procedure][recovery]
+
+A separate historical content defect stands in `club-app/DIGITAL_BOOK_READER.md:80`: PDF page 37 of `Dustin_Courageous_Book1_KDP_Production_Proof.pdf` opened with `Jesus,`. The exact candidate tree contains zero copies of that PDF. David/content production supplies the corrected edition artwork with `Dear God,`. The Club engineer verifies the exact page before publication. The authorized Club database owner still owns checking real structured prayer records during approved landing and naming any stored violation by record and field. The data in the regression was synthetic and rolled back. [Exact path read-back](source-and-refs.log) · [Source proof record][artwork]
+
+## Rates, returns and before/after wording
+
+The main-based source commit `27bf7bb2eabfc1f58ed7f0bd68f99c4a7f33072a` has tree `3b59d21a93c99232fd704ef19afd9cf7ebd0dbde`. The comparison to reviewed R25 staged source `5d80e59c` for all HTML files exited `0`. The root and mirror local HTTP checks ran at `http://127.0.0.1:38526/`, and the standard build and all 25 pages passed. [Source commit][marketing] · [Executed route output](marketing.log)
+
+- The standing production source uses “Pre-Order Now” in the 25 headers. The staged copy uses “Get Pre-Order Updates” at the existing release-updates destinations. “Pre-Order Book #1” becomes “Get Book #1 Updates” in the root homepage. “Shop Books” becomes “Explore Books” in both homepage hero links. The verifier opened the target pages and checked the applicable fragment. [Before and after][marketing] · [Route-by-route verification](marketing.log)
+- Gift Box, root and legacy mirror. Before “Final package pricing and ordering will be announced before the fall launch.” After “$69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.” Both parallel legacy marketing files on exact PR #2 carried the same old placeholder. The two-line [Club legacy patch](club-legacy-gift-box.patch) prepared this same correction on detached `5c159be2c4feff99f18183957a10acadd9879ab1`, tree `e5e034ab1bffc8c31c0ec128289a3976957d95c8`. The Club preview publishes `club-app/dist`. Its legacy marketing files and those on main await their authorized landing. [Executed copy and wiring read-back](marketing.log)
+- Shipping and returns, root and legacy mirror. Before “Shipping and return details will be published before direct website orders open. Until then, book purchases may be fulfilled through third-party retailers or publishing platforms under their applicable shipping and return policies.” After “Direct website orders are currently closed. The following policy applies to future direct website orders. Book purchases through third-party retailers or publishing platforms follow their applicable shipping and return policies.” Both exact policy paragraphs read “All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.” Main’s two serving source placements remain open under the production marketing gate. [Per-placement verification](marketing.log)
+
+The exact PR #3 and activation pin runtime source both printed `const giftBoxPerBoxCents = Object.freeze({ standard: 1500, priority: 2299, overnight: 4500 });`. Independent quotes returned standard `1500/3000`, priority `2299/4598`, overnight `4500/9000` cents for one/two boxes. Book quotes were standard `799/1598`, priority one `1499`; two priority books were rejected. The exact preview catalog returned Gift Box `6999`, shirts `1999/2500`, and Club tiers `999/1999/4900` monthly. [Executed rates and catalog](store.log)
+
+The locked policy read-back covers both marketing files, Club’s shared JSON and its two Family Store bindings plus Order History, and the Store sources, catalog response, preview checkout summary, recorded order, receipt binding and built policy page. The Store order and receipt REHEARSAL returned `HTTP 201 payment_gated`, `charged=0`, `fulfillment=disabled`, with the exact policy, and `outbound fetch attempts=0`. [Placement output](marketing.log) · [Runtime and build output](store.log)
+
+[foundation]: https://github.com/eaglevisiondigital/dustincourageous/blob/72f98de88583c6c95f6ed7b14db2ceeef4f1b1b5/docs/audits/round26-r26-1/README.md
+[inventory]: https://github.com/eaglevisiondigital/dustincourageous/blob/ad4a91de000cd5b16b8d629fb902f99406b5afef/docs/audits/round25-r25-5/launch-gate-inventory.md
+[netlify]: https://github.com/eaglevisiondigital/dustincourageous/blob/72f98de88583c6c95f6ed7b14db2ceeef4f1b1b5/docs/audits/round26-r26-1/provider-readbacks.log
+[r25]: https://github.com/eaglevisiondigital/dustincourageous/blob/1a6d150061879c4782f9432b91793be9daabf097/docs/audits/round25-r25-3/README.md#prayer-validator-exactness
+[recovery]: https://github.com/eaglevisiondigital/dustincourageous/blob/ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2/supabase/recovery/README.md
+[artwork]: https://github.com/eaglevisiondigital/dustincourageous/blob/ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2/club-app/DIGITAL_BOOK_READER.md#L80
+[marketing]: https://github.com/eaglevisiondigital/dustincourageous/commit/27bf7bb2eabfc1f58ed7f0bd68f99c4a7f33072a
+[activation]: https://github.com/eaglevisiondigital/dustincourageous/blob/9ecb5e799bf0761363014e372f9ad992daf6b5a3/docs/launch/2026-12-01-round26-nmi-activation.md
+$ git show origin/codex/r26-4:docs/launch/2026-12-01-round26-nmi-activation.md
+FORM AWAITING
+
+Repository `eaglevisiondigital/dustincourageous` · remote `https://github.com/eaglevisiondigital/dustincourageous.git` · `codex/r26-4` from `main 57b37be469569b909095172de0cd5bc392a755b8`. The Round 26 establishment closed the PR #2 merge **HELD AT DAVID TARGET RULING**. [Git read-back][source] · [R26-1 establishment][foundation]
+
+**The site cannot take a payment.** Netlify's current ready production deploy is `6aa23a457443fc00089deafe`. Its read-back returned `"context":"production","branch":"main","commit_ref":"57b37be469569b909095172de0cd5bc392a755b8","available_functions":[]`. The source probe counted `0` Store runtime and package paths on main. GitHub reported PR #3 `"state":"open","draft":true,"merged":false,"base":"main","head_sha":"512be6123f688b9cb82915f9d20aeadec6311198"`. Across this handoff there were **0 NMI calls, 0 provider transactions, 0 independent provider renewals and 0 steps proven in test mode**. [Service read-backs][services] · [Git read-back][source] · [Netlify deploy][production]
+
+## Landing at execution
+
+I checked the Round 26 task inputs, the R26-1 establishment and field or file presence at the local configuration destinations. The landing audit returned `DC_NMI_SANDBOX_MERCHANT_ID=ABSENT`, `DC_NMI_SANDBOX_PRIVATE_API_KEY=ABSENT`, `DC_NMI_SANDBOX_PUBLIC_TOKENIZATION_KEY=ABSENT`, `STORE_SHIPPING_METHOD=ABSENT`, and `STORE_SHIPPING_HANDLING_CENTS=ABSENT`. The isolated CLI created a local profile JSON during startup. Presence checks on its credential keys returned `ABSENT` and read no credential values. The approved merchant channel, internal QA plan and hosted Functions secret store were outside the observed surfaces. The current intake and R26-1 agree. Round 25 also closed **FORM AWAITING**, as its committed record states. The December 3 checkpoint concerns physical book receipt. [Executed intake checks][landing] · [R26-1 establishment][foundation] · [R25-4 execution][prior]
+
+| Pack item | Owner | Current landing and awaited input |
+| --- | --- | --- |
+| A · Authorized sandbox Sale and recurring capability | MERCHANT SIDE | NOT LANDED. Confirm one authorized Eagle Vision Payments account and its Sale and recurring scope. |
+| A · `DC_NMI_SANDBOX_MERCHANT_ID` | DAVID | NOT LANDED. Enter the matched field in the isolated Netlify Dev Functions process through the approved secure route. |
+| A · `DC_NMI_SANDBOX_PRIVATE_API_KEY` | DAVID | NOT LANDED. Enter the matched server-only field through the same route. |
+| A · `DC_NMI_SANDBOX_PUBLIC_TOKENIZATION_KEY` | DAVID | NOT LANDED. Enter the matched hosted test component field through the same route after namespace compatibility is confirmed. |
+| A · Hosted-field test namespace and sandbox redemption compatibility | MERCHANT SIDE | NOT LANDED. Confirm same-account issuance and REST sandbox redemption for the pinned hosted component. |
+| B · Sandbox approval, decline and ambiguous/failure scenario methods | MERCHANT SIDE | NOT LANDED. Supply each sanctioned provider method for the authorized account. |
+| B · Authorized provider test transaction reconciliation lookup | MERCHANT SIDE | NOT LANDED. Supply the permitted lookup or report, retrieval actor and result mapping. |
+| B · `BOOK1-PB`, `BOOK1-HC` | DAVID | NOT LANDED. Record case approvals for standard paperback and priority hardcover in the QA plan. |
+| B · `GIFT-BOX` | DAVID | NOT LANDED. Record case approvals for standard, priority and overnight Sales. The approved rates remain configured. |
+| B · `SHIRT-KIDS`, `SHIRT-ADULT` | DAVID | NOT LANDED. Approve each Sale with its separately approved test quote. |
+| B · All three Club tier first charges | DAVID | NOT LANDED. Approve Child, Family and Ministry/Homeschool first Sales under the supported contract. |
+| B · Linked Club renewal per tier | DAVID | NOT LANDED. Approve the supported independent method for each tier in the QA plan. |
+| B · Tampered client price | DAVID | NOT LANDED. Approve both cardless price cases in the QA plan. |
+| B · Decline and ambiguous/failure | DAVID | NOT LANDED. Approve each distinct provider scenario and its expected handling. |
+| B · Duplicate submission | DAVID | NOT LANDED. Approve same-checkout concurrent requests and original replay in the authorized sandbox. |
+| C · Card-hosted-fields first Sale and response contract | MERCHANT SIDE | NOT LANDED. Confirm the immediate first Sale and the distinct first transaction and subscription fields. |
+| C · Authorized linked-renewal operation or observation plus lookup | MERCHANT SIDE | NOT LANDED. Supply the approved independent operation, actor and retrieval path. |
+| C · Provider renewal record fields | MERCHANT SIDE | NOT LANDED. Supply the distinct renewal reference, original subscription link, amount, status and timestamp mapping. |
+| C · Secure operator access if needed | DAVID | NOT LANDED. Arrange access for the actor specified by the approved method where required. |
+| C · Original order and subscription linkage | ENGINEER | PENDING FIRST AUTHORIZED CHARGE for Child, Family and Ministry/Homeschool. Record each authorized first charge and reconcile the separately observed linked renewal. |
+| Independent shirt test quote | DAVID | NOT LANDED. Supply the separately approved method and amount through `STORE_SHIPPING_METHOD` and `STORE_SHIPPING_HANDLING_CENTS`. |
+| Production merchant account and VAR | MERCHANT SIDE | NOT LANDED. Set up Dustin Courageous LLC under Eagle Vision Payments. |
+| Approved guarded production Functions destination | ENGINEER | NOT LANDED. Prepare the guarded checkout and approved destination under the existing production gate. |
+| Secure production credential entry | DAVID | NOT LANDED. After account and runtime readiness, enter `DC_NMI_MERCHANT_ID`, `DC_NMI_PRIVATE_API_KEY`, and `DC_NMI_PUBLIC_TOKENIZATION_KEY` through the approved private route. |
+| Live-switch word, last | DAVID | HELD. Give the separate `DC_NMI_LIVE` word after provider proof, merchant setup, secure entry and engineering verification. |
+
+## Exact input pack re-issued
+
+I copied the R26-1 established pack byte-for-byte, carrying the five Sitting A rows, ten Sitting B rows, five Sitting C rows, the one-pass script and ruled merchandise terms. The checks returned `cmp exit=0`, both Git blobs `69e4811de520b014cf1f4ea7fb59e1948fb0607f` and both SHA-256 digests `743e67c91f2a702022b5d93802bb4655663c9dfab0f7cf989539f7588f9f7e2d`. The R25-4 copy resolved to the same Git blob. The canonical revision resolves its historical relative citations. No additional pack input was found. [Re-issued exact pack][pack] · [Canonical copy][canonical] · [Byte comparison][comparison]
+
+## Executed REHEARSALS
+
+| Check | Quoted execution |
+| --- | --- |
+| Revision and build | `git rev-parse HEAD` returned `91f436295b71418cff4cf538303a59e437826777` on the carried detached activation pin and `512be6123f688b9cb82915f9d20aeadec6311198` on detached PR #3. The Store source and package comparison returned `Code/package diff exit=0`. The pin includes the local `[dev]` block. The locked install printed `added 52 packages in 2s`. The build marker printed `{"commit":"91f436295b71418cff4cf538303a59e437826777"}`. Both tracked sources were exact. [Git output][source] · [Build output][build] |
+| Stock offline Netlify Dev | `netlify-cli/27.20.1 linux-x64 node-v24.22.3` printed `Loaded function store-preview`. Socket checks showed only `127.0.0.1:3999` and `127.0.0.1:48893` for the fixture. The normal caller returned `HTTP 200; revision=91f436295b71418cff4cf538303a59e437826777; payment.mode=sandbox_unavailable; payment.live=false; public component field=ABSENT`. The configured-mode assertion returned the expected exit `1`. Valid cardless checkout returned `HTTP 503 "sandbox_configuration_missing" • order absent`. The local default ledger remained absent and both listeners closed. [Offline preflight][preflight] · [Netlify Dev output][netlify] |
+| Exact PR #3 and activation pin units | Each local `npm test` run printed `tests 35`, `pass 35`, `fail 0` and `skipped 0`. Both included `concurrent sandbox checkouts claim and confirm one order on disk` and `only one concurrent payment can dispatch and a completed checkout replays the same order and subscription`. The transports in these tests are local doubles. [PR #3 unit output][unit] · [Activation pin unit output][pin-unit] |
+| Browser, Function and disk | Chromium opened `http://127.0.0.1:42251/store-preview/` on the exact activation pin in synthetic mode, backed by a temporary local ledger. Output included `Boundary production GET=404`, `Boundary branch-deploy GET=404` and `REHEARSAL PASS: checkout cases=10; local failure cases=2; cardless rejects=2; total fixture dispatches=13; independent provider renewals=0; real provider calls=0; blocked browser hosts=fonts.googleapis.com; external Node requests=0`. It ended `Teardown: Chromium and loopback listener closed; temporary ledger removed`. [Per-case browser REHEARSAL][rehearsal] · [Runner][runner] · [Six screenshot checks][screenshot-check] |
+
+## One pass in the carried order
+
+The ten synthetic browser approvals returned HTTP `201`. Each original replay returned `200` with the same order, with one fixture dispatch, zero cents actually charged and fulfillment disabled. Screenshots show synthetic receipts with local identifiers masked. [Per-case output][rehearsal]
+
+| Pack step | Current execution or hold | Exact genuine test step remaining |
+| --- | --- | --- |
+| 0 · Secure entry and approvals | All named sandbox fields absent. The case and method approvals lack intake evidence. | **MERCHANT SIDE** confirms A's account and compatibility, B's methods and lookup, and C's first Sale and renewal procedure. **DAVID** enters matched fields privately, records approved cases and arranges applicable access. |
+| 1 · Normal caller preflight | Stock REHEARSAL returned `HTTP 200 sandbox_unavailable` and `payment.live=false`. The public component field was absent. A valid cardless cart returned `HTTP 503 sandbox_configuration_missing` without an order. | **ENGINEER** repeats the normal isolated preflight after A lands. Verify `sandbox` mode, the expected public field, isolation and the intended ledger. Confirm authorized hosted fields after compatibility approval. |
+| 2 · Book One Sales | Paperback standard total/shipping `2298/799` cents. Hardcover priority `3498/1499`. [Paperback screenshot][paperback] | **DAVID** approves both cases. **MERCHANT SIDE** supplies sanctioned Sale method and lookup. **ENGINEER** verifies authorized hosted token redemption and reconciles each `/payments/sale` result. |
+| 3 · Gift Box | Standard total/shipping `8499/1500` cents, priority `9298/2299`, overnight `11499/4500`. [Standard][gift-standard] · [Priority][gift-priority] · [Overnight][gift-overnight] | **DAVID** approves the three Sales. **MERCHANT SIDE** supplies sanctioned method and lookup. **ENGINEER** reconciles each genuine Sale at the corresponding authorized amount. |
+| 3 · Shirts | Kids/adult merchandise `1999/2500` cents. Both synthetic responses returned `"shippingCents":null,"quote":"pending_approval"`. The exact-head fixture printed `Unset shirt quotes: HTTP 422`. [Kids shirt screenshot][shirt] | **DAVID** supplies both missing quote fields and approves both Sale cases. **MERCHANT SIDE** supplies the sanctioned method and lookup. **ENGINEER** verifies the approved quote before each Sale and reconciles the result. |
+| 4 · Club first charges | Child `999/999`, Family `1999/1999`, Ministry/Homeschool `4900/4900` first and monthly cents. All three reported `firstAndSubscriptionDistinct:true` and `clubAccess:"disabled"`. [Family screenshot][family] | **DAVID** approves each tier. **MERCHANT SIDE** supplies the A/B authority and lookup and C's first-Sale response contract. **ENGINEER** checks the original order, first transaction and separate subscription references for each `/subscriptions` result. |
+| 5 · Linked renewals | `HELD for authorized first charges, independent method and approved lookup for all three tiers`. Local monthlies and schedule presentation exercised. | **MERCHANT SIDE** supplies the independent renewal and authorized lookup/fields. **DAVID** approves the method and arranges any required access. **ENGINEER** matches each distinct provider renewal to its original order and subscription with amount, status and time. |
+| 6a · Server-owned prices | Both local runners returned HTTP `400` with `Send a preview request ID and a nonempty cart.` and `Choose a valid item and quantity for each cart line.`. The browser/Function run printed `Cardless validation added records=0; fixture dispatches=0`. | **DAVID** records approvals for both named cases. **ENGINEER** repeats the two approved cases in the configured isolated runtime. |
+| 6b · Decline and ambiguous failure | `HTTP 402 test_payment_declined` with “The test payment was declined. No test order was confirmed.” `HTTP 409 test_payment_unknown` with “The test result needs review. Keep this checkout ID and check again.” For each, identical replay preserved the outcome with `orders=0; subscriptions=0; fixture dispatches=1`. | **MERCHANT SIDE** supplies two independent supported methods and lookup. **DAVID** approves both. **ENGINEER** executes and reconciles both while retaining the original ambiguous checkout ID. |
+| 6c · Duplicate and original replay | `Duplicate: 1 HTTP 201; 7 HTTP 409 test_payment_pending; replay HTTP 200 same order/subscription; one fixture dispatch; one durable order claim and result; one subscription; charged cents=0; fulfillment disabled; Club access disabled`. Exact run pin is `91f436295b71418cff4cf538303a59e437826777`. | **DAVID** approves same-checkout overlap and replay. **MERCHANT SIDE** supplies authorized scope and lookup. **ENGINEER** verifies one genuine test transaction, one matching original order and subscription and no duplicate provider dispatch. Candidate landing belongs to R26-3. |
+| 7 · Post-credential reconciliation | The local browser receipt, Function result, temporary disk claim and result and identical replay agreed. Both local runtimes terminated after their runs. | **ENGINEER** reconciles the eligible authorized browser, Function, ledger and approved provider lookup, including each distinct linked renewal, and ends isolated secure injection. The guarded production verification follows the pack's separate live-only sequence. |
+
+## Launch-gate dispositions
+
+| Inventory gate | Round 26 disposition |
+| --- | --- |
+| Isolated sandbox startup and rehearsal | **READY · ENGINEER.** Scoped local startup and rehearsal ran again on the exact pin and PR #3. [Stock preflight][preflight] · [Browser and disk][rehearsal] |
+| Sitting C · Original order and subscription linkage | **NOT READY · ENGINEER · DIAGNOSED-AND-OWNED.** Three first charges and independently linked renewals await A/B authority and approvals, C's first-Sale and renewal contract and access, and sanctioned lookup and field mapping. After these inputs land, match each original order, initial transaction, distinct subscription and distinct observed renewal to the approved records. [Current landing][landing] · [Ordered cases][rehearsal] |
+| Authorized provider test-mode proof | **NOT READY · ENGINEER · DIAGNOSED-AND-OWNED.** The normal isolated caller stopped at `sandbox_unavailable`; configured mode requires matched secure fields, supported hosted namespace and authorized capability. Per-case approval, sanctioned methods and lookup remain outstanding. The Club path also needs the approved first-Sale and independent renewal method, and both shirts need the separately approved quote. Run eligible cases through the normal caller as these named inputs land. [Stock read-back][preflight] · [Pack][pack] |
+| Post-credential sandbox reconciliation | **NOT READY · ENGINEER · DIAGNOSED-AND-OWNED.** No eligible provider run or sanctioned transaction and renewal lookup was available. Once the authorized runs take place, verify original browser, Function and ledger results against provider evidence, independently link each renewal, then end isolated secret injection. [REHEARSAL][rehearsal] · [Pack][pack] |
+| Post-credential production verification | **NOT READY · ENGINEER · DIAGNOSED-AND-OWNED.** Production registers zero Functions. This verification depends on the approved guarded runtime and Functions secret destination, durable buyer-bound paid-state recovery with provider correlation, fulfillment and Club entitlements with signed renewals, merchant account and VAR, and David's secure production entry. Verify field presence by name and each operational safeguard once those prerequisites close. David's separate live-switch word remains last. [Production read-back][services] · [Live-only sequence][pack] |
+
+All activation-seam verdicts and owners carried forward. R26-3 owns the draft guard landing, production integration and production order-recovery dispositions. [Round 25 inventory][inventory] · [R26-1 establishment][foundation]
+
+[foundation]: https://github.com/eaglevisiondigital/dustincourageous/blob/72f98de88583c6c95f6ed7b14db2ceeef4f1b1b5/docs/audits/round26-r26-1/README.md
+[prior]: https://github.com/eaglevisiondigital/dustincourageous/blob/8d635c7590a2affa61368f41a272afe43f53dc25/docs/launch/2026-12-01-round25-nmi-activation.md
+[pack]: ./2026-12-01-round26-activation-input-pack.md
+[canonical]: https://github.com/eaglevisiondigital/dustincourageous/blob/372b0ea7196b31d88615ba5e7f5f753f546f6d22/docs/launch/2026-11-30-round22-activation-input-pack.md
+[inventory]: https://github.com/eaglevisiondigital/dustincourageous/blob/ad4a91de000cd5b16b8d629fb902f99406b5afef/docs/audits/round25-r25-5/launch-gate-inventory.md
+[production]: https://app.netlify.com/projects/dustincourageous/deploys/6aa23a457443fc00089deafe
+[services]: ../audits/round26-r26-4/service-readbacks.log
+[landing]: ../audits/round26-r26-4/landing.log
+[comparison]: ../audits/round26-r26-4/pack-comparison.log
+[source]: ../audits/round26-r26-4/source.log
+[build]: ../audits/round26-r26-4/build.log
+[netlify]: ../audits/round26-r26-4/netlify-dev.log
+[preflight]: ../audits/round26-r26-4/offline-preflight.log
+[unit]: ../audits/round26-r26-4/exact-pr3-unit.log
+[pin-unit]: ../audits/round26-r26-4/pinned-unit.log
+[rehearsal]: ../audits/round26-r26-4/rehearsal.log
+[runner]: ../audits/round26-r26-4/rehearsal.mjs
+[screenshot-check]: ../audits/round26-r26-4/screenshot-check.log
+[paperback]: ../audits/round26-r26-4/screenshots/book1-pb-standard.png
+[family]: ../audits/round26-r26-4/screenshots/club-family-standard.png
+[shirt]: ../audits/round26-r26-4/screenshots/shirt-kids-standard.png
+[gift-standard]: ../audits/round26-r26-4/screenshots/gift-box-standard.png
+[gift-priority]: ../audits/round26-r26-4/screenshots/gift-box-priority.png
+[gift-overnight]: ../audits/round26-r26-4/screenshots/gift-box-overnight.png
+$ git show origin/codex/r26-5:docs/audits/round26-r26-5/README.md
+Repository `eaglevisiondigital/dustincourageous` · remote `https://github.com/eaglevisiondigital/dustincourageous.git` · worktree `/workspace/work/r26-5` · `codex/r26-5` from R26-1's verified `main 57b37be469569b909095172de0cd5bc392a755b8`.
+
+# Round 26 final verification
+
+**NOT READY.** 36 READY / 36 NOT READY of 72 launch gates. The 36 open gates have 7 ENGINEER / 21 DAVID / 8 MERCHANT SIDE owners. The re-issued inventory contains all 72 gates, the separate PR #2 target decision, and all 24 named open David steps. The reconciliation returned `R26 verdict or owner changes: 0` and `Ownerless NOT READY gates: 0`. [Whole inventory and complete David list](launch-gate-inventory.md) · [Executed reconciliation](gate-reconciliation.log)
+
+**The site cannot take a payment.** The Netlify project's current ready deploy `6aa23a457443fc00089deafe` returned `"context":"production","branch":"main","commit_ref":"57b37be469569b909095172de0cd5bc392a755b8","available_functions":[]`. `git ls-tree` for Club, Supabase and Store Function paths on serving main returned zero paths. Club, Storefront and Payments stand **NOT READY**. [Executed provider and GitHub read-back](provider-and-refs.log) · [Netlify deployment][prod]
+
+## Final GitHub read-back
+
+| Ref | Head and standing |
+| --- | --- |
+| `main` | `57b37be469569b909095172de0cd5bc392a755b8` |
+| `build/adventure-club-app` | `29301138b40644a9f38973048834c656b497b1a9` |
+| PR #2 | `ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2`, open draft, `merged:false`, base `build/adventure-club-app` at `29301138b40644a9f38973048834c656b497b1a9`. [PR #2][pr2] |
+| PR #3 | `512be6123f688b9cb82915f9d20aeadec6311198`, open draft, `merged:false`, base `main` at `57b37be469569b909095172de0cd5bc392a755b8`. [PR #3][pr3] |
+| `codex/r26-1` | `72f98de88583c6c95f6ed7b14db2ceeef4f1b1b5`. [Foundation][r1] |
+| `codex/r26-2` | `910003a73650643826038015011187e84d793a78`. [Shields, portable patch and rendered evidence][r2] |
+| `codex/r26-3` | `1cc1ac64f664bbfded1874aaa5838f153d652e09`. [Seven engineering dispositions and validator][r3] |
+| `codex/r26-4` | `9ecb5e799bf0761363014e372f9ad992daf6b5a3`. [Activation execution and exact carried pack][r4] |
+
+R26-1 closed **HELD AT DAVID TARGET RULING**. Zero merges and zero retargets executed. David passed the Club walkthrough at 01:55 CST on December 1, 2026. His separate 01:56 CST authorization was “Club test passed, merge PR #2”. The target decision remains **STILL WAITING**. Both ruled forms and their effect are carried in the separate decision row. GitHub returned the same PR numbers, states, targets and heads established by R26-1. [R26-1 merge ruling check][r1] · [Decision row](launch-gate-inventory.md#pr-2-target-decision) · [Provider read-back](provider-and-refs.log)
+
+`git rev-list --parents` returned one direct main-based commit for R26-1, R26-2 and R26-4 and the two linear main-based R26-3 commits through `27bf7bb2eabfc1f58ed7f0bd68f99c4a7f33072a`. Each returned `merge commits=0`. The Round 26 ancestry excludes work from the stopped Round 12 duplicate `6b0ceea9`. [Executed ancestry and ref read-back](provider-and-refs.log) · [R26-1 source and exclusion record][r1]
+
+## Ruled prices and shipping
+
+The exact PR #3 build returned revision marker `{"commit":"512be6123f688b9cb82915f9d20aeadec6311198"}`. The fresh local GET returned `HTTP 200, mode=synthetic, live=false`. Each shipping default has its own observed source-line and quote record on exact PR #3 and the isolated activation pin `91f436295b71418cff4cf538303a59e437826777`. [Exact build and cache diagnostic](store-build.log) · [Per-line source read-back](standing.log) · [Executed quote and catalog output](store-standing.log)
+
+| Ruling | Observed read-back |
+| --- | --- |
+| Gift Box standard $15 per box | Both shipping modules returned `standard: 1500`. Both quote runs returned `configured=1500 cents; one box=1500; two boxes=3000`. |
+| Gift Box priority $22.99 per box | Both shipping modules returned `priority: 2299`. Both quote runs returned `configured=2299 cents; one box=2299; two boxes=4598`. |
+| Gift Box overnight $45 per box | Both shipping modules returned `overnight: 4500`. Both quote runs returned `configured=4500 cents; one box=4500; two boxes=9000`. |
+| Book standard $7.99 per book | Both shipping modules returned `bookStandardPerBookCents: 799`. Both quote runs returned `one book=799; two books=1598`. The PR #3 build contains this text in its local `books.html` output. |
+| Book priority $14.99 for one book | Both shipping modules returned `bookPriorityPerBookCents: 1499`. Both quote runs returned `one book=1499` and rejected two with “Priority shipping is available only when the cart contains one book.” The PR #3 local build carries the one-book scope. David owns expanded terms if desired. |
+| Club monthly $9.99 child / $19.99 family / $49 ministry or homeschool | Exact PR #3 catalog returned `999/1999/4900` cents per month. Exact PR #2 `shared/club-membership-tiers.json` matches and `PaidMembershipTiers` is bound into signup `App.tsx:346` and `FamilySettings.tsx:392`. Club engineering owns landing on an authorized Club-bearing target. The current unmerged target lacks this shared configuration. |
+| T-shirts $19.99 kids / $25 adult | Exact PR #3 catalog returned `SHIRT-KIDS: 1999 cents`, `SHIRT-ADULT: 2500 cents`. Both draft static pages quote the prices. Main and the Club legacy gear files lack both amounts. Marketing release engineering owns the authorized serving placement and verification. David owns the separate shirt test quote and Sale approvals. |
+| Gift Box $69.99 plus shipping and handling | Exact PR #3 catalog returned `GIFT-BOX: 6999 cents`. Both static copies on PR #3, the activation pin, the R26-3 main-based source at `27bf7bb2`, and the isolated Club legacy candidate at `5c159be2` quote the price, all three rates, and “Website ordering is not open yet.” Main and both standing Club refs still use the two legacy announcement placeholders. Marketing release engineering owns authorization-dependent landing and hosted read-back. |
+
+## Locked returns placements
+
+David’s exact policy is **“All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.”** The source log quotes each known insertion with its repository path and line. [Executed exact-path checks](standing.log)
+
+| Exact tree or build | Placement and state |
+| --- | --- |
+| Club PR #2 `ade4bb83` | Six placements verified. Root and `dustin-courageous-netlify/` policy paragraphs match. `shared/returns-policy.json` supplies the Family Store cart, canceled checkout return, and Orders & Fulfillment bindings. The same-source guardian fixture remains recorded on the exact PR #2 pin. [Current source read-back](standing.log) · [Exact-head guardian fixture][club-fixture] |
+| Store PR #3 `512be612` | Eight placements verified. Root and mirror policy paragraphs, `returns-policy.cjs` runtime text, API policy field, checkout review, persisted order, receipt, and the built `/store-preview/policy.html#returns-policy` matched. R26-3's isolated order/receipt REHEARSAL returned `HTTP 201 payment_gated`, `charged=0`, `fulfillment=disabled` and exact policy. [Current source and build read-back](standing.log) · [Current isolated API GET](store-standing.log) · [Exact draft order/receipt run][store-fixture] |
+| Activation pin `91f43629` | Both static policy sections and the separate constant and source bindings match. The shared Store source comparison from R26-4 returned exit `0`. [Current source read-back](standing.log) · [R26-4 execution][r4] |
+| R26-3 candidates `27bf7bb2` and `5c159be2` | Both root and mirror policy paragraphs match in each tree. The main-based source recorded `25/25 marketing pages passed`. The isolated Club candidate changes only its legacy Gift Box placement. [Current source read-back](standing.log) · [R26-3 route and wording checks][r3] |
+| Serving main `57b37be` and Club base `29301138` | Both static files on each tree retain “Shipping and return details will be published before direct website orders open.” The log quotes the full paragraphs. The unmerged Club base lacks the shared policy and bindings from the draft. Marketing release engineering owns the serving copy landing and hosted verification. Club engineering owns the approved Club landing. [Current source read-back](standing.log) |
+
+Hosted probes for the production homepage and returns, Gift Box and gear paths returned `CONNECT tunnel failed, response 403`, `HTTP 000`, and exit `56`. DT owns independent hosted route read-back from a reachable route. The serving revision and absence of deployed Functions are established by current Netlify metadata. [Executed route probes](hosted-routes.log) · [Current provider output](provider-and-refs.log)
+
+## Kid Adventure Home shields
+
+R26-2 closed **FORM EXECUTE / NOT FIXED** on the standing Club refs. `git grep` still found the rectangular WebP at PR #2 `App.tsx:913` and `build/adventure-club-app` `App.tsx:905`. `codex/r26-2` at `910003a73650643826038015011187e84d793a78` contains the portable patch and two native-scale after captures. I verified the screenshot blobs on GitHub's fetched head and reproduced the detached tree `9498044f44f888e9e8900aa4e329963fc15e9ea2` of `3ac4939887867106efba3e5d0c57b2f5091f0ae7` from its portable patch. The exact local Vite preview at `http://127.0.0.1:43327/` returned `HTTP 200`, `template=dc-global-v1`, `profiles=3`, and `pageErrors=0` at 1440 × 960 and 390 × 844. R26-2's pixel comparison returned `2438160` desktop and `1085397` mobile pixels outside the shield area identical. The preview used synthetic household data and the crops contain the art and surrounding background. David owns the target ruling, DT owns target reconciliation, and the Club engineer owns authorized application and desktop/mobile preview recapture. [Desktop after capture][shield-desktop] · [Mobile after capture][shield-mobile] · [Original handoff][r2] · [Current blob and source read-back](shield-record.log) · [Independent reproduction](candidate-readback.log)
+
+## Child safety, retention and content
+
+The standing rule forbids direct messages between a child and any adult outside the family and forbids non-monitored adult–child conversation. Child-targeted church content goes to the family thread with the child tagged. Household messaging uses one family thread with guardian-controlled child permissions and full parent visibility for verified household members only. Church enrollment is church-invited and guardian-approved. Minister access requires an explicit per-group role. Messages are visible in the thread for 60 days. Moderation and safety records are archived for 12 months. Rewards and trophies are permanent in the trophy room. Account deletion requires full deletion. Prayers begin exactly `Dear God,`. Content excludes occult, horror and fear as entertainment. The devil is never presented as admirable or victorious. [Standing rule source and recovered context][r1]
+
+The current source audit identified 25 changed marketing HTML files on R26-3 and zero changed application source paths on the other delivery branches. The audited candidate source contains the three shield assets and the narrow renderer, CSS and test change, two legacy Gift Box copy edits, and the exact prayer migration, regression and form change. The marketing text, shield source, legacy Gift Box copy and prayer form returned zero child-safety, retention and prohibited-theme matches in their scoped checks. The prayer patch returned zero changed public artwork or seed paths. The migration adds literal prefix checks and changes no child messaging, tagging, moderation, retention, trophy or deletion path. The separate app build owns app implementation and acceptance of the messaging and retention policy. [Executed changed-source and content audit](safety.log)
+
+I reproduced all three candidate trees from the exact delivered patch bytes and exact PR #2 base. The shield candidate's `node --experimental-strip-types --test` command covering template, skin, book actions, parent approvals, session transitions and group membership returned `tests 51`, `pass 51`, `fail 0`. The prayer candidate's admin, parent, session, group and family action command returned `tests 42`, `pass 42`, `fail 0`. Guardian scoping, fail-closed foreign and inactive rows, workspace switching, and group restrictions are asserted by those runs. [Shield and access regression output](candidate-readback.log) · [Prayer candidate access and admin output](prayer-context-tests.log)
+
+**Prayer validator, FORM EXECUTE.** R26-3 reported “DIAGNOSED-AND-FIXED on the isolated candidate. Landing is pending.” Its exact PR #2-derived candidate `bd0d948e0697ad6f3520fbd3c260b6c80af40058` reproduced tree `4d48411113682d25af4195795c4ca7d5f86cf073`. Its PostgreSQL run returned 47 passing cases and `Fixed SQL exit=0`. In each save path, `Dear God,` and `Dear God,` followed by a body were accepted. Lowercase, uppercase, double space, space before comma, leading space, embedded and leading tabs, a leading newline, nonbreaking space and the missing comma were rejected with `rejected exact opening`. `Dear Jesus,` returned `rejected Jesus address`. Stored fixture variants triggered each of the three preflight errors. The admin launch-security run returned `checks_passed 16`, and the R26-3 full Club suite returned `tests 348`, `pass 348`, `fail 0`. Standing PR #2 still carries the historical flexible matcher. Club engineering owns authorized landing and migration. The Club database owner verifies real structured prayer records under the approved route and names any violation by record and field. [Cases and source reproduced](handoff-proof-readbacks.log) · [Full SQL output][prayer-sql] · [R26-3 validator execution][r3] · [Current tree reproduction](candidate-readback.log)
+
+**Separate historical Book One defect.** Exact PR #2 `club-app/DIGITAL_BOOK_READER.md:80` records “The prayer on PDF page 37 opens with `Jesus,`.” `git ls-tree` returned zero copies of the historical production proof PDF. David/content production supplies the corrected edition artwork with `Dear God,`. Club engineering verifies the exact page before publication. [Source proof record][artwork] · [Current read-back](safety.log)
+
+## Activation and December 3 checkpoint
+
+R26-4 closed **FORM AWAITING**. Both pack Git blobs read `69e4811de520b014cf1f4ea7fb59e1948fb0607f`, matching the exact established input pack. The stock offline caller returned `HTTP 200`, `sandbox_unavailable` and `payment.live=false`. Exact PR #3 and the activation pin each returned `tests 35`, `pass 35`, `fail 0`. Isolated browser and Function REHEARSAL returned 10 checkout cases, 2 local failure cases, 2 cardless rejects, zero real provider calls and zero independent provider renewals. The duplicate REHEARSAL returned `1 HTTP 201; 7 HTTP 409 test_payment_pending; replay HTTP 200 same order/subscription; one fixture dispatch; one durable order claim and result`. Zero steps have genuine NMI test-mode proof. The authorized sandbox account and matched secure entry, sanctioned methods and lookup, David's approved cases and linked renewal method, and the merchant account and VAR setup remain gated. [Current per-handoff read-back](handoff-proof-readbacks.log) · [Execution, exact inputs and owners][r4] · [Every open owner row](launch-gate-inventory.md)
+
+The sole checkpoint is armed for 100 Book One copies due on hand Thursday, December 3, 2026 at 11:59 p.m. Central. The checkpoint still reads `| Confirmation source | |` and `| Count physically confirmed | |`. The edition-matched ASIN or Amazon URL, edition-specific KDP Bookshelf screenshots, 100-copy order and shipment confirmation, and physical receipt and count each remain **NOT ARRIVED** in the established record. David supplies evidence and confirms the physical count. Engineering reconciles and enters it via the canonical closing step. [Current field and intake read-back](checkpoint.log) · [Canonical checkpoint][checkpoint] · [R26-1 intake][r1]
+
+The Round 25 standalone task transcript returned `403 Forbidden` with `Domain forbidden`. DT owns transcript-only evidence. R26-1 recovered the five committed closures and 72-gate inventory through GitHub. It recorded 29 inline images including the separate defect screenshot and 28 unique Q1 manifest names. The interface exposes no per-image filename binding. DT owns confirming that correspondence when available. [R26-1 transcript and attachment record][r1]
+
+[prod]: https://app.netlify.com/projects/dustincourageous/deploys/6aa23a457443fc00089deafe
+[pr2]: https://github.com/eaglevisiondigital/dustincourageous/pull/2
+[pr3]: https://github.com/eaglevisiondigital/dustincourageous/pull/3
+[r1]: https://github.com/eaglevisiondigital/dustincourageous/blob/72f98de88583c6c95f6ed7b14db2ceeef4f1b1b5/docs/audits/round26-r26-1/README.md
+[r2]: https://github.com/eaglevisiondigital/dustincourageous/blob/910003a73650643826038015011187e84d793a78/docs/audits/round26-r26-2/README.md
+[r3]: https://github.com/eaglevisiondigital/dustincourageous/blob/1cc1ac64f664bbfded1874aaa5838f153d652e09/docs/audits/round26-r26-3/README.md
+[r4]: https://github.com/eaglevisiondigital/dustincourageous/blob/9ecb5e799bf0761363014e372f9ad992daf6b5a3/docs/launch/2026-12-01-round26-nmi-activation.md
+[club-fixture]: https://github.com/eaglevisiondigital/dustincourageous/blob/bc7c7bf2cadc9c485c815b94ee67464a48382446/docs/audits/round22-r22-5/club-390.log
+[store-fixture]: https://github.com/eaglevisiondigital/dustincourageous/blob/1cc1ac64f664bbfded1874aaa5838f153d652e09/docs/audits/round26-r26-3/store.log
+[shield-desktop]: https://github.com/eaglevisiondigital/dustincourageous/blob/910003a73650643826038015011187e84d793a78/docs/audits/round26-r26-2/screenshots/after-1440.png
+[shield-mobile]: https://github.com/eaglevisiondigital/dustincourageous/blob/910003a73650643826038015011187e84d793a78/docs/audits/round26-r26-2/screenshots/after-390.png
+[prayer-sql]: https://github.com/eaglevisiondigital/dustincourageous/blob/1cc1ac64f664bbfded1874aaa5838f153d652e09/docs/audits/round26-r26-3/prayer-sql.log
+[artwork]: https://github.com/eaglevisiondigital/dustincourageous/blob/ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2/club-app/DIGITAL_BOOK_READER.md#L80
+[checkpoint]: https://github.com/eaglevisiondigital/dustincourageous/blob/41448a4257ec6515f2d4c721b769134fa607720f/docs/launch/2026-11-29-round7-book-one-checkpoint.md#thursday-december-3-checkpoint
