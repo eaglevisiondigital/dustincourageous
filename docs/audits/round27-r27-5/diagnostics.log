@@ -1,0 +1,16 @@
+$ node --experimental-strip-types --test <19 files> before dependency installation
+Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@supabase/supabase-js' imported from /workspace/work/r27-5-scratch/club-shield/club-app/tests/familyActivityHistory.test.mjs
+ℹ tests 132
+ℹ pass 129
+ℹ fail 3
+$ npm ci --ignore-scripts --no-audit --no-fund with the default global cache
+npm error enoent ENOENT: no such file or directory, mkdir '/home/agent/.npm/_cacache'
+Correction: installed the locked dependencies with --cache in writable scratch. All three final test logs show 142 pass, 0 fail.
+
+$ node check-rates.mjs <PR #3 pin> <checkout> with initial interval encoding assertion
+'month' !== 'monthly'
+Correction: the exact shared tier data uses the enum month for monthly billing. Verified month in both Store runtime assertions.
+
+$ python3 scope.py with initial full migration match assertion
+R27-3 prayer migration child-safety/retention child-safety/retention: matches=8
+Correction: matched all eight lines to identical baseline bootstrap lines before checking for introduced lines. The final result quotes both counts.

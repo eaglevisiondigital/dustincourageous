@@ -1,0 +1,42 @@
+$ python3 inventory.py (parse pinned Round 26 and Round 27 handoff records; read back rendered table)
+72/72 gate names, order, Round 26 verdict and owner matched
+Round 27: 36 READY, 36 NOT READY, 7 ENGINEER / 21 DAVID / 8 MERCHANT SIDE open, ownerless=0
+Verdict or owner changes: 0. PR #2 target decision outside the 72 gates.
+All seven engineer-owned open gates cite R27-3. The four activation overlap rows also cite R27-4.
+Complete David list: 24 named steps, all 21 open David gates plus three separately tracked items
+  ENGINEER: Sitting C · Original order and subscription linkage
+  ENGINEER: Production marketing copy and honesty
+  ENGINEER: Production and closed-session reconciliation
+  ENGINEER: Guarded Store production runtime and secret destination
+  ENGINEER: Authorized provider test-mode proof
+  ENGINEER: Post-credential sandbox reconciliation
+  ENGINEER: Post-credential production verification
+  DAVID: Sitting A · `DC_NMI_SANDBOX_MERCHANT_ID`
+  DAVID: Sitting A · `DC_NMI_SANDBOX_PRIVATE_API_KEY`
+  DAVID: Sitting A · `DC_NMI_SANDBOX_PUBLIC_TOKENIZATION_KEY`
+  DAVID: Sitting B · `BOOK1-PB`, `BOOK1-HC`
+  DAVID: Sitting B · `GIFT-BOX`
+  DAVID: Sitting B · `SHIRT-KIDS`, `SHIRT-ADULT`
+  DAVID: Sitting B · `CLUB-CHILD`, `CLUB-FAMILY`, `CLUB-MINISTRY` first charges
+  DAVID: Sitting B · Linked Club renewal per tier
+  DAVID: Sitting B · Tampered client price
+  DAVID: Sitting B · Decline and ambiguous/failure
+  DAVID: Sitting B · Duplicate submission
+  DAVID: Sitting C · Secure operator access if needed
+  DAVID: T-shirt isolated test quote
+  DAVID: White T-shirt sample approval
+  DAVID: Multi-book priority delivery terms
+  DAVID: Book One 100-copy physical inventory
+  DAVID: Q2 Book One ASIN or Amazon listing URL
+  DAVID: Q2 edition-specific KDP Bookshelf screenshots
+  DAVID: Q2 100-copy order and shipment evidence
+  DAVID: Secure production credential entry
+  DAVID: Live-switch word, last
+  MERCHANT SIDE: Sitting A · Authorized sandbox Sale and recurring capability
+  MERCHANT SIDE: Sitting A · Hosted-field test namespace and sandbox redemption compatibility
+  MERCHANT SIDE: Sitting B · Sandbox approval, decline and ambiguous/failure scenario methods
+  MERCHANT SIDE: Sitting B · Authorized provider test transaction reconciliation lookup
+  MERCHANT SIDE: Sitting C · Card-hosted-fields first Sale and response contract
+  MERCHANT SIDE: Sitting C · Authorized linked-renewal operation or observation plus lookup
+  MERCHANT SIDE: Sitting C · Provider renewal record's distinct reference, subscription link, amount, status and time
+  MERCHANT SIDE: Dustin Courageous merchant account and VAR

@@ -1,0 +1,32 @@
+$ git -C /workspace/work/r27-4-pr3 rev-parse HEAD
+512be6123f688b9cb82915f9d20aeadec6311198
+$ node check-rates.mjs 512be6123f688b9cb82915f9d20aeadec6311198 /workspace/work/r27-4-pr3
+Exact checkout: 512be6123f688b9cb82915f9d20aeadec6311198
+shipping.mjs:12 standard: 1500; one box=1500, two boxes=3000 cents
+shipping.mjs:12 priority: 2299; one box=2299, two boxes=4598 cents
+shipping.mjs:12 overnight: 4500; one box=4500, two boxes=9000 cents
+Book shipping cents: standard one=799, two=1598; priority one=1499; priority two rejected
+Catalog GIFT-BOX: 6999 cents
+Catalog SHIRT-KIDS: 1999 cents
+Catalog SHIRT-ADULT: 2500 cents
+Catalog CLUB-CHILD: 999 cents monthly
+Catalog CLUB-FAMILY: 1999 cents monthly
+Catalog CLUB-MINISTRY: 4900 cents monthly
+Store catalog returns: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+Built static policy exact match: /workspace/work/r27-4-pr3/store-preview-dist/store-preview/policy.html
+$ git -C /workspace/work/r27-4-pin rev-parse HEAD
+91f436295b71418cff4cf538303a59e437826777
+$ node check-rates.mjs 91f436295b71418cff4cf538303a59e437826777 /workspace/work/r27-4-pin
+Exact checkout: 91f436295b71418cff4cf538303a59e437826777
+shipping.mjs:12 standard: 1500; one box=1500, two boxes=3000 cents
+shipping.mjs:12 priority: 2299; one box=2299, two boxes=4598 cents
+shipping.mjs:12 overnight: 4500; one box=4500, two boxes=9000 cents
+Book shipping cents: standard one=799, two=1598; priority one=1499; priority two rejected
+Catalog GIFT-BOX: 6999 cents
+Catalog SHIRT-KIDS: 1999 cents
+Catalog SHIRT-ADULT: 2500 cents
+Catalog CLUB-CHILD: 999 cents monthly
+Catalog CLUB-FAMILY: 1999 cents monthly
+Catalog CLUB-MINISTRY: 4900 cents monthly
+Store catalog returns: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+Built static policy exact match: /workspace/work/r27-4-pin/store-preview-dist/store-preview/policy.html

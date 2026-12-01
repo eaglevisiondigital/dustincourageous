@@ -1,0 +1,16 @@
+$ GitHub get_pr_info(repository_full_name=eaglevisiondigital/dustincourageous, pr_number=2)
+{"number":2,"state":"open","draft":true,"merged":false,"base":"build/adventure-club-app","base_sha":"29301138b40644a9f38973048834c656b497b1a9","head":"handoff/02-club-merge-readiness","head_sha":"ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2","merged_at":null}
+$ GitHub get_pr_info(repository_full_name=eaglevisiondigital/dustincourageous, pr_number=3)
+{"number":3,"state":"open","draft":true,"merged":false,"base":"main","base_sha":"57b37be469569b909095172de0cd5bc392a755b8","head":"work/dustin-store-preview","head_sha":"512be6123f688b9cb82915f9d20aeadec6311198","merged_at":null}
+$ Netlify get_projects(projectNameSearchValue=dustincourageous)
+{"name":"dustincourageous","currentDeploy":{"state":"current","currentDeploy":{"id":"6aa23a457443fc00089deafe","state":"ready"}}}
+$ Netlify get_deploy(6aa23a457443fc00089deafe)
+{"id":"6aa23a457443fc00089deafe","state":"ready","context":"production","branch":"main","commit_ref":"57b37be469569b909095172de0cd5bc392a755b8","available_functions":[],"summary":["No functions deployed","No edge functions deployed"]}
+$ Netlify open_deployments(dustincourageous), then get_deploy for each returned Store preview.
+{"id":"6b0e27bdd909d2287fbd374d","state":"ready","context":"deploy-preview","branch":"work/dustin-store-preview","commit_ref":"512be6123f688b9cb82915f9d20aeadec6311198","available_functions":[{"name":"store-preview","routes":["/api/store-preview"]}],"review_id":3}
+{"id":"6b0dbd4aba8d6a3f48b6ba5d","state":"ready","context":"deploy-preview","branch":"work/dustin-store-preview","commit_ref":"e880e9da5fc385eea378bc6c108d10d1fad89d20","available_functions":[{"name":"store-preview","routes":["/api/store-preview"]}],"review_id":3}
+{"id":"6b0d7210860a99f5f226e063","state":"ready","context":"deploy-preview","branch":"work/dustin-store-preview","commit_ref":"3b3504de19719d7b0938a49e8c86ee7dc2a5529c","available_functions":[{"name":"store-preview","routes":["/api/store-preview"]}],"review_id":3}
+{"id":"6b0ca60ecc5886b0185499ee","state":"ready","context":"deploy-preview","branch":"work/dustin-store-preview","commit_ref":"02c141852c5d71665feffe0e977dd1546efb9b42","available_functions":[{"name":"store-preview","routes":["/api/store-preview"]}],"review_id":3}
+{"id":"6b0c804f88f246e8ce3df4eb","state":"ready","context":"deploy-preview","branch":"work/dustin-store-preview","commit_ref":"9aa30f46883c246e3e45f574a2faff54dadef01c","available_functions":[{"name":"store-preview","routes":["/api/store-preview"]}],"review_id":3}
+$ Netlify get_deploy(6b0e27bdd909d2287fbd374d) date and preview metadata
+{"id":"6b0e27bdd909d2287fbd374d","state":"ready","created_at":"2026-12-01T01:49:49.256Z","updated_at":"2026-12-01T01:50:10.509Z","published_at":null,"context":"deploy-preview","branch":"work/dustin-store-preview","commit_ref":"512be6123f688b9cb82915f9d20aeadec6311198","review_id":3,"deploy_ssl_url":"https://deploy-preview-3--dustincourageous.netlify.app"}

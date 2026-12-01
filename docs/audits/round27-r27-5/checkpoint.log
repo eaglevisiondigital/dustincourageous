@@ -1,0 +1,24 @@
+$ git show <pin>:docs/launch/2026-11-29-round7-book-one-checkpoint.md and read active checkpoint section
+## Thursday, December 3 checkpoint
+
+**Current status — Awaiting David's order and shipment evidence and physical receipt confirmation.** David supplies the records and confirms the physical count. Engineering matches the Book One edition and quantities across the records, then records receipt below. The 100-copy checkpoint passes when David confirms physical receipt of at least 100 Book One copies by the end of Thursday, December 3. An order, shipment or estimated delivery is evidence of its own stage only.
+
+| Field | Entry |
+| --- | --- |
+| Confirmation source | |
+| Confirmation date and time received, Central | |
+| Edition or format | |
+| Count ordered | |
+| Count shipped | |
+| Expected or actual delivery date | |
+| Count physically confirmed | |
+| Evidence filing location and reference | |
+
+This checkpoint is armed for Thursday, December 3, 2026 at 11:59 p.m. Central. At that time, enter **Book One inventory unconfirmed** in the checkpoint log if evidence or physical receipt is missing. Enter **Book One inventory shortfall** and the confirmed count and shortage if physical receipt is confirmed below 100 copies. Record which proof is missing, who owns the follow-up and when the count was checked. This flag gates claims that books are on hand and fulfillment promises. David owns physical count confirmation and the source evidence. The engineer records the flag and any follow-up. Checkout activation follows the merchant and gateway sequence independently.
+
+| Checkpoint log | Entry |
+| --- | --- |
+| Status or flag | |
+| Date and time checked, Central | |
+| Missing evidence or confirmed shortfall | |
+| Follow-up owner | |

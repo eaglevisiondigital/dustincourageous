@@ -1,0 +1,165 @@
+$ python3 scope.py
+git diff --name-only 57b37be469569b909095172de0cd5bc392a755b8 8d601c54a448cc86037c2f2e92c92f3f41fd9cf4: R27-1 total=7, runtime/test paths=0
+git diff --name-only ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 23e30b21309a8b6eed44bf86a0e49cf56535f396: R27-2 total=21, runtime/test paths=6
+  club-app/public/assets/approved-ui/faith-courage-victory-courage.png
+  club-app/public/assets/approved-ui/faith-courage-victory-faith.png
+  club-app/public/assets/approved-ui/faith-courage-victory-victory.png
+  club-app/src/App.tsx
+  club-app/src/approved-skin.css
+  club-app/tests/approvedSkin.test.mjs
+git diff --name-only ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 a45595e823d37e3c19f8d6ebebb887c44db0efa1: R27-3 total=12, runtime/test paths=5
+  club-app/src/components/FamilyFaithAdmin.tsx
+  dustin-courageous-netlify/gift-box.html
+  gift-box.html
+  supabase/migrations/20261201103739_enforce_exact_prayer_opening.sql
+  supabase/tests/prayer_opening_regression.sql
+git diff --name-only 57b37be469569b909095172de0cd5bc392a755b8 82640a3034c00caccb77a670a5eaad7aab0fe488: R27-4 total=22, runtime/test paths=0
+R27-2 shield alt order: ['Faith.', 'Courage.', 'Victory.']
+R27-2 changed JSX/CSS child-safety/retention: matches=0
+R27-2 changed JSX/CSS prohibited theme: matches=0
+R27-2 release and rendered revision Club subtree are identical.
+after-1440.png f6f3e461737b1907f3aca6b3bb031c9bc51d8f57 67437 bytes
+after-390.png 5030f7d0fe10d17d57331892db1f1a2f5d718067 41047 bytes
+after-1440-hero.png 640908184d85e7f08cac4ae48497b85bd18daf68 838048 bytes
+after-390-hero.png f75c9d3ed767486e0947ce5744ccae43eb97d51b 284974 bytes
+R27-3 Family Faith addition: p_prayer_prompt:prayer.trimEnd()||undefined,
+R27-3 Family Faith edit child-safety/retention: matches=0
+R27-3 Family Faith edit prohibited theme: matches=0
+R27-3 prayer migration security/theme lines identical to baseline: 8/8
+R27-3 prayer migration newly added or changed lines child-safety/retention: matches=0
+R27-3 prayer migration newly added or changed lines prohibited theme: matches=0
+supabase/migrations/20261201103739_enforce_exact_prayer_opening.sql:24: if v_prayer is null or not starts_with(v_prayer, 'Dear God,') then
+supabase/migrations/20261201103739_enforce_exact_prayer_opening.sql:157: or not starts_with(v_prayer, 'Dear God,') then
+supabase/migrations/20261201103739_enforce_exact_prayer_opening.sql:207: or not starts_with(v_prayer, 'Dear God,') then
+supabase/migrations/20261201103739_enforce_exact_prayer_opening.sql:287: and not starts_with(dd.prayer_prompt, 'Dear God,');
+supabase/migrations/20261201103739_enforce_exact_prayer_opening.sql:487: select 1 from public.prayer_prompts where prompt_text is not null and not starts_with(prompt_text, 'Dear God,')
+supabase/migrations/20261201103739_enforce_exact_prayer_opening.sql:489: select 1 from public.devotional_days where prayer_prompt is not null and btrim(prayer_prompt)<>'' and not starts_with(prayer_prompt, 'Dear God,')
+supabase/migrations/20261201103739_enforce_exact_prayer_opening.sql:491: select 1 from public.family_faith_guides where prayer_prompt is not null and btrim(prayer_prompt)<>'' and not starts_with(prayer_prompt, 'Dear God,')
+R27-3 changed approved artwork, recovery seed or recovery schema paths: 0
+R27-3 historical Book One record:
+  line 80 The prayer on PDF page 37 opens with `Jesus,`. Final artwork must open with
+R27-3 legacy Gift Box: 2 HTML files, 2 changed/additional visible text nodes
+  2x $69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.
+R27-3 legacy Gift Box child-safety/retention: matches=0
+R27-3 legacy Gift Box prohibited theme: matches=0
+R27-3 audited staged marketing: 25 HTML files, 34 changed/additional visible text nodes
+  2x $69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.
+  2x All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+  2x Direct website orders are currently closed. The following policy applies to future direct website orders. Book purchases through third-party retailers or publishing platforms follow their applicable shipping and return policies.
+  2x Explore Books
+  1x Get Book #1 Updates
+  25x Get Pre-Order Updates
+R27-3 audited staged marketing child-safety/retention: matches=0
+R27-3 audited staged marketing prohibited theme: matches=0
+Final price and returns placement checks:
+serving main 57b37be469569b909095172de0cd5bc392a755b8
+  gift-box.html Gift Box placements=0
+  shipping-returns.html locked returns placements=0
+  gear.html both ruled shirts: 0
+  dustin-courageous-netlify/gift-box.html Gift Box placements=0
+  dustin-courageous-netlify/shipping-returns.html locked returns placements=0
+  dustin-courageous-netlify/gear.html both ruled shirts: 0
+Club build 29301138b40644a9f38973048834c656b497b1a9
+  gift-box.html Gift Box placements=0
+  shipping-returns.html locked returns placements=0
+  gear.html both ruled shirts: 0
+  dustin-courageous-netlify/gift-box.html Gift Box placements=0
+  dustin-courageous-netlify/shipping-returns.html locked returns placements=0
+  dustin-courageous-netlify/gear.html both ruled shirts: 0
+PR #2 ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2
+  gift-box.html Gift Box placements=0
+  shipping-returns.html locked returns placements=1
+    line 7: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+  gear.html both ruled shirts: 0
+  dustin-courageous-netlify/gift-box.html Gift Box placements=0
+  dustin-courageous-netlify/shipping-returns.html locked returns placements=1
+    line 6: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+  dustin-courageous-netlify/gear.html both ruled shirts: 0
+  shared tier values: 999/1999/4900 cents per month; shared/returns-policy.json exact match
+  club-app/src/App.tsx:346: <PaidMembershipTiers />
+  club-app/src/components/FamilySettings.tsx:392: <PaidMembershipTiers />
+  club-app/src/components/FamilyStore.tsx:430: <p>{returnsPolicy}</p>
+  club-app/src/components/FamilyStore.tsx:645: <p className="privacy-note">{returnsPolicy}</p>
+  club-app/src/components/OrderHistoryCard.tsx:81: <p className="muted">{returnsPolicy}</p>
+R27-2 Club (inherited) 23e30b21309a8b6eed44bf86a0e49cf56535f396
+  gift-box.html Gift Box placements=0
+  shipping-returns.html locked returns placements=1
+    line 7: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+  gear.html both ruled shirts: 0
+  dustin-courageous-netlify/gift-box.html Gift Box placements=0
+  dustin-courageous-netlify/shipping-returns.html locked returns placements=1
+    line 6: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+  dustin-courageous-netlify/gear.html both ruled shirts: 0
+  shared tier values: 999/1999/4900 cents per month; shared/returns-policy.json exact match
+  club-app/src/App.tsx:346: <PaidMembershipTiers />
+  club-app/src/components/FamilySettings.tsx:392: <PaidMembershipTiers />
+  club-app/src/components/FamilyStore.tsx:430: <p>{returnsPolicy}</p>
+  club-app/src/components/FamilyStore.tsx:645: <p className="privacy-note">{returnsPolicy}</p>
+  club-app/src/components/OrderHistoryCard.tsx:81: <p className="muted">{returnsPolicy}</p>
+R27-3 Club a45595e823d37e3c19f8d6ebebb887c44db0efa1
+  gift-box.html Gift Box placements=1
+    line 25: $69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.
+  shipping-returns.html locked returns placements=1
+    line 7: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+  gear.html both ruled shirts: 0
+  dustin-courageous-netlify/gift-box.html Gift Box placements=1
+    line 24: $69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.
+  dustin-courageous-netlify/shipping-returns.html locked returns placements=1
+    line 6: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+  dustin-courageous-netlify/gear.html both ruled shirts: 0
+  shared tier values: 999/1999/4900 cents per month; shared/returns-policy.json exact match
+  club-app/src/App.tsx:346: <PaidMembershipTiers />
+  club-app/src/components/FamilySettings.tsx:392: <PaidMembershipTiers />
+  club-app/src/components/FamilyStore.tsx:430: <p>{returnsPolicy}</p>
+  club-app/src/components/FamilyStore.tsx:645: <p className="privacy-note">{returnsPolicy}</p>
+  club-app/src/components/OrderHistoryCard.tsx:81: <p className="muted">{returnsPolicy}</p>
+reviewed marketing stage 27bf7bb2eabfc1f58ed7f0bd68f99c4a7f33072a
+  gift-box.html Gift Box placements=1
+    line 25: $69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.
+  shipping-returns.html locked returns placements=1
+    line 7: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+  gear.html both ruled shirts: 0
+  dustin-courageous-netlify/gift-box.html Gift Box placements=1
+    line 24: $69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.
+  dustin-courageous-netlify/shipping-returns.html locked returns placements=1
+    line 6: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+  dustin-courageous-netlify/gear.html both ruled shirts: 0
+PR #3 512be6123f688b9cb82915f9d20aeadec6311198
+  gift-box.html Gift Box placements=1
+    line 25: $69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.
+  shipping-returns.html locked returns placements=1
+    line 7: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+  gear.html both ruled shirts: $19.99 and $25.00
+  dustin-courageous-netlify/gift-box.html Gift Box placements=1
+    line 24: $69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.
+  dustin-courageous-netlify/shipping-returns.html locked returns placements=1
+    line 6: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+  dustin-courageous-netlify/gear.html both ruled shirts: $19.99 and $25.00
+  scripts/store-functions/store-preview/returns-policy.cjs:1: module.exports = 'All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.';
+  scripts/store-functions/store-preview/store.mjs:57: returns: returnsPolicy,
+  scripts/store-functions/store-preview/store.mjs:128: returnsPolicy: policy.returns,
+  scripts/store-preview/store.mjs:221: policySummary.append(element('p', policy.returns, { class: 'store-policy-text' }));
+  scripts/store-preview/store.mjs:432: select('receipt-policy').textContent = receipt.returnsPolicy ?? '';
+  scripts/build-store-preview.cjs:34: fs.writeFileSync(policyPage, policyTemplate.replace('<!-- Returns policy is inserted by the preview build. -->', () => policyText));
+activation pin 91f436295b71418cff4cf538303a59e437826777
+  gift-box.html Gift Box placements=1
+    line 25: $69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.
+  shipping-returns.html locked returns placements=1
+    line 7: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+  gear.html both ruled shirts: $19.99 and $25.00
+  dustin-courageous-netlify/gift-box.html Gift Box placements=1
+    line 24: $69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.
+  dustin-courageous-netlify/shipping-returns.html locked returns placements=1
+    line 6: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+  dustin-courageous-netlify/gear.html both ruled shirts: $19.99 and $25.00
+  scripts/store-functions/store-preview/returns-policy.cjs:1: module.exports = 'All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.';
+  scripts/store-functions/store-preview/store.mjs:57: returns: returnsPolicy,
+  scripts/store-functions/store-preview/store.mjs:128: returnsPolicy: policy.returns,
+  scripts/store-preview/store.mjs:221: policySummary.append(element('p', policy.returns, { class: 'store-policy-text' }));
+  scripts/store-preview/store.mjs:432: select('receipt-policy').textContent = receipt.returnsPolicy ?? '';
+  scripts/build-store-preview.cjs:34: fs.writeFileSync(policyPage, policyTemplate.replace('<!-- Returns policy is inserted by the preview build. -->', () => policyText));
+ade4bb83:club-app/src/App.tsx:913:                    <img className="dc-approved-motto" src="/assets/approved-ui/faith-courage-victory.webp" alt="Faith. Courage. Victory." />
+29301138:club-app/src/App.tsx:905:                    <img className="dc-approved-motto" src="/assets/approved-ui/faith-courage-victory.webp" alt="Faith. Courage. Victory." />
+
+$ git ls-tree -r --name-only 29301138 -- shared/club-membership-tiers.json
+Club build shared tier file count=0

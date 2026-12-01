@@ -1,0 +1,133 @@
++ git ls-remote origin HEAD refs/heads/main refs/heads/build/adventure-club-app 'refs/heads/codex/r27-*' refs/pull/2/head refs/pull/3/head
+57b37be469569b909095172de0cd5bc392a755b8	HEAD
+29301138b40644a9f38973048834c656b497b1a9	refs/heads/build/adventure-club-app
+8d601c54a448cc86037c2f2e92c92f3f41fd9cf4	refs/heads/codex/r27-1
+23e30b21309a8b6eed44bf86a0e49cf56535f396	refs/heads/codex/r27-2
+a45595e823d37e3c19f8d6ebebb887c44db0efa1	refs/heads/codex/r27-3
+82640a3034c00caccb77a670a5eaad7aab0fe488	refs/heads/codex/r27-4
+57b37be469569b909095172de0cd5bc392a755b8	refs/heads/main
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2	refs/pull/2/head
+512be6123f688b9cb82915f9d20aeadec6311198	refs/pull/3/head
++ for spec in '8d601c5 57b37be' '23e30b2 ade4bb8' 'a45595e ade4bb8' '82640a3 57b37be'
++ read -r head parent
++ git rev-list --parents 57b37be..8d601c5
+8d601c54a448cc86037c2f2e92c92f3f41fd9cf4 57b37be469569b909095172de0cd5bc392a755b8
++ git rev-list --count --merges 57b37be..8d601c5
+0
++ for spec in '8d601c5 57b37be' '23e30b2 ade4bb8' 'a45595e ade4bb8' '82640a3 57b37be'
++ read -r head parent
++ git rev-list --parents ade4bb8..23e30b2
+23e30b21309a8b6eed44bf86a0e49cf56535f396 3982f831b6d0ce2529060aac1676188be60882c8
+3982f831b6d0ce2529060aac1676188be60882c8 ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2
++ git rev-list --count --merges ade4bb8..23e30b2
+0
++ for spec in '8d601c5 57b37be' '23e30b2 ade4bb8' 'a45595e ade4bb8' '82640a3 57b37be'
++ read -r head parent
++ git rev-list --parents ade4bb8..a45595e
+a45595e823d37e3c19f8d6ebebb887c44db0efa1 90e4a9ba2629752db234d3c17d75a1acd895cadb
+90e4a9ba2629752db234d3c17d75a1acd895cadb 031d79e943e332bd78ad20ecd4625e0555cab12a
+031d79e943e332bd78ad20ecd4625e0555cab12a ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2
++ git rev-list --count --merges ade4bb8..a45595e
+0
++ for spec in '8d601c5 57b37be' '23e30b2 ade4bb8' 'a45595e ade4bb8' '82640a3 57b37be'
++ read -r head parent
++ git rev-list --parents 57b37be..82640a3
+82640a3034c00caccb77a670a5eaad7aab0fe488 57b37be469569b909095172de0cd5bc392a755b8
++ git rev-list --count --merges 57b37be..82640a3
+0
++ git ls-tree -r --name-only 57b37be469569b909095172de0cd5bc392a755b8 -- club-app supabase netlify/functions scripts/store-functions
++ wc -l
+0
++ git diff --exit-code ade4bb83 23e30b2 -- supabase shared
++ git diff --exit-code 031d79e a45595e -- club-app supabase
++ git diff --exit-code 512be61 91f4362 -- scripts/store-functions scripts/store-preview shared
++ git rev-parse 8d601c5:docs/audits/round27-r27-1/activation-input-pack.md 82640a3:docs/audits/round27-r27-4/activation-input-pack.md
+69e4811de520b014cf1f4ea7fb59e1948fb0607f
+69e4811de520b014cf1f4ea7fb59e1948fb0607f
+++ git show 8d601c5:docs/audits/round27-r27-1/activation-input-pack.md
++ cmp /dev/fd/63 /dev/fd/62
+++ git show 82640a3:docs/audits/round27-r27-4/activation-input-pack.md
++ git rev-parse 23e30b2:club-app 3982f83:club-app
+de575931b00bf615d00d532364def636d0d45cae
+de575931b00bf615d00d532364def636d0d45cae
++ printf '$ git rev-list with each Round 27 lane versus six Round 12 tip identities\n'
+$ git rev-list with each Round 27 lane versus six Round 12 tip identities
+++ git ls-remote origin 'refs/heads/round12/*'
+++ cut -f1
+++ sort
++ excluded='395c828687d418b8b60dcbc665f1fe67617bcb68
+45f9df2a7b62c5223cbbdb31dd24f638b6b5ce1f
+5eb4b73c5745034d8eadd646e906b0a8b5b829fd
+746f87dcc8c3488f3ee0f885d88743152bbcd709
+87c3af83bae675e4e68006dbaa48e3f9ed809826
+fc454fb537e6d876bfde0e8fe5054ddc40dab484'
++ for lane in 8d601c5 23e30b2 a45595e 82640a3 HEAD
+++ comm -12 /dev/fd/63 /dev/fd/62
++++ printf '%s\n' '395c828687d418b8b60dcbc665f1fe67617bcb68
+45f9df2a7b62c5223cbbdb31dd24f638b6b5ce1f
+5eb4b73c5745034d8eadd646e906b0a8b5b829fd
+746f87dcc8c3488f3ee0f885d88743152bbcd709
+87c3af83bae675e4e68006dbaa48e3f9ed809826
+fc454fb537e6d876bfde0e8fe5054ddc40dab484'
++++ git rev-list 8d601c5
++++ sort
++ intersection=
++ test -z ''
++ printf '%s: 0 excluded Round 12 identities\n' 8d601c5
+8d601c5: 0 excluded Round 12 identities
++ for lane in 8d601c5 23e30b2 a45595e 82640a3 HEAD
+++ comm -12 /dev/fd/63 /dev/fd/62
++++ printf '%s\n' '395c828687d418b8b60dcbc665f1fe67617bcb68
+45f9df2a7b62c5223cbbdb31dd24f638b6b5ce1f
+5eb4b73c5745034d8eadd646e906b0a8b5b829fd
+746f87dcc8c3488f3ee0f885d88743152bbcd709
+87c3af83bae675e4e68006dbaa48e3f9ed809826
+fc454fb537e6d876bfde0e8fe5054ddc40dab484'
++++ git rev-list 23e30b2
++++ sort
++ intersection=
++ test -z ''
++ printf '%s: 0 excluded Round 12 identities\n' 23e30b2
+23e30b2: 0 excluded Round 12 identities
++ for lane in 8d601c5 23e30b2 a45595e 82640a3 HEAD
+++ comm -12 /dev/fd/63 /dev/fd/62
++++ printf '%s\n' '395c828687d418b8b60dcbc665f1fe67617bcb68
+45f9df2a7b62c5223cbbdb31dd24f638b6b5ce1f
+5eb4b73c5745034d8eadd646e906b0a8b5b829fd
+746f87dcc8c3488f3ee0f885d88743152bbcd709
+87c3af83bae675e4e68006dbaa48e3f9ed809826
+fc454fb537e6d876bfde0e8fe5054ddc40dab484'
++++ git rev-list a45595e
++++ sort
++ intersection=
++ test -z ''
++ printf '%s: 0 excluded Round 12 identities\n' a45595e
+a45595e: 0 excluded Round 12 identities
++ for lane in 8d601c5 23e30b2 a45595e 82640a3 HEAD
++++ printf '%s\n' '395c828687d418b8b60dcbc665f1fe67617bcb68
+45f9df2a7b62c5223cbbdb31dd24f638b6b5ce1f
+5eb4b73c5745034d8eadd646e906b0a8b5b829fd
+746f87dcc8c3488f3ee0f885d88743152bbcd709
+87c3af83bae675e4e68006dbaa48e3f9ed809826
+fc454fb537e6d876bfde0e8fe5054ddc40dab484'
+++ comm -12 /dev/fd/63 /dev/fd/62
++++ git rev-list 82640a3
++++ sort
++ intersection=
++ test -z ''
++ printf '%s: 0 excluded Round 12 identities\n' 82640a3
+82640a3: 0 excluded Round 12 identities
++ for lane in 8d601c5 23e30b2 a45595e 82640a3 HEAD
++++ printf '%s\n' '395c828687d418b8b60dcbc665f1fe67617bcb68
+45f9df2a7b62c5223cbbdb31dd24f638b6b5ce1f
+5eb4b73c5745034d8eadd646e906b0a8b5b829fd
+746f87dcc8c3488f3ee0f885d88743152bbcd709
+87c3af83bae675e4e68006dbaa48e3f9ed809826
+fc454fb537e6d876bfde0e8fe5054ddc40dab484'
+++ comm -12 /dev/fd/63 /dev/fd/62
++++ git rev-list HEAD
++++ sort
++ intersection=
++ test -z ''
++ printf '%s: 0 excluded Round 12 identities\n' HEAD
+HEAD: 0 excluded Round 12 identities

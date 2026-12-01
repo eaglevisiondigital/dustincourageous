@@ -1,0 +1,50 @@
++ git remote get-url origin
+https://github.com/eaglevisiondigital/dustincourageous.git
++ git status --short --branch
+## codex/r27-5
++ git rev-parse HEAD origin/main 8d601c54a448cc86037c2f2e92c92f3f41fd9cf4 9cad699838f721bea37b2f6d3d3b7b7bc481998e 91f436295b71418cff4cf538303a59e437826777 41448a4257ec6515f2d4c721b769134fa607720f
+57b37be469569b909095172de0cd5bc392a755b8
+57b37be469569b909095172de0cd5bc392a755b8
+8d601c54a448cc86037c2f2e92c92f3f41fd9cf4
+9cad699838f721bea37b2f6d3d3b7b7bc481998e
+91f436295b71418cff4cf538303a59e437826777
+41448a4257ec6515f2d4c721b769134fa607720f
++ git ls-remote origin HEAD refs/heads/main refs/heads/build/adventure-club-app refs/pull/2/head refs/pull/3/head refs/heads/codex/r27-1 refs/heads/codex/r27-5
+57b37be469569b909095172de0cd5bc392a755b8	HEAD
+29301138b40644a9f38973048834c656b497b1a9	refs/heads/build/adventure-club-app
+8d601c54a448cc86037c2f2e92c92f3f41fd9cf4	refs/heads/codex/r27-1
+57b37be469569b909095172de0cd5bc392a755b8	refs/heads/main
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2	refs/pull/2/head
+512be6123f688b9cb82915f9d20aeadec6311198	refs/pull/3/head
++ set +x
+GitHub main and R27-5 starting HEAD match: 57b37be469569b909095172de0cd5bc392a755b8
+git merge-base HEAD origin/main: 57b37be469569b909095172de0cd5bc392a755b8
+git merge-base HEAD origin/build/adventure-club-app: 57b37be469569b909095172de0cd5bc392a755b8
+git merge-base HEAD origin/pr/2: 57b37be469569b909095172de0cd5bc392a755b8
+git merge-base HEAD origin/pr/3: 57b37be469569b909095172de0cd5bc392a755b8
+git merge-base HEAD 8d601c54a448cc86037c2f2e92c92f3f41fd9cf4: 57b37be469569b909095172de0cd5bc392a755b8
+git merge-base HEAD 91f436295b71418cff4cf538303a59e437826777: 57b37be469569b909095172de0cd5bc392a755b8
+git rev-list --count origin/main..HEAD: 0
+git rev-list --count --merges origin/main..HEAD: 0
+$ git ls-remote origin refs/heads/round12/* refs/heads/*6b0ceea9*
+395c828687d418b8b60dcbc665f1fe67617bcb68	refs/heads/round12/r12-1
+fc454fb537e6d876bfde0e8fe5054ddc40dab484	refs/heads/round12/r12-2
+746f87dcc8c3488f3ee0f885d88743152bbcd709	refs/heads/round12/r12-3
+45f9df2a7b62c5223cbbdb31dd24f638b6b5ce1f	refs/heads/round12/r12-4
+87c3af83bae675e4e68006dbaa48e3f9ed809826	refs/heads/round12/r12-5
+5eb4b73c5745034d8eadd646e906b0a8b5b829fd	refs/heads/round12/r12-6
+Excluded Round 12 tip identities in git rev-list HEAD: 0 of 6
+Excluded Round 12 tip identities in git rev-list origin/main: 0 of 6
+Excluded Round 12 tip identities in git rev-list origin/build/adventure-club-app: 0 of 6
+Excluded Round 12 tip identities in git rev-list origin/pr/2: 0 of 6
+Excluded Round 12 tip identities in git rev-list origin/pr/3: 0 of 6
+Excluded Round 12 tip identities in git rev-list 8d601c54a448cc86037c2f2e92c92f3f41fd9cf4: 0 of 6
+Excluded Round 12 tip identities in git rev-list 91f436295b71418cff4cf538303a59e437826777: 0 of 6
++ git rev-parse 8d601c54a448cc86037c2f2e92c92f3f41fd9cf4:docs/audits/round27-r27-1/round26-launch-gate-inventory.md 9cad699838f721bea37b2f6d3d3b7b7bc481998e:docs/audits/round26-r26-5/launch-gate-inventory.md
+c4226242d262f1c3a3f0b0e55c2dba3b251b8a34
+c4226242d262f1c3a3f0b0e55c2dba3b251b8a34
++ cmp /dev/fd/63 /dev/fd/62
+++ git show 9cad699838f721bea37b2f6d3d3b7b7bc481998e:docs/audits/round26-r26-5/launch-gate-inventory.md
+++ git show 8d601c54a448cc86037c2f2e92c92f3f41fd9cf4:docs/audits/round27-r27-1/round26-launch-gate-inventory.md
++ printf 'Canonical inventory byte comparison exit=0\n'
+Canonical inventory byte comparison exit=0
