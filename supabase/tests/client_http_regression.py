@@ -23,7 +23,14 @@ def check(ok,label):
  checks+=1
  print('PASS: '+label,flush=True)
 
-status=subprocess.run(['npx','--yes','supabase@2.118.0','status','--workdir',str(ROOT/'supabase/recovery/local'),'--output','json'],capture_output=True,text=True,check=True,timeout=60)
+# Use the same pinned CLI on PATH that starts the isolated containers.
+# Status emits disposable keys on stdout, so keep its output in memory.
+try:
+ status=subprocess.run(['supabase','status','--workdir',str(ROOT/'supabase/recovery/local'),'--output','json'],capture_output=True,text=True,check=True,timeout=60)
+except FileNotFoundError:
+ sys.exit('Install Supabase CLI 2.118.0 on PATH before running the isolated HTTP checks.')
+except subprocess.CalledProcessError as error:
+ sys.exit(f'Supabase CLI status failed (exit {error.returncode}). Check that the isolated project is running with the pinned CLI.')
 config=json.loads(status.stdout)
 assert config['API_URL'].rstrip('/')==BASE,'Refusing non-isolated API'
 anon=config['ANON_KEY'];service=config['SERVICE_ROLE_KEY']

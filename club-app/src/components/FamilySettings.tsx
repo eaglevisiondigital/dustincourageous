@@ -5,6 +5,7 @@ import { saveNotificationPreferences } from "../lib/familyActions";
 import { revokeHouseholdInvite, saveHouseholdSettings } from "../lib/householdSettings";
 import { FamilyRelationshipSettings } from "./FamilyRelationshipSettings";
 import { familyRoleLabel, familyRoleLower } from "../lib/familyDisplay";
+import { PaidMembershipTiers } from "./PaidMembershipTiers";
 
 type Plan = {
   id: string;
@@ -63,6 +64,7 @@ function price(cents: number | null, period: string) {
   if (cents === 0) return "Free";
   return `$${(cents / 100).toFixed(2)}/${period}`;
 }
+
 
 const planFeatures: Record<string,string[]> = {
   free: [
@@ -366,12 +368,12 @@ export function FamilySettings({
           </section>
 
           <div className="membership-plan-grid">
-            {plans.map(plan=>(
+            {plans.filter(plan=>plan.plan_key!=="premium").map(plan=>(
               <article className={currentPlan?.id===plan.id?"membership-plan-card current":"membership-plan-card"} key={plan.id}>
                 <span>{plan.plan_key}</span>
                 <h3>{plan.name}</h3>
                 <p>{plan.description}</p>
-                <p className="settings-note">{plan.plan_key==="premium" ? "Planned paid membership benefits. Enrollment is not open yet." : "Free membership includes selected published resources."}</p>
+                <p className="settings-note">Free membership includes selected published resources.</p>
                 <ul className="membership-plan-features">
                   {(planFeatures[plan.plan_key]??[]).map(feature=><li key={feature}>{feature}</li>)}
                 </ul>
@@ -380,12 +382,19 @@ export function FamilySettings({
                 {currentPlan?.id===plan.id?(
                   <div className="status-chip done">Current Plan</div>
                 ):(
-                  <button className="secondary-button" disabled>{plan.plan_key==="premium" ? "Paid Enrollment Coming Soon" : "Plan Changes Unavailable"}</button>
+                  <button className="secondary-button" disabled>Plan Changes Unavailable</button>
                 )}
               </article>
             ))}
           </div>
-          <p className="settings-note">There are two membership levels: Free and a planned paid monthly membership. Final public names, pricing, and checkout remain pending approval. Planned benefits are not a promise that every resource is available in this Alpha.</p>
+          <section className="settings-card">
+            <h2>Adventure Club paid membership</h2>
+            <PaidMembershipTiers />
+            <p className="settings-note">Planned paid membership benefits</p>
+            <ul className="membership-plan-features">
+              {planFeatures.premium.map(feature=><li key={feature}>{feature}</li>)}
+            </ul>
+          </section>
         </div>
       )}
 

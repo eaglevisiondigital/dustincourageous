@@ -178,10 +178,8 @@
 .dc-approved-skin .trophy-section .empty-icon{margin:0 auto 10px;}
 .dc-approved-skin .trophy-summary-grid article{padding:17px 20px;}
 
-/* Print-style games retain their cream pages but avoid muddy tan. */
-.dc-approved-skin .dc-scripture-scramble,
+/* Missions and coloring retain their print-inspired styling. */
 .dc-approved-skin .dc-courage-missions,
-.dc-approved-skin .dc-picture-puzzle,
 .dc-approved-skin .dc-coloring-zone{
   color:#20232b;
   border:2px solid #bf2831;
@@ -189,6 +187,76 @@
   border-radius:23px;
   box-shadow:0 13px 28px #0005;
 }
+
+.dc-approved-skin :is(.dc-scripture-scramble, .dc-picture-puzzle) {
+  --game-inset: #081a34;
+  --game-border: #3477bb;
+  --game-text: #f4f8ff;
+  --game-muted: #d3dfef;
+  color: var(--game-text);
+  color-scheme: dark;
+  border: 2px solid var(--game-border);
+  background: linear-gradient(130deg, #0e315f, #081a39);
+  border-radius: 23px;
+  box-shadow: 0 13px 28px #0005;
+}
+
+.dc-approved-skin :is(.dc-scramble-heading, .dc-puzzle-head) h2,
+.dc-approved-skin :is(.dc-scramble-settings, .dc-puzzle-toolbar) label,
+.dc-approved-skin .dc-picture-puzzle .dc-puzzle-foot {
+  color: var(--game-text);
+}
+
+.dc-approved-skin :is(.dc-scramble-heading, .dc-puzzle-head) p:not(.eyebrow),
+.dc-approved-skin .dc-scripture-scramble :is(.dc-scramble-reference span, .dc-scramble-answer p, .dc-scramble-bank-empty, .dc-scramble-footnote),
+.dc-approved-skin .dc-picture-puzzle :is(.dc-puzzle-foot small, .dc-puzzle-zoom-notice) {
+  color: var(--game-muted);
+}
+
+.dc-approved-skin :is(.dc-scripture-scramble, .dc-picture-puzzle) .dc-scramble-instruction,
+.dc-approved-skin .dc-scripture-scramble :is(.dc-scramble-reference strong, .dc-scramble-feedback),
+.dc-approved-skin .dc-scripture-scramble .dc-scramble-actions .text-button {
+  color: var(--dc-gold);
+}
+
+.dc-approved-skin :is(.dc-scripture-scramble, .dc-picture-puzzle) :is(select, .secondary-button),
+.dc-approved-skin .dc-scripture-scramble :is(.dc-scramble-answer, .dc-scramble-bank, .dc-scramble-tile, .dc-scramble-full-verse),
+.dc-approved-skin .dc-picture-puzzle :is(.dc-puzzle-scene, .dc-puzzle-board) {
+  background: var(--game-inset);
+  border-color: var(--game-border);
+  color: var(--game-text);
+}
+
+.dc-approved-skin .dc-scripture-scramble .dc-scramble-tile.chosen,
+.dc-approved-skin .dc-picture-puzzle .dc-puzzle-scene.selected {
+  background: #123c70;
+  border-color: var(--dc-gold);
+  box-shadow: 0 0 0 2px #ffd14c29;
+}
+
+.dc-approved-skin .dc-scripture-scramble .dc-scramble-tile.chosen span {
+  color: var(--dc-gold);
+}
+
+.dc-approved-skin .dc-picture-puzzle .dc-puzzle-workbench {
+  scrollbar-color: var(--game-border) var(--game-inset);
+}
+
+.dc-approved-skin .dc-approved-featured-detail:has(:is(.dc-scripture-scramble, .dc-picture-puzzle)) {
+  min-width: 0;
+  contain: inline-size;
+}
+
+@media (max-width: 760px) {
+  .dc-approved-skin .dc-approved-featured-detail:has(:is(.dc-scripture-scramble, .dc-picture-puzzle)) {
+    max-width: calc(100vw - 24px);
+  }
+}
+
+.dc-approved-skin :is(.dc-scripture-scramble, .dc-picture-puzzle) :is(.secondary-button:hover, .dc-scramble-tile:hover, .dc-puzzle-scene:hover) {
+  background: #123c70;
+}
+
 .dc-approved-skin .dc-mission-card h3,
 .dc-approved-skin .dc-coloring-card h3{line-height:1.2;}
 .dc-approved-skin .dc-coloring-card{min-width:0;}
@@ -382,15 +450,11 @@
 .dc-approved-skin .identity-truth-card blockquote {max-width:840px;color:#fff0da;}
 .dc-approved-skin .identity-say-it {max-width:840px;}
 .dc-approved-skin .prayer-card small {color:#d6c690;}
-/* The DC shield must not look like a white pasted-on square inside
-   cream printable areas. The original JPEG file is preserved unchanged. */
-.dc-approved-skin .dc-scripture-scramble img[src*="dc-shield.jpeg"],
-.dc-approved-skin .dc-courage-missions img[src*="dc-shield.jpeg"],
-.dc-approved-skin .dc-coloring-zone img[src*="dc-shield.jpeg"] {
-  mix-blend-mode: multiply;
-  background: transparent;
-  border-radius: 0;
+/* Keep the shield's red and silver artwork visible on navy activity panels. */
+.dc-approved-skin :is(.dc-scramble-heading, .dc-mission-head, .dc-coloring-head) img[src*="dc-shield.jpeg"] {
+  clip-path: polygon(50% 1%, 68% 9%, 92% 16%, 93% 34%, 90% 53%, 82% 70%, 69% 85%, 50% 99%, 31% 85%, 18% 70%, 10% 53%, 7% 34%, 8% 16%, 32% 9%);
 }
+
 .dc-approved-skin .dc-coloring-copy a,
 .dc-approved-skin .dc-color-digitally,
 .dc-approved-skin .dc-mission-open {min-height:46px;}
@@ -764,7 +828,7 @@
   inset:0;
   pointer-events:none;
   opacity:.8;
-  background:url('/assets/approved-ui/home-hero-art.webp') right center/auto 116% no-repeat;
+  background:url('/assets/approved-ui/home-hero-art.webp') var(--dc-hero-art-anchor)/auto 100% no-repeat;
   -webkit-mask-image:linear-gradient(90deg,transparent 0%,transparent 35%,rgba(0,0,0,.20) 53%,#000 82%);
   mask-image:linear-gradient(90deg,transparent 0%,transparent 35%,rgba(0,0,0,.20) 53%,#000 82%);
 }
@@ -778,6 +842,12 @@
 .dc-approved-skin .bookshelf-hero,
 .dc-approved-skin .trophy-hero {
   scroll-margin-top:110px;
+}
+@media(min-width:761px){
+  /* Leave the right edge of the artwork clear of the live status mark. */
+  .dc-approved-skin :is(.bible-hero, .bookshelf-hero, .trophy-hero) {
+    padding-inline-end:clamp(110px,12vw,170px);
+  }
 }
 .dc-approved-skin .prayer-card:only-child {
   padding:clamp(20px,2.5vw,31px);
@@ -810,12 +880,15 @@
   outline-offset:2px;
 }
 @media(max-width:760px){
+  .dc-approved-skin :is(.bible-hero, .bookshelf-hero, .trophy-hero) > :first-child {
+    max-inline-size:calc(100% - var(--dc-hero-sign-clearance));
+  }
   .dc-approved-skin .bible-hero::before,
   .dc-approved-skin .bookshelf-hero::before,
   .dc-approved-skin .trophy-hero::before{
-    background-position:right center;
-    background-size:auto 100%;
-    opacity:.44;
+    background-position:right bottom;
+    background-size:auto 85%;
+    opacity:.64;
     -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.17) 34%,#000 100%);
     mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.17) 34%,#000 100%);
   }

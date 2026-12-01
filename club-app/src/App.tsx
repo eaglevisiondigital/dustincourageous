@@ -9,6 +9,7 @@ import { registerCurrentInstallation } from "./lib/installations";
 import { childProfileInput, householdInput, createOnboardingAttempt } from "./lib/onboarding";
 import { readChildDashboard, type ChildSnapshot } from "./lib/childDashboard";
 import { PasswordField } from "./components/PasswordField";
+import { PaidMembershipTiers } from "./components/PaidMembershipTiers";
 import { familyControlLabel, familyRoleLabel, familyRoleLower, type FamilyRelationship } from "./lib/familyDisplay";
 import { parseAdventureEntry } from "./lib/adventureEntry";
 import { FamilyAccessOverview } from "./components/FamilyAccessOverview";
@@ -338,6 +339,13 @@ function AuthScreen({ initialMessage = "" }: { initialMessage?: string }) {
               </button>
             )}
           </div>
+
+          {mode === "signup" && !leaderInvitation && (
+            <section className="settings-card" aria-labelledby="signup-paid-membership">
+              <h2 id="signup-paid-membership">Adventure Club paid membership</h2>
+              <PaidMembershipTiers />
+            </section>
+          )}
 
           <p className="privacy-note">
             Dustin Courageous does not require children to create email accounts. Family access is controlled
@@ -1060,9 +1068,9 @@ function FamilyPortal({
                   <MembershipAccessCard householdId={household.id} />
                   <OrderHistoryCard key={household.id} householdId={household.id} />
                   <LeaderGroupsHub />
-                  <ReferralSupportCard key={household.id+":"+user.id} householdId={household.id} user={user} />
+                  <ReferralSupportCard key={"referral:"+household.id+":"+user.id} householdId={household.id} user={user} />
                   <PrivacyDataControls
-                    key={household.id+":"+user.id}
+                    key={"privacy:"+household.id+":"+user.id}
                     householdId={household.id}
                     user={user}
                     onHouseholdUpdated={reload}
@@ -1080,9 +1088,9 @@ function FamilyPortal({
                   <div><p className="eyebrow gold">Together As A Family</p><h1>Family Activities</h1><p className="muted">Choose an activity, check who took part, and save each child’s participation or completion.</p></div>
                   <FamilyAssignments householdId={household.id} children={children.map(child=>({id:child.id,display_name:child.display_name}))}/>
                   <FamilyChallenges householdId={household.id} children={children.map(child=>({id:child.id,display_name:child.display_name}))}/>
-                  <ParentApprovals key={household.id} householdId={household.id} childIds={children.map(child=>child.id)} relationship={relationship} />
-                  <FamilyFaithAtHome key={household.id} householdId={household.id} children={children.map(child=>({id:child.id,display_name:child.display_name}))}/>
-                  <FamilyActivityHistory key={household.id} householdId={household.id} children={children.map(child=>({id:child.id,display_name:child.display_name}))}/>
+                  <ParentApprovals key={`approvals:${household.id}`} householdId={household.id} childIds={children.map(child=>child.id)} relationship={relationship} />
+                  <FamilyFaithAtHome key={`faith:${household.id}`} householdId={household.id} children={children.map(child=>({id:child.id,display_name:child.display_name}))}/>
+                  <FamilyActivityHistory key={`history:${household.id}`} householdId={household.id} children={children.map(child=>({id:child.id,display_name:child.display_name}))}/>
                 </div>
               ) : parentSection === "groups" ? (
                 <FamilyGroupsCard

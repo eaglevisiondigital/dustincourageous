@@ -1,0 +1,858 @@
+Generated 121 tables, 25 views, 219 functions; SHA256 5f6b856a914919fff2d7462edda0f21f6f1453a0ac374541b4ef4336eeb986b5
+5f6b856a914919fff2d7462edda0f21f6f1453a0ac374541b4ef4336eeb986b5  supabase/recovery/bootstrap.sql
+2.118.0
+  --exclude, -x string     Names of containers to not start. [gotrue,realtime,storage-api,imgproxy,kong,mailpit,postgrest,postgres-meta,studio,edge-runtime,logflare,vector,supavisor]
+  --workdir string                                                    path to the directory containing your supabase/ folder; used exactly as given, with no ancestor directory search (defaults to searching upward from the current directory)
+Error response from daemon: Get "https://public.ecr.aws/v2/": Forbidden
+Retrying after 4s: public.ecr.aws/supabase/postgres:17.6.1.171
+Error response from daemon: Get "https://public.ecr.aws/v2/": Forbidden
+Retrying after 8s: public.ecr.aws/supabase/postgres:17.6.1.171
+Error response from daemon: Get "https://public.ecr.aws/v2/": Forbidden
+Error response from daemon: Get "https://public.ecr.aws/v2/": Forbidden
+Retrying after 4s: public.ecr.aws/supabase/storage-api:v1.77.0
+Retrying after 4s: public.ecr.aws/supabase/kong:2.8.1
+Error response from daemon: Get "https://public.ecr.aws/v2/": Forbidden
+Retrying after 4s: public.ecr.aws/supabase/gotrue:v2.197.0
+Error response from daemon: Get "https://public.ecr.aws/v2/": Forbidden
+Retrying after 4s: public.ecr.aws/supabase/postgrest:v16.3
+Error response from daemon: Get "https://public.ecr.aws/v2/": Forbidden
+Retrying after 8s: public.ecr.aws/supabase/storage-api:v1.77.0
+Error response from daemon: Get "https://public.ecr.aws/v2/": Forbidden
+Retrying after 8s: public.ecr.aws/supabase/postgrest:v16.3
+Error response from daemon: Get "https://public.ecr.aws/v2/": Forbidden
+Error response from daemon: Get "https://public.ecr.aws/v2/": Forbidden
+Retrying after 8s: public.ecr.aws/supabase/kong:2.8.1
+Error response from daemon: Get "https://public.ecr.aws/v2/": Forbidden
+Retrying after 8s: public.ecr.aws/supabase/gotrue:v2.197.0
+17.6.1.171: Pulling from supabase/postgres
+e6f31ffc071e: Pulling fs layer
+62b58d563912: Pulling fs layer
+0a68c028b9b1: Pulling fs layer
+40bd18142ce7: Pulling fs layer
+5ea14d59b04d: Pulling fs layer
+11b9b478fa23: Pulling fs layer
+185a53bfae9f: Pulling fs layer
+5ea14d59b04d: Waiting
+40bd18142ce7: Waiting
+11b9b478fa23: Waiting
+730d1e8633c5: Pulling fs layer
+b6d8be89ec98: Pulling fs layer
+185a53bfae9f: Waiting
+730d1e8633c5: Waiting
+e162a46d5c00: Pulling fs layer
+9678afb723d4: Pulling fs layer
+b6d8be89ec98: Waiting
+e162a46d5c00: Waiting
+c9503481a023: Pulling fs layer
+2275134c15dd: Pulling fs layer
+b8303994b653: Pulling fs layer
+eacf62d72310: Pulling fs layer
+9678afb723d4: Waiting
+c9503481a023: Waiting
+2275134c15dd: Waiting
+b8303994b653: Waiting
+5a9c7d071a95: Pulling fs layer
+dbcf60136553: Pulling fs layer
+631d6b695214: Pulling fs layer
+76cd375c1868: Pulling fs layer
+eacf62d72310: Waiting
+5a9c7d071a95: Waiting
+631d6b695214: Waiting
+8c6fe0044024: Pulling fs layer
+826ef15c19e0: Pulling fs layer
+290009abf612: Pulling fs layer
+2017ad3c0eec: Pulling fs layer
+9c163fb47906: Pulling fs layer
+1814205d309e: Pulling fs layer
+2970928c33a7: Pulling fs layer
+4dbb84310b2b: Pulling fs layer
+afd6d5949ef5: Pulling fs layer
+06404cde5ea6: Pulling fs layer
+76cd375c1868: Waiting
+8c6fe0044024: Waiting
+826ef15c19e0: Waiting
+290009abf612: Waiting
+2017ad3c0eec: Waiting
+9c163fb47906: Waiting
+1814205d309e: Waiting
+2970928c33a7: Waiting
+4dbb84310b2b: Waiting
+afd6d5949ef5: Waiting
+06404cde5ea6: Waiting
+0a68c028b9b1: Verifying Checksum
+0a68c028b9b1: Download complete
+e6f31ffc071e: Verifying Checksum
+e6f31ffc071e: Download complete
+62b58d563912: Verifying Checksum
+62b58d563912: Download complete
+e6f31ffc071e: Pull complete
+5ea14d59b04d: Verifying Checksum
+5ea14d59b04d: Download complete
+11b9b478fa23: Verifying Checksum
+11b9b478fa23: Download complete
+185a53bfae9f: Verifying Checksum
+185a53bfae9f: Download complete
+62b58d563912: Pull complete
+730d1e8633c5: Verifying Checksum
+730d1e8633c5: Download complete
+0a68c028b9b1: Pull complete
+b6d8be89ec98: Verifying Checksum
+b6d8be89ec98: Download complete
+e162a46d5c00: Verifying Checksum
+e162a46d5c00: Download complete
+9678afb723d4: Verifying Checksum
+9678afb723d4: Download complete
+c9503481a023: Verifying Checksum
+c9503481a023: Download complete
+2275134c15dd: Verifying Checksum
+2275134c15dd: Download complete
+b8303994b653: Verifying Checksum
+b8303994b653: Download complete
+eacf62d72310: Verifying Checksum
+eacf62d72310: Download complete
+5a9c7d071a95: Verifying Checksum
+5a9c7d071a95: Download complete
+dbcf60136553: Verifying Checksum
+dbcf60136553: Download complete
+76cd375c1868: Verifying Checksum
+76cd375c1868: Download complete
+631d6b695214: Verifying Checksum
+631d6b695214: Download complete
+826ef15c19e0: Verifying Checksum
+826ef15c19e0: Download complete
+8c6fe0044024: Verifying Checksum
+8c6fe0044024: Download complete
+290009abf612: Verifying Checksum
+290009abf612: Download complete
+2017ad3c0eec: Verifying Checksum
+2017ad3c0eec: Download complete
+9c163fb47906: Download complete
+1814205d309e: Verifying Checksum
+1814205d309e: Download complete
+2970928c33a7: Verifying Checksum
+2970928c33a7: Download complete
+4dbb84310b2b: Verifying Checksum
+4dbb84310b2b: Download complete
+afd6d5949ef5: Verifying Checksum
+afd6d5949ef5: Download complete
+Error response from daemon: Get "https://public.ecr.aws/v2/": Forbidden
+06404cde5ea6: Download complete
+Error response from daemon: Get "https://public.ecr.aws/v2/": Forbidden
+Error response from daemon: Get "https://public.ecr.aws/v2/": Forbidden
+Error response from daemon: Get "https://public.ecr.aws/v2/": Forbidden
+v16.3: Pulling from supabase/postgrest
+v2.197.0: Pulling from supabase/gotrue
+2.8.1: Pulling from supabase/kong
+1e25dfd1e117: Pulling fs layer
+v1.77.0: Pulling from supabase/storage-api
+213ec9aee27d: Pulling fs layer
+a70653f7a2d5: Pulling fs layer
+531e3bd93090: Pulling fs layer
+814dd06d26c7: Pulling fs layer
+a70653f7a2d5: Waiting
+531e3bd93090: Waiting
+814dd06d26c7: Waiting
+55afa1ecc21d: Pulling fs layer
+71eb50013731: Pulling fs layer
+74c409e3506a: Pulling fs layer
+55afa1ecc21d: Waiting
+71eb50013731: Waiting
+e5d190db8191: Pulling fs layer
+f30f4fcb85f4: Pulling fs layer
+74c409e3506a: Waiting
+c0cb7126d877: Pulling fs layer
+e5d190db8191: Waiting
+f30f4fcb85f4: Waiting
+c0cb7126d877: Waiting
+e6f31ffc071e: Already exists
+05c0c2aca497: Pulling fs layer
+a06e5fe4d6ae: Pulling fs layer
+fac22bc5cecd: Pulling fs layer
+56258ccfdddc: Pulling fs layer
+75f753062429: Pulling fs layer
+c6f4a5213310: Pulling fs layer
+2614a4560dc4: Pulling fs layer
+7177343a675b: Pulling fs layer
+ff96d58ecfc5: Pulling fs layer
+05c0c2aca497: Waiting
+a416020b33b4: Pulling fs layer
+4e3fcf13671d: Pulling fs layer
+f1c457ebd23a: Pulling fs layer
+a06e5fe4d6ae: Waiting
+75f753062429: Waiting
+926fa7754f7f: Pulling fs layer
+fac22bc5cecd: Waiting
+c6f4a5213310: Waiting
+2614a4560dc4: Waiting
+7177343a675b: Waiting
+ff96d58ecfc5: Waiting
+a416020b33b4: Waiting
+56258ccfdddc: Waiting
+4e3fcf13671d: Waiting
+926fa7754f7f: Waiting
+f1c457ebd23a: Waiting
+40bd18142ce7: Download complete
+213ec9aee27d: Verifying Checksum
+213ec9aee27d: Download complete
+213ec9aee27d: Pull complete
+a70653f7a2d5: Verifying Checksum
+a70653f7a2d5: Download complete
+a70653f7a2d5: Pull complete
+1e25dfd1e117: Verifying Checksum
+1e25dfd1e117: Download complete
+814dd06d26c7: Verifying Checksum
+814dd06d26c7: Download complete
+1e25dfd1e117: Pull complete
+Digest: sha256:ec0e25a4e24b0a3bc5e4f011369bfc736bd1b19f513bd01079b86329a7636962
+Status: Downloaded newer image for ghcr.io/supabase/postgrest:v16.3
+ghcr.io/supabase/postgrest:v16.3
+71eb50013731: Verifying Checksum
+71eb50013731: Download complete
+55afa1ecc21d: Verifying Checksum
+55afa1ecc21d: Download complete
+74c409e3506a: Verifying Checksum
+74c409e3506a: Download complete
+55afa1ecc21d: Pull complete
+71eb50013731: Pull complete
+f30f4fcb85f4: Verifying Checksum
+f30f4fcb85f4: Download complete
+74c409e3506a: Pull complete
+c0cb7126d877: Verifying Checksum
+c0cb7126d877: Download complete
+531e3bd93090: Verifying Checksum
+531e3bd93090: Download complete
+e5d190db8191: Download complete
+a06e5fe4d6ae: Verifying Checksum
+a06e5fe4d6ae: Download complete
+fac22bc5cecd: Verifying Checksum
+fac22bc5cecd: Download complete
+75f753062429: Verifying Checksum
+75f753062429: Download complete
+c6f4a5213310: Verifying Checksum
+c6f4a5213310: Download complete
+e5d190db8191: Pull complete
+f30f4fcb85f4: Pull complete
+c0cb7126d877: Pull complete
+2614a4560dc4: Download complete
+Digest: sha256:1736a63078f5922b198c4cbe50f80ab9a2d3b54fe8b7b6cfb2e9dc5dbbc12c6b
+Status: Downloaded newer image for ghcr.io/supabase/gotrue:v2.197.0
+ghcr.io/supabase/gotrue:v2.197.0
+05c0c2aca497: Verifying Checksum
+05c0c2aca497: Download complete
+ff96d58ecfc5: Verifying Checksum
+ff96d58ecfc5: Download complete
+7177343a675b: Verifying Checksum
+7177343a675b: Download complete
+4e3fcf13671d: Verifying Checksum
+4e3fcf13671d: Download complete
+f1c457ebd23a: Verifying Checksum
+f1c457ebd23a: Download complete
+926fa7754f7f: Verifying Checksum
+926fa7754f7f: Download complete
+531e3bd93090: Pull complete
+56258ccfdddc: Verifying Checksum
+56258ccfdddc: Download complete
+a416020b33b4: Verifying Checksum
+a416020b33b4: Download complete
+814dd06d26c7: Pull complete
+Digest: sha256:1b53405d8680a09d6f44494b7990bf7da2ea43f84a258c59717d4539abf09f6d
+Status: Downloaded newer image for ghcr.io/supabase/kong:2.8.1
+ghcr.io/supabase/kong:2.8.1
+05c0c2aca497: Pull complete
+a06e5fe4d6ae: Pull complete
+fac22bc5cecd: Pull complete
+56258ccfdddc: Pull complete
+75f753062429: Pull complete
+c6f4a5213310: Pull complete
+2614a4560dc4: Pull complete
+7177343a675b: Pull complete
+ff96d58ecfc5: Pull complete
+40bd18142ce7: Pull complete
+5ea14d59b04d: Pull complete
+11b9b478fa23: Pull complete
+185a53bfae9f: Pull complete
+730d1e8633c5: Pull complete
+b6d8be89ec98: Pull complete
+e162a46d5c00: Pull complete
+9678afb723d4: Pull complete
+c9503481a023: Pull complete
+a416020b33b4: Pull complete
+2275134c15dd: Pull complete
+b8303994b653: Pull complete
+4e3fcf13671d: Pull complete
+eacf62d72310: Pull complete
+5a9c7d071a95: Pull complete
+f1c457ebd23a: Pull complete
+dbcf60136553: Pull complete
+631d6b695214: Pull complete
+926fa7754f7f: Pull complete
+Digest: sha256:3999cfa4f3286f945fa68069fc9b8b6bf3929a6bd53916dcf2e8c209801173c0
+Status: Downloaded newer image for ghcr.io/supabase/storage-api:v1.77.0
+ghcr.io/supabase/storage-api:v1.77.0
+76cd375c1868: Pull complete
+8c6fe0044024: Pull complete
+826ef15c19e0: Pull complete
+290009abf612: Pull complete
+2017ad3c0eec: Pull complete
+9c163fb47906: Pull complete
+1814205d309e: Pull complete
+2970928c33a7: Pull complete
+4dbb84310b2b: Pull complete
+afd6d5949ef5: Pull complete
+06404cde5ea6: Pull complete
+Digest: sha256:658d1c9b09ae4f61b8e95087b6859181b4b7d6940d769cf7b605609c8aad43e9
+Status: Downloaded newer image for ghcr.io/supabase/postgres:17.6.1.171
+ghcr.io/supabase/postgres:17.6.1.171
+Starting database...
+Initialising schema...
+Error response from daemon: Get "https://public.ecr.aws/v2/": Forbidden
+Retrying after 4s: public.ecr.aws/supabase/realtime:v2.135.3
+Error response from daemon: Get "https://public.ecr.aws/v2/": Forbidden
+Retrying after 8s: public.ecr.aws/supabase/realtime:v2.135.3
+Error response from daemon: Get "https://public.ecr.aws/v2/": Forbidden
+v2.135.3: Pulling from supabase/realtime
+062e450697fa: Pulling fs layer
+aadc1df55248: Pulling fs layer
+b470f3a22f61: Pulling fs layer
+7b69c108b62c: Pulling fs layer
+2f8dc9fd16f0: Pulling fs layer
+e7e8db2397d8: Pulling fs layer
+2f95f9f41a30: Pulling fs layer
+32b7ef0c5fea: Pulling fs layer
+115059bab117: Pulling fs layer
+231d82102a74: Pulling fs layer
+f5775935d0d2: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+7b69c108b62c: Waiting
+2f8dc9fd16f0: Waiting
+32b7ef0c5fea: Waiting
+e7e8db2397d8: Waiting
+2f95f9f41a30: Waiting
+115059bab117: Waiting
+231d82102a74: Waiting
+f5775935d0d2: Waiting
+4f4fb700ef54: Waiting
+b470f3a22f61: Verifying Checksum
+b470f3a22f61: Download complete
+7b69c108b62c: Verifying Checksum
+7b69c108b62c: Download complete
+062e450697fa: Download complete
+2f8dc9fd16f0: Verifying Checksum
+2f8dc9fd16f0: Download complete
+e7e8db2397d8: Verifying Checksum
+e7e8db2397d8: Download complete
+aadc1df55248: Verifying Checksum
+aadc1df55248: Download complete
+32b7ef0c5fea: Verifying Checksum
+32b7ef0c5fea: Download complete
+2f95f9f41a30: Verifying Checksum
+2f95f9f41a30: Download complete
+115059bab117: Verifying Checksum
+115059bab117: Download complete
+f5775935d0d2: Verifying Checksum
+f5775935d0d2: Download complete
+4f4fb700ef54: Verifying Checksum
+4f4fb700ef54: Download complete
+231d82102a74: Verifying Checksum
+231d82102a74: Download complete
+062e450697fa: Pull complete
+aadc1df55248: Pull complete
+b470f3a22f61: Pull complete
+7b69c108b62c: Pull complete
+2f8dc9fd16f0: Pull complete
+e7e8db2397d8: Pull complete
+2f95f9f41a30: Pull complete
+32b7ef0c5fea: Pull complete
+115059bab117: Pull complete
+231d82102a74: Pull complete
+f5775935d0d2: Pull complete
+4f4fb700ef54: Pull complete
+Digest: sha256:816ceed4ef3d41f70f020a115db7863cf612252801391327a956cee60b1cca7d
+Status: Downloaded newer image for ghcr.io/supabase/realtime:v2.135.3
+ghcr.io/supabase/realtime:v2.135.3
+Seeding globals from roles.sql...
+[Disposable local service credentials omitted.]
+Applying current-state bootstrap to isolated local database
+1
+2
+3
+4
+5
+PASS: full application catalog and effective ACL comparison (PostgreSQL 17.6; Supabase platform)
+PASS: RLS, guarded helpers, private tables, anonymous RPCs and isolated schedule invariants
+Running guardian_pin_security_regression.sql
+83ef5cd7-dd86-457c-a90a-c2c920f5b1f7
+{}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+bfd946e2-08dd-41fe-8390-07c2b9672da4
+
+
+83ef5cd7-dd86-457c-a90a-c2c920f5b1f7
+
+
+bfd946e2-08dd-41fe-8390-07c2b9672da4
+
+
+83ef5cd7-dd86-457c-a90a-c2c920f5b1f7
+
+
+
+
+
+
+
+29
+Running guardian_rpc_security_regression.sql
+42b3a0a2-d314-47a5-bef9-826ae2545df4
+{}
+
+42b3a0a2-d314-47a5-bef9-826ae2545df4
+
+
+
+
+
+
+df0a79cd-8957-45ff-a76c-22b7bc6ade49
+b40d275c-9c29-4589-85e7-b793e62736cd
+
+
+
+21
+Running book_adventure_security_regression.sql
+6fdb87dd-b98c-4b77-babf-724ab1e00cbe
+{}
+
+6fdb87dd-b98c-4b77-babf-724ab1e00cbe
+
+
+
+
+
+
+
+
+
+
+
+6fdb87dd-b98c-4b77-babf-724ab1e00cbe
+
+
+d6b65d7c-94dc-4c3d-a1c4-868b2c04dbe7
+
+6fdb87dd-b98c-4b77-babf-724ab1e00cbe
+
+7e8f70aa-5b84-4674-a925-0f8b8cc9e631
+
+
+
+
+
+
+
+19
+Running admin_launch_security_regression.sql
+6888f857-acb6-4d5a-83b5-7971624f1249
+{}
+
+
+
+
+
+00326b0f-9b23-4155-902e-e7ba354de1b5
+
+
+
+{"sub": "00326b0f-9b23-4155-902e-e7ba354de1b5", "role": "authenticated", "user_metadata": {"role": "super_admin", "is_admin": true}}
+
+
+
+{}
+
+
+16
+Running deployed_household_rls_regression.sql
+d451d882-4e83-4dd9-ac62-e8bd138a99b7
+{"sub": "d451d882-4e83-4dd9-ac62-e8bd138a99b7", "role": "authenticated"}
+
+{}
+{"mode": "deployed tables and authenticated/anon roles; transaction rolled back", "checks": ["Anonymous child access and digital reader RPC denied", "Authenticated role and JWT identity enforced", "Child edits and household reassignment are protected", "Direct bookmark writes denied; protected RPC required", "Dual-household guardian digital access follows the selected child", "Expired digital entitlement denied", "Foreign household subscription status is not disclosed", "Free household does not inherit another family digital access", "Guardian reading history is household scoped", "Guardian sees own household and child, not another family", "Non-guardian adult cannot manage child or read bookmarks", "Notification read/write isolation and ownership checks enforced", "Own household subscription status remains available", "Removing household membership revokes household/child/bookmark reads", "Support requests exclude another household"], "checks_passed": 15}
+Running household_onboarding_regression.sql
+b66b25a3-10e5-48c1-92e6-33bd1144c834
+
+PASS: authenticated creation, owner visibility/membership, consent, family isolation and anonymous denial
+Running guardian_decision_regression.sql
+PASS: approval, return, completed protection, invalid sessions, and stale decisions
+Running digital_book_reader_regression.sql
+Running reading_privacy_regression.sql
+Running digital_book_launch_gate_regression.sql
+Running client_privilege_regression.sql
+28
+Running checkout_creation_regression.sql
+c4db489a-f06c-4859-8211-d300130acae1
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+2589ded0-212a-41bd-b9c9-cd209a17029f
+
+
+
+c8574ac5-a0c9-4a38-ac4a-d82d0165c3c9
+
+
+
+
+c4db489a-f06c-4859-8211-d300130acae1
+
+
+2589ded0-212a-41bd-b9c9-cd209a17029f
+
+c4db489a-f06c-4859-8211-d300130acae1
+
+
+
+
+
+2
+
+
+42
+Guardian creates valid numbered checkout
+Server variant price, promo, USD and expiry ignore client overrides
+Auth identity, own email and household bind draft order/session
+Immutable line snapshots use catalog values
+Inventory reservation bound to expiring session
+Repeated requests create separate unique drafts; API has no idempotency key
+Empty cart rejected
+SQL NULL cart rejected
+JSON null cart rejected
+Missing product rejected
+Invalid product rejected
+Inactive product rejected
+Invalid variant rejected
+Inactive variant rejected
+Variant must belong to selected product
+Quantity cap preserved
+Line count cap preserved
+Repeated lines cannot exceed available stock
+Unknown promo rejected
+Late line failure rolls back earlier writes
+Failed requests leave no partial orders, lines or reservations
+Direct order insertion denied
+Direct paid/total UPDATE denied by RLS
+Direct entitlement grant denied
+Service payment RPC denied to guardian
+Auth users table still private
+Foreign household creation denied
+Direct private helper repeats guardian check
+Foreign orders, sessions and items hidden
+Non-guardian adult denied
+Missing Auth UID denied inside trusted boundary
+Anonymous RPC denied
+Eligible household receives existing member price and variant delta
+Promo minimum enforced after member pricing
+Foreign paid membership never discounts another household
+Expired membership uses base price; fixed promo capped at subtotal
+Inactive promo denied
+Expired promo denied
+Exhausted promo denied
+All creation paths including zero total stay unpaid and grant no entitlements
+Existing expiry cancels abandoned drafts and releases reservations
+Only authenticated callers receive explicit helper execution
+Running payment_checkout_lock_regression.sql
+Expired checkout rejected inside payment transaction
+Mismatched amount rejected
+Mismatched currency rejected
+Mismatched checkout rejected
+Mismatched provider rejected
+Canceled session with pending order rejected
+Early callback before provider readiness rejected
+Canceled order with pending session rejected
+Valid callback commits once and replay is idempotent
+Payment mutation remains service-role only
+Running provider_handoff_regression.sql
+ddc831bf-b9f9-4083-b301-7a80459b213e
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+195de530-4f6d-4b66-940c-e18a5b6c4a56
+
+
+
+5fcf54c6-94ca-4e96-ba26-ad9ae8beb48d
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ddc831bf-b9f9-4083-b301-7a80459b213e
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+50
+Guardian creates and claims fresh checkouts
+Duplicate claim never authorizes another dispatch
+Conflicting provider cannot replace claim
+Guardian cannot invent provider receipt
+Receipt API is service-only
+Private attempt table hidden from guardian
+Direct guardian provider/session writes denied
+Direct paid/total writes denied
+Direct entitlement grant denied
+Foreign household claim denied
+Private finalizer cannot bypass ownership
+Foreign handoff rows remain hidden
+Another guardian in same household cannot claim creator checkout
+Private claim requires Auth identity
+Anonymous claim denied
+Anonymous finalization denied
+Service namespace USAGE confers no existing private table access
+Service receipt API confers no direct attempt table access
+Trusted service records receipts or diagnostic failure only
+Recorded provider receipt immutable
+Recorded receipt retry requests local finalization only
+Authorized handoff atomically preserves binding, total, expiry and unpaid status
+Repeated finalized handoff reuses reference without dispatch
+Finalized reference cannot be changed
+Adapter failure retains non-dispatching reconciliation claim
+Adapter failure cannot mark successful handoff
+Claim denies expired
+Claim denies canceled
+Claim denies paid
+Claim denies bad_order_owner
+Claim denies bad_order_home
+Claim denies bad_session_home
+Claim denies conflict
+Finalize denies expired
+Finalize denies canceled
+Finalize denies paid
+Finalize denies bad_order_owner
+Finalize denies bad_order_home
+Finalize denies bad_session_home
+Finalize denies conflict
+Removed membership cannot claim
+Removed membership cannot finalize
+Non-guardian adult cannot claim owned checkout
+Non-guardian adult cannot finalize owned checkout
+Duplicate provider reference rolls back transition
+Failed finalization leaves no partial order/session mutation
+Provider receipt survives failed finalization for reconciliation
+Existing callback succeeds after new handoff and replay commits once
+Paid checkout cannot reenter handoff
+No guardian UPDATE policy introduced
+Running real concurrent authenticated PIN attempts
+Synthetic cleanup identifiers: {"actor": "21544a0f-e523-4f11-8a98-49da843bb6a7", "household": "568c2122-5562-4e22-9ab1-2774b5f687b4", "tag": "dc_pin_965013254aad"}
+{"attempts": 6, "blocked_observed": 6, "state": {"failed_attempts": 0, "cooldown_active": true, "cooldown_within_limit": true, "sessions": 0}, "correct_pin_during_lock": "denied"}
+Fixture cleanup verified: {"users": 0, "profiles": 0, "households": 0, "members": 0, "subscriptions": 0, "preferences": 0, "pin_rows": 0, "sessions": 0, "notifications": 0, "audit_rows": 0}
+Running concurrent authenticated checkout inventory reservations
+PASS: concurrent product checkout waited, rechecked stock and rolled back loser
+PASS: concurrent variant checkout waited, rechecked stock and rolled back loser
+Running concurrent authenticated provider handoff
+PASS: competing authenticated claims authorize exactly one adapter dispatch
+PASS: competing finalizations preserve one reference and one transition timestamp
+PASS: expiry is rechecked after acquiring checkout then order locks
+PASS: full application catalog and effective ACL comparison (PostgreSQL 17.6; Supabase platform)
+PASS: RLS, guarded helpers, private tables, anonymous RPCs and isolated schedule invariants
+PASS: isolated restoration, 14 SQL suites, PIN/checkout/handoff concurrency and post-test catalog verification
+PASS: isolated Auth signup A
+PASS: password sign-in A
+PASS: isolated Auth signup B
+PASS: password sign-in B
+PASS: isolated Auth signup invitee
+PASS: password sign-in invitee
+PASS: isolated Auth signup admin
+PASS: password sign-in admin
+PASS: independent household/child onboarding
+PASS: HTTP checkout uses server variant price/promo/currency
+PASS: HTTP order number valid
+PASS: HTTP order is own Auth-bound unpaid draft
+PASS: Existing Edge summary read receives server checkout foundation
+PASS: HTTP checkout lines use catalog prices
+PASS: HTTP checkout reserves variant inventory
+PASS: Repeated HTTP RPC creates separate unique draft
+PASS: Anonymous checkout RPC denied over HTTP
+PASS: Foreign household checkout denied over HTTP
+PASS: Foreign HTTP orders read denied
+PASS: Foreign HTTP order_items read denied
+PASS: Foreign HTTP checkout_sessions read denied
+PASS: Foreign HTTP inventory_reservations read denied
+PASS: HTTP checkout rejects invalid product
+PASS: HTTP checkout rejects invalid variant
+PASS: HTTP checkout rejects inactive product
+PASS: HTTP checkout rejects late line failure
+PASS: HTTP failures leave no partial orders/reservations
+PASS: HTTP API has no client-total parameter
+PASS: HTTP direct paid order insertion denied
+PASS: HTTP direct paid/total UPDATE cannot affect order
+PASS: HTTP direct cheap line insertion denied
+PASS: HTTP service payment RPC denied
+PASS: HTTP checkout grants no direct entitlement privilege
+PASS: HTTP anonymous handoff claim denied
+PASS: HTTP foreign handoff claim denied
+PASS: HTTP owner obtains first durable handoff claim
+PASS: HTTP duplicate claim cannot redispatch
+PASS: HTTP guardian cannot finalize unrecorded provider reference
+PASS: HTTP guardian cannot attest to provider receipt
+PASS: HTTP direct session/provider writes still denied
+PASS: HTTP server-recorded receipt is recoverable before finalization
+PASS: HTTP caller cannot replace trusted provider reference
+PASS: HTTP valid handoff preserves authoritative pending-payment order
+PASS: HTTP repeat reuses finalized reference
+PASS: HTTP foreign finalization denied
+PASS: HTTP anonymous finalization denied
+PASS: HTTP uncertain adapter outcome blocks redispatch
+PASS: HTTP trusted reconciliation can recover an uncertain attempt
+PASS: HTTP late receipt cannot revive expired checkout
+PASS: HTTP handoff never grants guardian payment authority
+PASS: HTTP service callback and replay retain existing behavior
+PASS: HTTP paid checkout cannot reenter handoff
+PASS: cross-household households read denied
+PASS: cross-household households update denied
+PASS: cross-household child_profiles read denied
+PASS: cross-household child_profiles update denied
+PASS: onboarding consents created and readable
+PASS: owner membership visible
+PASS: own child edit succeeds
+PASS: guardian all approved table/view reads
+PASS: admin all approved table/view reads
+PASS: PostgREST embedded relations
+PASS: PIN setup/status
+PASS: failed PIN HTTP request returns denial
+PASS: failed PIN HTTP request returns denial
+PASS: failed PIN HTTP request returns denial
+PASS: failed PIN HTTP request returns denial
+PASS: failed PIN HTTP request returns denial
+PASS: cooldown persists across HTTP transactions
+PASS: guardian unlock HTTP token issued
+PASS: guardian HTTP revocation persisted
+PASS: invitation acceptance and membership
+PASS: privacy request creation/read
+PASS: cross-household privacy request denied
+PASS: authenticated export payload RPC
+PASS: cross-household export RPC denied
+PASS: identity INSERT works without any sequence grant
+PASS: direct app_admins mutation denied
+PASS: direct household_entitlement_grants mutation denied
+PASS: direct xp_ledger mutation denied
+PASS: direct badge_awards mutation denied
+PASS: guardian admin gate denied
+PASS: authorized admin launch gate
+PASS: authorized admin draft creation
+PASS: released entitled digital book HTTP read
+PASS: foreign child digital book denied
+PASS: reading position RPC
+PASS: reading position survives next HTTP request
+PASS: activity completion with guarded XP trigger
+PASS: Book Adventure HTTP completion
+PASS: duplicate completion does not award duplicate XP
+PASS: weak password change rejected cleanly
+PASS: valid password change and new sign-in
+PASS: recovery verification and password reset
+PASS: 94 Auth/PostgREST checks; synthetic data remains only in disposable container for teardown
+PASS: full application catalog and effective ACL comparison (PostgreSQL 17.6; Supabase platform)
+PASS: RLS, guarded helpers, private tables, anonymous RPCs and isolated schedule invariants
+Catalog, security invariants and paused schedule verification passed
+{"project_id_filter":"dc-recovery-isolated","backup":false,"message":"Stopped supabase local development setup."}

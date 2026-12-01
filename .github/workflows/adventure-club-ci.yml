@@ -12,6 +12,11 @@ on:
       - "supabase/recovery/**"
       - "supabase/security/**"
       - ".github/workflows/adventure-club-ci.yml"
+      - "netlify.toml"
+  pull_request:
+    branches:
+      - main
+      - build/adventure-club-app
   workflow_dispatch:
 
 permissions:

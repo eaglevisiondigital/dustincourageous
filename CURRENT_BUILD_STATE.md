@@ -1,5 +1,38 @@
 # Verified build state
 
+## November 29 Round 9 Club candidate
+
+[Round 9 Club and Store evidence](docs/audits/round9-r9-2/README.md) records
+the locked returns policy across the populated Club cart, checkout return
+and order history. The app suite passed 348 checks, and the isolated restore
+passed 14 SQL suites and 94 Auth/PostgREST checks. Chromium observed no
+document overflow at 320, 390 or 430 px. The three Family Settings tiers match
+the Store's shared catalog. David's signed-in review and merge decision
+remain open. Production serves the marketing deploy from main `57b37be`.
+
+## November 29 Round 7 Club candidate
+
+[Round 7 Club evidence](docs/audits/round7-r7-3/README.md) records the shared
+mobile overflow fix and the committed David test brief. Browser coverage spans
+320, 390 and 430 px phones and a 1440 px desktop. Production stays on the
+marketing deploy at main `57b37be`.
+
+## November 29 Round 6 Club candidate
+
+[Round 6 evidence and David’s test brief](docs/audits/round6-r6-2/README.md)
+use draft PR #2 runtime `4d19f1a7bc8cc38b32769c490a2d8aad0eb91d5a`.
+The locked build and Edge syntax check passed, with all 348 application tests
+passing. Isolated recovery passed 14 SQL suites, concurrency, 94 Auth/PostgREST
+checks and post-fixture catalog verification. Both Club Netlify configurations skip normal production builds and fail
+before building Club assets on a hook bypass. Netlify still identifies production
+as the ready marketing deploy on main `57b37be`. The known PR #1 preview is
+older than the candidate. The brief includes an exact local PR checkout.
+
+R6-1 verified both opened practice games on navy. R6-5 reproduced document
+overflow at 390px on this runtime and carried the correction on its dedicated
+branch. David’s signed-in desktop and phone acceptance and his merge decision
+remain pending. No Club production deploy or merge occurred.
+
 ## October 15 locked visual rollout: Activities Center implementation
 
 The exact founder-approved Adventure Home / Activities Center / Family Hub screenshots remain the ONLY authorized visual contracts. Following the verified Adventure Home first implementation, the Activities Center's four illustrated functioning activity cards, approved source-art crops and activity selection state were implemented on `build/adventure-club-app`.
@@ -260,3 +293,88 @@ summary are implemented. Production public main remains unchanged; physical
 QR, real desktop/mobile two-family journey and full Family Hub screenshot
 acceptance BLOCKED pending external verification. Full report:
 docs/audits/2026-11-27-global-family-template-report.md.
+
+## November 29 Club merge preparation
+
+At the start of this handoff, PR #1 was open, draft and conflict-free at
+`29301138b40644a9f38973048834c656b497b1a9`. The active Netlify production
+deploy `6aa23a457443fc00089deafe` serves the static marketing site from
+`main` at `57b37be469569b909095172de0cd5bc392a755b8`. The ready November 27
+Club preview `6b0992346e6d9ac6ad1af8d3` is from `e44c16d`. Netlify canceled
+the exact `2930113` preview build because there was no change to the
+publishable app. The Club source and deployment configuration are identical
+between those two checkpoints.
+
+The merge-preparation branch enables Club checks on pull requests and adds
+a production-only Netlify build hold. If merged, this hold skips every
+automatic production build from that config, including marketing changes,
+until it is replaced or removed from both `netlify.toml` files in a separately
+approved release. The
+previously published production deploy stays in use. Club Deploy Previews
+keep their existing build. The hold guards against replacing the public
+marketing site with the Club SPA during merge; the actual hosting and printed
+QR cutover, and the founder's merge decision, are still pending.
+
+
+### Round 2 production hold verification
+
+Draft PR #2 targets `build/adventure-club-app`. Netlify still reports active
+production deploy `6aa23a457443fc00089deafe`, `main` at
+`57b37be469569b909095172de0cd5bc392a755b8`, and a separate ready Club deploy
+`6b0992346e6d9ac6ad1af8d3` in the deploy-preview context. The current
+production marketing config publishes `.`. The Club candidate publishes
+`club-app/dist` under the root config (`base = "club-app"`, `publish = "dist"`)
+and under the Club base config (`publish = "dist"` from that base).
+
+Round 1's `ignore = "exit 0"` skips ordinary production builds. Build hooks
+bypass that ignore step, so both Club configs now override the production build
+command with `exit 1`. A hook or rebuild that reaches the candidate's production
+build fails before generating Club assets, preserving the published marketing
+deploy. Deploy-preview and branch-deploy inherit the existing Club build and SPA
+routing. The two guards cover Netlify builds that resolve either checked-in
+configuration. The production hold continues to pause new marketing deploys if
+this candidate eventually reaches `main`. David owns the merge and the separate
+production cutover.
+
+## November 29 Round 2 Family Hub consistency
+
+The Family Overview progress, approval, rewards, and notification cards share the Family Hub navy surface. Saved reading places, reward rows, and notification controls use the same inset navy cards as the Family Overview stat grid. The Family Overview hero uses the complete vertical extent of the existing artwork on desktop. The child hero is shared by KEEP AS IS references and remains under the existing visual lock. At that handoff, the cream Scripture Scramble and Picture Puzzle surfaces were awaiting David's decision.
+
+## November 29 Round 4 Club readiness
+
+Draft PR #2 integrates the Round 3 navy Family Hub and opened activities from
+`round3/r3-5-template-verification` at `fe0931c`. The two navy game panels,
+mobile puzzle containment and shield-contrast changes from the Round 3
+consistency line are included through the equivalent commits on that template
+line. Round 4's game ruling and broader template verification are recorded
+in R4-1 and R4-5. The locked returns text is tracked on the separate Store
+and checkout lines.
+
+The local build, all 348 app tests and Edge Function syntax check passed.
+Deterministic recovery regeneration reproduced 121 tables, 25 views and
+219 functions without changing the tracked bootstrap. The draft PR records
+the hosted job results for its current head.
+
+Netlify's configuration resolver confirmed both checked-in configuration
+paths resolve the Club build to `club-app/dist`. Each production context
+skips ordinary builds and fails closed if a build hook bypasses the skip.
+Deploy previews and branch deploys build the Club and keep SPA routing.
+The published marketing deploy `6aa23a457443fc00089deafe` remains on static
+`main` at `57b37be`. David owns the merge and production cutover.
+
+## November 29 Round 5 Club readiness
+
+Draft [PR #2](https://github.com/eaglevisiondigital/dustincourageous/pull/2)
+remains open and mergeable at the tested Club runtime `dc98b4c`. Both
+exact-head GitHub Actions jobs passed. The local build and Edge syntax checks
+passed with 348 of 348 tests. R5-1 confirmed both navy game surfaces are already
+on this head. Both Netlify configuration paths skip routine production builds
+and fail closed when a build hook reaches the production command. Netlify
+still reports static marketing `main` at `57b37be` as the current production
+deploy.
+
+The ready hosted Club preview is from `e44c16d`, before the candidate’s
+navy game changes. The [readiness record](docs/audits/round5-r5-2/README.md)
+documents the preview revision and both CI jobs. [David’s test brief](docs/audits/round5-r5-2/DAVID_TEST.md)
+includes an exact-checkout route when the preview does not match. The only
+remaining PR decision steps are David’s test and David’s merge word.

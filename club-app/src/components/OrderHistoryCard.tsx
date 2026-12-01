@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { supabase } from "../lib/supabase";
 import { secureExternalUrl } from "../lib/storeCheckout";
+import returnsPolicy from "../../../shared/returns-policy.json";
 
 type Order = {
   id: string;
@@ -76,6 +77,8 @@ export function OrderHistoryCard({ householdId }: { householdId: string }) {
           {refreshing?"Checking...":"Refresh Orders"}
         </button>
       </div>
+
+      <p className="muted">{returnsPolicy}</p>
 
       {error&&<div className="form-message" role="alert">{error}</div>}
       {refreshing?<p className="muted" role="status">Loading your orders...</p>:error?null:orders.length?(
