@@ -1,0 +1,123 @@
+$ git remote get-url origin && git branch --show-current && git rev-parse HEAD
+https://github.com/eaglevisiondigital/dustincourageous.git
+codex/r26-1
+57b37be469569b909095172de0cd5bc392a755b8
+
+$ git ls-remote origin refs/heads/main refs/heads/build/adventure-club-app "refs/heads/codex/r25-*" "refs/heads/codex/r26-*" "refs/pull/*/head"
+29301138b40644a9f38973048834c656b497b1a9	refs/heads/build/adventure-club-app
+74e824b7f40296ee4789e47c36d012b1c1a5571a	refs/heads/codex/r25-1
+2737ee941484f7df4eaa525648643dad7015820f	refs/heads/codex/r25-2
+1a6d150061879c4782f9432b91793be9daabf097	refs/heads/codex/r25-3
+8d635c7590a2affa61368f41a272afe43f53dc25	refs/heads/codex/r25-4
+ad4a91de000cd5b16b8d629fb902f99406b5afef	refs/heads/codex/r25-5
+57b37be469569b909095172de0cd5bc392a755b8	refs/heads/main
+29301138b40644a9f38973048834c656b497b1a9	refs/pull/1/head
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2	refs/pull/2/head
+512be6123f688b9cb82915f9d20aeadec6311198	refs/pull/3/head
+
+$ git show -s --format="%H %P %s" origin/codex/r25-{1,2,3,4,5}
+74e824b7f40296ee4789e47c36d012b1c1a5571a 57b37be469569b909095172de0cd5bc392a755b8 Record Round 25 foundation and held Club merge [skip netlify]
+2737ee941484f7df4eaa525648643dad7015820f 57b37be469569b909095172de0cd5bc392a755b8 Record Round 25 shield transparency rehearsal
+1a6d150061879c4782f9432b91793be9daabf097 5d80e59c2e8411774401bd0292e82f88708c6132 Record Round 25 engineering gates and verified Club validator patch [skip netlify]
+8d635c7590a2affa61368f41a272afe43f53dc25 57b37be469569b909095172de0cd5bc392a755b8 Record Round 25 payment activation rehearsal [skip netlify]
+ad4a91de000cd5b16b8d629fb902f99406b5afef 57b37be469569b909095172de0cd5bc392a755b8 Reconcile Round 25 launch gates and closing evidence
+
+$ git merge-base --is-ancestor <ref> origin/main
+origin/pr/2 exit=1
+origin/build/adventure-club-app exit=1
+
+$ git rev-list origin/main and compare with the six excluded Round 12 ref SHAs
+Excluded refs=6, identities in main ancestry=0, comparison exit=0
+
+$ git ls-tree -r --name-only <ref> -- club-app supabase netlify/functions scripts/store-functions | wc -l
+origin/main 0
+origin/pr/2 340
+origin/pr/3 11
+
+$ git grep -n -e "publish =" -e "command =" origin/main -- netlify.toml
+origin/main:netlify.toml:2:  command = "node scripts/social-preview.cjs"
+origin/main:netlify.toml:3:  publish = "."
+
+$ codex cloud status 6b0ea215-109c-83e9-b0e5-4c9249bc5033
+WARNING: proceeding, even though we could not create PATH aliases: Read-only file system (os error 30)
+Error: http error: get_task_details failed: GET https://chatgpt.com/backend-api/wham/tasks/6b0ea215-109c-83e9-b0e5-4c9249bc5033 failed: 403 Forbidden; content-type=text/plain; body=Domain forbidden
+exit=1
+
+$ curl -LsS --max-time 12 -o /dev/null -w "HTTP %{http_code}\\n" <read-only production URL>
+https://dustincourageous.com/adventure-club.html
+curl: (56) CONNECT tunnel failed, response 403
+HTTP 000
+exit=56
+https://dustincourageous.com/.netlify/functions/store-preview
+curl: (56) CONNECT tunnel failed, response 403
+HTTP 000
+exit=56
+
+$ python3 /workspace/work/r26-1-check/verify.py
+Gate identities and order verified: 72
+Round 24 to Round 25 owner or state changes: 0
+Round 25 states: {'NOT READY': 36, 'READY': 36}
+Round 25 open owners: {'MERCHANT SIDE': 8, 'DAVID': 21, 'ENGINEER': 7}
+Ownerless NOT READY gates: 0
+ENGINEER: Sitting C · Original order and subscription linkage
+ENGINEER: Production marketing copy and honesty
+ENGINEER: Production and closed-session reconciliation
+ENGINEER: Guarded Store production runtime and secret destination
+ENGINEER: Authorized provider test-mode proof
+ENGINEER: Post-credential sandbox reconciliation
+ENGINEER: Post-credential production verification
+Q1 manifest: 28 unique filenames
+adventure-club-kids-home-approved-20261128.png
+Screenshot_2026-11-28_at_11.56.03_PM.jpg
+Screenshot_2026-11-28_at_11.56.14_PM.jpg
+Screenshot_2026-11-28_at_11.56.19_PM.jpg
+Screenshot_2026-11-28_at_11.56.23_PM.jpg
+Screenshot_2026-11-28_at_11.56.27_PM.jpg
+Screenshot_2026-11-28_at_11.57.22_PM.jpg
+Screenshot_2026-11-28_at_11.57.27_PM.jpg
+Screenshot_2026-11-28_at_11.57.31_PM.jpg
+Screenshot_2026-11-28_at_11.57.39_PM.jpg
+Screenshot_2026-11-28_at_11.57.54_PM.png
+Screenshot_2026-11-28_at_11.58.03_PM.jpg
+Screenshot_2026-11-28_at_11.58.07_PM.jpg
+Screenshot_2026-11-28_at_11.58.09_PM.jpg
+Screenshot_2026-11-28_at_11.58.17_PM.jpg
+Screenshot_2026-11-28_at_11.58.21_PM.jpg
+Screenshot_2026-11-28_at_11.58.25_PM.jpg
+Screenshot_2026-11-28_at_11.58.46_PM.jpg
+Screenshot_2026-11-28_at_11.58.50_PM.jpg
+Screenshot_2026-11-28_at_11.58.53_PM.jpg
+Screenshot_2026-11-28_at_11.58.56_PM.jpg
+Screenshot_2026-11-28_at_11.59.17_PM.jpg
+Screenshot_2026-11-28_at_11.59.20_PM.jpg
+Screenshot_2026-11-29_at_12.00.24_AM.jpg
+Screenshot_2026-11-29_at_12.00.28_AM.jpg
+Screenshot_2026-11-29_at_12.00.59_AM.jpg
+Screenshot_2026-11-29_at_12.01.06_AM.jpg
+Screenshot_2026-11-29_at_12.01.10_AM.jpg
+Separate defect filename: Screenshot_2026-12-01_at_12.52.50_AM.png
+Round 26 bundle SHA-256: 62ec4cdec491b46b06cff5689805cdd8341794b4389826e0aa53d274f862bbba
+Workspace attachment files: engineer-bundle-dustin-round26-20261201.md
+R25-1 foundation: git show origin/codex/r25-1:docs/audits/round25-r25-1/README.md -> 15571 bytes; commit=74e824b7f40296ee4789e47c36d012b1c1a5571a; blob=41b386d00cf1c1975dc1f2f781e8b726aa8052a9; SHA-256=a173c174d7493cff9970c7009a800cee8b4e5e514be9399acaf404614f83736e
+R25-2 shields: git show origin/codex/r25-2:docs/audits/round25-r25-2/README.md -> 8180 bytes; commit=2737ee941484f7df4eaa525648643dad7015820f; blob=d5d7162fb455489249393c0d552527887415c9b7; SHA-256=44ed3830c6dd07a7888cd2fe23fc364ffbe40b54cc251e5616a4db15422f4fd3
+R25-3 closing table and validator record: git show origin/codex/r25-3:docs/audits/round25-r25-3/README.md -> 18259 bytes; commit=1a6d150061879c4782f9432b91793be9daabf097; blob=e76b04e0c16f7348e72d76003e779c0756eb8705; SHA-256=6e6255f478712f9d8ee1cb4fb821b6bf7d9d4172a5018cf6c6c7d22a0d53dcfb
+R25-3 case-by-case validator output: git show origin/codex/r25-3:docs/audits/round25-r25-3/prayer-after.log -> 5104 bytes; commit=1a6d150061879c4782f9432b91793be9daabf097; blob=6a32cd2ddc9f2b4735376b65d1bf986092a642c0; SHA-256=94cc68e60915cfc7eacd7d06b4af906f5febe28f4280df5d4ddaf3dbf892bc71
+R25-4 execution and landing: git show origin/codex/r25-4:docs/launch/2026-12-01-round25-nmi-activation.md -> 17861 bytes; commit=8d635c7590a2affa61368f41a272afe43f53dc25; blob=2b55ba07f01cffad27a81283d2b5c7cfd522c8fb; SHA-256=16b2c942b98f9cfb2ee1c7edc00077888d4f1c5ad0804a1f786f026069d0d9cf
+R25-4 exact input pack: git show origin/codex/r25-4:docs/launch/2026-12-01-round25-activation-input-pack.md -> 31111 bytes; commit=8d635c7590a2affa61368f41a272afe43f53dc25; blob=69e4811de520b014cf1f4ea7fb59e1948fb0607f; SHA-256=743e67c91f2a702022b5d93802bb4655663c9dfab0f7cf989539f7588f9f7e2d
+R24-4 exact input pack: git show origin/codex/r24-4:docs/launch/2026-12-01-round24-activation-input-pack.md -> 31111 bytes; commit=fbaa3eb6d66d7ce1918f12cac03851547b4c8b84; blob=69e4811de520b014cf1f4ea7fb59e1948fb0607f; SHA-256=743e67c91f2a702022b5d93802bb4655663c9dfab0f7cf989539f7588f9f7e2d
+Round 24 to Round 25 carried pack byte comparison: identical
+R25-5 inventory and David list: git show origin/codex/r25-5:docs/audits/round25-r25-5/launch-gate-inventory.md -> 41143 bytes; commit=ad4a91de000cd5b16b8d629fb902f99406b5afef; blob=8c8ccc0e6a11518a1499128074d9068369be01bf; SHA-256=5ba5e7be36542f6e9e588fdef58a715f023f5b69d00afb39b18c748009a76c3a
+R25-5 closing verification: git show origin/codex/r25-5:docs/audits/round25-r25-5/README.md -> 16463 bytes; commit=ad4a91de000cd5b16b8d629fb902f99406b5afef; blob=4a80697afc9e37aad5bb25cb97f1ae4e920e8818; SHA-256=ad83004c6c347c7395186c41250e4393dbc0460dce6d4b7899e7fc830746d328
+Canonical checkpoint: git show 41448a4257ec6515f2d4c721b769134fa607720f:docs/launch/2026-11-29-round7-book-one-checkpoint.md -> 76060 bytes; commit=41448a4257ec6515f2d4c721b769134fa607720f; blob=f9f9fe4a318406472d889b71ae617ff2560abaad; SHA-256=f3d7e8fa4415d8824c0ebf49aea8bd9bf9875302f8fd84266663f5abb3e31bb1
+| Confirmation source | |
+| Count physically confirmed | |
+This checkpoint is armed for Thursday, December 3, 2026 at 11:59 p.m. Central. At that time, enter **Book One inventory unconfirmed** in the checkpoint log if evidence or physical receipt is missing. Enter **Book One inventory shortfall** and the confirmed count and shortage if physical receipt is confirmed below 100 copies. Record which proof is missing, who owns the follow-up and when the count was checked. This flag gates claims that books are on hand and fulfillment promises. David owns physical count confirmation and the source evidence. The engineer records the flag and any follow-up. Checkout activation follows the merchant and gateway sequence independently.
+| Book One ASIN and Amazon URL | Awaiting David | ASIN ______ · Amazon URL ______ | Match the supplied target to the ASIN, title, format, cover and orderability. Set the verified link beside the purchase options in the Store's `#book-one` card, then verify the displayed link target and record the evidence. |
+| KDP Bookshelf screenshots | Awaiting David | Listing verification ______ | Record the evidence reference, date, ASIN, title, edition, cover, publication status and print setup. Round 1 H4 recorded DT's verification of a 39-page interior. The 39-page master print-configuration flag remains open until the supplied edition-specific KDP evidence establishes setup and acceptance. |
+| 100-copy order and shipment confirmation | Awaiting David | Checkpoint confirmation above | Match edition and quantities across the order and shipment records. Record the delivery date and the count David confirms in hand. |
+
+$ node --version && node scripts/social-preview.cjs (clean Git archive of origin/main)
+v24.22.3
+[site-update] Paperback price set to $14.99 across 25 HTML pages.
+[social-preview] Approved 1200x630 artwork connected to 25 HTML pages.
+exit=0

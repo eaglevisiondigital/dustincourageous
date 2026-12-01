@@ -1,0 +1,11 @@
+$ GitHub connector search_prs repository=eaglevisiondigital/dustincourageous query=repo:eaglevisiondigital/dustincourageous state=all
+{"issues":[{"title":"Dustin Courageous Store synthetic checkout preview","state":null,"url":"https://github.com/eaglevisiondigital/dustincourageous/pull/3"},{"title":"Handoff 2: Prepare Club merge and hold production","state":null,"url":"https://github.com/eaglevisiondigital/dustincourageous/pull/2"},{"title":"Adventure Club Alpha preview","state":null,"url":"https://github.com/eaglevisiondigital/dustincourageous/pull/1"}]}
+$ GitHub connector get_pr_info repository=eaglevisiondigital/dustincourageous PRs 1, 2 and 3 (selected returned fields)
+{"number":1,"state":"open","merged":false,"draft":true,"base":"main","base_sha":"57b37be469569b909095172de0cd5bc392a755b8","head":"build/adventure-club-app","head_sha":"29301138b40644a9f38973048834c656b497b1a9"}
+{"number":2,"state":"open","merged":false,"draft":true,"base":"build/adventure-club-app","base_sha":"29301138b40644a9f38973048834c656b497b1a9","head":"handoff/02-club-merge-readiness","head_sha":"ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2"}
+{"number":3,"state":"open","merged":false,"draft":true,"base":"main","base_sha":"57b37be469569b909095172de0cd5bc392a755b8","head":"work/dustin-store-preview","head_sha":"512be6123f688b9cb82915f9d20aeadec6311198"}
+$ Netlify get_projects projectNameSearchValue=dustincourageous (selected returned fields)
+{"id":"ef2fca5e-08b2-4c3d-960e-e5c2c4fad6be","name":"dustincourageous","currentDeploy":{"state":"current","currentDeploy":{"id":"6aa23a457443fc00089deafe","state":"ready"}}}
+$ Netlify get_deploy id=6aa23a457443fc00089deafe (selected returned fields)
+{"id":"6aa23a457443fc00089deafe","state":"ready","context":"production","branch":"main","commit_ref":"57b37be469569b909095172de0cd5bc392a755b8","available_functions":[],"url":"https://dustincourageous.com"}
+Netlify summary messages: No functions deployed / No edge functions deployed
