@@ -1,5 +1,12 @@
 # Verified build state
 
+## December 1 Round 27 Adventure Home shields
+
+On the isolated `codex/r27-2` candidate, the shared Kid Adventure Home renders
+the original Faith, Courage and Victory artwork as separate transparent PNGs.
+The local Club preview rendered the same layout at 1440 and 390 px. All 348 app
+tests passed. See the [handoff evidence](docs/audits/round27-r27-2/README.md).
+
 ## November 29 Round 9 Club candidate
 
 [Round 9 Club and Store evidence](docs/audits/round9-r9-2/README.md) records

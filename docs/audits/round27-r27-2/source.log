@@ -1,0 +1,45 @@
+$ git ls-tree -d --name-only 57b37be club-app
+exit=0; path list empty
+
+$ git grep -n -F faith-courage-victory.webp <candidate> -- *.html *.ts *.tsx *.js *.css *.json
+ade4bb83:club-app/src/App.tsx:913:                    <img className="dc-approved-motto" src="/assets/approved-ui/faith-courage-victory.webp" alt="Faith. Courage. Victory." />
+29301138:club-app/src/App.tsx:905:                    <img className="dc-approved-motto" src="/assets/approved-ui/faith-courage-victory.webp" alt="Faith. Courage. Victory." />
+
+$ git merge-base 57b37be ade4bb83
+57b37be469569b909095172de0cd5bc392a755b8
+
+$ git show -s --format=commit,tree,parent HEAD
+commit=3982f831b6d0ce2529060aac1676188be60882c8 tree=9498044f44f888e9e8900aa4e329963fc15e9ea2 parent=ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2
+
+$ sha256sum <scratch>/shield-icons.patch
+e8109a9a7e8a62609e41c22596f2c92bbba5961fb3c6470be3d2e84bbd30b7ce  /workspace/work/r27-2-scratch/shield-icons.patch
+
+$ git diff-tree --no-commit-id --name-status -r HEAD
+A	club-app/public/assets/approved-ui/faith-courage-victory-courage.png
+A	club-app/public/assets/approved-ui/faith-courage-victory-faith.png
+A	club-app/public/assets/approved-ui/faith-courage-victory-victory.png
+M	club-app/src/App.tsx
+M	club-app/src/approved-skin.css
+M	club-app/tests/approvedSkin.test.mjs
+
+$ git diff --check ade4bb83 HEAD
+exit=0
+
+$ git grep -n -E dc-approved-motto\|faith-courage-victory HEAD -- club-app/src
+HEAD:club-app/src/App.tsx:913:                    <div className="dc-approved-motto">
+HEAD:club-app/src/App.tsx:914:                      <img src="/assets/approved-ui/faith-courage-victory-faith.png" width={108} height={122} alt="Faith." />
+HEAD:club-app/src/App.tsx:915:                      <img src="/assets/approved-ui/faith-courage-victory-courage.png" width={108} height={122} alt="Courage." />
+HEAD:club-app/src/App.tsx:916:                      <img src="/assets/approved-ui/faith-courage-victory-victory.png" width={108} height={122} alt="Victory." />
+HEAD:club-app/src/approved-skin.css:173:.dc-approved-skin .kid-hero-motto .dc-approved-motto {
+HEAD:club-app/src/approved-skin.css:177:.dc-approved-skin .dc-approved-motto img {
+HEAD:club-app/src/approved-skin.css:318:  .dc-approved-skin .kid-hero-motto .dc-approved-motto { width:min(250px,100%); }
+HEAD:club-app/src/approved-skin.css:381:.dc-approved-skin .kid-hero-motto .dc-approved-motto {
+HEAD:club-app/src/approved-skin.css:475:  .dc-approved-skin .kid-hero-motto .dc-approved-motto {
+
+$ sha256sum <cropped screenshots>
+dc954581c31df590f62c331ed8babf9b1494a017c7a6bc96e7067633bd4ab9fe  docs/audits/round27-r27-2/screenshots/after-1440-hero.png
+5f94fee3d43d19317b9fbb96c0637ba3d3fd43c6d73e8e6841c2a8f1cc3934c3  docs/audits/round27-r27-2/screenshots/after-1440.png
+d98341360391aa3fb2c61a98eb78c07159d1ce6b08b9cd3a66a6b80570021fa2  docs/audits/round27-r27-2/screenshots/after-390-hero.png
+63658cf4f49b2f7894a13a54533754dc1c4af3a4d2610bc01e505b709d30fccc  docs/audits/round27-r27-2/screenshots/after-390.png
+1bd0db1f0d54d585df3b84671a596f714b76902ab70eae76e905d0038d75ab20  docs/audits/round27-r27-2/screenshots/before-1440.png
+8800025246fccefbce7b2c934c0f872bbfdcc839312fda69c67c1ef73b03d596  docs/audits/round27-r27-2/screenshots/before-390.png

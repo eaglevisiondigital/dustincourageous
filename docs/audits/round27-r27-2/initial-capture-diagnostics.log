@@ -1,0 +1,17 @@
+
+> dustin-courageous-adventure-club@0.1.0 build
+> tsc --noEmit && vite build
+
+src/components/FamilyStore.tsx(5,27): error TS2307: Cannot find module '../../../shared/returns-policy.json' or its corresponding type declarations.
+src/components/OrderHistoryCard.tsx(4,27): error TS2307: Cannot find module '../../../shared/returns-policy.json' or its corresponding type declarations.
+src/components/PaidMembershipTiers.tsx(1,23): error TS2307: Cannot find module '../../../shared/club-membership-tiers.json' or its corresponding type declarations.
+src/components/PaidMembershipTiers.tsx(10,24): error TS7006: Parameter 'tier' implicitly has an 'any' type.
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+faith 108x122 alpha {'clear': 8766, 'partial': 375, 'opaque': 4035} RGB differences {'clear': 0, 'partial': 0, 'opaque': 0}
+courage 108x122 alpha {'clear': 8318, 'partial': 419, 'opaque': 4439} RGB differences {'clear': 0, 'partial': 0, 'opaque': 0}
+victory 108x122 alpha {'clear': 8476, 'partial': 400, 'opaque': 4300} RGB differences {'clear': 0, 'partial': 0, 'opaque': 0}
+390px full Kid Adventure Home 390x2845: 1085397 pixels outside shield area identical. Change bounds=(33, 880, 278, 973).
