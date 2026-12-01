@@ -1,0 +1,10 @@
+$ python docs/audits/round22-r22-5/check-inventory.py docs/launch/2026-11-30-round21-launch-gate-inventory.md docs/launch/2026-11-30-round22-launch-gate-inventory.md
+Round 21 reconciled baseline: 29 READY / 43 NOT READY, of 72. NOT READY: 12 ENGINEER / 23 DAVID / 8 MERCHANT SIDE.
+Round 22: 34 READY / 38 NOT READY, of 72. NOT READY: 7 ENGINEER / 23 DAVID / 8 MERCHANT SIDE.
+Changed gate: Gift Box shipping and handling rate. NOT READY (ENGINEER) -> READY (ENGINEER).
+Changed gate: Draft Store multi-book priority hold. NOT READY (ENGINEER) -> READY (ENGINEER).
+Changed gate: Draft Store standalone pricing and pending-rate labels. NOT READY (ENGINEER) -> READY (ENGINEER).
+Changed gate: Draft Store marketing homepage containment. NOT READY (ENGINEER) -> READY (ENGINEER).
+Changed gate: Reviewed guard landing on draft PR #3. NOT READY (ENGINEER) -> READY (ENGINEER).
+0 added, 0 dropped, 5 verdict changes, 0 owner changes, 0 ownerless, 72 cited dispositions.
+All 38 NOT READY gates appear once under their assigned owner in the closing statement.

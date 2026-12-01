@@ -1,0 +1,13 @@
+--- a/store-books-spot.mjs
++++ b/store-books-spot.mjs
+@@ -75 +75,3 @@
+-const expectedHead = 'e880e9da5fc385eea378bc6c108d10d1fad89d20';
++const expectedHead = process.env.EXPECTED_STORE_HEAD;
++assert.match(expectedHead ?? '', /^[0-9a-f]{40}$/);
++const hasRuleRates = expectedHead !== 'e880e9da5fc385eea378bc6c108d10d1fad89d20';
+@@ -88 +90 @@
+-  check(api.policy.shipping.bookStandardPerBookCents === 799 && api.policy.shipping.bookPriorityPerBookCents === 1499 && api.policy.shipping.giftBoxPerBoxCents === null, 'preview API shipping configuration', api.policy.shipping);
++  check(api.policy.shipping.bookStandardPerBookCents === 799 && api.policy.shipping.bookPriorityPerBookCents === 1499 && (hasRuleRates ? Object.entries({ standard: 1500, priority: 2299, overnight: 4500 }).every(([method, cents]) => api.policy.shipping.giftBoxPerBoxCents?.[method] === cents) : api.policy.shipping.giftBoxPerBoxCents === null), 'preview API shipping configuration', api.policy.shipping);
+@@ -128 +130 @@
+-  check(reviewPolicy === lockedReturns && review.includes('Pending') && review.includes('Live payment step is gated'), 'gift review', { pending: review.includes('Pending'), paymentGated: review.includes('Live payment step is gated'), returns: reviewPolicy });
++  check(reviewPolicy === lockedReturns && (hasRuleRates ? review.includes('Standard Gift Box shipping and handling · $15.00') : review.includes('Pending')) && review.includes('Live payment step is gated'), 'gift review', { pending: review.includes('Pending'), standardLine: review.split('\n').find(line => line.includes('Standard Gift Box shipping and handling')) ?? null, paymentGated: review.includes('Live payment step is gated'), returns: reviewPolicy });

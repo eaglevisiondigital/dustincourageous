@@ -1,0 +1,68 @@
+$ git rev-parse HEAD
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2
+$ FIXTURE_SITE=http://127.0.0.1:5395 EVIDENCE_DIR=/workspace/work/r22-5-scratch/run/club-1440 PLAYWRIGHT_MODULE=/opt/codex/cua_node/lib/node_modules/playwright-core/index.mjs CHECK_WIDTH=1440 READER_ONLY= node /workspace/work/r22-5-scratch/club-audit.mjs
+desktop PASS signup-tiers Child $9.99 / month
+desktop PASS signup-tiers Family $19.99 / month
+desktop PASS signup-tiers Ministry or homeschool $49.00 / month
+desktop PASS seller and paid enrollment hold signup-tiers Paid enrollment is not open yet. Offered by Dustin Courageous LLC, DBA Dustin Courageous.
+desktop PASS synthetic adult sign-in; Walker Family loaded
+desktop family-overview {"start":0,"end":2860,"limit":2860,"viewport":1440,"document":1440}
+desktop family-progress-grid {"start":0,"end":2860,"limit":2860,"viewport":1440,"document":1440}
+desktop child-detail-progress {"start":0,"end":2860,"limit":2860,"viewport":1440,"document":1440}
+desktop child-detail-rewards {"start":0,"end":2860,"limit":2860,"viewport":1440,"document":1440}
+desktop child-detail-notifications {"start":0,"end":2860,"limit":2860,"viewport":1440,"document":1440}
+desktop child-detail-reading {"start":0,"end":2860,"limit":2860,"viewport":1440,"document":1440}
+desktop membership-access {"start":0,"end":2737,"limit":2737,"viewport":1440,"document":1440}
+desktop membership-privacy {"start":0,"end":2737,"limit":2737,"viewport":1440,"document":1440}
+desktop membership-referral-support {"start":0,"end":2737,"limit":2737,"viewport":1440,"document":1440}
+desktop membership-settings {"start":0,"end":2737,"limit":2737,"viewport":1440,"document":1440}
+desktop PASS membership-tiers Child $9.99 / month
+desktop PASS membership-tiers Family $19.99 / month
+desktop PASS membership-tiers Ministry or homeschool $49.00 / month
+desktop PASS seller and paid enrollment hold membership-tiers Paid enrollment is not open yet. Offered by Dustin Courageous LLC, DBA Dustin Courageous.
+desktop membership-order-history {"start":0,"end":2737,"limit":2737,"viewport":1440,"document":1440}
+desktop PASS policy .order-history-card All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+desktop membership-plan {"start":0,"end":2737,"limit":2737,"viewport":1440,"document":1440}
+desktop settings-notifications {"start":0,"end":2322,"limit":2322,"viewport":1440,"document":1440}
+desktop settings-household {"start":0,"end":2561,"limit":2561,"viewport":1440,"document":1440}
+desktop settings-pin {"start":0,"end":1995,"limit":1995,"viewport":1440,"document":1440}
+desktop family-activities {"start":0,"end":867,"limit":867,"viewport":1440,"document":1440}
+desktop family-faith {"start":0,"end":867,"limit":867,"viewport":1440,"document":1440}
+desktop family-groups {"start":0,"end":4,"limit":4,"viewport":1440,"document":1440}
+desktop PASS Family Groups shows a guardian group-preview control and no chat or direct-send controls
+desktop family-events {"start":0,"end":4,"limit":4,"viewport":1440,"document":1440}
+desktop family-store {"start":0,"end":86,"limit":86,"viewport":1440,"document":1440}
+desktop family-store-catalog {"start":0,"end":86,"limit":86,"viewport":1440,"document":1440}
+desktop family-store-cart {"start":0,"end":349,"limit":349,"viewport":1440,"document":1440}
+desktop PASS policy .store-cart All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+desktop PASS Club checkout is disabled Checkout coming soon
+desktop PASS Kid View has no chat or direct-send controls
+desktop PASS Sally View Adventure, then Lock Kid View
+desktop kid-home {"start":0,"end":819,"limit":819,"viewport":1440,"document":1440}
+desktop kid-personal-comet {"start":0,"end":819,"limit":819,"viewport":1440,"document":1440}
+desktop kid-personal-nova {"start":0,"end":819,"limit":819,"viewport":1440,"document":1440}
+desktop kid-bible {"start":0,"end":58,"limit":58,"viewport":1440,"document":1440}
+desktop PASS KJV For God hath not given us the spirit of fear; but of power, and of love, and of a sound mind.
+desktop bible-memory {"start":0,"end":0,"limit":0,"viewport":1440,"document":1440}
+desktop bible-devotionals {"start":0,"end":0,"limit":0,"viewport":1440,"document":1440}
+desktop bible-who-i-am {"start":0,"end":0,"limit":0,"viewport":1440,"document":1440}
+desktop bible-prayer {"start":0,"end":0,"limit":0,"viewport":1440,"document":1440}
+desktop kid-books {"start":0,"end":807,"limit":807,"viewport":1440,"document":1440}
+desktop PASS seven Book Adventure steps
+desktop kid-trophies {"start":0,"end":773,"limit":773,"viewport":1440,"document":1440}
+desktop kid-activities {"start":0,"end":1226,"limit":1226,"viewport":1440,"document":1440}
+desktop game-scramble {"start":0,"end":1226,"limit":1226,"viewport":1440,"document":1440}
+desktop PASS Scripture Scramble tile, hint and verse; theme linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))
+desktop game-puzzle {"start":0,"end":1532,"limit":1532,"viewport":1440,"document":1440}
+desktop game-puzzle-40 {"start":0,"end":1560,"limit":1560,"viewport":1440,"document":1440}
+desktop PASS Picture Puzzle 40 pieces; selected 2 pieces to swap; theme linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))
+desktop activity-missions {"start":0,"end":1340,"limit":1340,"viewport":1440,"document":1440}
+desktop activity-missions-shield {"start":0,"end":1340,"limit":1340,"viewport":1440,"document":1440}
+desktop activity-coloring {"start":0,"end":1370,"limit":1370,"viewport":1440,"document":1440}
+desktop activity-coloring-shield {"start":0,"end":1370,"limit":1370,"viewport":1440,"document":1440}
+desktop activity-coloring-studio {"start":0,"end":2544,"limit":2544,"viewport":1440,"document":1440}
+desktop PASS locked Kid View and synthetic PIN unlock restored Family Hub
+desktop PASS policy .store-return-status All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+desktop club-return-status {"start":0,"end":547,"limit":547,"viewport":1440,"document":1440}
+desktop 42 measured; zero document overflow, uncaught browser errors or console errors
+Direct Node fixture exit=0

@@ -1,0 +1,26 @@
+$ python docs/audits/round21-r21-5/content-readback.py ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 <Round 22 supplied bundle> docs/launch/2026-11-30-round22-launch-gate-inventory.md
+PASS Hard child-safety rule verbatim: never any direct message between a child and any adult outside the family, ever, and no non-monitored adult-child conversation; child-targeted church content goes to the family thread with the child tagged.
+PASS Retention ruling verbatim: messages visible in the thread for 60 days; moderation and safety records archived 12 months; rewards and trophies permanent in the trophy room; full deletion on account deletion.
+PASS all 25 app decision-walk items recorded as closed on the separate design line.
+$ ['git', 'grep', '-IinE', 'Dear[[:space:]]+God,', 'ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2', '--', 'club-app/src', 'supabase/migrations', ':(exclude)*database.types.ts']
+PASS Exact Dear God comma openings and prompts (9 matches)
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/BookOneActivityZone.tsx:27:    tip: "Begin with 'Dear God,' and speak from your heart."
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/FaithContentAdmin.tsx:165:    setDayTitle(""); setDayBody(""); setDayPrayer("Dear God, "); setDayAction(""); setDayNumber(String(Number(dayNumber)+1));
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/FaithContentAdmin.tsx:183:    setPrayerTitle(""); setPrayerSlug(""); setPrayerText("Dear God, ");
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/FaithContentAdmin.tsx:277:              <label className="full">Prayer prompt <span className="optional">(must begin “Dear God,”)</span><textarea value={dayPrayer} onChange={e=>setDayPrayer(e.target.value)} placeholder="Dear God, ..." /></label>
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/FaithContentAdmin.tsx:294:            <label className="full">Prayer <span className="optional">(must begin “Dear God,”)</span><textarea required value={prayerText} onChange={e=>setPrayerText(e.target.value)} placeholder="Dear God, ..." /></label>
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/FamilyFaithAdmin.tsx:62:  const [prayer,setPrayer]=useState("Dear God, ");
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/FamilyFaithAdmin.tsx:135:    setPrayer("Dear God, ");
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/FamilyFaithAdmin.tsx:219:              Pray Together <span className="optional">(must begin “Dear God,”)</span>
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/FamilyFaithAdmin.tsx:220:              <textarea value={prayer} onChange={(event)=>setPrayer(event.target.value)} placeholder="Dear God, ..."/>
+$ ['git', 'grep', '-IinE', 'Dear[[:space:]]+Jesus\\b|\\b(occult|witchcraft|sorcery|horror|haunted|possessed|jump scare|scary|nightmare|devil|satan|demon|lucifer|beelzebub)\\b', 'ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2', '--', 'club-app/src', 'supabase/migrations', ':(exclude)*database.types.ts']
+PASS Dear Jesus and enumerated forbidden themes (0 matches)
+$ ['git', 'grep', '-IinE', 'Fear|afraid', 'ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2', '--', 'club-app/src', ':(exclude)*database.types.ts']
+PASS Fear wording requires contextual review (5 matches)
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/BookOneActivityZone.tsx:38:  {id:"01",name:"When I Am Afraid, I Choose Faith!",theme:"Faith over fear",url:"01_When_I_Am_Afraid_I_Choose_Faith.pdf"},
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/BookOneActivityZone.tsx:39:  {id:"02",name:"No Fear Here! Climbing Wall",theme:"Stand strong in God's Word",url:"02_No_Fear_Here_Climbing_Wall.pdf"},
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/BookOneActivityZone.tsx:127:      <img src="/assets/images/book1-front.jpeg" alt="Dustin Courageous and the No-Fear Secret book cover" loading="lazy" />
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/lib/scriptureScramble.ts:18:    verse: "For God hath not given us the spirit of fear; but of power, and of love, and of a sound mind.",
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/lib/scriptureScramble.ts:19:    phrases: ["For God hath not given us", "the spirit of fear;", "but of power,", "and of love,", "and of a sound mind."]
+$ ['git', 'grep', '-IinE', '\\b(direct[-_ ]?messag(e|ing)|private[-_ ]?messag(e|ing)|group[-_ ]?chat|child[-_ ]?messag(e|ing)|family[-_ ]?thread)\\b', 'ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2', '--', 'club-app/src', 'supabase/migrations', ':(exclude)*database.types.ts']
+PASS No child-facing private-message control or private-thread identifier in tracked Club UI and migrations (0 matches)

@@ -1,0 +1,10 @@
+$ git rev-parse HEAD
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2
+$ FIXTURE_SITE=http://127.0.0.1:5395 EVIDENCE_DIR=/workspace/work/r22-5-scratch/run/club-reader PLAYWRIGHT_MODULE=/opt/codex/cua_node/lib/node_modules/playwright-core/index.mjs CHECK_WIDTH=390 READER_ONLY=1 node /workspace/work/r22-5-scratch/club-audit.mjs
+phone-390 PASS signup-tiers Child $9.99 / month
+phone-390 PASS signup-tiers Family $19.99 / month
+phone-390 PASS signup-tiers Ministry or homeschool $49.00 / month
+phone-390 PASS seller and paid enrollment hold signup-tiers Paid enrollment is not open yet. Offered by Dustin Courageous LLC, DBA Dustin Courageous.
+phone-390 PASS synthetic adult sign-in; Walker Family loaded
+phone-390 PASS two-page synthetic reader opened and saved both pages; modal rect and scroll {"start":0,"end":222,"limit":222,"width":352,"content":352,"viewport":390,"document":390}
+Direct Node fixture exit=0

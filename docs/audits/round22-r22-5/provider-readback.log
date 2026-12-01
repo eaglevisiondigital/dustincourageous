@@ -1,0 +1,10 @@
+$ Netlify get_projects projectNameSearchValue=dustin
+{"name":"dustincourageous","currentDeploy":{"id":"6aa23a457443fc00089deafe","state":"ready"},"primarySiteUrl":"https://dustincourageous.com"}
+$ GitHub get_pr_info repository=eaglevisiondigital/dustincourageous pr_number=2
+{"number":2,"state":"open","draft":true,"merged":false,"merged_at":null,"head":"handoff/02-club-merge-readiness","head_sha":"ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2","base":"build/adventure-club-app","base_sha":"29301138b40644a9f38973048834c656b497b1a9"}
+$ GitHub get_pr_info repository=eaglevisiondigital/dustincourageous pr_number=3
+{"number":3,"state":"open","draft":true,"merged":false,"merged_at":null,"head":"work/dustin-store-preview","head_sha":"512be6123f688b9cb82915f9d20aeadec6311198","base":"main","base_sha":"57b37be469569b909095172de0cd5bc392a755b8"}
+$ Netlify get_deploy_for_site deployId=6aa23a457443fc00089deafe
+{"id":"6aa23a457443fc00089deafe","state":"ready","context":"production","branch":"main","commit_ref":"57b37be469569b909095172de0cd5bc392a755b8","available_functions":[]}
+$ Netlify get_deploy_for_site deployId=6b0e27bdd909d2287fbd374d
+{"id":"6b0e27bdd909d2287fbd374d","state":"ready","context":"deploy-preview","branch":"work/dustin-store-preview","commit_ref":"512be6123f688b9cb82915f9d20aeadec6311198","available_functions":[{"name":"store-preview","routes":["/api/store-preview"]}]}

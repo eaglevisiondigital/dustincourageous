@@ -1,0 +1,68 @@
+$ git rev-parse HEAD
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2
+$ FIXTURE_SITE=http://127.0.0.1:5395 EVIDENCE_DIR=/workspace/work/r22-5-scratch/run/club-390 PLAYWRIGHT_MODULE=/opt/codex/cua_node/lib/node_modules/playwright-core/index.mjs CHECK_WIDTH=390 READER_ONLY= node /workspace/work/r22-5-scratch/club-audit.mjs
+phone-390 PASS signup-tiers Child $9.99 / month
+phone-390 PASS signup-tiers Family $19.99 / month
+phone-390 PASS signup-tiers Ministry or homeschool $49.00 / month
+phone-390 PASS seller and paid enrollment hold signup-tiers Paid enrollment is not open yet. Offered by Dustin Courageous LLC, DBA Dustin Courageous.
+phone-390 PASS synthetic adult sign-in; Walker Family loaded
+phone-390 family-overview {"start":0,"end":5751,"limit":5751,"viewport":390,"document":390}
+phone-390 family-progress-grid {"start":0,"end":5751,"limit":5751,"viewport":390,"document":390}
+phone-390 child-detail-progress {"start":0,"end":5751,"limit":5751,"viewport":390,"document":390}
+phone-390 child-detail-rewards {"start":0,"end":5751,"limit":5751,"viewport":390,"document":390}
+phone-390 child-detail-notifications {"start":0,"end":5751,"limit":5751,"viewport":390,"document":390}
+phone-390 child-detail-reading {"start":0,"end":5751,"limit":5751,"viewport":390,"document":390}
+phone-390 membership-access {"start":0,"end":4300,"limit":4300,"viewport":390,"document":390}
+phone-390 membership-privacy {"start":0,"end":4300,"limit":4300,"viewport":390,"document":390}
+phone-390 membership-referral-support {"start":0,"end":4300,"limit":4300,"viewport":390,"document":390}
+phone-390 membership-settings {"start":0,"end":4300,"limit":4300,"viewport":390,"document":390}
+phone-390 PASS membership-tiers Child $9.99 / month
+phone-390 PASS membership-tiers Family $19.99 / month
+phone-390 PASS membership-tiers Ministry or homeschool $49.00 / month
+phone-390 PASS seller and paid enrollment hold membership-tiers Paid enrollment is not open yet. Offered by Dustin Courageous LLC, DBA Dustin Courageous.
+phone-390 membership-order-history {"start":0,"end":4300,"limit":4300,"viewport":390,"document":390}
+phone-390 PASS policy .order-history-card All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+phone-390 membership-plan {"start":0,"end":4300,"limit":4300,"viewport":390,"document":390}
+phone-390 settings-notifications {"start":0,"end":3844,"limit":3844,"viewport":390,"document":390}
+phone-390 settings-household {"start":0,"end":4195,"limit":4195,"viewport":390,"document":390}
+phone-390 settings-pin {"start":0,"end":3275,"limit":3275,"viewport":390,"document":390}
+phone-390 family-activities {"start":0,"end":1724,"limit":1724,"viewport":390,"document":390}
+phone-390 family-faith {"start":0,"end":1724,"limit":1724,"viewport":390,"document":390}
+phone-390 family-groups {"start":0,"end":107,"limit":107,"viewport":390,"document":390}
+phone-390 PASS Family Groups shows a guardian group-preview control and no chat or direct-send controls
+phone-390 family-events {"start":0,"end":37,"limit":37,"viewport":390,"document":390}
+phone-390 family-store {"start":0,"end":780,"limit":780,"viewport":390,"document":390}
+phone-390 family-store-catalog {"start":0,"end":780,"limit":780,"viewport":390,"document":390}
+phone-390 family-store-cart {"start":0,"end":1411,"limit":1411,"viewport":390,"document":390}
+phone-390 PASS policy .store-cart All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+phone-390 PASS Club checkout is disabled Checkout coming soon
+phone-390 PASS Kid View has no chat or direct-send controls
+phone-390 PASS Sally View Adventure, then Lock Kid View
+phone-390 kid-home {"start":0,"end":2270,"limit":2270,"viewport":390,"document":390}
+phone-390 kid-personal-comet {"start":0,"end":2270,"limit":2270,"viewport":390,"document":390}
+phone-390 kid-personal-nova {"start":0,"end":2270,"limit":2270,"viewport":390,"document":390}
+phone-390 kid-bible {"start":0,"end":812,"limit":812,"viewport":390,"document":390}
+phone-390 PASS KJV For God hath not given us the spirit of fear; but of power, and of love, and of a sound mind.
+phone-390 bible-memory {"start":0,"end":526,"limit":526,"viewport":390,"document":390}
+phone-390 bible-devotionals {"start":0,"end":335,"limit":335,"viewport":390,"document":390}
+phone-390 bible-who-i-am {"start":0,"end":335,"limit":335,"viewport":390,"document":390}
+phone-390 bible-prayer {"start":0,"end":335,"limit":335,"viewport":390,"document":390}
+phone-390 kid-books {"start":0,"end":2518,"limit":2518,"viewport":390,"document":390}
+phone-390 PASS seven Book Adventure steps
+phone-390 kid-trophies {"start":0,"end":1868,"limit":1868,"viewport":390,"document":390}
+phone-390 kid-activities {"start":0,"end":3578,"limit":3578,"viewport":390,"document":390}
+phone-390 game-scramble {"start":0,"end":3578,"limit":3578,"viewport":390,"document":390}
+phone-390 PASS Scripture Scramble tile, hint and verse; theme linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))
+phone-390 game-puzzle {"start":0,"end":3455,"limit":3455,"viewport":390,"document":390}
+phone-390 game-puzzle-40 {"start":0,"end":3656,"limit":3656,"viewport":390,"document":390}
+phone-390 PASS Picture Puzzle 40 pieces; selected 2 pieces to swap; theme linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))
+phone-390 activity-missions {"start":0,"end":3902,"limit":3902,"viewport":390,"document":390}
+phone-390 activity-missions-shield {"start":0,"end":3902,"limit":3902,"viewport":390,"document":390}
+phone-390 activity-coloring {"start":0,"end":3805,"limit":3805,"viewport":390,"document":390}
+phone-390 activity-coloring-shield {"start":0,"end":3805,"limit":3805,"viewport":390,"document":390}
+phone-390 activity-coloring-studio {"start":0,"end":4894,"limit":4894,"viewport":390,"document":390}
+phone-390 PASS locked Kid View and synthetic PIN unlock restored Family Hub
+phone-390 PASS policy .store-return-status All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+phone-390 club-return-status {"start":0,"end":1681,"limit":1681,"viewport":390,"document":390}
+phone-390 42 measured; zero document overflow, uncaught browser errors or console errors
+Direct Node fixture exit=0

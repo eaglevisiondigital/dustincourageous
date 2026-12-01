@@ -1,0 +1,17 @@
+$ git fetch origin 91f436295b71418cff4cf538303a59e437826777
+branch 91f436295b71418cff4cf538303a59e437826777 -> FETCH_HEAD; git cat-file -t -> commit
+$ node docs/audits/round19-r19-5/shipping-readback.mjs ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 512be6123f688b9cb82915f9d20aeadec6311198 91f436295b71418cff4cf538303a59e437826777
+$ git show ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:scripts/store-functions/store-preview/shipping.mjs
+FAIL ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 standard {"configuredCents":null,"expectedCents":1500,"reason":"shipping module absent"}
+FAIL ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 priority {"configuredCents":null,"expectedCents":2299,"reason":"shipping module absent"}
+FAIL ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 overnight {"configuredCents":null,"expectedCents":4500,"reason":"shipping module absent"}
+$ git show 512be6123f688b9cb82915f9d20aeadec6311198:scripts/store-functions/store-preview/shipping.mjs
+512be6123f688b9cb82915f9d20aeadec6311198 book shipping config {"standardPerBookCents":799,"priorityPerBookCents":1499}
+PASS 512be6123f688b9cb82915f9d20aeadec6311198 standard {"configuredCents":1500,"quotedCents":1500,"expectedCents":1500,"quoteStatus":"configured"}
+PASS 512be6123f688b9cb82915f9d20aeadec6311198 priority {"configuredCents":2299,"quotedCents":2299,"expectedCents":2299,"quoteStatus":"configured"}
+PASS 512be6123f688b9cb82915f9d20aeadec6311198 overnight {"configuredCents":4500,"quotedCents":4500,"expectedCents":4500,"quoteStatus":"configured"}
+$ git show 91f436295b71418cff4cf538303a59e437826777:scripts/store-functions/store-preview/shipping.mjs
+91f436295b71418cff4cf538303a59e437826777 book shipping config {"standardPerBookCents":799,"priorityPerBookCents":1499}
+PASS 91f436295b71418cff4cf538303a59e437826777 standard {"configuredCents":1500,"quotedCents":1500,"expectedCents":1500,"quoteStatus":"configured"}
+PASS 91f436295b71418cff4cf538303a59e437826777 priority {"configuredCents":2299,"quotedCents":2299,"expectedCents":2299,"quoteStatus":"configured"}
+PASS 91f436295b71418cff4cf538303a59e437826777 overnight {"configuredCents":4500,"quotedCents":4500,"expectedCents":4500,"quoteStatus":"configured"}

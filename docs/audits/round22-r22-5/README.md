@@ -1,0 +1,113 @@
+# R22-5 final verification
+
+Repository `eaglevisiondigital/dustincourageous`. Working branch `r22-5` in `/workspace/work/r22-5-repo`, remote `https://github.com/eaglevisiondigital/dustincourageous.git`. The branch starts at GitHub-verified R21-5 `88f2eb306b9af9a7bc48ed3876438214193d6f87`. [Re-issued launch-gate inventory and complete David list][inventory]
+
+## GitHub and production
+
+The [ref read-back](remote-heads.log) returned `main=57b37be`, Club base `2930113`, PR #2 `ade4bb8`, PR #3 `512be61`, and R22-1 through R22-4 at `13a46c7`, `fff0947`, `372b0ea` and `850cf5e`. Every contributing handoff head matches its delivery report. PR #3 deliberately moved from the opening `e880e9d` to `512be61` through R22-2's authorized ordinary fast-forward. The two closing PR metadata records independently match those refs and both report `state:"open", draft:true, merged:false, merged_at:null`. [GitHub and Netlify output](provider-readback.log) · [Foundation][foundation] · [Store landing][gates] · [Club walkthrough][merge]
+
+Netlify's published pointer returned deployment `6aa23a457443fc00089deafe`, `state:"ready", context:"production", branch:"main", commit_ref:"57b37be469569b909095172de0cd5bc392a755b8", available_functions:[]`. It is the marketing site. Store deployment `6b0e27bdd909d2287fbd374d` independently returned `ready` and `deploy-preview` at `512be61`, with one preview Function at `/api/store-preview`. GitHub ran Store checks on that exact head. The PR #2 hosted build and recovery checks succeeded at `ade4bb8`. R22-4's preview tunnel returned `CONNECT 403`, leaving the expected Club SHA unverified on the hosted acceptance URL. Its exact-checkout entry returned HTTP 200 and is the documented fallback. [Provider output](provider-readback.log) · [Store checks][gates] · [Club checks and fallback][merge]
+
+GitHub showed no `r22-5` ref at the pre-push read. The handoff delivery records that ref's full SHA from an independent read after the push. A commit cannot record its own complete hash. Nothing merged, changed draft status or published to production in this round. **The site cannot take a payment.** [Closing refs](remote-heads.log) · [Inventory][inventory]
+
+## Rulings ancestry
+
+The opening and closing ancestry checks used the fetched Round 3 ruling objects and GitHub's exact PR tips. On both final PR heads, `git merge-base --is-ancestor` returned `1` for returns `37aa25f` and navy games `4e6c73a`. The code on each line reads as follows. [Exact command output](static-readback.log) · [Foundation][foundation]
+
+| Final line | Locked returns | Navy games |
+| --- | --- | --- |
+| PR #2 `ade4bb8` | Equivalent `f1e6bea` and `9389ba6` each returned `0`, with current exact placements below. | Equivalent `c7d712c` and `d58e6e8` each returned `0`. The game surfaces exist under `club-app`. The shared hero correction `c06b8f6` returned `0`. |
+| PR #3 `512be61` | Equivalent `9aa30f4` and legacy mirror `02c1418` each returned `0`, with all exact placements below. | The Club equivalents returned `1` and `git ls-tree -d --name-only <head> club-app` returned empty. This Store line contains neither Club game. |
+
+## Per-item verification
+
+| Item | Verdict and observed evidence |
+| --- | --- |
+| Seller | **PASS.** Store API returned `{"legalName":"Dustin Courageous LLC","tradeName":"Dustin Courageous"}`. Store footer and Club signup and Family Settings displayed `Dustin Courageous LLC, DBA Dustin Courageous`. [Store](store-spot.log) · [Club 390](club-390.log) |
+| Monthly Club tiers | **PASS.** The Store, Club signup and guardian Family Settings each rendered `$9.99 / month`, `$19.99 / month`, `$49.00 / month`. Club paid enrollment stayed held. Store displayed the site checkout hold. [Store](store-spot.log) · [Club 390](club-390.log) |
+| Gift Box price and shipping | **PASS** for exact Store catalog and standalone pricing and the ruled Store/activation rate configuration. Standalone read “$69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.” The Club line separately returned three absent-module failures in the per-line configuration probe. [Store](store-spot.log) · [Rates](#gift-box-shipping) · [Landed root and legacy][gates] |
+| T-shirts | **PASS** for regulated prices. Store catalog returned `SHIRT-KIDS "$19.99"` and `SHIRT-ADULT "$25.00"`. Standalone reads “Kids’ sizes are $19.99. Adult sizes are $25.00. Website ordering is not open yet.” DAVID owns separate isolated shipping approval and the physical white sample. [Store](store-spot.log) · [Activation][activation] |
+| Book shipping | **PASS.** Two standard books returned `HTTP 201 / 1598 cents`, one priority book `HTTP 201 / 1499 cents`. Two priority books returned `HTTP 400` with “Priority shipping is available only when the cart contains one book.” [Store](store-spot.log) · [Source calculation](shipping-readback.log) |
+| Locked returns | **PASS** at all 14 locations, including the Store's tracked legacy mirror. No returns-text landing commit was needed. [Complete read-back](#returns-placements) |
+| Book One and Book Two | **PASS** in the Store draft. 390/1440px card and story views used the shared navy gradient. Book One shows its ruled prices and `Get Pre-Order Updates`. Book Two shows `Get Release Updates` and holds website ordering. Listing destination text remains empty. [Store](store-spot.log) · [Committed source and checkpoint](targeted-readback.log) |
+| TLC 2 games | **PASS.** Both exact Club games rendered `linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))` at 390 and 1440px. Scripture Scramble accepted tile, hint and verse actions. Picture Puzzle showed 40 pieces in its challenge variant and accepted a two-piece swap. [390](club-390.log) · [1440](club-1440.log) · [Screenshots](#screenshots) |
+| TLC 3 shared hero | **PASS** in the template scope. Exact PR #2 retains the verified hero correction `c06b8f6`. The foundation carries seven shared heroes with complete `NO FEAR HERE!` and the separate `ADVENTURE AWAITS!` Activities Center sign. Fresh desktop and phone Kid Home and Activities Center captures show the full banners. [Ancestry](static-readback.log) · [Foundation][foundation] · [Screenshots](#screenshots) |
+| TLC 4 full scroll and mobile shell | **PASS.** Direct browser processes at 320, 390, 430 and 1440px each returned `42 measured; zero document overflow, uncaught browser errors or console errors`, and each process exited `0`. Each measured surface reached its scroll limit. The separate 390px entitled fixture opened and saved both pages, with modal width/content `352/352` and document `390/390`. [320](club-320.log) · [390](club-390.log) · [430](club-430.log) · [1440](club-1440.log) · [Reader](club-reader.log) |
+| Club authenticated placements and settings | **PASS** in exact checked-out guardian fixture. The review found the locked policy in Orders & Fulfillment, populated Family Store and canceled return. The Shop control read `Checkout coming soon` and was disabled. Membership tiers passed in Family Settings. [Club 390](club-390.log) · [Walkthrough][merge] |
+| Design standard | **PASS** for the assessed shared website template. The synthetic Sally, QA Comet and QA Nova profiles ran on the common surfaces. The expected kid tabs, Family Hub, navy cards, persona text and parent/kid lock transition were present. This round's image transport supplied 28 inline previews and 28 named references in the attachment. Individual file-name metadata was unavailable. [Club 390](club-390.log) · [Screenshots](#screenshots) · [Foundation][foundation] |
+| Content rules and decided child-safety context | **PASS** for the scoped source and website UI check. Source scan found nine exact `Dear God,` openings/prompts, zero `Dear Jesus` or enumerated occult/horror matches and five neutral, Scripture or Book One fear-word hits. The static picture-puzzle preview art depicts the fear theme within Scripture and victory-through-faith scenes. Sampled Kid View had no chat/direct-send control, and Family Groups showed guardian preview with no chat/direct-send control. Tracked UI and migrations had zero named private-message matches. No content defect was identified in these checked locations. Both decided app rules matched the source text verbatim. Website fixture evidence covers website surfaces and recorded policy fidelity. [Child-safety source and ruled text](content-readback.log) · [Club 390](club-390.log) · [Inventory decided context][inventory] |
+| Duplicate-submission risks | **PASS** for isolated atomic claim and same-session interruption fixes, with both present on exact PR #3. **FAIL** for production and closed-session buyer reconciliation. ENGINEER production order recovery owns durable buyer-bound records and approved provider lookup. [Risk details](#duplicate-submission-risks) · [Store gates][gates] · [Activation][activation] |
+| Club merge | **PASS** for documented Step One, draft and hold. **FAIL** for completed Step Two and merge clearance. Step One is **DAVID-TEST-READY**, ENGINEER. Step Two is **BRANCH A, NOT YET RUN IN THE ESTABLISHED RECORD**, DAVID. Both signed-in acceptance and the separate word are open. The merge is HELD. Hosted exact Club preview identity is a named ENGINEER record gap with the documented exact-checkout fallback. [Two exact steps and package][merge] · [Provider output](provider-readback.log) |
+| Activation and carried pack | **PASS** for recorded **FORM AWAITING**, pack and rehearsal. **FAIL** for genuine A/B/C and merchant landing and test-mode proof. All four groups **NOT LANDED**, zero NMI calls and zero steps PROVEN IN TEST MODE. Original linkage is **PENDING FIRST AUTHORIZED CHARGE**. Independently matched package blobs and `cmp exit=0` at SHA-256 `743e67c91f2a702022b5d93802bb4655663c9dfab0f7cf989539f7588f9f7e2d`. The scoped isolated execution has zero engineer-only prerequisites before genuine inputs arrive. [Landing, per-step states and scope][activation] · [Pack][pack] · [Byte comparison](pack-readback.log) |
+| Dec 3 checkpoint, Book One and Amazon/KDP | **PASS** for the canonical armed record and committed submitted interior count. Thursday, December 3, 2026 at `23:59 CT`, evidence fields and physical count blank. Submitted print interior is 39 pages. The digital reader has 40 images including the separate cover. **FAIL** for physical receipt/count, edition-specific Amazon identity and orderability, KDP acceptance and original go-live list supply. DAVID owns the receipt and Q2 items. [Fields and scope][inventory] · [Foundation][foundation] · [Targeted read-back](targeted-readback.log) |
+| Payment endpoint and surface language | **PASS** for disabled checkout controls and preserved production deployment. **FAIL** for production marketing honesty, ENGINEER. The exact deployed source has `Pre-Order Now` in 25 HTML paths. The authorized marketing release must land and verify the checked update-only copy. Exact draft Store returned `HTTP 201 payment_gated`, zero charge, disabled fulfillment and disabled Pay. Exact Club showed disabled `Checkout coming soon`. [Current exact source](static-readback.log) · [Store](store-spot.log) · [Club 390](club-390.log) · [Marketing gate][gates] |
+
+Historical endpoint scope from the foundation: “no valid payment endpoint (Stripe 400/404, no PayPal on cart, no Stripe webhook on cart)” is the recorded Round 15 observation. The original endpoint-level commands and status mapping remain an ENGINEER provenance gap. Round 16 supplied local duplicate proof only. The Round 18 run separately returned `production=404; branch-deploy=404`. Round 17 and Round 19–21 preserved the scoped synthetic or local rehearsal boundaries. R22-2 newly verified `production=404; branch-deploy=404` for the local Store scope guard. NMI under Eagle Vision Payments is the chartered activation path. [R22-1 historical chain][foundation] · [R22-2 current guard][gates] · [R22-3 no-provider evidence][activation]
+
+## Gift Box shipping
+
+DAVID ruled these rates at 14:34 CST on November 30, 2026. R19 recorded isolated implementation. Fresh no-input read-back quoted configured cents and quote cents per rate. [Executed configuration read-back](shipping-readback.log) · [Current landing][gates]
+
+| Exact line | Standard $15 | Priority $22.99 | Overnight $45 |
+| --- | --- | --- | --- |
+| PR #2 Club `ade4bb8` | **FAIL** `configuredCents:null`, Store shipping module absent | **FAIL** `configuredCents:null`, module absent | **FAIL** `configuredCents:null`, module absent |
+| PR #3 Store `512be61` | **PASS** `1500/1500 configured` | **PASS** `2299/2299 configured` | **PASS** `4500/4500 configured` |
+| R22-3 activation pin `91f4362` | **PASS** `1500/1500 configured` | **PASS** `2299/2299 configured` | **PASS** `4500/4500 configured` |
+
+ENGINEER R22-2 owns Store rate evidence. The checkout module and its three ruled rates live on the Store line and activation pin. PR #2's Club candidate has no Store Function and still holds paid enrollment. The per-line absent-module result carries this exact scope and does not reopen the landed Store configuration gate. [Store gate][gates] · [Club scope][merge]
+
+## Duplicate-submission risks
+
+| Risk and closing form | Fix and landing | Quoted execution results |
+| --- | --- | --- |
+| Stock conditional claim, **DIAGNOSED-AND-FIXED** in isolated execution | Original Store fix `803bb1e`, activation equivalent `b195709`. Active code is at PR #3 `512be61` and activation pin `91f4362`. | On each code line, local loopback returned `1 HTTP 201 and 7 HTTP 409 test_payment_pending; replay HTTP 200 same order/subscription; one adapter dispatch, one durable order, one subscription`. Actual NMI calls `0`. [Landed run][gates] · [Activation][activation] |
+| Interrupted same-ID browser submission, **DIAGNOSED-AND-FIXED** in isolated same-session scope | Original Store fix `dd61e66`, activation equivalent `613a87a`. Same landings as above. | Browser reload retained original ID and cart with edit, add, shipping and token controls held. Replay returned original receipt. Blocked browser storage returned `checkout POST=0; adapter calls=0`. [Landed run][gates] · [Activation][activation] |
+| Production and closed-session recovery, **DIAGNOSED-AND-OWNED** by ENGINEER | Private local operator read-back `73c6092` supplies isolated evidence. Deploy buyer-bound recovery with approved durable records and authoritative lookup across workers. | Separate local workers returned “200 identical original order, first transaction and subscription; 409 test_payment_unknown; 409 test_payment_pending after writer termination.” Preserved originals and zero further dispatch. [Worker evidence][gates] |
+
+## Returns placements
+
+R22-1 established the fourteen-point enumeration. Exact Club source, local guardian fixture and landed Store build produce the following results. The Store legacy mirror is tracked source and was read directly in the isolated browser fixture. The hosted preview builds from the primary Store tree. [Foundation][foundation] · [Static output](static-readback.log) · [Store fixture](store-spot.log) · [Club fixture](club-390.log) · [Landed Store gate][gates]
+
+| Line | Placement | Verdict and verbatim read-back |
+| --- | --- | --- |
+| PR #2 Club | `shipping-returns.html#direct-order-returns-policy` | PASS. All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded. |
+| PR #2 Club | `dustin-courageous-netlify/shipping-returns.html#direct-order-returns-policy` | PASS. All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded. |
+| PR #2 Club | `shared/returns-policy.json` | PASS. All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded. |
+| PR #2 Club | `FamilyStore.tsx` populated cart | PASS. All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded. |
+| PR #2 Club | `FamilyStore.tsx` canceled checkout return | PASS. All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded. |
+| PR #2 Club | `OrderHistoryCard.tsx` Orders & Fulfillment | PASS. All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded. |
+| PR #3 Store | `shipping-returns.html#direct-order-returns-policy` | PASS. All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded. |
+| PR #3 Store | **Legacy mirror** `dustin-courageous-netlify/shipping-returns.html#direct-order-returns-policy` | PASS. All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded. |
+| PR #3 Store | `scripts/store-functions/store-preview/returns-policy.cjs` | PASS. All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded. |
+| PR #3 Store | Built `/store-preview/policy.html#returns-policy` | PASS. All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded. |
+| PR #3 Store | `GET /api/store-preview` → `policy.returns` | PASS. All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded. |
+| PR #3 Store | Review `#checkout-policy .store-policy-text` | PASS. All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded. |
+| PR #3 Store | Gated receipt `#receipt-policy` | PASS. All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded. |
+| PR #3 Store | Saved order `returnsPolicy` | PASS. All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded. |
+
+## Screenshots
+
+These are exact Club screenshots from the local synthetic browser fixture. They show fixture data and public project artwork. [390px command and output](club-390.log) · [1440px command and output](club-1440.log)
+
+| Surface | 1440px | 390px |
+| --- | --- | --- |
+| Scripture Scramble | [Desktop](screenshots/desktop-game-scramble.jpg) | [Phone](screenshots/phone-390-game-scramble.jpg) |
+| Picture Puzzle | [Desktop](screenshots/desktop-game-puzzle.jpg) | [Phone](screenshots/phone-390-game-puzzle.jpg) |
+| Kid Home banner | [Desktop](screenshots/desktop-kid-home.jpg) | [Phone](screenshots/phone-390-kid-home.jpg) |
+| Activities Center banner | [Desktop](screenshots/desktop-kid-activities.jpg) | [Phone](screenshots/phone-390-kid-activities.jpg) |
+
+## Reproduced commands and scope
+
+- The detached checks read exact PR tips with `git rev-parse HEAD`. Club `npm test` returned `348 tests / 348 pass / 0 fail / 0 skipped`. `npm run build` returned `✓ built in 771ms` with the Vite bundle-size notice. Store `npm test` returned `35 tests / 35 pass / 0 fail / 0 skipped`. [Club tests](club-unit-summary.log) · [Club build](club-build.log) · [Store tests](store-unit-summary.log)
+- The Club runner came from `6ffeb688c446b28bf91e27d33d014b217aa427cb:docs/audits/round16-r16-3/club/club-audit.mjs`. Applying `git apply --unidiff-zero` with the carried R21 patch gave SHA-256 `54cdba216e66702a362b8edd63e301ad0d1fc0ef73ac6e8524804fc36cc29aef`. Vite ran on `127.0.0.1:5395` with a local-only mocked guardian session. Each direct invocation, result and exit appear in its browser log. [Carried Club audit patch](../round21-r21-5/club-audit.patch) · [Browser sample](club-390.log)
+- The committed Store fixture came from `581319df9270037e56058382c48ff8331e705046:docs/audits/round17-r17-5/store-books-spot.mjs`. Apply its [fixture patch](store-books-spot.patch) with `git apply --unidiff-zero`. It reads the exact revision through `EXPECTED_STORE_HEAD` and verifies the three ruled rates and current review label. Chromium reached only a loopback HTTP fixture and used in-memory orders. [Exact build and Store probe](store-spot.log)
+- The initial audit build on the updated Store checkout reported `MODULE_NOT_FOUND` for `esbuild`. The earlier locked install belonged to the old opening PR tip. **DIAGNOSED-AND-FIXED** in the disposable checkout with `npm ci --ignore-scripts --no-audit --no-fund --cache /workspace/work/r22-5-npm-cache` after switching to the final revision. It returned `added 52 packages`. The exact artifact and browser rerun returned exit `0`. [Initial command output](store-first-build.log) · [Dependency reinstall](store-install.log) · [Rerun](store-spot.log)
+- The first activation shipping probe printed “shipping module absent” because the separate activation SHA's Git object had not been fetched in this clone. **DIAGNOSED-AND-FIXED** by fetching that full GitHub SHA. It resolved to a `commit`, then the pinned-module rerun quoted `1500/2299/4500` configured cents and matching quotes. [Corrected pinned read-back](shipping-readback.log)
+- The gate comparison returned `0 added, 0 dropped, 5 verdict changes, 0 owner changes, 0 ownerless, 72 cited dispositions` and verified all 38 unmet names in their owner's closing list. [Independent check](inventory-count.log) · [Check source](check-inventory.py)
+
+[inventory]: ../../launch/2026-11-30-round22-launch-gate-inventory.md
+[foundation]: https://github.com/eaglevisiondigital/dustincourageous/blob/13a46c7edc94098e968071bb81f58d634e4f660b/docs/launch/2026-11-30-round22-foundation.md
+[gates]: https://github.com/eaglevisiondigital/dustincourageous/blob/fff09476fb650aab09ca670db58df37871453a6c/docs/audits/round22-r22-2/README.md
+[activation]: https://github.com/eaglevisiondigital/dustincourageous/blob/372b0ea7196b31d88615ba5e7f5f753f546f6d22/docs/launch/2026-11-30-round22-nmi-activation.md
+[pack]: https://github.com/eaglevisiondigital/dustincourageous/blob/372b0ea7196b31d88615ba5e7f5f753f546f6d22/docs/launch/2026-11-30-round22-activation-input-pack.md
+[merge]: https://github.com/eaglevisiondigital/dustincourageous/blob/850cf5e65ee9acb57aecc28134aab5b794ec2bb6/docs/audits/round22-r22-4/README.md
