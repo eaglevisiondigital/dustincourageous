@@ -1,0 +1,33 @@
+$ GitHub search_prs query='repo:eaglevisiondigital/dustincourageous is:pr' state=all topn=100, returned PR numbers
+[3,2,1]
+$ GitHub get_pr_info on each of the three returned PR numbers, selected fields
+{"number":1,"state":"open","draft":true,"merged":false,"head":"build/adventure-club-app","head_sha":"29301138b40644a9f38973048834c656b497b1a9","base":"main"}
+{"number":2,"state":"open","draft":true,"merged":false,"head":"handoff/02-club-merge-readiness","head_sha":"ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2","base":"build/adventure-club-app","base_sha":"29301138b40644a9f38973048834c656b497b1a9","merged_at":null,"updated_at":"2026-11-30T18:12:00Z"}
+{"number":3,"state":"open","draft":true,"merged":false,"head":"work/dustin-store-preview","head_sha":"e880e9da5fc385eea378bc6c108d10d1fad89d20","base":"main","base_sha":"57b37be469569b909095172de0cd5bc392a755b8","merged_at":null,"updated_at":"2026-11-30T18:15:54Z"}
+$ GitHub fetch_pr_comments for PR #2, selected field
+{"comments":[]}
+$ GitHub list_pull_request_reviews for PR #2
+{"reviews":[]}
+$ Netlify netlify_project_get_projects (project search dustin), selected fields from Round 22 lead read-back
+{"id":"ef2fca5e-08b2-4c3d-960e-e5c2c4fad6be","name":"dustincourageous","currentDeploy":{"id":"6aa23a457443fc00089deafe"}}
+$ Netlify netlify_deploy_get_deploy_for_site (site ef2fca5e-08b2-4c3d-960e-e5c2c4fad6be, deploy 6aa23a457443fc00089deafe), selected fields from Round 22 lead read-back
+{"id":"6aa23a457443fc00089deafe","state":"ready","context":"production","branch":"main","commit_ref":"57b37be469569b909095172de0cd5bc392a755b8","url":"https://dustincourageous.com","available_functions":[]}
+$ Supported Cloud browser navigation to https://chatgpt.com/codex, Round 22 lead read-back
+Domain forbidden
+$ Bash [[ -v $field ]] and [[ -e $file ]] (names and presence only)
+DC_NMI_SANDBOX_MERCHANT_ID=ABSENT
+DC_NMI_SANDBOX_PRIVATE_API_KEY=ABSENT
+DC_NMI_SANDBOX_PUBLIC_TOKENIZATION_KEY=ABSENT
+DC_NMI_SANDBOX_ENABLED=ABSENT
+DC_NMI_MERCHANT_ID=ABSENT
+DC_NMI_PRIVATE_API_KEY=ABSENT
+DC_NMI_PUBLIC_TOKENIZATION_KEY=ABSENT
+DC_NMI_LIVE=ABSENT
+STORE_SHIPPING_METHOD=ABSENT
+STORE_SHIPPING_HANDLING_CENTS=ABSENT
+/workspace/dustincourageous/.env=ABSENT
+/workspace/dustincourageous/.env.local=ABSENT
+/workspace/dustincourageous/.netlify/state.json=ABSENT
+/workspace/work/r22-1/.env=ABSENT
+/workspace/work/r22-1/.env.local=ABSENT
+/workspace/work/r22-1/.netlify/state.json=ABSENT

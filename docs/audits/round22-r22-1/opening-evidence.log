@@ -1,0 +1,172 @@
+$ git remote -v
+origin	https://github.com/eaglevisiondigital/dustincourageous.git (fetch)
+origin	https://github.com/eaglevisiondigital/dustincourageous.git (push)
+exit=0
+
+$ git ls-remote --symref origin HEAD refs/heads/main refs/heads/build/adventure-club-app refs/heads/r21-* refs/heads/r16-4 refs/pull/*/head
+ref: refs/heads/main	HEAD
+57b37be469569b909095172de0cd5bc392a755b8	HEAD
+29301138b40644a9f38973048834c656b497b1a9	refs/heads/build/adventure-club-app
+57b37be469569b909095172de0cd5bc392a755b8	refs/heads/main
+41448a4257ec6515f2d4c721b769134fa607720f	refs/heads/r16-4
+0ac8ce607f7e2dd173eab2dcf292d98cc91a7718	refs/heads/r21-1
+5d7b28ac113c4b9c470a72f7e28bd26f875d3044	refs/heads/r21-2
+2ee7bf0b20637bc3eedb00de6b92d8d0680bdac3	refs/heads/r21-3
+d9d8fa2b443e0c1a68c252de0178768e8c1f779e	refs/heads/r21-4
+88f2eb306b9af9a7bc48ed3876438214193d6f87	refs/heads/r21-5
+29301138b40644a9f38973048834c656b497b1a9	refs/pull/1/head
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2	refs/pull/2/head
+e880e9da5fc385eea378bc6c108d10d1fad89d20	refs/pull/3/head
+exit=0
+
+$ git rev-parse --is-shallow-repository
+false
+exit=0
+
+$ git merge-base --is-ancestor origin/round12/r12-{1..6} HEAD (each remote-tracking ref separately)
+origin/round12/r12-1: exit=1
+origin/round12/r12-2: exit=1
+origin/round12/r12-3: exit=1
+origin/round12/r12-4: exit=1
+origin/round12/r12-5: exit=1
+origin/round12/r12-6: exit=1
+
+$ git ls-tree 0ac8ce607f7e2dd173eab2dcf292d98cc91a7718 docs/launch/2026-11-30-round21-foundation.md
+100644 blob 194dc04223bdd1ab6c371fc88b24ebc86f1e35b9	docs/launch/2026-11-30-round21-foundation.md
+exit=0
+
+$ git log -1 --format=%H 0ac8ce607f7e2dd173eab2dcf292d98cc91a7718 -- docs/launch/2026-11-30-round21-foundation.md
+0ac8ce607f7e2dd173eab2dcf292d98cc91a7718
+exit=0
+
+$ git ls-tree 5d7b28ac113c4b9c470a72f7e28bd26f875d3044 docs/audits/round21-r21-2/README.md
+100644 blob cad4e560f92393436fbf07da617e575560de694a	docs/audits/round21-r21-2/README.md
+exit=0
+
+$ git log -1 --format=%H 5d7b28ac113c4b9c470a72f7e28bd26f875d3044 -- docs/audits/round21-r21-2/README.md
+5d7b28ac113c4b9c470a72f7e28bd26f875d3044
+exit=0
+
+$ git ls-tree 2ee7bf0b20637bc3eedb00de6b92d8d0680bdac3 docs/launch/2026-11-30-round21-nmi-activation.md
+100644 blob cf5a5f763f24f3f7abbe001de33e3887090edb3f	docs/launch/2026-11-30-round21-nmi-activation.md
+exit=0
+
+$ git log -1 --format=%H 2ee7bf0b20637bc3eedb00de6b92d8d0680bdac3 -- docs/launch/2026-11-30-round21-nmi-activation.md
+2ee7bf0b20637bc3eedb00de6b92d8d0680bdac3
+exit=0
+
+$ git ls-tree 2ee7bf0b20637bc3eedb00de6b92d8d0680bdac3 docs/launch/2026-11-30-round21-activation-input-pack.md
+100644 blob 69e4811de520b014cf1f4ea7fb59e1948fb0607f	docs/launch/2026-11-30-round21-activation-input-pack.md
+exit=0
+
+$ git log -1 --format=%H 2ee7bf0b20637bc3eedb00de6b92d8d0680bdac3 -- docs/launch/2026-11-30-round21-activation-input-pack.md
+2ee7bf0b20637bc3eedb00de6b92d8d0680bdac3
+exit=0
+
+$ git ls-tree d9d8fa2b443e0c1a68c252de0178768e8c1f779e docs/audits/round21-r21-4/README.md
+100644 blob 8450dc882f26d993fd8cfe64cc119e849db4743e	docs/audits/round21-r21-4/README.md
+exit=0
+
+$ git log -1 --format=%H d9d8fa2b443e0c1a68c252de0178768e8c1f779e -- docs/audits/round21-r21-4/README.md
+d9d8fa2b443e0c1a68c252de0178768e8c1f779e
+exit=0
+
+$ git ls-tree 88f2eb306b9af9a7bc48ed3876438214193d6f87 docs/audits/round21-r21-5/README.md
+100644 blob 123192663f8c9ed6aafa58bdd3a67d0ebdb13a66	docs/audits/round21-r21-5/README.md
+exit=0
+
+$ git log -1 --format=%H 88f2eb306b9af9a7bc48ed3876438214193d6f87 -- docs/audits/round21-r21-5/README.md
+88f2eb306b9af9a7bc48ed3876438214193d6f87
+exit=0
+
+$ git ls-tree 88f2eb306b9af9a7bc48ed3876438214193d6f87 docs/launch/2026-11-30-round21-launch-gate-inventory.md
+100644 blob 7d1212b600e7f4ae012a178b5779e369e7655080	docs/launch/2026-11-30-round21-launch-gate-inventory.md
+exit=0
+
+$ git log -1 --format=%H 88f2eb306b9af9a7bc48ed3876438214193d6f87 -- docs/launch/2026-11-30-round21-launch-gate-inventory.md
+077a0a6971ad35a2b77c8a1eaf0338266f625b59
+exit=0
+
+$ git ls-tree 7ca56d708c63f9b594fde0a73ffe44d83471bad2 docs/audits/round20-r20-1/gate-comparison.md
+100644 blob f8d0b9ca1bf1775af00a62caa6558b75aa93955a	docs/audits/round20-r20-1/gate-comparison.md
+exit=0
+
+$ git log -1 --format=%H 7ca56d708c63f9b594fde0a73ffe44d83471bad2 -- docs/audits/round20-r20-1/gate-comparison.md
+7ca56d708c63f9b594fde0a73ffe44d83471bad2
+exit=0
+
+$ python /workspace/work/tmpgiflfsqf/compare-gates.py
+Round 15: 20 sitting rows + 38 launch rows + 8 production activation rows = 66 unique; READY=24; NOT READY=42
+Round 16: 72 unique; READY=28; NOT READY=44; ENGINEER=11; DAVID=25; MERCHANT SIDE=8
+Round 17: 72 unique; READY=28; NOT READY=44; ENGINEER=11; DAVID=25; MERCHANT SIDE=8
+Round 18: 72 unique; READY=28; NOT READY=44; ENGINEER=11; DAVID=25; MERCHANT SIDE=8
+Round 19: 72 unique; READY=29; NOT READY=43; ENGINEER=12; DAVID=23; MERCHANT SIDE=8
+R15→R16: 66 original names mapped; 2 split parents; 4 additions; 0 retired; 0 merged; 0 mapped verdict or owner changes
+R16→R17→R18: exact name/verdict/owner records identical
+R19-1 established baseline vs R19-5: 72 exact names match; baseline-only=0; R19-5-only=0; ownerless=0
+Gift Box shipping and handling rate: NOT READY / DAVID → NOT READY / ENGINEER
+Gift Box isolated test quote: NOT READY / DAVID → READY / DAVID
+Other R18→R19 movements: verdict=0; owner=0; name=0
+exit=0
+
+$ python /workspace/work/tmpgiflfsqf/inventory-check.py /workspace/work/tmpgiflfsqf/round20-inventory.md /workspace/work/tmpgiflfsqf/round21-inventory.md
+Round 20 baseline: 29 READY / 43 NOT READY, of 72. NOT READY owners: 12 ENGINEER / 23 DAVID / 8 MERCHANT SIDE.
+Round 21: 29 READY / 43 NOT READY, of 72. NOT READY owners: 12 ENGINEER / 23 DAVID / 8 MERCHANT SIDE.
+0 added, 0 dropped, 0 verdict changes, 0 owner changes, 0 ownerless, 72 cited dispositions.
+All 43 NOT READY gates appear once under their assigned owner in the closing statement.
+exit=0
+
+$ cmp /workspace/work/tmpgiflfsqf/round20-activation-input-pack.md /workspace/work/tmpgiflfsqf/round21-activation-input-pack.md
+
+exit=0
+
+$ sha256sum /workspace/work/tmpgiflfsqf/round20-activation-input-pack.md /workspace/work/tmpgiflfsqf/round21-activation-input-pack.md
+743e67c91f2a702022b5d93802bb4655663c9dfab0f7cf989539f7588f9f7e2d  /workspace/work/tmpgiflfsqf/round20-activation-input-pack.md
+743e67c91f2a702022b5d93802bb4655663c9dfab0f7cf989539f7588f9f7e2d  /workspace/work/tmpgiflfsqf/round21-activation-input-pack.md
+exit=0
+
+$ sha256sum /workspace/work/tmpgiflfsqf/DAVID_TEST.md
+ca45430595337d301280be0d871410b6fe1eb5a52cdbf14d18d3a6160fb44e7b  /workspace/work/tmpgiflfsqf/DAVID_TEST.md
+exit=0
+
+$ git log -1 --format=%H ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 -- docs/audits/round6-r6-2/DAVID_TEST.md
+0ac70289d27ecbb013d2ef2df1eb68b4bfcc85e3
+exit=0
+
+$ git rev-parse ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:docs/audits/round6-r6-2/DAVID_TEST.md
+c5fd14265a9f372db9c57f25caffaba25b2ef92a
+exit=0
+
+$ git ls-tree 41448a4257ec6515f2d4c721b769134fa607720f docs/launch/2026-11-29-round7-book-one-checkpoint.md
+100644 blob f9f9fe4a318406472d889b71ae617ff2560abaad	docs/launch/2026-11-29-round7-book-one-checkpoint.md
+exit=0
+
+$ git grep -n -F -e Source PDF: 39 pages -e Final reader order has 40 pages 2840e83ab26a2fc80cf62675dc9af32c7cc2f838 -- docs/book1/DIGITAL_EDITION_V04_SOURCE_PREPARATION.md
+2840e83ab26a2fc80cf62675dc9af32c7cc2f838:docs/book1/DIGITAL_EDITION_V04_SOURCE_PREPARATION.md:8:- Source PDF: 39 pages, 621 x 630 points per page, 341,983,012 bytes.
+2840e83ab26a2fc80cf62675dc9af32c7cc2f838:docs/book1/DIGITAL_EDITION_V04_SOURCE_PREPARATION.md:11:- Final reader order has 40 pages: cover plus source PDF pages 1 through 39, unchanged.
+exit=0
+
+$ git grep -n -F article.dataset.amazonUrl = e880e9da5fc385eea378bc6c108d10d1fad89d20 -- scripts/store-preview/store.mjs
+e880e9da5fc385eea378bc6c108d10d1fad89d20:scripts/store-preview/store.mjs:51:    if (group === 'Book One') article.dataset.amazonUrl = '';
+exit=0
+
+$ sha256sum /workspace/attachments/3a6df55a-bfd1-4fb2-b940-4cabc4248a68/engineer-bundle-dustin-round22-20261130.md
+609639f431165cb50533da8d872d11c689ff0806e0d742bfa4ef5e3c533c6932  /workspace/attachments/3a6df55a-bfd1-4fb2-b940-4cabc4248a68/engineer-bundle-dustin-round22-20261130.md
+exit=0
+
+$ rg --files --hidden --no-ignore /workspace/attachments /workspace/library-files /workspace/shared/downloads
+/workspace/attachments/3a6df55a-bfd1-4fb2-b940-4cabc4248a68/engineer-bundle-dustin-round22-20261130.md
+exit=0
+
+$ git grep -I -l -i -E 'https?://([[:alnum:]-]+\\.)?amazon\\.[[:alnum:].]+/(dp|gp/product)/[[:alnum:]]+|https?://amzn\\.(to|eu)/[[:alnum:]]+|asin[[:space:][:punct:]]{0,4}[:=][[:space:][:punct:]]{0,4}[[:alnum:]]{10}([^[:alnum:]]|$)' <pinned ref> -- "*.html" "*.md" "*.js" "*.mjs" "*.cjs" "*.json"
+r21-1 0ac8ce607f7e2dd173eab2dcf292d98cc91a7718: files=0; exit=1
+r21-2 5d7b28ac113c4b9c470a72f7e28bd26f875d3044: files=0; exit=1
+r21-3 2ee7bf0b20637bc3eedb00de6b92d8d0680bdac3: files=0; exit=1
+r21-4 d9d8fa2b443e0c1a68c252de0178768e8c1f779e: files=0; exit=1
+r21-5 88f2eb306b9af9a7bc48ed3876438214193d6f87: files=0; exit=1
+main 57b37be469569b909095172de0cd5bc392a755b8: files=0; exit=1
+club 29301138b40644a9f38973048834c656b497b1a9: files=0; exit=1
+pr2 ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2: files=0; exit=1
+pr3 e880e9da5fc385eea378bc6c108d10d1fad89d20: files=0; exit=1
+checkpoint 41448a4257ec6515f2d4c721b769134fa607720f: files=0; exit=1
+print 2840e83ab26a2fc80cf62675dc9af32c7cc2f838: files=0; exit=1
