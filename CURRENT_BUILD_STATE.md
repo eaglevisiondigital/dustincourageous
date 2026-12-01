@@ -1,5 +1,14 @@
 # Verified build state
 
+## December 1 Round 27 prayer validator delivery
+
+The exact-opening repair is landed on the isolated `codex/r27-3` lane in
+`031d79e943e332bd78ad20ecd4625e0555cab12a`. The R27-3 PostgreSQL run checked
+47 opening, preflight and launch cases, all passing. Admin security SQL
+passed 16 checks and the Adventure Club suite passed 348. The standing Club
+PR and authorized database still await the applicable landing and a read-only
+review of approved prayer records. See the [R27-3 record](docs/audits/round27-r27-3/README.md).
+
 ## December 1 Round 25 prayer validator candidate
 
 A forward migration validates the literal `Dear God,` prefix in write triggers,

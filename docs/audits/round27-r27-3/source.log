@@ -1,0 +1,85 @@
+$ git worktree add -b codex/r27-3 /workspace/work/r27-3 57b37be469569b909095172de0cd5bc392a755b8
+HEAD is now at 57b37be Update paperback pricing sitewide to $14.99
+$ git merge-base --is-ancestor 57b37be ade4bb8; git rev-list --count --merges 57b37be..ade4bb8
+merge-base exit 0
+0
+$ git reset --keep ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2; git rev-parse HEAD
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2
+$ git show origin/codex/r26-3:docs/audits/round26-r26-3/prayer-validator.patch > prayer-validator.patch; git apply --check; git apply --index; git write-tree
+4d48411113682d25af4195795c4ca7d5f86cf073
+Round 26 staged tree match exit 0
+$ git diff --cached --check; git diff --cached --name-status; git diff --cached --exit-code -- supabase/recovery shared club-app/public
+M	CURRENT_BUILD_STATE.md
+M	club-app/src/components/FamilyFaithAdmin.tsx
+A	supabase/migrations/20261201103739_enforce_exact_prayer_opening.sql
+A	supabase/tests/prayer_opening_regression.sql
+Captured recovery, shared content and public artwork diff exit 0
+$ git commit -m "Enforce the exact prayer opening [skip netlify]"
+[codex/r27-3 031d79e] Enforce the exact prayer opening [skip netlify]
+ 4 files changed, 768 insertions(+), 1 deletion(-)
+ create mode 100644 supabase/migrations/20261201103739_enforce_exact_prayer_opening.sql
+ create mode 100644 supabase/tests/prayer_opening_regression.sql
+031d79e943e332bd78ad20ecd4625e0555cab12a ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 4d48411113682d25af4195795c4ca7d5f86cf073
+$ git show origin/codex/r26-3:docs/audits/round26-r26-3/club-legacy-gift-box.patch > club-legacy-gift-box.patch; git apply --check; git apply --index; git diff --cached --check
+diff --git a/dustin-courageous-netlify/gift-box.html b/dustin-courageous-netlify/gift-box.html
+index a1fba55..367d053 100644
+--- a/dustin-courageous-netlify/gift-box.html
++++ b/dustin-courageous-netlify/gift-box.html
+@@ -24 +24 @@
+-        <p class="muted giftbox-page-note">Final package pricing and ordering will be announced before the fall launch.</p>
++        <p class="muted giftbox-page-note">$69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.</p>
+diff --git a/gift-box.html b/gift-box.html
+index 2ee5ab4..9b1e63f 100644
+--- a/gift-box.html
++++ b/gift-box.html
+@@ -25 +25 @@
+-        <p class="muted giftbox-page-note">Final package pricing and ordering will be announced before the fall launch.</p>
++        <p class="muted giftbox-page-note">$69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.</p>
+$ git commit -m "Display approved gift box rates in Club legacy pages [skip netlify]"
+[codex/r27-3 90e4a9b] Display approved gift box rates in Club legacy pages [skip netlify]
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+90e4a9ba2629752db234d3c17d75a1acd895cadb 031d79e943e332bd78ad20ecd4625e0555cab12a 82647b84565fb486bf88f2c83d1a5d12bb24201a
+$ git diff --exit-code ade4bb8 HEAD -- shipping-returns.html dustin-courageous-netlify/shipping-returns.html shared scripts; git ls-tree -r --name-only HEAD -- "*Production_Proof.pdf" "*Interior_FINAL*"
+Returns source, rates configuration and shared content diff exit=0
+Tracked proof or final interior files: 0
+$ git remote get-url origin; git ls-remote origin refs/heads/main refs/heads/build/adventure-club-app refs/pull/2/head refs/pull/3/head
+https://github.com/eaglevisiondigital/dustincourageous.git
+29301138b40644a9f38973048834c656b497b1a9	refs/heads/build/adventure-club-app
+57b37be469569b909095172de0cd5bc392a755b8	refs/heads/main
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2	refs/pull/2/head
+512be6123f688b9cb82915f9d20aeadec6311198	refs/pull/3/head
+$ rg -n "Returns policy imports and bindings" club-app/src/components/{FamilyStore,OrderHistoryCard}.tsx; jq -r . shared/returns-policy.json
+club-app/src/components/OrderHistoryCard.tsx:4:import returnsPolicy from "../../../shared/returns-policy.json";
+club-app/src/components/OrderHistoryCard.tsx:81:      <p className="muted">{returnsPolicy}</p>
+club-app/src/components/FamilyStore.tsx:5:import returnsPolicy from "../../../shared/returns-policy.json";
+club-app/src/components/FamilyStore.tsx:430:          <p>{returnsPolicy}</p>
+club-app/src/components/FamilyStore.tsx:645:              <p className="privacy-note">{returnsPolicy}</p>
+All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+$ git grep -n -E "Jesus,|supersedes the older 37-page" HEAD -- club-app/DIGITAL_BOOK_READER.md; rg --files /workspace/attachments for exact print-source filenames
+HEAD:club-app/DIGITAL_BOOK_READER.md:80:The prayer on PDF page 37 opens with `Jesus,`. Final artwork must open with
+HEAD:club-app/DIGITAL_BOOK_READER.md:143:342 MB. This supersedes the older 37-page production proof for digital-edition
+Matching attached artwork: 0
+$ git grep -n -E "<actual prayer text literals>" HEAD -- club-app/src shared
+HEAD:club-app/src/components/BookOneActivityZone.tsx:27:    tip: "Begin with 'Dear God,' and speak from your heart."
+HEAD:club-app/src/components/FaithContentAdmin.tsx:165:    setDayTitle(""); setDayBody(""); setDayPrayer("Dear God, "); setDayAction(""); setDayNumber(String(Number(dayNumber)+1));
+HEAD:club-app/src/components/FaithContentAdmin.tsx:183:    setPrayerTitle(""); setPrayerSlug(""); setPrayerText("Dear God, ");
+HEAD:club-app/src/components/FaithContentAdmin.tsx:277:              <label className="full">Prayer prompt <span className="optional">(must begin “Dear God,”)</span><textarea value={dayPrayer} onChange={e=>setDayPrayer(e.target.value)} placeholder="Dear Go
+HEAD:club-app/src/components/FaithContentAdmin.tsx:294:            <label className="full">Prayer <span className="optional">(must begin “Dear God,”)</span><textarea required value={prayerText} onChange={e=>setPrayerText(e.target.value)} placeholder="Dear
+HEAD:club-app/src/components/FamilyFaithAdmin.tsx:62:  const [prayer,setPrayer]=useState("Dear God, ");
+HEAD:club-app/src/components/FamilyFaithAdmin.tsx:135:    setPrayer("Dear God, ");
+HEAD:club-app/src/components/FamilyFaithAdmin.tsx:219:              Pray Together <span className="optional">(must begin “Dear God,”)</span>
+HEAD:club-app/src/components/FamilyFaithAdmin.tsx:220:              <textarea value={prayer} onChange={(event)=>setPrayer(event.target.value)} placeholder="Dear God, ..."/>
+$ awk canonical R26-5 markdown rows with R26 verdict NOT READY and owner ENGINEER
+ Sitting C · Original order and subscription linkage
+ Production marketing copy and honesty
+ Production and closed-session reconciliation
+ Guarded Store production runtime and secret destination
+ Authorized provider test-mode proof
+ Post-credential sandbox reconciliation
+ Post-credential production verification
+Named ENGINEER gates=7
+$ curl -fsS --max-time 15 https://supabase.com/changelog.md and https://supabase.com/docs/guides/database/functions.md
+curl: (22) The requested URL returned error: 403
+curl exit=22
+curl: (22) The requested URL returned error: 403
+curl exit=22

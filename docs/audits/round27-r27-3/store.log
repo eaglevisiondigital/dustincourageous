@@ -1,0 +1,66 @@
+npm warn deprecated @opentelemetry/sdk-trace-node@2.12.0: Use @opentelemetry/sdk-trace package
+npm warn deprecated @opentelemetry/sdk-trace-base@2.12.0: Use @opentelemetry/sdk-trace package
+
+added 52 packages in 3s
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+$ git rev-parse HEAD; git diff --exit-code 512be61 91f4362 -- scripts/store-functions scripts/store-preview scripts/build-store-preview.cjs package.json package-lock.json shared; git diff 512be61 91f4362 -- netlify.toml
+512be6123f688b9cb82915f9d20aeadec6311198
+PR #3 and activation pin Store/runtime/build/shared diff exit=0
+diff --git a/netlify.toml b/netlify.toml
+index 43a9e75..ac50a59 100644
+--- a/netlify.toml
++++ b/netlify.toml
+@@ -30,3 +30,7 @@
+
+ [context.deploy-preview.functions]
+   directory = "scripts/store-functions"
++
++[dev]
++  publish = "store-preview-dist"
++  functions = "scripts/store-functions"
+$ rg -n "\[context.deploy-preview.functions\]|directory =" netlify.toml; git grep -n createLiveNmiGateway HEAD -- scripts; git grep -n -E "onlyIfNew|onlyIfMatch" HEAD -- exact duplicate source
+31:[context.deploy-preview.functions]
+32:  directory = "scripts/store-functions"
+HEAD:scripts/store-functions/store-preview/nmi.mjs:125:export function createLiveNmiGateway({ context, env, send = fetch }) {
+HEAD:scripts/store-functions/store-preview/payment.test.mjs:7:import { createLiveNmiGateway, makeNmiPaymentRequest, readNmiActivation, simulateNmiPayment, testTokens } from './nmi.mjs';
+HEAD:scripts/store-functions/store-preview/payment.test.mjs:304:    assert.equal(createLiveNmiGateway({ context, env: read }), null);
+HEAD:scripts/store-functions/store-preview/payment.test.mjs:309:    assert.equal(createLiveNmiGateway({ context: 'production', env: read }), null);
+HEAD:scripts/store-functions/store-preview/payment.test.mjs:323:  const gateway = createLiveNmiGateway({
+HEAD:scripts/store-functions/store-preview/payment.test.mjs:351:  const uncertain = createLiveNmiGateway({
+HEAD:scripts/store-functions/store-preview/payment.test.mjs:367:  const gateway = createLiveNmiGateway({
+HEAD:scripts/store-functions/store-preview/local-sandbox-ledger.mjs:67:    async setJSON(key, value, { onlyIfNew, onlyIfMatch }) {
+HEAD:scripts/store-functions/store-preview/local-sandbox-ledger.mjs:69:      if (onlyIfNew === true && !onlyIfMatch) return publishRecord(paths.claim, JSON.stringify(value));
+HEAD:scripts/store-functions/store-preview/local-sandbox-ledger.mjs:70:      if (onlyIfNew || !onlyIfMatch) throw new Error('Sandbox ledger writes require one condition.');
+HEAD:scripts/store-functions/store-preview/local-sandbox-ledger.mjs:73:      if (claim === null || etag(claim) !== onlyIfMatch) return { modified: false };
+HEAD:scripts/store-functions/store-preview/synthetic-payment.mjs:63:  const { modified } = await store.setJSON(draft.id, draft, { onlyIfNew: true });
+HEAD:scripts/store-functions/store-preview/synthetic-payment.mjs:83:  const claim = await store.setJSON(draft.id, processing, { onlyIfNew: true });
+HEAD:scripts/store-functions/store-preview/synthetic-payment.mjs:119:  const saved = await store.setJSON(draft.id, outcome, { onlyIfMatch: claim.etag });
+$ node scripts/build-store-preview.cjs; node read-store.mjs /workspace/work/r27-3-store
+scripts/store-functions/store-preview/shipping.mjs:12: const giftBoxPerBoxCents = Object.freeze({ standard: 1500, priority: 2299, overnight: 4500 });
+Gift Box standard: configured=1500; one=1500; two=3000 cents
+Gift Box priority: configured=2299; one=2299; two=4598 cents
+Gift Box overnight: configured=4500; one=4500; two=9000 cents
+Book quotes: standard one/two=799/1598 cents; priority one=1499 cents; priority two rejected
+production GET HTTP 404; storage opens=0; Store preview unavailable.
+production POST HTTP 404; storage opens=0; Store preview unavailable.
+branch-deploy GET HTTP 404; storage opens=0; Store preview unavailable.
+branch-deploy POST HTTP 404; storage opens=0; Store preview unavailable.
+deploy-preview GET HTTP 200; catalog policy.returns: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+GIFT-BOX: 6999 cents
+SHIRT-KIDS: 1999 cents
+SHIRT-ADULT: 2500 cents
+CLUB-CHILD: 999 cents monthly
+CLUB-FAMILY: 1999 cents monthly
+CLUB-MINISTRY: 4900 cents monthly
+scripts/store-functions/store-preview/returns-policy.cjs:1: module.exports = 'All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.'
+scripts/store-functions/store-preview/store.mjs:57: returns: returnsPolicy,
+scripts/store-functions/store-preview/store.mjs:128: returnsPolicy: policy.returns,
+scripts/store-preview/store.mjs:221: policySummary.append(element('p', policy.returns, { class: 'store-policy-text' }));
+scripts/store-preview/store.mjs:432: select('receipt-policy').textContent = receipt.returnsPolicy ?? '';
+scripts/build-store-preview.cjs:34: policyTemplate.replace('<!-- Returns policy is inserted by the preview build. -->', () => policyText)
+store-preview-dist/store-preview/policy.html:24: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+No tokens or orders submitted; storage opens=0; outbound fetch attempts=0
