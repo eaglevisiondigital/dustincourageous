@@ -1,0 +1,10 @@
+$ cmp -s <R26-1 exact pack> <R26-4 re-issued pack>
+cmp exit=0
+$ sha256sum <both pack copies>
+743e67c91f2a702022b5d93802bb4655663c9dfab0f7cf989539f7588f9f7e2d  /workspace/work/r26-1/docs/audits/round26-r26-1/activation-input-pack.md
+743e67c91f2a702022b5d93802bb4655663c9dfab0f7cf989539f7588f9f7e2d  /workspace/work/r26-4/docs/launch/2026-12-01-round26-activation-input-pack.md
+$ git hash-object <R26-1 pack>, then <R26-4 pack>
+69e4811de520b014cf1f4ea7fb59e1948fb0607f
+69e4811de520b014cf1f4ea7fb59e1948fb0607f
+$ git rev-parse origin/codex/r25-4:docs/launch/2026-12-01-round25-activation-input-pack.md
+69e4811de520b014cf1f4ea7fb59e1948fb0607f

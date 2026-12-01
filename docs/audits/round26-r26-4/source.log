@@ -1,0 +1,28 @@
+$ git remote get-url origin
+https://github.com/eaglevisiondigital/dustincourageous.git
+$ git ls-remote origin refs/heads/main refs/heads/codex/r25-4 refs/pull/3/head
+8d635c7590a2affa61368f41a272afe43f53dc25	refs/heads/codex/r25-4
+57b37be469569b909095172de0cd5bc392a755b8	refs/heads/main
+512be6123f688b9cb82915f9d20aeadec6311198	refs/pull/3/head
+$ git rev-parse HEAD (handoff branch)
+57b37be469569b909095172de0cd5bc392a755b8
+$ git ls-tree -r --name-only HEAD -- <Store runtime and package paths> | wc -l
+0
+$ git -C <pack pin checkout> rev-parse HEAD
+91f436295b71418cff4cf538303a59e437826777
+$ git -C <exact PR #3 checkout> rev-parse HEAD
+512be6123f688b9cb82915f9d20aeadec6311198
+$ git diff --exit-code <pack pin> <exact PR #3> -- <Store runtime and package paths>
+Code/package diff exit=0
+$ git diff -U0 <pack pin> <exact PR #3> -- netlify.toml
+diff --git a/netlify.toml b/netlify.toml
+index ac50a59..43a9e75 100644
+--- a/netlify.toml
++++ b/netlify.toml
+@@ -33,4 +32,0 @@
+-
+-[dev]
+-  publish = "store-preview-dist"
+-  functions = "scripts/store-functions"
+$ git diff --exit-code HEAD in both detached checkouts
+Both tracked source trees exact; diff exits=0

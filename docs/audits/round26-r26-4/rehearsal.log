@@ -1,0 +1,25 @@
+$ env -i PATH=<runner path> HOME=<isolated home> XDG_CONFIG_HOME=<isolated config> node rehearsal.mjs <exact runtime> <evidence> <Playwright> /usr/bin/chromium
+REHEARSAL | exact pinned runtime 91f436295b71418cff4cf538303a59e437826777 | http://127.0.0.1:42251/store-preview/ | synthetic app mode
+Boundary production GET=404
+Boundary branch-deploy GET=404
+{"case":"BOOK1-PB","method":"standard","HTTP":201,"totalCents":2298,"shippingCents":799,"monthlyCents":null,"quote":"configured","replayHTTP":200,"sameOrder":true,"fixtureDispatches":1,"chargedCents":0,"fulfillment":"disabled"}
+{"case":"BOOK1-HC","method":"priority","HTTP":201,"totalCents":3498,"shippingCents":1499,"monthlyCents":null,"quote":"configured","replayHTTP":200,"sameOrder":true,"fixtureDispatches":1,"chargedCents":0,"fulfillment":"disabled"}
+{"case":"GIFT-BOX","method":"standard","HTTP":201,"totalCents":8499,"shippingCents":1500,"monthlyCents":null,"quote":"configured","replayHTTP":200,"sameOrder":true,"fixtureDispatches":1,"chargedCents":0,"fulfillment":"disabled"}
+{"case":"GIFT-BOX","method":"priority","HTTP":201,"totalCents":9298,"shippingCents":2299,"monthlyCents":null,"quote":"configured","replayHTTP":200,"sameOrder":true,"fixtureDispatches":1,"chargedCents":0,"fulfillment":"disabled"}
+{"case":"GIFT-BOX","method":"overnight","HTTP":201,"totalCents":11499,"shippingCents":4500,"monthlyCents":null,"quote":"configured","replayHTTP":200,"sameOrder":true,"fixtureDispatches":1,"chargedCents":0,"fulfillment":"disabled"}
+{"case":"SHIRT-KIDS","method":"standard","HTTP":201,"totalCents":1999,"shippingCents":null,"monthlyCents":null,"quote":"pending_approval","replayHTTP":200,"sameOrder":true,"fixtureDispatches":1,"chargedCents":0,"fulfillment":"disabled"}
+{"case":"SHIRT-ADULT","method":"standard","HTTP":201,"totalCents":2500,"shippingCents":null,"monthlyCents":null,"quote":"pending_approval","replayHTTP":200,"sameOrder":true,"fixtureDispatches":1,"chargedCents":0,"fulfillment":"disabled"}
+{"case":"CLUB-CHILD","method":"standard","HTTP":201,"totalCents":999,"shippingCents":null,"monthlyCents":999,"quote":"not_applicable","replayHTTP":200,"sameOrder":true,"fixtureDispatches":1,"chargedCents":0,"fulfillment":"disabled","firstAndSubscriptionDistinct":true,"clubAccess":"disabled"}
+{"case":"CLUB-FAMILY","method":"standard","HTTP":201,"totalCents":1999,"shippingCents":null,"monthlyCents":1999,"quote":"not_applicable","replayHTTP":200,"sameOrder":true,"fixtureDispatches":1,"chargedCents":0,"fulfillment":"disabled","firstAndSubscriptionDistinct":true,"clubAccess":"disabled"}
+{"case":"CLUB-MINISTRY","method":"standard","HTTP":201,"totalCents":4900,"shippingCents":null,"monthlyCents":4900,"quote":"not_applicable","replayHTTP":200,"sameOrder":true,"fixtureDispatches":1,"chargedCents":0,"fulfillment":"disabled","firstAndSubscriptionDistinct":true,"clubAccess":"disabled"}
+Step 5 linked renewal: HELD for authorized first charges, independent method and approved lookup for all three tiers
+Cardless client total: HTTP 400 "Send a preview request ID and a nonempty cart."
+Cardless line price: HTTP 400 "Choose a valid item and quantity for each cart line."
+Cardless validation added records=0; fixture dispatches=0
+decline: HTTP 402 test_payment_declined "The test payment was declined. No test order was confirmed."
+decline: same-ID replay HTTP 402; orders=0; subscriptions=0; fixture dispatches=1
+ambiguous local transport: HTTP 409 test_payment_unknown "The test result needs review. Keep this checkout ID and check again."
+ambiguous local transport: same-ID replay HTTP 409; orders=0; subscriptions=0; fixture dispatches=1
+Duplicate: 1 HTTP 201; 7 HTTP 409 test_payment_pending; replay HTTP 200 same order/subscription; one fixture dispatch; one durable order claim and result; one subscription; charged cents=0; fulfillment disabled; Club access disabled
+REHEARSAL PASS: checkout cases=10; local failure cases=2; cardless rejects=2; total fixture dispatches=13; independent provider renewals=0; real provider calls=0; blocked browser hosts=fonts.googleapis.com; external Node requests=0
+Teardown: Chromium and loopback listener closed; temporary ledger removed

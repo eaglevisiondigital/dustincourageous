@@ -1,0 +1,89 @@
+$ date -u +%FT%TZ
+2026-12-01T11:26:49Z
+$ List task attachment files and compute bundle SHA-256
+engineer-bundle-dustin-round26-20261201.md
+62ec4cdec491b46b06cff5689805cdd8341794b4389826e0aa53d274f862bbba  /workspace/attachments/004c2279-e629-4ca0-962b-bae385735323/engineer-bundle-dustin-round26-20261201.md
+$ Search for exact standing statements in the Markdown inputs and opening statuses in the verified foundation
+Bundle attestation present: No Dustin merchant account or VAR exists yet under Eagle Vision Payments
+Bundle attestation present: no run has ever executed the live adapter
+Bundle attestation present: Credentials never transit chat or any report
+| Authorized Eagle Vision Payments NMI sandbox account, Sale/recurring capability and hosted tokenization compatibility | **NOT ARRIVED**. Merchant Side confirms account scope and compatibility. David enters the matching fields through the approved private route after that confirmation. |
+| Approved payment scenarios, provider outcome methods and permissible lookup | **NOT ARRIVED**. David owns the named case approvals. Merchant Side supplies the authorized methods, actor and lookup fields. |
+| Supported first-Sale contract, independent linked-renewal method and related access | **NOT ARRIVED**. Merchant Side supplies the contract, method and lookup. David approves the method and arranges any required access. Original order and subscription linkage remains **PENDING FIRST AUTHORIZED CHARGE**. |
+| Dustin Courageous merchant account and VAR under Eagle Vision Payments | **NOT ARRIVED**. Merchant Side owns setup. David's secure production entry and separate live-switch word remain gated. |
+$ Check named environment fields with Bash [[ -v "$field" ]] (presence only)
+DC_NMI_SANDBOX_MERCHANT_ID=ABSENT
+DC_NMI_SANDBOX_PRIVATE_API_KEY=ABSENT
+DC_NMI_SANDBOX_PUBLIC_TOKENIZATION_KEY=ABSENT
+DC_NMI_SANDBOX_ENABLED=ABSENT
+DC_NMI_MERCHANT_ID=ABSENT
+DC_NMI_PRIVATE_API_KEY=ABSENT
+DC_NMI_PUBLIC_TOKENIZATION_KEY=ABSENT
+DC_NMI_LIVE=ABSENT
+STORE_SHIPPING_METHOD=ABSENT
+STORE_SHIPPING_HANDLING_CENTS=ABSENT
+NETLIFY_AUTH_TOKEN=ABSENT
+$ Inspect local configuration name and path metadata only
+/workspace/dustincourageous
+  .env=ABSENT
+  .env.local=ABSENT
+  .env.development=ABSENT
+  .env.development.local=ABSENT
+  .netlify/state.json=ABSENT
+  netlify/config.json=ABSENT
+  .config/netlify/config.json=ABSENT
+/workspace/work/r26-4
+  .env=ABSENT
+  .env.local=ABSENT
+  .env.development=ABSENT
+  .env.development.local=ABSENT
+  .netlify/state.json=ABSENT
+  netlify/config.json=ABSENT
+  .config/netlify/config.json=ABSENT
+/workspace/work/r26-4-scratch/runtime
+  .env=ABSENT
+  .env.local=ABSENT
+  .env.development=ABSENT
+  .env.development.local=ABSENT
+  .netlify/state.json=ABSENT
+  netlify/config.json=ABSENT
+  .config/netlify/config.json=ABSENT
+/workspace/work/r26-4-scratch/pr3
+  .env=ABSENT
+  .env.local=ABSENT
+  .env.development=ABSENT
+  .env.development.local=ABSENT
+  .netlify/state.json=ABSENT
+  netlify/config.json=ABSENT
+  .config/netlify/config.json=ABSENT
+/workspace/work/r26-4-scratch/isolated-home
+  .env=ABSENT
+  .env.local=ABSENT
+  .env.development=ABSENT
+  .env.development.local=ABSENT
+  .netlify/state.json=ABSENT
+  netlify/config.json=ABSENT
+  .config/netlify/config.json=ABSENT
+/workspace/work/r26-4-scratch/xdg
+  .env=ABSENT
+  .env.local=ABSENT
+  .env.development=ABSENT
+  .env.development.local=ABSENT
+  .netlify/state.json=ABSENT
+  netlify/config.json=ABSENT
+  .config/netlify/config.json=ABSENT
+/workspace/work/r26-4-stock-scratch/local-profile
+  .env=ABSENT
+  .env.local=ABSENT
+  .env.development=ABSENT
+  .env.development.local=ABSENT
+  .netlify/state.json=ABSENT
+  netlify/config.json=PRESENT
+  .config/netlify/config.json=ABSENT
+$ Verify local Netlify offline profile file metadata and parse credential key presence only
+Netlify offline profile top-level key token: ABSENT
+Netlify offline profile top-level key accessToken: ABSENT
+Netlify offline profile top-level key authToken: ABSENT
+Netlify offline profile top-level key userId: ABSENT
+Netlify offline profile top-level key users: ABSENT
+Credential values inspected or printed: 0

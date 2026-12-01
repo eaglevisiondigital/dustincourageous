@@ -1,0 +1,8 @@
+$ python3 (Pillow Image.verify and SHA-256 for each generated receipt image)
+book1-pb-standard.png: 392x648; PNG verified; sha256=0e2d5bcac036a2b833b59aabf215bfbd5ab5da6e051ab43572f97985e5621764
+club-family-standard.png: 392x651; PNG verified; sha256=85e01dda833764877a7be78c3259608b1320d08664598acf472632483ec48338
+gift-box-overnight.png: 392x648; PNG verified; sha256=ec7b24457bad7601114b4d7433e6ff4c4137e2e825704cd6734845f05704181b
+gift-box-priority.png: 392x648; PNG verified; sha256=7cb52ba1a8b8d6e6d89e107dabd231bbe8a7fec27f88eacab19ad5b27d93679f
+gift-box-standard.png: 392x648; PNG verified; sha256=fbfc8eae821399c33ac047778352cd555512c4d8c13766ed01178f0cbebe318d
+shirt-kids-standard.png: 392x629; PNG verified; sha256=cddf4d25024533b9331042cb140d601fcde374905e421b2bfab897b5b5b1672f
+Synthetic crop checks: 6 files
