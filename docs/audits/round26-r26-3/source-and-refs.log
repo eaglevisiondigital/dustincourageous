@@ -1,0 +1,74 @@
+$ git -C <repo> ls-remote origin refs/heads/main refs/heads/build/adventure-club-app refs/pull/2/head refs/pull/3/head
+29301138b40644a9f38973048834c656b497b1a9	refs/heads/build/adventure-club-app
+57b37be469569b909095172de0cd5bc392a755b8	refs/heads/main
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2	refs/pull/2/head
+512be6123f688b9cb82915f9d20aeadec6311198	refs/pull/3/head
+$ git show origin/codex/r25-5:docs/audits/round25-r25-5/launch-gate-inventory.md | select both NOT READY/ENGINEER rows
+Sitting C · Original order and subscription linkage
+Production marketing copy and honesty
+Production and closed-session reconciliation
+Guarded Store production runtime and secret destination
+Authorized provider test-mode proof
+Post-credential sandbox reconciliation
+Post-credential production verification
+gate count: 7
+$ git log -1 --format="%H %P %T" in exact detached PR #2 and both staged candidates
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 4cac35d3eb9264b803676fae1a6e730c1cb58483 8c0191d75f7309ee40e39aaeeca2a3dbd0d55283
+bd0d948e0697ad6f3520fbd3c260b6c80af40058 ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 4d48411113682d25af4195795c4ca7d5f86cf073
+5c159be2c4feff99f18183957a10acadd9879ab1 ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 e5e034ab1bffc8c31c0ec128289a3976957d95c8
+$ git hash-object prayer-validator.patch and exact R25 source bytes
+c39f5590fb824c1c13882bff5b56444a254d1feb
+c39f5590fb824c1c13882bff5b56444a254d1feb
+$ git diff --exit-code PR2 validator-candidate -- supabase/recovery club-app/DIGITAL_BOOK_READER.md
+Stored recovery inputs and historical artwork record diff exit=0
+$ git ls-tree -r --name-only PR2 | rg Dustin_Courageous_Book1_KDP_Production_Proof.pdf
+Tracked copies of historical PDF=0
+$ rg -n "opens with `Jesus,`|Final artwork must open" club-app/DIGITAL_BOOK_READER.md
+80:The prayer on PDF page 37 opens with `Jesus,`. Final artwork must open with
+$ git ls-tree -r --name-only main -- scripts/store-functions scripts/store-preview shared club-app supabase | wc -l
+0
+$ git diff --exit-code PR3 activation-pin -- scripts/store-functions scripts/store-preview scripts/build-store-preview.cjs package.json package-lock.json
+Scoped exact-draft versus activation-pin diff exit=0
+$ git diff --unified=0 PR3 activation-pin -- netlify.toml
+diff --git a/netlify.toml b/netlify.toml
+index 43a9e75..ac50a59 100644
+--- a/netlify.toml
++++ b/netlify.toml
+@@ -32,0 +33,4 @@
++
++[dev]
++  publish = "store-preview-dist"
++  functions = "scripts/store-functions"
+$ git show PR3:netlify.toml | sed -n "27,32p"
+[context.deploy-preview]
+  command = "node scripts/social-preview.cjs && node scripts/build-store-preview.cjs"
+  publish = "store-preview-dist"
+
+[context.deploy-preview.functions]
+  directory = "scripts/store-functions"
+$ git grep -n -I createLiveNmiGateway PR3 -- scripts/store-functions
+512be6123f688b9cb82915f9d20aeadec6311198:scripts/store-functions/store-preview/nmi.mjs:125:export function createLiveNmiGateway({ context, env, send = fetch }) {
+512be6123f688b9cb82915f9d20aeadec6311198:scripts/store-functions/store-preview/payment.test.mjs:7:import { createLiveNmiGateway, makeNmiPaymentRequest, readNmiActivation, simulateNmiPayment, testTokens } from './nmi.mjs';
+512be6123f688b9cb82915f9d20aeadec6311198:scripts/store-functions/store-preview/payment.test.mjs:304:    assert.equal(createLiveNmiGateway({ context, env: read }), null);
+512be6123f688b9cb82915f9d20aeadec6311198:scripts/store-functions/store-preview/payment.test.mjs:309:    assert.equal(createLiveNmiGateway({ context: 'production', env: read }), null);
+512be6123f688b9cb82915f9d20aeadec6311198:scripts/store-functions/store-preview/payment.test.mjs:323:  const gateway = createLiveNmiGateway({
+512be6123f688b9cb82915f9d20aeadec6311198:scripts/store-functions/store-preview/payment.test.mjs:351:  const uncertain = createLiveNmiGateway({
+512be6123f688b9cb82915f9d20aeadec6311198:scripts/store-functions/store-preview/payment.test.mjs:367:  const gateway = createLiveNmiGateway({
+$ git grep -n -I -E "async function recordTestPayment|onlyIfNew|onlyIfMatch|Keep the claim" PR3 -- checkout guard and local ledger
+512be6123f688b9cb82915f9d20aeadec6311198:scripts/store-functions/store-preview/local-sandbox-ledger.mjs:67:    async setJSON(key, value, { onlyIfNew, onlyIfMatch }) {
+512be6123f688b9cb82915f9d20aeadec6311198:scripts/store-functions/store-preview/local-sandbox-ledger.mjs:69:      if (onlyIfNew === true && !onlyIfMatch) return publishRecord(paths.claim, JSON.stringify(value));
+512be6123f688b9cb82915f9d20aeadec6311198:scripts/store-functions/store-preview/local-sandbox-ledger.mjs:70:      if (onlyIfNew || !onlyIfMatch) throw new Error('Sandbox ledger writes require one condition.');
+512be6123f688b9cb82915f9d20aeadec6311198:scripts/store-functions/store-preview/local-sandbox-ledger.mjs:73:      if (claim === null || etag(claim) !== onlyIfMatch) return { modified: false };
+512be6123f688b9cb82915f9d20aeadec6311198:scripts/store-functions/store-preview/local-sandbox-ledger.mjs:74:      // Keep the claim even after completion so restart and uncertainty cannot reopen it.
+512be6123f688b9cb82915f9d20aeadec6311198:scripts/store-functions/store-preview/synthetic-payment.mjs:63:  const { modified } = await store.setJSON(draft.id, draft, { onlyIfNew: true });
+512be6123f688b9cb82915f9d20aeadec6311198:scripts/store-functions/store-preview/synthetic-payment.mjs:69:export async function recordTestPayment(store, draft, token, gateway, mode) {
+512be6123f688b9cb82915f9d20aeadec6311198:scripts/store-functions/store-preview/synthetic-payment.mjs:83:  const claim = await store.setJSON(draft.id, processing, { onlyIfNew: true });
+512be6123f688b9cb82915f9d20aeadec6311198:scripts/store-functions/store-preview/synthetic-payment.mjs:119:  const saved = await store.setJSON(draft.id, outcome, { onlyIfMatch: claim.etag });
+$ curl -sS --max-time 10 -o /dev/null -w "HTTP %{http_code}\n" https://dustincourageous.com/shipping-returns.html
+curl: (56) CONNECT tunnel failed, response 403
+HTTP 000
+Production route curl exit=56
+$ git apply --reverse --check prayer-validator.patch on detached validator candidate
+Validator patch reverse check exit=0
+$ git apply --check club-legacy-gift-box.patch on detached validator candidate
+Legacy copy patch composes after validator patch; check exit=0

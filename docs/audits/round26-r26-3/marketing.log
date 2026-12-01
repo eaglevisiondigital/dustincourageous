@@ -1,0 +1,118 @@
+$ git log -1 --format="%H %P %T" 27bf7bb2
+27bf7bb2eabfc1f58ed7f0bd68f99c4a7f33072a 57b37be469569b909095172de0cd5bc392a755b8 3b59d21a93c99232fd704ef19afd9cf7ebd0dbde
+$ git diff --exit-code 5d80e59c 27bf7bb2 -- "*.html"
+Reviewed R25 marketing source versus R26 corrected source diff exit=0
+$ git archive 27bf7bb2 | tar -x; node scripts/social-preview.cjs
+[site-update] Paperback price set to $14.99 across 25 HTML pages.
+[social-preview] Approved 1200x630 artwork connected to 25 HTML pages.
+$ python3 -m http.server 38526 --bind 127.0.0.1 --directory <archived-staged-marketing>
+$ python3 check-marketing.py http://127.0.0.1:38526/ REPO (R25-3 checker)
+HTTP 200 about.html | Get Pre-Order Updates -> index.html#preorder
+HTTP 200 adventure-club.html | Get Pre-Order Updates -> index.html#preorder
+HTTP 200 books.html | Get Pre-Order Updates -> index.html#preorder
+  Separate updates CTA -> index.html#launch-list
+HTTP 200 contact.html | Get Pre-Order Updates -> index.html#preorder
+HTTP 200 dustin-courageous-netlify/about.html | Get Pre-Order Updates -> dustin-courageous-netlify/index.html#preorder
+HTTP 200 dustin-courageous-netlify/adventure-club.html | Get Pre-Order Updates -> dustin-courageous-netlify/index.html#preorder
+HTTP 200 dustin-courageous-netlify/books.html | Get Pre-Order Updates -> dustin-courageous-netlify/index.html#preorder
+  Separate updates CTA -> dustin-courageous-netlify/index.html#launch-list
+HTTP 200 dustin-courageous-netlify/contact.html | Get Pre-Order Updates -> dustin-courageous-netlify/index.html#preorder
+HTTP 200 dustin-courageous-netlify/gear.html | Get Pre-Order Updates -> dustin-courageous-netlify/index.html#preorder
+HTTP 200 dustin-courageous-netlify/gift-box.html | Get Pre-Order Updates -> dustin-courageous-netlify/index.html#preorder
+  $69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.
+HTTP 200 dustin-courageous-netlify/index.html | Get Pre-Order Updates -> dustin-courageous-netlify/index.html#preorder
+  Explore Books -> books.html
+HTTP 200 dustin-courageous-netlify/meet-dustin.html | Get Pre-Order Updates -> dustin-courageous-netlify/index.html#preorder
+HTTP 200 dustin-courageous-netlify/parents.html | Get Pre-Order Updates -> dustin-courageous-netlify/index.html#preorder
+HTTP 200 dustin-courageous-netlify/privacy.html | Get Pre-Order Updates -> dustin-courageous-netlify/index.html#preorder
+HTTP 200 dustin-courageous-netlify/shipping-returns.html | Get Pre-Order Updates -> dustin-courageous-netlify/index.html#preorder
+  All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+HTTP 200 dustin-courageous-netlify/terms.html | Get Pre-Order Updates -> dustin-courageous-netlify/index.html#preorder
+HTTP 200 gear.html | Get Pre-Order Updates -> index.html#preorder
+HTTP 200 gift-box.html | Get Pre-Order Updates -> index.html#preorder
+  $69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.
+HTTP 200 index.html | Get Pre-Order Updates -> index.html#preorder
+  Explore Books -> books.html
+  Get Book #1 Updates -> #preorder
+  Separate updates CTA -> index.html#launch-list
+HTTP 200 meet-dustin.html | Get Pre-Order Updates -> index.html#preorder
+HTTP 200 parents-updated.html | Get Pre-Order Updates -> index.html#preorder
+HTTP 200 parents.html | Get Pre-Order Updates -> index.html#preorder
+HTTP 200 privacy.html | Get Pre-Order Updates -> index.html#preorder
+HTTP 200 shipping-returns.html | Get Pre-Order Updates -> index.html#preorder
+  All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+HTTP 200 terms.html | Get Pre-Order Updates -> index.html#preorder
+25/25 marketing pages passed
+$ python3 check-r26-placements.py (R25-3 checker with R26 staging SHA)
+57b37be469569b909095172de0cd5bc392a755b8:shipping-returns.html:7: Shipping and return details will be published before direct website orders open. Until then, book purchases may be fulfilled through third-party retailers or publishing platforms under their applicable shipping and return policies.
+57b37be469569b909095172de0cd5bc392a755b8:gift-box.html:25: Final package pricing and ordering will be announced before the fall launch.
+57b37be469569b909095172de0cd5bc392a755b8:dustin-courageous-netlify/shipping-returns.html:6: Shipping and return details will be published before direct website orders open. Until then, book purchases may be fulfilled through third-party retailers or publishing platforms under their applicable shipping and return policies.
+57b37be469569b909095172de0cd5bc392a755b8:dustin-courageous-netlify/gift-box.html:24: Final package pricing and ordering will be announced before the fall launch.
+27bf7bb2eabfc1f58ed7f0bd68f99c4a7f33072a:shipping-returns.html:7: Direct website orders are currently closed. The following policy applies to future direct website orders. Book purchases through third-party retailers or publishing platforms follow their applicable shipping and return policies.
+27bf7bb2eabfc1f58ed7f0bd68f99c4a7f33072a:shipping-returns.html:7: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+27bf7bb2eabfc1f58ed7f0bd68f99c4a7f33072a:gift-box.html:25: $69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.
+27bf7bb2eabfc1f58ed7f0bd68f99c4a7f33072a:dustin-courageous-netlify/shipping-returns.html:6: Direct website orders are currently closed. The following policy applies to future direct website orders. Book purchases through third-party retailers or publishing platforms follow their applicable shipping and return policies.
+27bf7bb2eabfc1f58ed7f0bd68f99c4a7f33072a:dustin-courageous-netlify/shipping-returns.html:6: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+27bf7bb2eabfc1f58ed7f0bd68f99c4a7f33072a:dustin-courageous-netlify/gift-box.html:24: $69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:shipping-returns.html:7: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:gift-box.html:25: Final package pricing and ordering will be announced before the fall launch.
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:dustin-courageous-netlify/shipping-returns.html:6: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:dustin-courageous-netlify/gift-box.html:24: Final package pricing and ordering will be announced before the fall launch.
+512be6123f688b9cb82915f9d20aeadec6311198:shipping-returns.html:7: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+512be6123f688b9cb82915f9d20aeadec6311198:gift-box.html:25: $69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.
+512be6123f688b9cb82915f9d20aeadec6311198:dustin-courageous-netlify/shipping-returns.html:6: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+512be6123f688b9cb82915f9d20aeadec6311198:dustin-courageous-netlify/gift-box.html:24: $69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.
+91f436295b71418cff4cf538303a59e437826777:shipping-returns.html:7: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+91f436295b71418cff4cf538303a59e437826777:gift-box.html:25: $69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.
+91f436295b71418cff4cf538303a59e437826777:dustin-courageous-netlify/shipping-returns.html:6: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+91f436295b71418cff4cf538303a59e437826777:dustin-courageous-netlify/gift-box.html:24: $69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:shared/returns-policy.json:1: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/FamilyStore.tsx:5: shared/returns-policy.json
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/FamilyStore.tsx:430: <p>{returnsPolicy}</p>
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/FamilyStore.tsx:645: <p className="privacy-note">{returnsPolicy}</p>
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/OrderHistoryCard.tsx:4: shared/returns-policy.json
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/OrderHistoryCard.tsx:81: <p className="muted">{returnsPolicy}</p>
+512be6123f688b9cb82915f9d20aeadec6311198:scripts/store-functions/store-preview/returns-policy.cjs:1: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+512be6123f688b9cb82915f9d20aeadec6311198:scripts/store-functions/store-preview/store.mjs:57: returns: returnsPolicy,
+512be6123f688b9cb82915f9d20aeadec6311198:scripts/store-functions/store-preview/store.mjs:128: returnsPolicy: policy.returns,
+512be6123f688b9cb82915f9d20aeadec6311198:scripts/store-preview/store.mjs:221: policySummary.append(element('p', policy.returns, { class: 'store-policy-text' }));
+512be6123f688b9cb82915f9d20aeadec6311198:scripts/store-preview/store.mjs:432: select('receipt-policy').textContent = receipt.returnsPolicy ?? '';
+512be6123f688b9cb82915f9d20aeadec6311198:scripts/build-store-preview.cjs:31: const policyPage = path.join(output, 'store-preview', 'policy.html');
+512be6123f688b9cb82915f9d20aeadec6311198:scripts/build-store-preview.cjs:34: policyTemplate.replace('<!-- Returns policy is inserted by the preview build. -->', () => policyText)
+91f436295b71418cff4cf538303a59e437826777:scripts/store-functions/store-preview/returns-policy.cjs:1: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+91f436295b71418cff4cf538303a59e437826777:scripts/store-functions/store-preview/store.mjs:57: returns: returnsPolicy,
+91f436295b71418cff4cf538303a59e437826777:scripts/store-functions/store-preview/store.mjs:128: returnsPolicy: policy.returns,
+91f436295b71418cff4cf538303a59e437826777:scripts/store-preview/store.mjs:221: policySummary.append(element('p', policy.returns, { class: 'store-policy-text' }));
+91f436295b71418cff4cf538303a59e437826777:scripts/store-preview/store.mjs:432: select('receipt-policy').textContent = receipt.returnsPolicy ?? '';
+91f436295b71418cff4cf538303a59e437826777:scripts/build-store-preview.cjs:31: const policyPage = path.join(output, 'store-preview', 'policy.html');
+91f436295b71418cff4cf538303a59e437826777:scripts/build-store-preview.cjs:34: policyTemplate.replace('<!-- Returns policy is inserted by the preview build. -->', () => policyText)
+All scoped returns sources and bindings passed; old marketing paragraphs identified on the serving main source.
+$ git diff Club-base Club-legacy-candidate -- gift-box.html dustin-courageous-netlify/gift-box.html
+diff --git a/dustin-courageous-netlify/gift-box.html b/dustin-courageous-netlify/gift-box.html
+index a1fba55..367d053 100644
+--- a/dustin-courageous-netlify/gift-box.html
++++ b/dustin-courageous-netlify/gift-box.html
+@@ -21,7 +21,7 @@
+           <li>Dustin's No-Fear Challenge Card</li>
+           <li>Premium DC Gift Box</li>
+         </ul>
+-        <p class="muted giftbox-page-note">Final package pricing and ordering will be announced before the fall launch.</p>
++        <p class="muted giftbox-page-note">$69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.</p>
+         <a class="button giftbox-page-button" href="index.html#launch-list">Get Gift Box Updates</a>
+       </div>
+     </div>
+diff --git a/gift-box.html b/gift-box.html
+index 2ee5ab4..9b1e63f 100644
+--- a/gift-box.html
++++ b/gift-box.html
+@@ -22,7 +22,7 @@
+           <li>Dustin's No-Fear Challenge Card</li>
+           <li>Premium DC Gift Box</li>
+         </ul>
+-        <p class="muted giftbox-page-note">Final package pricing and ordering will be announced before the fall launch.</p>
++        <p class="muted giftbox-page-note">$69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.</p>
+         <a class="button giftbox-page-button" href="index.html#launch-list">Get Gift Box Updates</a>
+       </div>
+     </div>
+$ git diff --exit-code Club-base Club-legacy-candidate -- shipping-returns.html dustin-courageous-netlify/shipping-returns.html shared club-app
+Club legacy patch preserves both exact returns placements and signed-in Club source; diff exit=0

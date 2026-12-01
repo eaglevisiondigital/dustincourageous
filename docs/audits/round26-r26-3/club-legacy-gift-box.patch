@@ -1,0 +1,26 @@
+diff --git a/dustin-courageous-netlify/gift-box.html b/dustin-courageous-netlify/gift-box.html
+index a1fba553f0d71ebf94a3820f03b887e3ebafde00..367d053f9be505687c04e4fa871af6df2bcc4e3a 100644
+--- a/dustin-courageous-netlify/gift-box.html
++++ b/dustin-courageous-netlify/gift-box.html
+@@ -21,7 +21,7 @@
+           <li>Dustin's No-Fear Challenge Card</li>
+           <li>Premium DC Gift Box</li>
+         </ul>
+-        <p class="muted giftbox-page-note">Final package pricing and ordering will be announced before the fall launch.</p>
++        <p class="muted giftbox-page-note">$69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.</p>
+         <a class="button giftbox-page-button" href="index.html#launch-list">Get Gift Box Updates</a>
+       </div>
+     </div>
+diff --git a/gift-box.html b/gift-box.html
+index 2ee5ab4b8dccda3f3a90d2c575a534ee469121ce..9b1e63fd562213c51f2bc51988ee119154343242 100644
+--- a/gift-box.html
++++ b/gift-box.html
+@@ -22,7 +22,7 @@
+           <li>Dustin's No-Fear Challenge Card</li>
+           <li>Premium DC Gift Box</li>
+         </ul>
+-        <p class="muted giftbox-page-note">Final package pricing and ordering will be announced before the fall launch.</p>
++        <p class="muted giftbox-page-note">$69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.</p>
+         <a class="button giftbox-page-button" href="index.html#launch-list">Get Gift Box Updates</a>
+       </div>
+     </div>
