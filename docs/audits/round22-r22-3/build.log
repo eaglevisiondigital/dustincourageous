@@ -1,0 +1,10 @@
+$ env npm_config_cache=<workspace cache> npm ci --ignore-scripts --no-audit --no-fund
+npm warn deprecated @opentelemetry/sdk-trace-node@2.12.0: Use @opentelemetry/sdk-trace package
+npm warn deprecated @opentelemetry/sdk-trace-base@2.12.0: Use @opentelemetry/sdk-trace package
+
+added 52 packages in 744ms
+Install exit=0
+$ COMMIT_REF=91f436295b71418cff4cf538303a59e437826777 node scripts/build-store-preview.cjs
+Build exit=0
+$ cat store-preview-dist/store-preview/revision.json
+{"commit":"91f436295b71418cff4cf538303a59e437826777"}

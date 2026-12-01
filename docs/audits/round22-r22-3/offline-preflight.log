@@ -1,0 +1,13 @@
+$ ss -ltn | rg 48893
+LISTEN 0      0          127.0.0.1:48893      0.0.0.0:*
+$ node scripts/store-sandbox-preflight.mjs 91f436295b71418cff4cf538303a59e437826777 sandbox_unavailable
+Sandbox preflight: loopback; HTTP 200; revision=91f436295b71418cff4cf538303a59e437826777; payment.mode=sandbox_unavailable; payment.live=false; public component field=ABSENT; no POST or provider calls
+Offline unavailable assertion exit=0
+$ node scripts/store-sandbox-preflight.mjs 91f436295b71418cff4cf538303a59e437826777 sandbox
+Sandbox preflight rejected the revision, gate, or payment field set.
+Configured assertion exit=1
+$ lsof -t -nP -iTCP:48893 -sTCP:LISTEN (verified loopback test process)
+$ ps -p 5379 -o pid=,comm=; kill -TERM 5379
+   5379 MainThread
+$ ss -ltn | rg 48893
+Post-shutdown listener grep exit=1

@@ -1,0 +1,71 @@
+$ diff -u <R21 loopback output body> <R22 loopback output body>
+--- R21
++++ R22
+@@ -13,11 +13,11 @@
+ BOOK1-PB: cart=1; review=visible; gate=sandbox; default caller POST=201; adapter=/payments/sale auth+token only; server cents=2298; shipping cents=799; record=sandbox_confirmed; receipt=visible; charge=0; fulfillment=disabled; replay=200 same order one dispatch
+ BOOK1-HC: cart=1; review=visible; gate=sandbox; default caller POST=201; adapter=/payments/sale auth+token only; server cents=3498; shipping cents=1499; record=sandbox_confirmed; receipt=visible; charge=0; fulfillment=disabled; replay=200 same order one dispatch
+ CLUB-CHILD: cart=1; review=visible; gate=sandbox; default caller POST=201; adapter=/subscriptions auth+token only; server cents=999; shipping cents=n/a; record=sandbox_confirmed; receipt=visible; charge=0; fulfillment=disabled; replay=200 same order one dispatch
+-CLUB-CHILD recurring: first charge + subscription references recorded; monthly cents=999; due 2026-12-30; loopback HTTP renewal pre-due=none, due=approved; linked order/subscription/first transaction; distinct renewal transaction; replay same renewal; Club access disabled
++CLUB-CHILD recurring: first charge + subscription references recorded; monthly cents=999; due 2027-01-01; loopback HTTP renewal pre-due=none, due=approved; linked order/subscription/first transaction; distinct renewal transaction; replay same renewal; Club access disabled
+ CLUB-FAMILY: cart=1; review=visible; gate=sandbox; default caller POST=201; adapter=/subscriptions auth+token only; server cents=1999; shipping cents=n/a; record=sandbox_confirmed; receipt=visible; charge=0; fulfillment=disabled; replay=200 same order one dispatch
+-CLUB-FAMILY recurring: first charge + subscription references recorded; monthly cents=1999; due 2026-12-30; loopback HTTP renewal pre-due=none, due=approved; linked order/subscription/first transaction; distinct renewal transaction; replay same renewal; Club access disabled
++CLUB-FAMILY recurring: first charge + subscription references recorded; monthly cents=1999; due 2027-01-01; loopback HTTP renewal pre-due=none, due=approved; linked order/subscription/first transaction; distinct renewal transaction; replay same renewal; Club access disabled
+ CLUB-MINISTRY: cart=1; review=visible; gate=sandbox; default caller POST=201; adapter=/subscriptions auth+token only; server cents=4900; shipping cents=n/a; record=sandbox_confirmed; receipt=visible; charge=0; fulfillment=disabled; replay=200 same order one dispatch
+-CLUB-MINISTRY recurring: first charge + subscription references recorded; monthly cents=4900; due 2026-12-30; loopback HTTP renewal pre-due=none, due=approved; linked order/subscription/first transaction; distinct renewal transaction; replay same renewal; Club access disabled
++CLUB-MINISTRY recurring: first charge + subscription references recorded; monthly cents=4900; due 2027-01-01; loopback HTTP renewal pre-due=none, due=approved; linked order/subscription/first transaction; distinct renewal transaction; replay same renewal; Club access disabled
+ All three Club tiers: persisted order, first transaction, subscription and renewal references matched; first transaction, subscription and renewal references are distinct
+ Client-price validation: total=400 "Send a preview request ID and a nonempty cart."; line=400 "Choose a valid item and quantity for each cart line."; adapter added=0; records added=0
+ Both pricing validation requests used separate checkout IDs and omitted card and token data
+Raw diff exit=1
+$ diff -u <R21 loopback body, normalize due date> <R22 loopback body, normalize due date>
+Normalized diff exit=0
+$ jq --slurpfile prior <R21 ledger> <compare outcome/dispatch/renewal counts, response status multiset and replay> <R22 ledger>
+{
+  "revision": "91f436295b71418cff4cf538303a59e437826777",
+  "recordCount": 15,
+  "localDispatches": 13,
+  "linkedRenewals": 3,
+  "duplicateStatuses": [
+    201,
+    409,
+    409,
+    409,
+    409,
+    409,
+    409,
+    409
+  ],
+  "replay": null,
+  "actualNmiCalls": 0,
+  "aggregatesMatchRound21": true
+}
+$ rg -q -i <UUID format, credential/token JSON keys, authorization header, or NMI URLs> <R22 fixture records>
+No matches; fixture references are masked.
+$ jq .duplicate\|keys <R22 ledger>
+[
+  "orderId",
+  "replay",
+  "statuses",
+  "subscriptionId"
+]
+The first projection used replayStatus and returned null. The schema above specifies replay.
+$ jq -e --slurpfile prior <R21 ledger> <schema-based summary and assertions> <R22 ledger>
+{
+  "revision": "91f436295b71418cff4cf538303a59e437826777",
+  "recordCount": 15,
+  "localDispatches": 13,
+  "linkedRenewals": 3,
+  "duplicateStatuses": [
+    201,
+    409,
+    409,
+    409,
+    409,
+    409,
+    409,
+    409
+  ],
+  "replay": 200,
+  "actualNmiCalls": 0,
+  "aggregatesMatchRound21": true
+}

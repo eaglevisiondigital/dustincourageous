@@ -1,0 +1,16 @@
+$ jq -e <verify the published copy excludes address objects and preserves the original aggregate> <fixture-records.json>
+Before redaction jq verified all source addresses matched the implementation’s built-in example fixture. All addresses were removed from the copy below.
+{
+  "outcomes": 15,
+  "excludedFields": 0,
+  "nmiCalls": 0
+}
+$ rg -q -i <secrets, card-like numbers, unmasked UUIDs, email or address fields> <committed audit text>
+No matches in logs or published fixture records.
+$ tesseract <each fixture receipt PNG> stdout (local OCR inspection)
+book1-pb-fixture-receipt.png: Sandbox payment test complete|Test amount $22.98.
+club-family-fixture-receipt.png: Sandbox payment test complete|Test amount $19.99.
+gift-box-overnight-fixture-receipt.png: Sandbox payment test complete|Test amount $114.99.
+gift-box-priority-fixture-receipt.png: Sandbox payment test complete|Test amount $92.98.
+gift-box-standard-fixture-receipt.png: Sandbox payment test complete|Test amount $84.99.
+The five receipts contain fixture amounts, the policy and test controls. The screenshot tool masks order and subscription sections.

@@ -1,0 +1,39 @@
+$ git remote get-url origin
+https://github.com/eaglevisiondigital/dustincourageous.git
+$ git ls-remote origin refs/heads/r20-2 refs/heads/r21-1 refs/heads/r21-2 refs/heads/r21-3 refs/heads/r21-5 refs/pull/3/head
+cb44a144a00eb4d197b7359fba4819c190dc6faf	refs/heads/r20-2
+0ac8ce607f7e2dd173eab2dcf292d98cc91a7718	refs/heads/r21-1
+5d7b28ac113c4b9c470a72f7e28bd26f875d3044	refs/heads/r21-2
+2ee7bf0b20637bc3eedb00de6b92d8d0680bdac3	refs/heads/r21-3
+88f2eb306b9af9a7bc48ed3876438214193d6f87	refs/heads/r21-5
+512be6123f688b9cb82915f9d20aeadec6311198	refs/pull/3/head
+$ git cat-file -t 91f4362; git show -s --format="%H %s" 91f4362
+commit
+91f436295b71418cff4cf538303a59e437826777 Keep shipping review within the phone viewport [skip netlify]
+$ git merge-base --is-ancestor b195709 91f4362: exit=0
+$ git merge-base --is-ancestor 613a87a 91f4362: exit=0
+$ git merge-base --is-ancestor 65f1199 91f4362: exit=0
+$ git merge-base --is-ancestor 73c6092 91f4362: exit=0
+$ git merge-base --is-ancestor 011737c 91f4362: exit=0
+$ git diff --exit-code 91f4362 origin/r20-2 -- scripts/store-functions scripts/store-preview scripts/build-store-preview.cjs package.json package-lock.json netlify.toml
+Exit=0
+$ git diff --exit-code 91f4362 512be61 -- scripts/store-functions scripts/store-preview scripts/build-store-preview.cjs package.json package-lock.json styles/main.css archive/legacy-php/styles/main.css
+Exit=0
+$ git diff 91f4362 512be61 -- netlify.toml
+diff --git a/netlify.toml b/netlify.toml
+index ac50a59..43a9e75 100644
+--- a/netlify.toml
++++ b/netlify.toml
+@@ -30,7 +30,3 @@
+
+ [context.deploy-preview.functions]
+   directory = "scripts/store-functions"
+-
+-[dev]
+-  publish = "store-preview-dist"
+-  functions = "scripts/store-functions"
+An initial tar --compare flagged extracted file ownership and modes. Blob verification below compares file contents instead.
+$ git apply --reverse --check --unidiff-zero <Round 19 fixture patch> (inside isolated runtime)
+Exit=0
+$ git ls-tree -rz 91f4362 -- scripts package.json package-lock.json netlify.toml | python3 <verify archived Git blob content>
+Blob content matches isolated archive: 26/26.

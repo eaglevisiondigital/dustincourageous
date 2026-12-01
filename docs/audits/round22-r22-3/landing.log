@@ -1,0 +1,24 @@
+$ Bash [[ -v "$field" ]] and [[ -f "$destination" ]] (presence only)
+DC_NMI_SANDBOX_MERCHANT_ID=ABSENT
+DC_NMI_SANDBOX_PRIVATE_API_KEY=ABSENT
+DC_NMI_SANDBOX_PUBLIC_TOKENIZATION_KEY=ABSENT
+DC_NMI_MERCHANT_ID=ABSENT
+DC_NMI_PRIVATE_API_KEY=ABSENT
+DC_NMI_PUBLIC_TOKENIZATION_KEY=ABSENT
+DC_NMI_SANDBOX_ENABLED=ABSENT
+DC_NMI_LIVE=ABSENT
+STORE_SHIPPING_METHOD=ABSENT
+STORE_SHIPPING_HANDLING_CENTS=ABSENT
+/workspace/dustincourageous/.env=ABSENT
+/workspace/dustincourageous/.env.local=ABSENT
+/workspace/dustincourageous/.netlify/state.json=ABSENT
+/workspace/work/r22-3/.env=ABSENT
+/workspace/work/r22-3/.env.local=ABSENT
+/workspace/work/r22-3/.netlify/state.json=ABSENT
+/workspace/work/r22-3-runtime/.env=ABSENT
+/workspace/work/r22-3-runtime/.env.local=ABSENT
+/workspace/work/r22-3-runtime/.netlify/state.json=ABSENT
+$ node -v
+v24.22.3
+$ chromium --version
+Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)
