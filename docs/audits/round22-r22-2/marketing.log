@@ -1,0 +1,10 @@
+$ rg -l "Pre-Order Now" -g "*.html" | wc -l
+25
+$ git apply --check --unidiff-zero marketing-copy.patch
+PASS patch applies to exact main archive.
+$ git apply --stat marketing-copy.patch
+ 25 files changed, 28 insertions(+), 28 deletions(-)
+$ rg -l "Get Pre-Order Updates" -g "*.html" | wc -l
+25
+$ rg -c "Pre-Order Now" -g "*.html"
+0 matches

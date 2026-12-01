@@ -1,0 +1,10 @@
+$ Netlify open_deployments ef2fca5e-08b2-4c3d-960e-e5c2c4fad6be, then get_deploy_for_site before fast-forward
+{"id":"6b0dbd4aba8d6a3f48b6ba5d","state":"ready","context":"deploy-preview","branch":"work/dustin-store-preview","commit_ref":"e880e9da5fc385eea378bc6c108d10d1fad89d20","available_functions":["store-preview"],"deploy_source":"api"}
+$ Netlify get_deploy_for_site ef2fca5e-08b2-4c3d-960e-e5c2c4fad6be 6b0e27bdd909d2287fbd374d after fast-forward
+{"id":"6b0e27bdd909d2287fbd374d","state":"ready","context":"deploy-preview","branch":"work/dustin-store-preview","commit_ref":"512be6123f688b9cb82915f9d20aeadec6311198","available_functions":["store-preview"],"error_message":null,"deploy_source":"api"}
+$ GitHub GET /repos/eaglevisiondigital/dustincourageous/commits/512be6123f688b9cb82915f9d20aeadec6311198/check-runs
+{"total_count":4,"check_runs":[{"name":"Redirect rules - dustincourageous","status":"completed","conclusion":"success","head_sha":"512be6123f688b9cb82915f9d20aeadec6311198"},{"name":"Header rules - dustincourageous","status":"completed","conclusion":"success","head_sha":"512be6123f688b9cb82915f9d20aeadec6311198"},{"name":"Pages changed - dustincourageous","status":"completed","conclusion":"neutral","head_sha":"512be6123f688b9cb82915f9d20aeadec6311198"},{"name":"synthetic-checkout","status":"completed","conclusion":"success","head_sha":"512be6123f688b9cb82915f9d20aeadec6311198"}]}
+$ GitHub GET /repos/eaglevisiondigital/dustincourageous/actions/runs/46556414845
+{"id":46556414845,"name":"Store Preview Evidence","status":"completed","conclusion":"success","head_sha":"512be6123f688b9cb82915f9d20aeadec6311198","html_url":"https://github.com/eaglevisiondigital/dustincourageous/actions/runs/46556414845"}
+$ Netlify get_deploy_for_site ef2fca5e-08b2-4c3d-960e-e5c2c4fad6be 6aa23a457443fc00089deafe after fast-forward
+{"id":"6aa23a457443fc00089deafe","state":"ready","branch":"main","commit_ref":"57b37be469569b909095172de0cd5bc392a755b8","context":"production","available_functions":[]}

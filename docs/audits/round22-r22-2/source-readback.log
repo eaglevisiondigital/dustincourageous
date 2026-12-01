@@ -1,0 +1,26 @@
+$ git diff --exit-code 91f4362..512be61 -- scripts/store-functions/store-preview scripts/store-preview assets/css/styles.css dustin-courageous-netlify/assets/css/styles.css
+exit=0, no differences
+$ git diff --exit-code e880e9d..512be61 -- shipping-returns.html dustin-courageous-netlify/shipping-returns.html scripts/store-functions/store-preview/returns-policy.cjs netlify.toml
+exit=0, no differences
+$ git grep -n -E "deploy-preview|store-functions" 512be61 -- netlify.toml
+512be61:netlify.toml:27:[context.deploy-preview]
+512be61:netlify.toml:31:[context.deploy-preview.functions]
+512be61:netlify.toml:32:  directory = "scripts/store-functions"
+$ git grep -n -E "createLiveNmiGateway|deployContext !==|openSandboxLedger" 512be61 -- scripts/store-functions/store-preview/index.mjs scripts/store-functions/store-preview/nmi.mjs
+512be61:scripts/store-functions/store-preview/index.mjs:3:import { openSandboxLedger } from './local-sandbox-ledger.mjs';
+512be61:scripts/store-functions/store-preview/index.mjs:14:  if (deployContext !== 'deploy-preview' && deployContext !== 'dev') {
+512be61:scripts/store-functions/store-preview/index.mjs:107:      if (mode === 'sandbox') return openSandboxLedger(resolve('.netlify', 'store-sandbox-orders'));
+512be61:scripts/store-functions/store-preview/nmi.mjs:125:export function createLiveNmiGateway({ context, env, send = fetch }) {
+$ git grep -n -E "giftBoxPerBoxCents|bookStandardPerBookCents|bookPriorityPerBookCents" 512be61 -- scripts/store-functions/store-preview/shipping.mjs
+512be61:scripts/store-functions/store-preview/shipping.mjs:12:const giftBoxPerBoxCents = Object.freeze({ standard: 1500, priority: 2299, overnight: 4500 });
+512be61:scripts/store-functions/store-preview/shipping.mjs:24:    bookStandardPerBookCents: 799,
+512be61:scripts/store-functions/store-preview/shipping.mjs:25:    bookPriorityPerBookCents: 1499,
+512be61:scripts/store-functions/store-preview/shipping.mjs:26:    giftBoxPerBoxCents,
+512be61:scripts/store-functions/store-preview/shipping.mjs:47:      ? config.bookPriorityPerBookCents
+512be61:scripts/store-functions/store-preview/shipping.mjs:48:      : config.bookStandardPerBookCents * bookQuantity;
+512be61:scripts/store-functions/store-preview/shipping.mjs:56:      cents: config.giftBoxPerBoxCents[giftBoxSelection] * boxQuantity,
+$ python (compare exact returns element text in the landed archive and built artifact)
+PASS store-preview-dist/shipping-returns.html: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS dustin-courageous-netlify/shipping-returns.html: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS store-preview-dist/store-preview/policy.html: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+Deploy-preview output legacy mirror exists=false (legacy mirror checked from tracked source).

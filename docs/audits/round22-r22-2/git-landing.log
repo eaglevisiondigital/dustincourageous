@@ -1,0 +1,22 @@
+$ git ls-remote origin refs/heads/main refs/heads/work/dustin-store-preview refs/pull/2/head refs/pull/3/head
+57b37be469569b909095172de0cd5bc392a755b8	refs/heads/main
+e880e9da5fc385eea378bc6c108d10d1fad89d20	refs/heads/work/dustin-store-preview
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2	refs/pull/2/head
+e880e9da5fc385eea378bc6c108d10d1fad89d20	refs/pull/3/head
+PR #3 staged commit is a direct fast-forward from the verified draft head.
+$ git push origin 512be6123f688b9cb82915f9d20aeadec6311198:refs/heads/work/dustin-store-preview
+To https://github.com/eaglevisiondigital/dustincourageous.git
+   e880e9d..512be61  512be6123f688b9cb82915f9d20aeadec6311198 -> work/dustin-store-preview
+$ git ls-remote origin refs/heads/main refs/heads/work/dustin-store-preview refs/pull/2/head refs/pull/3/head
+57b37be469569b909095172de0cd5bc392a755b8	refs/heads/main
+512be6123f688b9cb82915f9d20aeadec6311198	refs/heads/work/dustin-store-preview
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2	refs/pull/2/head
+e880e9da5fc385eea378bc6c108d10d1fad89d20	refs/pull/3/head
+$ python github-pr-readback.py pr2.html pr3.html
+{"number":2,"state":"DRAFT","headSha":"ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2","headBranch":"handoff/02-club-merge-readiness","baseSha":"29301138b40644a9f38973048834c656b497b1a9","mergedTime":null,"mergeCommitSha":null}
+{"number":3,"state":"DRAFT","headSha":"512be6123f688b9cb82915f9d20aeadec6311198","headBranch":"work/dustin-store-preview","baseSha":"57b37be469569b909095172de0cd5bc392a755b8","mergedTime":null,"mergeCommitSha":null}
+$ git ls-remote origin refs/heads/main refs/heads/work/dustin-store-preview refs/pull/2/head refs/pull/3/head
+57b37be469569b909095172de0cd5bc392a755b8	refs/heads/main
+512be6123f688b9cb82915f9d20aeadec6311198	refs/heads/work/dustin-store-preview
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2	refs/pull/2/head
+512be6123f688b9cb82915f9d20aeadec6311198	refs/pull/3/head

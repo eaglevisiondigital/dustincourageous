@@ -1,0 +1,80 @@
+$ git archive origin/work/dustin-store-preview | tar -x
+Fetched and archived HEAD 512be6123f688b9cb82915f9d20aeadec6311198 from GitHub work/dustin-store-preview.
+$ npm ci --ignore-scripts --no-audit --no-fund --cache /workspace/work/r22-2-npm-cache
+npm warn deprecated @opentelemetry/sdk-trace-node@2.12.0: Use @opentelemetry/sdk-trace package
+npm warn deprecated @opentelemetry/sdk-trace-base@2.12.0: Use @opentelemetry/sdk-trace package
+
+added 52 packages in 902ms
+$ npm test
+
+> dustin-courageous-store-preview@1.0.0 test
+> node --test scripts/store-functions/store-preview/*.test.mjs
+
+✔ concurrent sandbox checkouts claim and confirm one order on disk (24.063477ms)
+✔ a persisted sandbox claim prevents a new dispatch after interruption (11.720937ms)
+✔ fresh operator processes inspect local original claims and results without exposing or changing records (191.689967ms)
+✔ the deployment boundary exposes named test tokens only in preview and local development (24.099972ms)
+✔ synthetic token → NMI request contract → stored confirmation for BOOK1-PB × 1 (standard) (3.522573ms)
+✔ synthetic token → NMI request contract → stored confirmation for BOOK1-HC × 1 (priority) (1.241885ms)
+✔ synthetic token → NMI request contract → stored confirmation for BOOK1-PB × 2 (standard) (0.840869ms)
+✔ synthetic token → NMI request contract → stored confirmation for GIFT-BOX × 1 (standard) (1.208135ms)
+✔ synthetic token → NMI request contract → stored confirmation for SHIRT-KIDS × 1 (standard) (0.650266ms)
+✔ synthetic token → NMI request contract → stored confirmation for SHIRT-ADULT × 1 (standard) (0.665738ms)
+✔ synthetic token → NMI request contract → stored confirmation for CLUB-CHILD × 1 (standard) (1.011853ms)
+✔ synthetic token → NMI request contract → stored confirmation for CLUB-FAMILY × 1 (standard) (2.971094ms)
+✔ synthetic token → NMI request contract → stored confirmation for CLUB-MINISTRY × 1 (standard) (2.087662ms)
+✔ multi-book priority is rejected before storage or synthetic dispatch (13.144667ms)
+✔ saved unsupported priority lookup is read-only and cart-bound (3.091472ms)
+✔ a partial mixed quote includes configured shipping and separates the recurring amount (1.368002ms)
+✔ system error and decline stop confirmation, order creation and opt-in to Club access (1.787064ms)
+✔ only one concurrent payment can dispatch and a completed checkout replays the same order and subscription (1.173764ms)
+✔ an uncertain provider outcome is durable and cannot dispatch again (0.798326ms)
+✔ a stored gated checkout cannot be upgraded and malformed payment tokens never claim an order (1.666786ms)
+✔ preview rejects buyer-supplied prices before any order claim or payment dispatch (0.637817ms)
+✔ the checkout API returns the exact locked policy (0.364992ms)
+✔ the NMI adapter refuses non-production contexts and requires every configuration value (0.691207ms)
+✔ the live adapter contract uses a stub transport, rejects synthetic inputs and classifies uncertainty (1.819393ms)
+✔ the NMI recurring transport sends JSON numbers and preserves both provider references (0.402599ms)
+✔ the monthly plan preserves the intended billing day across a short first month (0.107169ms)
+✔ hosted fields honor the server activation result and forward only one token at a time (0.510128ms)
+✔ the normal checkout route uses the authenticated adapter only with explicitly enabled local sandbox configuration (13.019441ms)
+ℹ Local gate without keys: catalog HTTP 200 sandbox_unavailable, submit HTTP 503 sandbox_configuration_missing
+ℹ Client-supplied price without keys: HTTP 400, no ledger entry or outbound dispatch
+ℹ Unset shirt quotes: HTTP 422. Invalid token and client price: HTTP 400. Test dispatches: 0.
+ℹ BOOK1-PB: HTTP 201/200, test amount 22.98, one dispatch, one-time sale
+ℹ BOOK1-HC: HTTP 201/200, test amount 27.98, one dispatch, one-time sale
+ℹ GIFT-BOX: HTTP 201/200, test amount 84.99, one dispatch, one-time sale
+ℹ CLUB-CHILD: HTTP 201/200, test amount 9.99, one dispatch, monthly 9.99 scheduled 20270101
+ℹ CLUB-FAMILY: HTTP 201/200, test amount 19.99, one dispatch, monthly 19.99 scheduled 20270101
+ℹ CLUB-MINISTRY: HTTP 201/200, test amount 49, one dispatch, monthly 49 scheduled 20270101
+ℹ Provider code 2: HTTP 402 test_payment_declined, no order or subscription, one dispatch across replay
+ℹ Provider code 3: HTTP 409 test_payment_unknown, no order or subscription, one dispatch across replay
+✔ every product or variant persists as a synthetic USD order at the payment gate (31.795735ms)
+✔ ordinary production and branch contexts cannot open preview order storage (0.929811ms)
+✔ concurrent retries use one persisted order and an altered cart cannot overwrite it (8.467698ms)
+✔ spoofed pricing, buyer data, duplicate items and multiple membership tiers are rejected (1.095197ms)
+✔ shipping fields follow the separate book and Gift Box rulings (0.275769ms)
+✔ shipping quotes apply separately selected book and Gift Box rates (2.788122ms)
+✔ Gift Box quotes and checkout identity preserve each ruled method and existing records (2.70589ms)
+ℹ standard: one box 1500 cents, two boxes 3000 cents, merchandise 13998 cents, first HTTP 201, same-method replay HTTP 200, changed method HTTP 409
+ℹ priority: one box 2299 cents, two boxes 4598 cents, merchandise 13998 cents, first HTTP 201, same-method replay HTTP 200, changed method HTTP 409
+ℹ overnight: one box 4500 cents, two boxes 9000 cents, merchandise 13998 cents, first HTTP 201, same-method replay HTTP 200, changed method HTTP 409
+ℹ Historic order without Gift Box method: replay HTTP 200, original receipt and previously pending shipping preserved
+ℹ tests 35
+ℹ suites 0
+ℹ pass 35
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 243.774141
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+$ CONTEXT=deploy-preview COMMIT_REF=512be6123f688b9cb82915f9d20aeadec6311198 node scripts/social-preview.cjs && node scripts/build-store-preview.cjs
+[site-update] Paperback price set to $14.99 across 25 HTML pages.
+[social-preview] Approved 1200x630 artwork connected to 25 HTML pages.
+{"commit":"512be6123f688b9cb82915f9d20aeadec6311198"}
+Hosted-fields component bundle exists.

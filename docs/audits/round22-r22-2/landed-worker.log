@@ -1,0 +1,4 @@
+$ node docs/audits/round20-r20-2/worker-recovery.mjs
+Local disk / separate Node workers: eight same-ID Club submissions yielded one 201, seven 409 test_payment_pending and one fixture dispatch.
+Three fresh workers: 200 identical original order, first transaction and subscription; 409 test_payment_unknown; 409 test_payment_pending after writer termination.
+Final local disk: 3 claims, 2 results, 5 byte-identical files across replays, zero additional dispatches, zero NMI calls, fulfillment and Club access disabled.
