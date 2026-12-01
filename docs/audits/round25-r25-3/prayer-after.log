@@ -1,0 +1,72 @@
+$ docker exec -i dc-r25-3-prayer-db psql -U postgres -X -v ON_ERROR_STOP=1 -At < prayer-metadata.sql (before)
+9 /workspace/work/r25-3-evidence/prayer-metadata.before
+$ docker exec -i dc-r25-3-prayer-db psql -U postgres -X -v ON_ERROR_STOP=1 < supabase/migrations/20261201103739_enforce_exact_prayer_opening.sql
+BEGIN
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+COMMIT
+$ docker exec -i dc-r25-3-prayer-db psql -U postgres -X -v ON_ERROR_STOP=1 -At < prayer-metadata.sql (after)
+9 /workspace/work/r25-3-evidence/prayer-metadata.after
+$ diff -u prayer-metadata.before prayer-metadata.after
+Metadata diff exit=0; six function signatures, owners, ACLs, security modes, search paths and other attributes (except source), and three trigger definitions identical
+$ sha256sum supabase/migrations/20261201103739_enforce_exact_prayer_opening.sql supabase/tests/prayer_opening_regression.sql
+d6d5f3f8c711456a2093568f1ed3aed4e1290ddc5d6a55162c99c3645c9d223c  supabase/migrations/20261201103739_enforce_exact_prayer_opening.sql
+44aae9da283f765bdbb69b00dc83dd24210ab4e0853fbd30016775ad795ca834  supabase/tests/prayer_opening_regression.sql
+$ docker exec -i dc-r25-3-prayer-db psql -U postgres -X -v ON_ERROR_STOP=1 -q < supabase/tests/prayer_opening_regression.sql
+ set_config
+------------
+ false
+(1 row)
+
+NOTICE:  PASS prayer prompt save / literal "Dear God,": accepted
+NOTICE:  PASS devotional day save / literal "Dear God,": accepted
+NOTICE:  PASS Family Faith save / literal "Dear God,": accepted
+NOTICE:  PASS prayer prompt save / literal plus prayer body: accepted
+NOTICE:  PASS devotional day save / literal plus prayer body: accepted
+NOTICE:  PASS Family Faith save / literal plus prayer body: accepted
+NOTICE:  PASS prayer prompt save / lowercase "dear God,": rejected exact opening
+NOTICE:  PASS devotional day save / lowercase "dear God,": rejected exact opening
+NOTICE:  PASS Family Faith save / lowercase "dear God,": rejected exact opening
+NOTICE:  PASS prayer prompt save / upper-case "DEAR GOD,": rejected exact opening
+NOTICE:  PASS devotional day save / upper-case "DEAR GOD,": rejected exact opening
+NOTICE:  PASS Family Faith save / upper-case "DEAR GOD,": rejected exact opening
+NOTICE:  PASS prayer prompt save / double space "Dear  God,": rejected exact opening
+NOTICE:  PASS devotional day save / double space "Dear  God,": rejected exact opening
+NOTICE:  PASS Family Faith save / double space "Dear  God,": rejected exact opening
+NOTICE:  PASS prayer prompt save / space before comma "Dear God ,": rejected exact opening
+NOTICE:  PASS devotional day save / space before comma "Dear God ,": rejected exact opening
+NOTICE:  PASS Family Faith save / space before comma "Dear God ,": rejected exact opening
+NOTICE:  PASS prayer prompt save / leading space " Dear God,": rejected exact opening
+NOTICE:  PASS devotional day save / leading space " Dear God,": rejected exact opening
+NOTICE:  PASS Family Faith save / leading space " Dear God,": rejected exact opening
+NOTICE:  PASS prayer prompt save / embedded tab: rejected exact opening
+NOTICE:  PASS devotional day save / embedded tab: rejected exact opening
+NOTICE:  PASS Family Faith save / embedded tab: rejected exact opening
+NOTICE:  PASS prayer prompt save / leading tab: rejected exact opening
+NOTICE:  PASS devotional day save / leading tab: rejected exact opening
+NOTICE:  PASS Family Faith save / leading tab: rejected exact opening
+NOTICE:  PASS prayer prompt save / leading newline: rejected exact opening
+NOTICE:  PASS devotional day save / leading newline: rejected exact opening
+NOTICE:  PASS Family Faith save / leading newline: rejected exact opening
+NOTICE:  PASS prayer prompt save / nonbreaking space between words: rejected exact opening
+NOTICE:  PASS devotional day save / nonbreaking space between words: rejected exact opening
+NOTICE:  PASS Family Faith save / nonbreaking space between words: rejected exact opening
+NOTICE:  PASS prayer prompt save / missing comma "Dear God": rejected exact opening
+NOTICE:  PASS devotional day save / missing comma "Dear God": rejected exact opening
+NOTICE:  PASS Family Faith save / missing comma "Dear God": rejected exact opening
+NOTICE:  PASS prayer prompt save / different address "Dear Jesus,": rejected Jesus address
+NOTICE:  PASS devotional day save / different address "Dear Jesus,": rejected Jesus address
+NOTICE:  PASS Family Faith save / different address "Dear Jesus,": rejected Jesus address
+NOTICE:  PASS required prayer save / blank rejected: rejected exact opening
+NOTICE:  PASS optional devotional prayer remains omittable: accepted
+NOTICE:  PASS optional Family Faith draft prayer remains omittable: accepted
+NOTICE:  PASS launch theology check / literal prayers accepted
+NOTICE:  PASS preflight prayer_prompt / stored variant: prayer_opening (error)
+NOTICE:  PASS preflight devotional_series / stored variant: devotional_prayer_opening (error)
+NOTICE:  PASS preflight family_faith_guide / stored variant: family_prayer_opening (error)
+NOTICE:  PASS launch theology check / stored variants rejected
+Fixed SQL exit=0

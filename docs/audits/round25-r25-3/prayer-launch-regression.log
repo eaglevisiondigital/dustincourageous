@@ -1,0 +1,85 @@
+$ docker exec -i dc-r25-3-prayer-db psql -U postgres -X -v ON_ERROR_STOP=1 -q < supabase/tests/admin_launch_security_regression.sql
+[synthetic JWT fixture omitted]
+(1 row)
+
+[synthetic JWT fixture omitted]
+(1 row)
+
+ check
+-------
+
+(1 row)
+
+ check
+-------
+
+(1 row)
+
+ check
+-------
+
+(1 row)
+
+ check
+-------
+
+(1 row)
+
+ denied
+--------
+
+(1 row)
+
+[synthetic JWT fixture omitted]
+(1 row)
+
+ denied
+--------
+
+(1 row)
+
+ denied
+--------
+
+(1 row)
+
+ denied
+--------
+
+(1 row)
+
+[synthetic JWT fixture omitted]
+(1 row)
+
+ denied
+--------
+
+(1 row)
+
+ check
+-------
+
+(1 row)
+
+[synthetic JWT fixture omitted]
+(1 row)
+
+[synthetic JWT fixture omitted]
+(1 row)
+
+ denied
+--------
+
+(1 row)
+
+ denied
+--------
+
+(1 row)
+
+ checks_passed
+---------------
+            16
+(1 row)
+
+Admin launch SQL exit=0

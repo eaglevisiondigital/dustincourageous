@@ -1,0 +1,48 @@
+$ docker inspect dc-r25-3-prayer-db network and psql --version
+none
+psql (PostgreSQL) 17.12 (Debian 17.12-1.pgdg13+1)
+$ git rev-parse HEAD
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2
+$ docker exec -i dc-r25-3-prayer-db psql -U postgres -X -v ON_ERROR_STOP=1 -v prayer_baseline=true -q < supabase/tests/prayer_opening_regression.sql
+ set_config
+------------
+ true
+(1 row)
+
+NOTICE:  PASS prayer prompt save / literal "Dear God,": accepted
+NOTICE:  PASS devotional day save / literal "Dear God,": accepted
+NOTICE:  PASS Family Faith save / literal "Dear God,": accepted
+NOTICE:  PASS prayer prompt save / literal plus prayer body: accepted
+NOTICE:  PASS devotional day save / literal plus prayer body: accepted
+NOTICE:  PASS Family Faith save / literal plus prayer body: accepted
+NOTICE:  PASS prayer prompt save / lowercase "dear God,": accepted
+NOTICE:  PASS devotional day save / lowercase "dear God,": accepted
+NOTICE:  PASS Family Faith save / lowercase "dear God,": accepted
+NOTICE:  PASS prayer prompt save / upper-case "DEAR GOD,": accepted
+NOTICE:  PASS devotional day save / upper-case "DEAR GOD,": accepted
+NOTICE:  PASS Family Faith save / upper-case "DEAR GOD,": accepted
+NOTICE:  PASS prayer prompt save / double space "Dear  God,": accepted
+NOTICE:  PASS devotional day save / double space "Dear  God,": accepted
+NOTICE:  PASS Family Faith save / double space "Dear  God,": accepted
+NOTICE:  PASS prayer prompt save / space before comma "Dear God ,": accepted
+NOTICE:  PASS devotional day save / space before comma "Dear God ,": accepted
+NOTICE:  PASS Family Faith save / space before comma "Dear God ,": accepted
+NOTICE:  PASS prayer prompt save / leading space " Dear God,": accepted
+NOTICE:  PASS devotional day save / leading space " Dear God,": accepted
+NOTICE:  PASS Family Faith save / leading space " Dear God,": accepted
+NOTICE:  PASS prayer prompt save / embedded tab: accepted
+NOTICE:  PASS devotional day save / embedded tab: accepted
+NOTICE:  PASS Family Faith save / embedded tab: accepted
+NOTICE:  PASS prayer prompt save / leading tab: rejected exact opening
+NOTICE:  PASS devotional day save / leading tab: rejected exact opening
+NOTICE:  PASS Family Faith save / leading tab: rejected exact opening
+NOTICE:  PASS prayer prompt save / leading newline: rejected exact opening
+NOTICE:  PASS devotional day save / leading newline: rejected exact opening
+NOTICE:  PASS Family Faith save / leading newline: rejected exact opening
+NOTICE:  PASS prayer prompt save / missing comma "Dear God": rejected exact opening
+NOTICE:  PASS devotional day save / missing comma "Dear God": rejected exact opening
+NOTICE:  PASS Family Faith save / missing comma "Dear God": rejected exact opening
+NOTICE:  PASS prayer prompt save / different address "Dear Jesus,": rejected Jesus address
+NOTICE:  PASS devotional day save / different address "Dear Jesus,": rejected Jesus address
+NOTICE:  PASS Family Faith save / different address "Dear Jesus,": rejected Jesus address
+Baseline SQL exit=0

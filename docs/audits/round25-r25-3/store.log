@@ -1,0 +1,34 @@
+$ git rev-parse HEAD
+512be6123f688b9cb82915f9d20aeadec6311198
+$ node scripts/social-preview.cjs && node scripts/build-store-preview.cjs
+[site-update] Paperback price set to $14.99 across 25 HTML pages.
+[social-preview] Approved 1200x630 artwork connected to 25 HTML pages.
+{"commit":"512be6123f688b9cb82915f9d20aeadec6311198"}
+$ node check-store.mjs /workspace/work/r25-3 /workspace/work/r25-3-store
+512be6123f688b9cb82915f9d20aeadec6311198:scripts/store-functions/store-preview/shipping.mjs:12: const giftBoxPerBoxCents = Object.freeze({ standard: 1500, priority: 2299, overnight: 4500 });
+  Gift Box standard: configured 1500; one box 1500; two boxes 3000 cents
+  Gift Box priority: configured 2299; one box 2299; two boxes 4598 cents
+  Gift Box overnight: configured 4500; one box 4500; two boxes 9000 cents
+  Book standard one/two=799/1598 cents, priority one=1499 cents, priority two rejected
+  returns-policy.cjs: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+91f436295b71418cff4cf538303a59e437826777:scripts/store-functions/store-preview/shipping.mjs:12: const giftBoxPerBoxCents = Object.freeze({ standard: 1500, priority: 2299, overnight: 4500 });
+  Gift Box standard: configured 1500; one box 1500; two boxes 3000 cents
+  Gift Box priority: configured 2299; one box 2299; two boxes 4598 cents
+  Gift Box overnight: configured 4500; one box 4500; two boxes 9000 cents
+  Book standard one/two=799/1598 cents, priority one=1499 cents, priority two rejected
+  returns-policy.cjs: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+production GET HTTP 404; storage opens=0; Store preview unavailable.
+production POST HTTP 404; storage opens=0; Store preview unavailable.
+branch-deploy GET HTTP 404; storage opens=0; Store preview unavailable.
+branch-deploy POST HTTP 404; storage opens=0; Store preview unavailable.
+deploy-preview GET HTTP 200; storage opens=0; policy.returns: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+GIFT-BOX 6999 cents
+SHIRT-KIDS 1999 cents
+SHIRT-ADULT 2500 cents
+CLUB-CHILD 999 cents / month
+CLUB-FAMILY 1999 cents / month
+CLUB-MINISTRY 4900 cents / month
+REHEARSAL staged order and receipt HTTP 201 payment_gated; charged=0; fulfillment=disabled; returnsPolicy: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+built store-preview/policy.html#returns-policy: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+outbound fetch attempts=0
+Store verifier exit=0

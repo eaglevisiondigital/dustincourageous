@@ -1,0 +1,47 @@
+$ git ls-remote origin refs/heads/main refs/pull/2/head refs/pull/3/head
+57b37be469569b909095172de0cd5bc392a755b8	refs/heads/main
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2	refs/pull/2/head
+512be6123f688b9cb82915f9d20aeadec6311198	refs/pull/3/head
+$ git diff --exit-code 512be61 91f4362 -- scripts/store-functions scripts/store-preview scripts/build-store-preview.cjs package.json package-lock.json
+Exact PR #3 versus pin scoped diff exit=0
+$ git diff --unified=0 512be61 91f4362 -- netlify.toml
+diff --git a/netlify.toml b/netlify.toml
+index 43a9e75..ac50a59 100644
+--- a/netlify.toml
++++ b/netlify.toml
+@@ -32,0 +33,4 @@
++
++[dev]
++  publish = "store-preview-dist"
++  functions = "scripts/store-functions"
+$ git grep -n -I -E "async function recordTestPayment|onlyIfNew|onlyIfMatch|Keep the claim" 512be61 -- scripts/store-functions/store-preview/{synthetic-payment,local-sandbox-ledger}.mjs
+512be61:scripts/store-functions/store-preview/local-sandbox-ledger.mjs:67:    async setJSON(key, value, { onlyIfNew, onlyIfMatch }) {
+512be61:scripts/store-functions/store-preview/local-sandbox-ledger.mjs:69:      if (onlyIfNew === true && !onlyIfMatch) return publishRecord(paths.claim, JSON.stringify(value));
+512be61:scripts/store-functions/store-preview/local-sandbox-ledger.mjs:70:      if (onlyIfNew || !onlyIfMatch) throw new Error('Sandbox ledger writes require one condition.');
+512be61:scripts/store-functions/store-preview/local-sandbox-ledger.mjs:73:      if (claim === null || etag(claim) !== onlyIfMatch) return { modified: false };
+512be61:scripts/store-functions/store-preview/local-sandbox-ledger.mjs:74:      // Keep the claim even after completion so restart and uncertainty cannot reopen it.
+512be61:scripts/store-functions/store-preview/synthetic-payment.mjs:63:  const { modified } = await store.setJSON(draft.id, draft, { onlyIfNew: true });
+512be61:scripts/store-functions/store-preview/synthetic-payment.mjs:69:export async function recordTestPayment(store, draft, token, gateway, mode) {
+512be61:scripts/store-functions/store-preview/synthetic-payment.mjs:83:  const claim = await store.setJSON(draft.id, processing, { onlyIfNew: true });
+512be61:scripts/store-functions/store-preview/synthetic-payment.mjs:119:  const saved = await store.setJSON(draft.id, outcome, { onlyIfMatch: claim.etag });
+$ git ls-tree -r --name-only 57b37be -- scripts/store-functions scripts/store-preview shared club-app supabase
+Matching production source paths: 0
+$ git show 512be61:netlify.toml (lines 27–32)
+[context.deploy-preview]
+  command = "node scripts/social-preview.cjs && node scripts/build-store-preview.cjs"
+  publish = "store-preview-dist"
+
+[context.deploy-preview.functions]
+  directory = "scripts/store-functions"
+$ git grep -n -I createLiveNmiGateway 512be61 -- scripts/store-functions
+512be61:scripts/store-functions/store-preview/nmi.mjs:125:export function createLiveNmiGateway({ context, env, send = fetch }) {
+512be61:scripts/store-functions/store-preview/payment.test.mjs:7:import { createLiveNmiGateway, makeNmiPaymentRequest, readNmiActivation, simulateNmiPayment, testTokens } from './nmi.mjs';
+512be61:scripts/store-functions/store-preview/payment.test.mjs:304:    assert.equal(createLiveNmiGateway({ context, env: read }), null);
+512be61:scripts/store-functions/store-preview/payment.test.mjs:309:    assert.equal(createLiveNmiGateway({ context: 'production', env: read }), null);
+512be61:scripts/store-functions/store-preview/payment.test.mjs:323:  const gateway = createLiveNmiGateway({
+512be61:scripts/store-functions/store-preview/payment.test.mjs:351:  const uncertain = createLiveNmiGateway({
+512be61:scripts/store-functions/store-preview/payment.test.mjs:367:  const gateway = createLiveNmiGateway({
+$ curl -sS --max-time 10 -o /dev/null -w "HTTP %{http_code}" https://dustincourageous.com/shipping-returns.html
+curl: (56) CONNECT tunnel failed, response 403
+HTTP 000
+Production route curl exit=56

@@ -1,0 +1,42 @@
+$ git show --no-patch --format=%H%x20%P%x20%T%x20%s HEAD
+c9487688007089334910d9d37ddf19e170526c48 ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 4d48411113682d25af4195795c4ca7d5f86cf073 Enforce the exact Dear God prayer opening [skip netlify]
+$ git diff-tree --no-commit-id --name-status -r HEAD
+M	CURRENT_BUILD_STATE.md
+M	club-app/src/components/FamilyFaithAdmin.tsx
+A	supabase/migrations/20261201103739_enforce_exact_prayer_opening.sql
+A	supabase/tests/prayer_opening_regression.sql
+$ git read-tree ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 (temporary index); git apply --cached prayer-validator.patch; git write-tree; git rev-parse HEAD^{tree}
+Rebuilt tree 4d48411113682d25af4195795c4ca7d5f86cf073
+Tested tree  4d48411113682d25af4195795c4ca7d5f86cf073
+Portable patch reconstruction exit=0
+$ git grep -n -I -E "Dear[[:space:]]+(God|Jesus)|dear[[:space:]]+god" HEAD -- club-app/src
+HEAD:club-app/src/components/BookOneActivityZone.tsx:27:    tip: "Begin with 'Dear God,' and speak from your heart."
+HEAD:club-app/src/components/FaithContentAdmin.tsx:165:    setDayTitle(""); setDayBody(""); setDayPrayer("Dear God, "); setDayAction(""); setDayNumber(String(Number(dayNumber)+1));
+HEAD:club-app/src/components/FaithContentAdmin.tsx:183:    setPrayerTitle(""); setPrayerSlug(""); setPrayerText("Dear God, ");
+HEAD:club-app/src/components/FaithContentAdmin.tsx:277:              <label className="full">Prayer prompt <span className="optional">(must begin “Dear God,”)</span><textarea value={dayPrayer} onChange={e=>setDayPrayer(e.target.value)} placeholder="Dear God, ..." /></label>
+HEAD:club-app/src/components/FaithContentAdmin.tsx:294:            <label className="full">Prayer <span className="optional">(must begin “Dear God,”)</span><textarea required value={prayerText} onChange={e=>setPrayerText(e.target.value)} placeholder="Dear God, ..." /></label>
+HEAD:club-app/src/components/FamilyFaithAdmin.tsx:62:  const [prayer,setPrayer]=useState("Dear God, ");
+HEAD:club-app/src/components/FamilyFaithAdmin.tsx:135:    setPrayer("Dear God, ");
+HEAD:club-app/src/components/FamilyFaithAdmin.tsx:219:              Pray Together <span className="optional">(must begin “Dear God,”)</span>
+HEAD:club-app/src/components/FamilyFaithAdmin.tsx:220:              <textarea value={prayer} onChange={(event)=>setPrayer(event.target.value)} placeholder="Dear God, ..."/>
+$ git show HEAD:club-app/DIGITAL_BOOK_READER.md (source proof excerpt)
+- `Dustin_Courageous_Book1_KDP_Production_Proof.pdf`: 37 raster pages, each
+  2,588 x 2,625 pixels. All embedded images decoded successfully. Page numbers
+  and text are baked into the images. This is not an editable text-layer PDF.
+- `Dustin_Courageous_Book1_KDP_Full_Wrap_300DPI.pdf`: one print-cover image,
+  5,202 x 2,625 pixels. Final digital cover should use its front-cover portion,
+  with exact source artwork preserved, rather than displaying the whole wrap
+  as the reader's cover.
+- `dustin-courageous-complete-update-v18-book1-interactive-preview.zip`: website
+  source and selected preview images, not the complete full-spread collection.
+  Preview spreads are 1,774 x 887 pixels, below the PDF's source resolution.
+
+The prayer on PDF page 37 opens with `Jesus,`. Final artwork must open with
+`Dear God,` under the locked prayer standard. Printed number inconsistencies
+remain in this test proof. Some final PDF pages contain two-page layouts within
+one square page; original spreads are preferred for the final digital edition.
+No source artwork was altered, uploaded to the public website, or approved for
+$ git ls-tree -r --name-only HEAD -- "*Dustin_Courageous_Book1_KDP_Production_Proof.pdf"
+Matching tracked proof PDFs: 0
+$ git diff --exit-code HEAD^ HEAD -- supabase/recovery/bootstrap.sql supabase/recovery/catalog.json supabase/recovery/test-seed.sql club-app/public
+Archived recovery files and public artwork diff exit=0

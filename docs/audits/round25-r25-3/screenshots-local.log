@@ -1,0 +1,5 @@
+$ node capture-marketing.mjs (Playwright Chromium, external requests blocked)
+Chromium 1440x900 HTTP 200 http://127.0.0.1:38523/gift-box.html .giftbox-page-note: $69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.
+Chromium 1440x900 HTTP 200 http://127.0.0.1:38523/shipping-returns.html #direct-order-returns-policy: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+/workspace/work/r25-3/docs/audits/round25-r25-3/screenshots/gift-box.png PNG 1440x900 1440x900+0+0 8-bit sRGB 539526B 0.000u 0:00.000
+/workspace/work/r25-3/docs/audits/round25-r25-3/screenshots/shipping-returns.png PNG 1440x900 1440x900+0+0 8-bit sRGB 158523B 0.000u 0:00.000

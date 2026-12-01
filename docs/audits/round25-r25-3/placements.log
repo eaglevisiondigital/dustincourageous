@@ -1,0 +1,44 @@
+$ python3 check-placements.py
+57b37be469569b909095172de0cd5bc392a755b8:shipping-returns.html:7: Shipping and return details will be published before direct website orders open. Until then, book purchases may be fulfilled through third-party retailers or publishing platforms under their applicable shipping and return policies.
+57b37be469569b909095172de0cd5bc392a755b8:gift-box.html:25: Final package pricing and ordering will be announced before the fall launch.
+57b37be469569b909095172de0cd5bc392a755b8:dustin-courageous-netlify/shipping-returns.html:6: Shipping and return details will be published before direct website orders open. Until then, book purchases may be fulfilled through third-party retailers or publishing platforms under their applicable shipping and return policies.
+57b37be469569b909095172de0cd5bc392a755b8:dustin-courageous-netlify/gift-box.html:24: Final package pricing and ordering will be announced before the fall launch.
+5d80e59c2e8411774401bd0292e82f88708c6132:shipping-returns.html:7: Direct website orders are currently closed. The following policy applies to future direct website orders. Book purchases through third-party retailers or publishing platforms follow their applicable shipping and return policies.
+5d80e59c2e8411774401bd0292e82f88708c6132:shipping-returns.html:7: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+5d80e59c2e8411774401bd0292e82f88708c6132:gift-box.html:25: $69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.
+5d80e59c2e8411774401bd0292e82f88708c6132:dustin-courageous-netlify/shipping-returns.html:6: Direct website orders are currently closed. The following policy applies to future direct website orders. Book purchases through third-party retailers or publishing platforms follow their applicable shipping and return policies.
+5d80e59c2e8411774401bd0292e82f88708c6132:dustin-courageous-netlify/shipping-returns.html:6: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+5d80e59c2e8411774401bd0292e82f88708c6132:dustin-courageous-netlify/gift-box.html:24: $69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:shipping-returns.html:7: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:gift-box.html:25: Final package pricing and ordering will be announced before the fall launch.
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:dustin-courageous-netlify/shipping-returns.html:6: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:dustin-courageous-netlify/gift-box.html:24: Final package pricing and ordering will be announced before the fall launch.
+512be6123f688b9cb82915f9d20aeadec6311198:shipping-returns.html:7: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+512be6123f688b9cb82915f9d20aeadec6311198:gift-box.html:25: $69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.
+512be6123f688b9cb82915f9d20aeadec6311198:dustin-courageous-netlify/shipping-returns.html:6: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+512be6123f688b9cb82915f9d20aeadec6311198:dustin-courageous-netlify/gift-box.html:24: $69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.
+91f436295b71418cff4cf538303a59e437826777:shipping-returns.html:7: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+91f436295b71418cff4cf538303a59e437826777:gift-box.html:25: $69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.
+91f436295b71418cff4cf538303a59e437826777:dustin-courageous-netlify/shipping-returns.html:6: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+91f436295b71418cff4cf538303a59e437826777:dustin-courageous-netlify/gift-box.html:24: $69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:shared/returns-policy.json:1: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/FamilyStore.tsx:5: shared/returns-policy.json
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/FamilyStore.tsx:430: <p>{returnsPolicy}</p>
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/FamilyStore.tsx:645: <p className="privacy-note">{returnsPolicy}</p>
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/OrderHistoryCard.tsx:4: shared/returns-policy.json
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/OrderHistoryCard.tsx:81: <p className="muted">{returnsPolicy}</p>
+512be6123f688b9cb82915f9d20aeadec6311198:scripts/store-functions/store-preview/returns-policy.cjs:1: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+512be6123f688b9cb82915f9d20aeadec6311198:scripts/store-functions/store-preview/store.mjs:57: returns: returnsPolicy,
+512be6123f688b9cb82915f9d20aeadec6311198:scripts/store-functions/store-preview/store.mjs:128: returnsPolicy: policy.returns,
+512be6123f688b9cb82915f9d20aeadec6311198:scripts/store-preview/store.mjs:221: policySummary.append(element('p', policy.returns, { class: 'store-policy-text' }));
+512be6123f688b9cb82915f9d20aeadec6311198:scripts/store-preview/store.mjs:432: select('receipt-policy').textContent = receipt.returnsPolicy ?? '';
+512be6123f688b9cb82915f9d20aeadec6311198:scripts/build-store-preview.cjs:31: const policyPage = path.join(output, 'store-preview', 'policy.html');
+512be6123f688b9cb82915f9d20aeadec6311198:scripts/build-store-preview.cjs:34: policyTemplate.replace('<!-- Returns policy is inserted by the preview build. -->', () => policyText)
+91f436295b71418cff4cf538303a59e437826777:scripts/store-functions/store-preview/returns-policy.cjs:1: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+91f436295b71418cff4cf538303a59e437826777:scripts/store-functions/store-preview/store.mjs:57: returns: returnsPolicy,
+91f436295b71418cff4cf538303a59e437826777:scripts/store-functions/store-preview/store.mjs:128: returnsPolicy: policy.returns,
+91f436295b71418cff4cf538303a59e437826777:scripts/store-preview/store.mjs:221: policySummary.append(element('p', policy.returns, { class: 'store-policy-text' }));
+91f436295b71418cff4cf538303a59e437826777:scripts/store-preview/store.mjs:432: select('receipt-policy').textContent = receipt.returnsPolicy ?? '';
+91f436295b71418cff4cf538303a59e437826777:scripts/build-store-preview.cjs:31: const policyPage = path.join(output, 'store-preview', 'policy.html');
+91f436295b71418cff4cf538303a59e437826777:scripts/build-store-preview.cjs:34: policyTemplate.replace('<!-- Returns policy is inserted by the preview build. -->', () => policyText)
+All scoped returns sources and bindings passed; old marketing paragraphs identified on the serving main source.
