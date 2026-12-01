@@ -1,0 +1,17 @@
+codex cloud status 6b0eb76e-6b90-83e9-ba80-e4ff5b6cc011
+WARNING: proceeding, even though we could not create PATH aliases: Read-only file system (os error 30)
+Error: http error: get_task_details failed: GET https://chatgpt.com/backend-api/wham/tasks/6b0eb76e-6b90-83e9-ba80-e4ff5b6cc011 failed: 403 Forbidden; content-type=text/plain; body=Domain forbidden
+exit=1
+
+gh api --paginate 'repos/eaglevisiondigital/dustincourageous/pulls?state=all&per_page=100'
+Get "https://api.github.com/repos/eaglevisiondigital/dustincourageous/pulls?state=all&per_page=100": Forbidden
+exit=1
+Recovery: Connected GitHub PR metadata and all-state search plus git ls-remote (provider-readbacks.log and git-readbacks.log).
+
+curl --max-time 8 -sS -o /dev/null -w '%{url_effective} HTTP %{http_code}\n' <url>
+curl: (56) CONNECT tunnel failed, response 403
+https://dustincourageous.com/ HTTP 000
+curl: (56) CONNECT tunnel failed, response 403
+https://dustincourageous.com/club/ HTTP 000
+curl: (56) CONNECT tunnel failed, response 403
+https://dustincourageous.com/store-preview/ HTTP 000

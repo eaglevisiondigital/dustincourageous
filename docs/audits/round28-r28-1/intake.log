@@ -1,0 +1,12 @@
+Document receipt (sha256sum and wc -c)
+803626893d3e645a5fa67e0ae324fbd38c92317c24ecccfaf6509e8d633a77c5  engineer-bundle-dustin-round28-20261201.md
+66087
+
+Image manifest (bundle filenames; original filenames unavailable in inline transport)
+Q1 reference set, filenames (28; receipt by filename and count only, per the rule above):
+Approved standard (1 file): adventure-club-kids-home-approved-20261128.png: THE approved kids home look (David, 2026-11-28); the design standard for every kids page, Family Hub page, kids personal page, and activity.
+Reference screenshots (27 files, Sally's kid view + Walker Family Hub, Netlify deploy preview, captured 2026-11-28/29): Screenshot_2026-11-28_at_11.56.03_PM.jpg; Screenshot_2026-11-28_at_11.56.14_PM.jpg; Screenshot_2026-11-28_at_11.56.19_PM.jpg; Screenshot_2026-11-28_at_11.56.23_PM.jpg; Screenshot_2026-11-28_at_11.56.27_PM.jpg; Screenshot_2026-11-28_at_11.57.22_PM.jpg; Screenshot_2026-11-28_at_11.57.27_PM.jpg; Screenshot_2026-11-28_at_11.57.31_PM.jpg; Screenshot_2026-11-28_at_11.57.39_PM.jpg; Screenshot_2026-11-28_at_11.57.54_PM.png; Screenshot_2026-11-28_at_11.58.03_PM.jpg; Screenshot_2026-11-28_at_11.58.07_PM.jpg; Screenshot_2026-11-28_at_11.58.09_PM.jpg; Screenshot_2026-11-28_at_11.58.17_PM.jpg; Screenshot_2026-11-28_at_11.58.21_PM.jpg; Screenshot_2026-11-28_at_11.58.25_PM.jpg; Screenshot_2026-11-28_at_11.58.46_PM.jpg; Screenshot_2026-11-28_at_11.58.50_PM.jpg; Screenshot_2026-11-28_at_11.58.53_PM.jpg; Screenshot_2026-11-28_at_11.58.56_PM.jpg; Screenshot_2026-11-28_at_11.59.17_PM.jpg; Screenshot_2026-11-28_at_11.59.20_PM.jpg; Screenshot_2026-11-29_at_12.00.24_AM.jpg; Screenshot_2026-11-29_at_12.00.28_AM.jpg; Screenshot_2026-11-29_at_12.00.59_AM.jpg; Screenshot_2026-11-29_at_12.01.06_AM.jpg; Screenshot_2026-11-29_at_12.01.10_AM.jpg.
+
+Additional evidence filename from the bundle
+Screenshot_2026-12-01_at_12.52.50_AM.png
+Observed inline images: 29. Expected: 28 Q1 references and one separate defect image.

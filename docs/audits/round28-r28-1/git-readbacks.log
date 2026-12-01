@@ -1,0 +1,102 @@
+Git remote refs and pull heads
+5d6bf8c76125f2f46dae7cd15fd0b66e72a0a563	refs/heads/build/adventure-club-app
+8d601c54a448cc86037c2f2e92c92f3f41fd9cf4	refs/heads/codex/r27-1
+23e30b21309a8b6eed44bf86a0e49cf56535f396	refs/heads/codex/r27-2
+a45595e823d37e3c19f8d6ebebb887c44db0efa1	refs/heads/codex/r27-3
+82640a3034c00caccb77a670a5eaad7aab0fe488	refs/heads/codex/r27-4
+cdf56a0c75e54f8970411bc42bffcfd731aec193	refs/heads/codex/r27-5
+57b37be469569b909095172de0cd5bc392a755b8	refs/heads/main
+5d6bf8c76125f2f46dae7cd15fd0b66e72a0a563	refs/pull/1/head
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2	refs/pull/2/head
+512be6123f688b9cb82915f9d20aeadec6311198	refs/pull/3/head
+
+Round 27 readbacks: exact activation pack Git blobs
+69e4811de520b014cf1f4ea7fb59e1948fb0607f
+69e4811de520b014cf1f4ea7fb59e1948fb0607f
+cmp (foundation and activation copies): exit=0
+743e67c91f2a702022b5d93802bb4655663c9dfab0f7cf989539f7588f9f7e2d  docs/audits/round28-r28-1/activation-input-pack.md
+
+Shield screenshot and source revision Git identities
+de575931b00bf615d00d532364def636d0d45cae
+de575931b00bf615d00d532364def636d0d45cae
+f6f3e461737b1907f3aca6b3bb031c9bc51d8f57
+5030f7d0fe10d17d57331892db1f1a2f5d718067
+
+Canonical checkpoint fields
+## Thursday, December 3 checkpoint
+
+**Current status — Awaiting David's order and shipment evidence and physical receipt confirmation.** David supplies the records and confirms the physical count. Engineering matches the Book One edition and quantities across the records, then records receipt below. The 100-copy checkpoint passes when David confirms physical receipt of at least 100 Book One copies by the end of Thursday, December 3. An order, shipment or estimated delivery is evidence of its own stage only.
+
+| Field | Entry |
+| --- | --- |
+| Confirmation source | |
+| Confirmation date and time received, Central | |
+| Edition or format | |
+| Count ordered | |
+| Count shipped | |
+| Expected or actual delivery date | |
+| Count physically confirmed | |
+| Evidence filing location and reference | |
+
+This checkpoint is armed for Thursday, December 3, 2026 at 11:59 p.m. Central. At that time, enter **Book One inventory unconfirmed** in the checkpoint log if evidence or physical receipt is missing. Enter **Book One inventory shortfall** and the confirmed count and shortage if physical receipt is confirmed below 100 copies. Record which proof is missing, who owns the follow-up and when the count was checked. This flag gates claims that books are on hand and fulfillment promises. David owns physical count confirmation and the source evidence. The engineer records the flag and any follow-up. Checkout activation follows the merchant and gateway sequence independently.
+
+| Checkpoint log | Entry |
+| --- | --- |
+| Status or flag | |
+| Date and time checked, Central | |
+| Missing evidence or confirmed shortfall | |
+| Follow-up owner | |
+
+## Thursday readiness
+
+- **Confirmation arrives.** David supplies the 100-copy order and shipment evidence and confirms the physical receipt count. The engineer reconciles the edition and quantities, enters the confirmation source, date and time received, edition, order and shipment counts, delivery date, physical count, and evidence filing location and reference in the table above, then logs the outcome. A verified count of at least 100 by the deadline supports the claim that the books are on hand and clears the inventory hold on fulfillment promises. Checkout activation still follows the separate merchant and gateway sequence.
+- **Confirmation is missing at 11:59 p.m. Central.** The engineer enters **Book One inventory unconfirmed** in the checkpoint log with the time checked, missing evidence, and David as follow-up owner. The outstanding David supply is the 100-copy order and shipment confirmation together with David's physical receipt confirmation. Claims that copies are on hand and fulfillment promises stay closed. Checkout activation follows its own gates. A verified count below 100 is logged as **Book One inventory shortfall**, with the confirmed count and shortage.
+
+## Q2 intake
+
+The Round 5 plan at `a4fc5abf58a276bc82299978c35582054fec42d2` and the Round 6 execution at `df61edb0fe13cfe3258c554e271d11aeb50c61a4` establish the intake sequence and empty starting slots. The Round 7 file inventory of attachments, library files, shared downloads and scratch returned only `engineer-bundle-dustin-round7-20261129.md`. The inline previews depict Club screens and the Kids Home reference. No supplied Amazon listing, KDP Bookshelf evidence, or order/shipment confirmation was present.
+
+| Q2 item | Arrival | Named entry | Intake when David supplies it |
+| --- | --- | --- | --- |
+
+Exact source: git grep -n giftBoxPerBoxCents exact PR #3 and activation pin
+origin/pr/3:scripts/store-functions/store-preview/shipping.mjs:12:const giftBoxPerBoxCents = Object.freeze({ standard: 1500, priority: 2299, overnight: 4500 });
+91f436295b71418cff4cf538303a59e437826777:scripts/store-functions/store-preview/shipping.mjs:12:const giftBoxPerBoxCents = Object.freeze({ standard: 1500, priority: 2299, overnight: 4500 });
+
+Post-merge Club proof
+merge commit 5d6bf8c76125f2f46dae7cd15fd0b66e72a0a563 parents 29301138b40644a9f38973048834c656b497b1a9 ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 tree 8c0191d75f7309ee40e39aaeeca2a3dbd0d55283
+git merge-base --is-ancestor origin/pr/2 origin/build/adventure-club-app: exit=0
+club-app/netlify.toml
+club-app/src/App.tsx
+club-app/src/components/FamilyStore.tsx
+netlify.toml
+supabase/recovery/bootstrap.sql
+git diff --exit-code origin/pr/2 origin/build/adventure-club-app -- club-app supabase scripts/store-functions: exit=0
+main Club/Supabase/Store Function paths=0
+
+Stopped Round 12 duplicate exclusion check
+Excluded identities reported by GitHub: 6
+HEAD excluded ancestry matches=0
+origin/main excluded ancestry matches=0
+origin/build/adventure-club-app excluded ancestry matches=0
+origin/pr/2 excluded ancestry matches=0
+origin/pr/3 excluded ancestry matches=0
+origin/codex/r27-1 excluded ancestry matches=0
+origin/codex/r27-2 excluded ancestry matches=0
+origin/codex/r27-3 excluded ancestry matches=0
+origin/codex/r27-4 excluded ancestry matches=0
+origin/codex/r27-5 excluded ancestry matches=0
+91f436295b71418cff4cf538303a59e437826777 excluded ancestry matches=0
+
+Executed Python comparison of R26 and R27 verdict and owner columns:
+Gate rows: 72; unique names: 72
+Verdicts: {'NOT READY': 36, 'READY': 36}; open owners: {'MERCHANT SIDE': 8, 'DAVID': 21, 'ENGINEER': 7}
+Verdict or owner changes: 0; ownerless: 0
+ENGINEER open gates:
+  Sitting C · Original order and subscription linkage
+  Production marketing copy and honesty
+  Production and closed-session reconciliation
+  Guarded Store production runtime and secret destination
+  Authorized provider test-mode proof
+  Post-credential sandbox reconciliation
+  Post-credential production verification

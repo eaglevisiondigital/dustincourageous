@@ -1,0 +1,41 @@
+Pre-merge GitHub PR readback
+{"url":"https://github.com/eaglevisiondigital/dustincourageous/pull/2","number":2,"state":"open","merged":false,"mergeable":true,"draft":true,"base":"build/adventure-club-app","base_sha":"29301138b40644a9f38973048834c656b497b1a9","head":"handoff/02-club-merge-readiness","head_sha":"ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2","merge_commit_sha":"3ed6a5af4478f2669faabb8a3a535c45926d75c5","merged_at":null}
+
+GitHub check status rollup
+{"statuses":[]}
+
+GitHub Adventure Club CI workflow run
+{"workflow_runs":[{"id":46481667495,"name":"Adventure Club CI","status":"completed","conclusion":"success","run_number":364,"jobs_url":"https://api.github.com/repos/eaglevisiondigital/dustincourageous/actions/runs/46481667495/jobs","logs_url":"https://api.github.com/repos/eaglevisiondigital/dustincourageous/actions/runs/46481667495/logs","workflow_id":366018025}]}
+
+GitHub exact workflow jobs
+[{"name":"recovery","status":"completed","conclusion":"success"},{"name":"build","status":"completed","conclusion":"success"}]
+
+GitHub permitted methods
+{"allow_auto_merge":false,"allow_merge_commit":true,"allow_rebase_merge":true,"allow_squash_merge":true,"allow_update_branch":false}
+
+Exact-head merge request on draft
+{"message":"Pull Request is still a draft","documentation_url":"https://docs.github.com/rest/pulls/pulls#merge-a-pull-request","status":"405"}
+
+Required draft lift result
+{"url":"https://github.com/eaglevisiondigital/dustincourageous/pull/2","number":2,"state":"open","merged":false,"mergeable":true,"draft":false,"base":"build/adventure-club-app","base_sha":"29301138b40644a9f38973048834c656b497b1a9","head":"handoff/02-club-merge-readiness","head_sha":"ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2","merge_commit_sha":null,"merged_at":null}
+
+Exact-head merge using GitHub merge commit method
+{"sha":"5d6bf8c76125f2f46dae7cd15fd0b66e72a0a563","merged":true,"message":"Pull Request successfully merged"}
+
+Post-merge GitHub PR 2 readback
+{"url":"https://github.com/eaglevisiondigital/dustincourageous/pull/2","number":2,"state":"closed","merged":true,"mergeable":false,"draft":false,"base":"build/adventure-club-app","base_sha":"29301138b40644a9f38973048834c656b497b1a9","head":"handoff/02-club-merge-readiness","head_sha":"ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2","merge_commit_sha":"5d6bf8c76125f2f46dae7cd15fd0b66e72a0a563","merged_at":"2026-12-01T13:01:55Z"}
+
+Pre-merge GitHub PR 3 readback
+{"url":"https://github.com/eaglevisiondigital/dustincourageous/pull/3","number":3,"state":"open","merged":false,"mergeable":true,"draft":true,"base":"main","base_sha":"57b37be469569b909095172de0cd5bc392a755b8","head":"work/dustin-store-preview","head_sha":"512be6123f688b9cb82915f9d20aeadec6311198","merge_commit_sha":"0544324fde87574c8249fdb5befe363d3e7e5ca3","merged_at":null}
+
+Post-merge GitHub PR 3 readback
+{"url":"https://github.com/eaglevisiondigital/dustincourageous/pull/3","number":3,"state":"open","merged":false,"mergeable":true,"draft":true,"base":"main","base_sha":"57b37be469569b909095172de0cd5bc392a755b8","head":"work/dustin-store-preview","head_sha":"512be6123f688b9cb82915f9d20aeadec6311198","merge_commit_sha":"0544324fde87574c8249fdb5befe363d3e7e5ca3","merged_at":null}
+
+GitHub all-state PR search
+[{"issue_number":3,"url":"https://github.com/eaglevisiondigital/dustincourageous/pull/3"},{"issue_number":2,"url":"https://github.com/eaglevisiondigital/dustincourageous/pull/2"},{"issue_number":1,"url":"https://github.com/eaglevisiondigital/dustincourageous/pull/1"}]
+
+Netlify current deployment metadata
+{"id":"6aa23a457443fc00089deafe","state":"ready","url":"https://dustincourageous.com","branch":"main","commit_ref":"57b37be469569b909095172de0cd5bc392a755b8","context":"production","available_functions":[]}
+
+Netlify deployment summary
+["5 new files uploaded","12 redirect rules processed","11 header rules processed","No functions deployed","No edge functions deployed"]
