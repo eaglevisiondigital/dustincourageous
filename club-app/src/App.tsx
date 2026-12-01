@@ -917,7 +917,7 @@ function FamilyPortal({
                     </div>
                   </div>
                 </div>
-                <img className="dc-approved-hero-art" src="/assets/approved-ui/home-hero-art.webp" alt="Dustin Courageous and his friends on an adventure" />
+                <img className="dc-approved-hero-art" src="/assets/approved-ui/home-hero-art.webp" width={839} height={372} alt="Dustin Courageous and his friends on an adventure" />
               </section>
 
               {selectedChild && (

@@ -63,7 +63,10 @@ test("approved three-shield hero art keeps its landscape ratio and cannot push g
   assert.match(patch, /\.kid-hero-motto \.dc-approved-motto \{/);
   assert.match(skin, /grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
   assert.match(patch, /aspect-ratio:\s*324\s*\/\s*122/);
-  assert.match(patch, /max-height:\s*115px/);
+  assert.match(patch, /\.kid-hero-motto \{\s*display:\s*block;\s*width:\s*min\(305px, 100%\)/);
+  assert.match(patch, /\.kid-adventure-hero \{\s*height:\s*auto;\s*min-height:\s*378px/);
+  assert.match(patch, /img\.dc-approved-hero-art \{\s*width:\s*auto;\s*max-width:\s*100%;\s*object-fit:\s*contain/);
+  assert.match(patch, /img\.dc-approved-hero-art \{\s*position:\s*relative;\s*grid-area:\s*1 \/ 1;\s*width:\s*100%;\s*height:\s*auto/);
   assert.match(patch, /overflow-wrap:\s*anywhere/);
   assert.match(patch, /\.kid-adventure-hero:before \{ display: none; \}/);
 });

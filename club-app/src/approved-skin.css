@@ -172,7 +172,7 @@
 .dc-approved-skin .kid-hero-motto { display:block; margin:12px 0 0; padding:0; }
 .dc-approved-skin .kid-hero-motto .dc-approved-motto {
   display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
-  width:min(310px,100%);
+  width:100%;
 }
 .dc-approved-skin .dc-approved-motto img {
   display:block; width:100%; height:auto;
@@ -315,7 +315,6 @@
   .dc-approved-skin .kid-adventure-hero h1 { white-space:normal; font-size:clamp(2.6rem,10vw,4.3rem); }
   .dc-approved-skin .kid-adventure-hero-copy .eyebrow { font-size:.67rem; }
   .dc-approved-skin .kid-adventure-hero p:not(.eyebrow) { font-size:.94rem; }
-  .dc-approved-skin .kid-hero-motto .dc-approved-motto { width:min(250px,100%); }
   .dc-approved-skin .kid-home-focus { grid-template-columns:1fr; }
   .dc-approved-skin .dc-approved-action-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .dc-approved-skin .dc-approved-small-steps { display:none; }
@@ -341,14 +340,18 @@
    illustration into a giant square. Its height pushed the live name above the
    clipped hero. Keep natural source art dimensions and the child name as text. */
 .dc-approved-skin .kid-adventure-hero {
-  height: 378px;
+  height: auto;
   min-height: 378px;
-  display: block;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  justify-content: stretch;
+  gap: 0;
   overflow: hidden;
 }
 .dc-approved-skin .kid-adventure-hero-copy {
   width: 56%;
-  height: 100%;
+  height: auto;
   min-width: 0;
   box-sizing: border-box;
   align-self: auto;
@@ -370,23 +373,32 @@
   margin: 0;
   max-width: 100%;
 }
-.dc-approved-skin .kid-adventure-hero-copy .eyebrow { margin: 0; }
+.dc-approved-skin .kid-adventure-hero-copy .eyebrow {
+  margin: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
 .dc-approved-skin .kid-adventure-hero p:not(.eyebrow) {
-  max-width: 450px;
+  max-width: min(450px, 100%);
+  overflow-wrap: anywhere;
   line-height: 1.4;
   font-size: clamp(.9rem, 1.27vw, 1.13rem);
   margin: 0;
 }
-.dc-approved-skin .kid-hero-motto { display: block; margin: 2px 0 0; line-height: 0; }
+.dc-approved-skin .kid-hero-motto {
+  display: block;
+  width: min(305px, 100%);
+  margin: 2px 0 0;
+  line-height: 0;
+}
 .dc-approved-skin .kid-hero-motto .dc-approved-motto {
-  width: min(305px,100%);
-  max-height: 115px;
   aspect-ratio: 324 / 122;
 }
 .dc-approved-skin .kid-adventure-hero > img.dc-approved-hero-art {
-  width: 63%;
-  object-fit: cover;
-  object-position: var(--dc-hero-art-anchor);
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: right top;
   filter: none;
   opacity: 1;
 }
@@ -446,19 +458,17 @@
 }
 @media (max-width: 760px) {
   .dc-approved-skin .kid-adventure-hero {
-    height: auto;
+    --dc-mobile-hero-fade: 24px;
     min-height: 420px;
-    display: block;
+    grid-template-rows: auto 1fr;
   }
   .dc-approved-skin .kid-adventure-hero-copy {
-    position: relative;
-    z-index: 3;
+    grid-area: 2 / 1;
     width: 100%;
-    height: auto;
-    min-height: 420px;
-    padding: 195px 19px 22px;
-    justify-content: flex-end;
-    background: linear-gradient(180deg, transparent 0%, #041735ef 48%, #041735 85%);
+    min-height: 0;
+    margin-top: calc(-1 * var(--dc-mobile-hero-fade));
+    padding: calc(var(--dc-mobile-hero-fade) + 8px) 19px 22px;
+    justify-content: flex-start;
   }
   .dc-approved-skin .kid-adventure-hero h1 {
     font-size: clamp(2.45rem, 9.4vw, 3.8rem);
@@ -466,20 +476,17 @@
     letter-spacing: -.045em;
   }
   .dc-approved-skin .kid-adventure-hero > img.dc-approved-hero-art {
+    position: relative;
+    grid-area: 1 / 1;
     width: 100%;
-    height: clamp(150px, 52vw, 220px);
-    top: 0;
-    right: 0;
-    object-position: right top;
+    height: auto;
   }
-  .dc-approved-skin .kid-hero-motto .dc-approved-motto {
+  .dc-approved-skin .kid-hero-motto {
     width: min(245px, 100%);
-    max-height: 94px;
   }
   .dc-approved-skin .kid-home-focus { grid-template-columns: minmax(0,1fr); }
 }
 @media (max-width: 370px) {
-  .dc-approved-skin .kid-adventure-hero-copy { padding-top: 175px; }
   .dc-approved-skin .kid-adventure-hero h1 { font-size: 2.27rem; }
 }
 
@@ -544,6 +551,6 @@
   .dc-approved-skin .kid-adventure-hero-copy {
     background:
       radial-gradient(ellipse at 28% 85%,rgba(25,91,179,.25),transparent 64%),
-      linear-gradient(180deg,transparent 0%,rgba(5,27,60,.92) 48%,#061832 85%);
+      linear-gradient(180deg,transparent 0%,#051b3c var(--dc-mobile-hero-fade),#061832 85%);
   }
 }
