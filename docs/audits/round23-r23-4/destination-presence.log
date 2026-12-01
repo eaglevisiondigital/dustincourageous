@@ -1,0 +1,27 @@
+$ UTC execution time: 2026-12-01T08:13:27Z
+$ Bash [[ -v "$field" ]] and [[ -f "$checkout/$name" ]] (presence only)
+DC_NMI_SANDBOX_MERCHANT_ID=ABSENT
+DC_NMI_SANDBOX_PRIVATE_API_KEY=ABSENT
+DC_NMI_SANDBOX_PUBLIC_TOKENIZATION_KEY=ABSENT
+DC_NMI_MERCHANT_ID=ABSENT
+DC_NMI_PRIVATE_API_KEY=ABSENT
+DC_NMI_PUBLIC_TOKENIZATION_KEY=ABSENT
+DC_NMI_SANDBOX_ENABLED=ABSENT
+DC_NMI_LIVE=ABSENT
+STORE_SHIPPING_METHOD=ABSENT
+STORE_SHIPPING_HANDLING_CENTS=ABSENT
+/workspace/dustincourageous/.env=ABSENT
+/workspace/dustincourageous/.env.local=ABSENT
+/workspace/dustincourageous/.env.development=ABSENT
+/workspace/dustincourageous/.env.development.local=ABSENT
+/workspace/dustincourageous/.netlify/state.json=ABSENT
+/workspace/work/round23/r23-4/.env=ABSENT
+/workspace/work/round23/r23-4/.env.local=ABSENT
+/workspace/work/round23/r23-4/.env.development=ABSENT
+/workspace/work/round23/r23-4/.env.development.local=ABSENT
+/workspace/work/round23/r23-4/.netlify/state.json=ABSENT
+/workspace/work/round23/r23-4-runtime/.env=ABSENT
+/workspace/work/round23/r23-4-runtime/.env.local=ABSENT
+/workspace/work/round23/r23-4-runtime/.env.development=ABSENT
+/workspace/work/round23/r23-4-runtime/.env.development.local=ABSENT
+/workspace/work/round23/r23-4-runtime/.netlify/state.json=ABSENT

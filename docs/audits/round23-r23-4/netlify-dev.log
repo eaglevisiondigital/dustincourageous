@@ -1,0 +1,23 @@
+$ netlify --version (task-local CLI config)
+netlify-cli/27.20.1 linux-x64 node-v24.22.3
+$ env -i PATH=<system PATH> HOME=<isolated home> XDG_CONFIG_HOME=<isolated config> NETLIFY_TELEMETRY_DISABLED=1 DC_NMI_SANDBOX_ENABLED=true NODE_OPTIONS=--require=<loopback-only.cjs> node <Netlify CLI> dev --offline --internal-disable-edge-functions --no-open --port 48893
+⬥ No app server detected. Using simple static server
+⬥ Running static server from "r23-4-runtime/store-preview-dist"
+⬥ Setting up local dev server
+
+⬥ Static server listening to 3999
+⬥ Edge functions are disabled. Run without the --internal-disable-edge-functions flag to enable them.
+
+   ╭──────────────────────── ⬥  ────────────────────────╮
+   │                                                    │
+   │   Local dev server ready: http://localhost:48893   │
+   │                                                    │
+   ╰────────────────────────────────────────────────────╯
+
+⬥ Loaded function store-preview
+(node:4356) [DEP0060] DeprecationWarning: The `util._extend` API is deprecated. Please use Object.assign() instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Request from 127.0.0.1: GET /api/store-preview
+Response with status 200 in 500 ms.
+Request from 127.0.0.1: GET /api/store-preview
+Response with status 200 in 337 ms.

@@ -1,0 +1,32 @@
+$ git remote get-url origin
+https://github.com/eaglevisiondigital/dustincourageous.git
+$ git ls-remote origin refs/heads/main refs/pull/3/head refs/heads/r22-3
+57b37be469569b909095172de0cd5bc392a755b8	refs/heads/main
+372b0ea7196b31d88615ba5e7f5f753f546f6d22	refs/heads/r22-3
+512be6123f688b9cb82915f9d20aeadec6311198	refs/pull/3/head
+$ git -C ../r23-4 rev-parse HEAD
+57b37be469569b909095172de0cd5bc392a755b8
+$ git ls-tree -r --name-only <fallback main> over Store runtime/build/package paths
+Store runtime/build/package files at fallback main=0
+$ git diff --exit-code <pack pin> <exact PR #3> over Store runtime, storefront, checkout preflight, build and lockfile
+Code and package diff exit=0 (identical)
+$ git diff <pack pin> <exact PR #3> -- netlify.toml
+diff --git a/netlify.toml b/netlify.toml
+index ac50a59..43a9e75 100644
+--- a/netlify.toml
++++ b/netlify.toml
+@@ -30,7 +30,3 @@
+
+ [context.deploy-preview.functions]
+   directory = "scripts/store-functions"
+-
+-[dev]
+-  publish = "store-preview-dist"
+-  functions = "scripts/store-functions"
+$ git rev-parse <pin>:netlify.toml and <current PR #3>:netlify.toml
+ac50a596bd44b8895b13eb7778521ec7734b09f2
+43a9e75135c705f1167629b2c3d735cfc5d9fc70
+$ git ls-tree <main> -- netlify.toml
+100644 blob e392c4a91f0236f324e715e133268ca6060d5372	netlify.toml
+$ git -C ../r23-4 diff --name-only <fallback main>
+Working tree tracked-file diff exit=0 (no unstaged runtime changes)

@@ -1,0 +1,16 @@
+$ Read /proc/net/tcp for loopback Netlify Dev listener on 48893
+Netlify Dev listener=127.0.0.1:48893
+$ node scripts/store-sandbox-preflight.mjs 91f436295b71418cff4cf538303a59e437826777 sandbox_unavailable
+Sandbox preflight: loopback; HTTP 200; revision=91f436295b71418cff4cf538303a59e437826777; payment.mode=sandbox_unavailable; payment.live=false; public component field=ABSENT; no POST or provider calls
+$ node scripts/store-sandbox-preflight.mjs 91f436295b71418cff4cf538303a59e437826777 sandbox
+Sandbox preflight rejected the revision, gate, or payment field set.
+Configured-mode assertion exit=1 (expected 1)
+$ Recheck both loopback and wildcard listeners; inspect only Netlify HTTP method lines
+/bin/bash: line 67: port_hex: unbound variable
+Cleanup had already waited for Netlify Dev. The read-back wrapper had assigned port_hex within a piped shell. Recompute both ports in the read-back shell.
+$ awk <listener check for ports 48893 and 3999> /proc/net/tcp /proc/net/tcp6
+Netlify Dev and static listeners closed (IPv4 and IPv6)
+$ rg <GET method lines only> <Netlify Dev log>
+Request from 127.0.0.1: GET /api/store-preview
+Request from 127.0.0.1: GET /api/store-preview
+Local checkout POST count=0; NMI call count=0

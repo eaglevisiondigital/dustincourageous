@@ -1,0 +1,33 @@
+$ jq elide shipping.address and assert aggregate rehearsal counts, linkage and no actual NMI calls
+{
+  "recordCount": 15,
+  "localDispatches": 13,
+  "linkedRenewals": 3,
+  "duplicateStatuses": [
+    201,
+    409,
+    409,
+    409,
+    409,
+    409,
+    409,
+    409
+  ],
+  "replay": 200,
+  "actualNmiCalls": 0,
+  "shippingAddressFields": 0,
+  "renewalsCorrelate": 3,
+  "duplicateDispatches": 1
+}
+$ rg for account-value, address, token-value and unmasked-reference patterns in the fixture ledger; matching content suppressed
+Fixture ledger scan matched zero patterns.
+$ tesseract book1-pb-fixture-receipt.png stdout (assert fixture receipt and mask; reject reference, credential and card patterns)
+Expected fixture receipt text present. Zero patterns matched. Harness masked order and subscription reference blocks.
+$ tesseract club-family-fixture-receipt.png stdout (assert fixture receipt and mask; reject reference, credential and card patterns)
+Expected fixture receipt text present. Zero patterns matched. Harness masked order and subscription reference blocks.
+$ tesseract gift-box-overnight-fixture-receipt.png stdout (assert fixture receipt and mask; reject reference, credential and card patterns)
+Expected fixture receipt text present. Zero patterns matched. Harness masked order and subscription reference blocks.
+$ tesseract gift-box-priority-fixture-receipt.png stdout (assert fixture receipt and mask; reject reference, credential and card patterns)
+Expected fixture receipt text present. Zero patterns matched. Harness masked order and subscription reference blocks.
+$ tesseract gift-box-standard-fixture-receipt.png stdout (assert fixture receipt and mask; reject reference, credential and card patterns)
+Expected fixture receipt text present. Zero patterns matched. Harness masked order and subscription reference blocks.
