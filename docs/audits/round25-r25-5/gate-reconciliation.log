@@ -1,0 +1,10 @@
+$ python3 docs/audits/round25-r25-5/reconcile.py
+Baseline: c95b26e91291096c9794abb98e464a1fa19f2a7b
+Gate names and order identical: 72/72
+R24 verdict and owner matched: 72/72
+R25 verdict or owner changes: 0
+R25 verdicts: 36 READY / 36 NOT READY of 72
+Open owners: 7 ENGINEER / 21 DAVID / 8 MERCHANT SIDE
+Engineer closing dispositions cited: 7/7
+Open David list: 24 named steps, including all 21 David gates, the separate target ruling, original go-live list and historical artwork
+Separate target decision: STILL WAITING / HELD AT DAVID TARGET RULING; outside the 72 gates

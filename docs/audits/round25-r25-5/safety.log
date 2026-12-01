@@ -1,0 +1,89 @@
+$ python3 safety.py /workspace/work/r25-5-scratch/prayer
+git diff --name-only 57b37be469569b909095172de0cd5bc392a755b8 74e824b7f40296ee4789e47c36d012b1c1a5571a: R25-1: 3 total; 0 source paths
+git diff --name-only 57b37be469569b909095172de0cd5bc392a755b8 2737ee941484f7df4eaa525648643dad7015820f: R25-2: 9 total; 0 source paths
+git diff --name-only 57b37be469569b909095172de0cd5bc392a755b8 1a6d150061879c4782f9432b91793be9daabf097: R25-3: 45 total; 25 source paths
+git diff --name-only 57b37be469569b909095172de0cd5bc392a755b8 8d635c7590a2affa61368f41a272afe43f53dc25: R25-4: 21 total; 0 source paths
+git diff --shortstat 57b37be469569b909095172de0cd5bc392a755b8 5d80e59c2e8411774401bd0292e82f88708c6132: 25 files changed, 32 insertions(+), 32 deletions(-)
+Added source HTML text, 2 occurrences: $69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.
+Added source HTML text, 2 occurrences: .
+Added source HTML text, 2 occurrences: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+Added source HTML text, 2 occurrences: Direct website orders are currently closed. The following policy applies to future direct website orders. Book purchases through third-party retailers or publishing platforms follow their applicable shipping and return policies.
+Added source HTML text, 2 occurrences: Explore Books
+Added source HTML text, 2 occurrences: For questions, email
+Added source HTML text, 1 occurrences: Get Book #1 Updates
+Added source HTML text, 25 occurrences: Get Pre-Order Updates
+Added source HTML text, 2 occurrences: Meet Dustin
+Added source HTML text, 2 occurrences: Shipping & Returns
+Added source HTML text, 2 occurrences: info@dustincourageous.com
+Marketing added visible text prohibited-theme check: 0 matches
+Marketing added visible text child-safety and retention check: 0 matches
+-	-	club-app/public/assets/approved-ui/faith-courage-victory-courage.png
+-	-	club-app/public/assets/approved-ui/faith-courage-victory-faith.png
+-	-	club-app/public/assets/approved-ui/faith-courage-victory-victory.png
+5	1	club-app/src/App.tsx
+11	11	club-app/src/approved-skin.css
+14	2	club-app/tests/approvedSkin.test.mjs
+Traceback (most recent call last):
+  File "/workspace/work/r25-5/docs/audits/round25-r25-5/safety.py", line 58, in <module>
+    assert labels == ['Faith.', 'Courage.', 'Victory.'], labels
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['Faith.', 'Courage.', 'Victory.', '(\\w+)\\.']
+
+DIAGNOSED-AND-FIXED: the first extraction included the regular expression in the shield test. Application-copy extraction now reads only changed application source.
+$ python3 safety.py /workspace/work/r25-5-scratch/prayer
+git diff --name-only 57b37be469569b909095172de0cd5bc392a755b8 74e824b7f40296ee4789e47c36d012b1c1a5571a: R25-1: 3 total; 0 source paths
+git diff --name-only 57b37be469569b909095172de0cd5bc392a755b8 2737ee941484f7df4eaa525648643dad7015820f: R25-2: 9 total; 0 source paths
+git diff --name-only 57b37be469569b909095172de0cd5bc392a755b8 1a6d150061879c4782f9432b91793be9daabf097: R25-3: 45 total; 25 source paths
+git diff --name-only 57b37be469569b909095172de0cd5bc392a755b8 8d635c7590a2affa61368f41a272afe43f53dc25: R25-4: 21 total; 0 source paths
+git diff --shortstat 57b37be469569b909095172de0cd5bc392a755b8 5d80e59c2e8411774401bd0292e82f88708c6132: 25 files changed, 32 insertions(+), 32 deletions(-)
+Added source HTML text, 2 occurrences: $69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.
+Added source HTML text, 2 occurrences: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+Added source HTML text, 2 occurrences: Direct website orders are currently closed. The following policy applies to future direct website orders. Book purchases through third-party retailers or publishing platforms follow their applicable shipping and return policies.
+Added source HTML text, 2 occurrences: Explore Books
+Added source HTML text, 1 occurrences: Get Book #1 Updates
+Added source HTML text, 25 occurrences: Get Pre-Order Updates
+Marketing added visible text prohibited-theme check: 0 matches
+Marketing added visible text child-safety and retention check: 0 matches
+-	-	club-app/public/assets/approved-ui/faith-courage-victory-courage.png
+-	-	club-app/public/assets/approved-ui/faith-courage-victory-faith.png
+-	-	club-app/public/assets/approved-ui/faith-courage-victory-victory.png
+5	1	club-app/src/App.tsx
+11	11	club-app/src/approved-skin.css
+14	2	club-app/tests/approvedSkin.test.mjs
+Shield patch accessibility labels: ['Faith.', 'Courage.', 'Victory.']
+Shield patch changed lines prohibited-theme check: 0 matches
+Shield patch changed lines child-safety and retention check: 0 matches
+13	0	CURRENT_BUILD_STATE.md
+1	1	club-app/src/components/FamilyFaithAdmin.tsx
+573	0	supabase/migrations/20261201103739_enforce_exact_prayer_opening.sql
+181	0	supabase/tests/prayer_opening_regression.sql
+Prayer patch reproduction matches tested Git blob c9487688007089334910d9d37ddf19e170526c48:CURRENT_BUILD_STATE.md
+Prayer patch reproduction matches tested Git blob c9487688007089334910d9d37ddf19e170526c48:club-app/src/components/FamilyFaithAdmin.tsx
+Prayer patch reproduction matches tested Git blob c9487688007089334910d9d37ddf19e170526c48:supabase/migrations/20261201103739_enforce_exact_prayer_opening.sql
+Prayer patch reproduction matches tested Git blob c9487688007089334910d9d37ddf19e170526c48:supabase/tests/prayer_opening_regression.sql
+Exact prefix checks in supabase/migrations/20261201103739_enforce_exact_prayer_opening.sql
+24: if v_prayer is null or not starts_with(v_prayer, 'Dear God,') then
+157: or not starts_with(v_prayer, 'Dear God,') then
+207: or not starts_with(v_prayer, 'Dear God,') then
+287: and not starts_with(dd.prayer_prompt, 'Dear God,');
+487: select 1 from public.prayer_prompts where prompt_text is not null and not starts_with(prompt_text, 'Dear God,')
+489: select 1 from public.devotional_days where prayer_prompt is not null and btrim(prayer_prompt)<>'' and not starts_with(prayer_prompt, 'Dear God,')
+491: select 1 from public.family_faith_guides where prayer_prompt is not null and btrim(prayer_prompt)<>'' and not starts_with(prayer_prompt, 'Dear God,')
+Prayer migration child-safety and retention check: 0 matches
+git diff --unified=0 ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 c9487688007089334910d9d37ddf19e170526c48 -- club-app/src/components/FamilyFaithAdmin.tsx
+diff --git a/club-app/src/components/FamilyFaithAdmin.tsx b/club-app/src/components/FamilyFaithAdmin.tsx
+index 0981e4e..482b9f0 100644
+--- a/club-app/src/components/FamilyFaithAdmin.tsx
++++ b/club-app/src/components/FamilyFaithAdmin.tsx
+@@ -117 +117 @@ export function FamilyFaithAdmin() {
+-      p_prayer_prompt:prayer.trim()||undefined,
++      p_prayer_prompt:prayer.trimEnd()||undefined,
+
+Family Faith form child-safety and retention check: 0 matches
+Family Faith form prohibited-theme check: 0 matches
+git diff --name-only on Club public artwork and seed paths: 0 changed files
+Historical reader proof record: The prayer on PDF page 37 opens with `Jesus,`. Final artwork must open with
+Historical reader proof record: - page 37: Dustin's Prayer + Catch Phrase page
+git ls-tree exact PR #2: 0 tracked copies of Dustin_Courageous_Book1_KDP_Production_Proof.pdf
+Reviewed production-source delta, shield art-only patch and exact validator patch. No new child/adult chat, tagging, retention, trophy or deletion surface. App runtime acceptance is a separate work line.
+exit=0

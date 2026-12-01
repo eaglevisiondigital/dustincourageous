@@ -1,0 +1,192 @@
+$ python3 standing.py /workspace/work/r25-5-scratch/store/store-preview-dist
+OPEN 57b37be469569b909095172de0cd5bc392a755b8:shipping-returns.html: Shipping and return details will be published before direct website orders open. Until then, book purchases may be fulfilled through third-party retailers or publishing platforms under their applicable shipping and return policies.
+OPEN 57b37be469569b909095172de0cd5bc392a755b8:gift-box.html: Final package pricing and ordering will be announced before the fall launch.
+ABSENT 57b37be469569b909095172de0cd5bc392a755b8:gear.html: zero kids/adult ruled price amounts
+OPEN 57b37be469569b909095172de0cd5bc392a755b8:dustin-courageous-netlify/shipping-returns.html: Shipping and return details will be published before direct website orders open. Until then, book purchases may be fulfilled through third-party retailers or publishing platforms under their applicable shipping and return policies.
+OPEN 57b37be469569b909095172de0cd5bc392a755b8:dustin-courageous-netlify/gift-box.html: Final package pricing and ordering will be announced before the fall launch.
+ABSENT 57b37be469569b909095172de0cd5bc392a755b8:dustin-courageous-netlify/gear.html: zero kids/adult ruled price amounts
+57b37be469569b909095172de0cd5bc392a755b8 git ls-tree shipping config / Club tier config: []
+PASS 5d80e59c2e8411774401bd0292e82f88708c6132:shipping-returns.html#direct-order-returns-policy: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS 5d80e59c2e8411774401bd0292e82f88708c6132:gift-box.html: $69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.
+ABSENT 5d80e59c2e8411774401bd0292e82f88708c6132:gear.html: zero kids/adult ruled price amounts
+PASS 5d80e59c2e8411774401bd0292e82f88708c6132:dustin-courageous-netlify/shipping-returns.html#direct-order-returns-policy: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS 5d80e59c2e8411774401bd0292e82f88708c6132:dustin-courageous-netlify/gift-box.html: $69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.
+ABSENT 5d80e59c2e8411774401bd0292e82f88708c6132:dustin-courageous-netlify/gear.html: zero kids/adult ruled price amounts
+5d80e59c2e8411774401bd0292e82f88708c6132 git ls-tree shipping config / Club tier config: []
+PASS ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:shipping-returns.html#direct-order-returns-policy: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+OPEN ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:gift-box.html: Final package pricing and ordering will be announced before the fall launch.
+ABSENT ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:gear.html: zero kids/adult ruled price amounts
+PASS ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:dustin-courageous-netlify/shipping-returns.html#direct-order-returns-policy: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+OPEN ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:dustin-courageous-netlify/gift-box.html: Final package pricing and ordering will be announced before the fall launch.
+ABSENT ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:dustin-courageous-netlify/gear.html: zero kids/adult ruled price amounts
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 git ls-tree shipping config / Club tier config: ['shared/club-membership-tiers.json']
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:shared/club-membership-tiers.json: Child $9.99 / month
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:shared/club-membership-tiers.json: Family $19.99 / month
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:shared/club-membership-tiers.json: Ministry or homeschool $49.00 / month
+PASS 512be6123f688b9cb82915f9d20aeadec6311198:shipping-returns.html#direct-order-returns-policy: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS 512be6123f688b9cb82915f9d20aeadec6311198:gift-box.html: $69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.
+PASS 512be6123f688b9cb82915f9d20aeadec6311198:gear.html: Kids’ sizes are $19.99. Adult sizes are $25.00. Website ordering is not open yet.
+PASS 512be6123f688b9cb82915f9d20aeadec6311198:dustin-courageous-netlify/shipping-returns.html#direct-order-returns-policy: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS 512be6123f688b9cb82915f9d20aeadec6311198:dustin-courageous-netlify/gift-box.html: $69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.
+PASS 512be6123f688b9cb82915f9d20aeadec6311198:dustin-courageous-netlify/gear.html: Kids’ sizes are $19.99. Adult sizes are $25.00. Website ordering is not open yet.
+512be6123f688b9cb82915f9d20aeadec6311198 git ls-tree shipping config / Club tier config: ['scripts/store-functions/store-preview/shipping.mjs', 'shared/club-membership-tiers.json']
+512be6123f688b9cb82915f9d20aeadec6311198:shared/club-membership-tiers.json: Child $9.99 / month
+512be6123f688b9cb82915f9d20aeadec6311198:shared/club-membership-tiers.json: Family $19.99 / month
+512be6123f688b9cb82915f9d20aeadec6311198:shared/club-membership-tiers.json: Ministry or homeschool $49.00 / month
+PASS 91f436295b71418cff4cf538303a59e437826777:shipping-returns.html#direct-order-returns-policy: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS 91f436295b71418cff4cf538303a59e437826777:gift-box.html: $69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.
+PASS 91f436295b71418cff4cf538303a59e437826777:gear.html: Kids’ sizes are $19.99. Adult sizes are $25.00. Website ordering is not open yet.
+PASS 91f436295b71418cff4cf538303a59e437826777:dustin-courageous-netlify/shipping-returns.html#direct-order-returns-policy: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS 91f436295b71418cff4cf538303a59e437826777:dustin-courageous-netlify/gift-box.html: $69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.
+PASS 91f436295b71418cff4cf538303a59e437826777:dustin-courageous-netlify/gear.html: Kids’ sizes are $19.99. Adult sizes are $25.00. Website ordering is not open yet.
+91f436295b71418cff4cf538303a59e437826777 git ls-tree shipping config / Club tier config: ['scripts/store-functions/store-preview/shipping.mjs', 'shared/club-membership-tiers.json']
+91f436295b71418cff4cf538303a59e437826777:shared/club-membership-tiers.json: Child $9.99 / month
+91f436295b71418cff4cf538303a59e437826777:shared/club-membership-tiers.json: Family $19.99 / month
+91f436295b71418cff4cf538303a59e437826777:shared/club-membership-tiers.json: Ministry or homeschool $49.00 / month
+PASS ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:shared/returns-policy.json: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/FamilyStore.tsx:5: import returnsPolicy from "../../../shared/returns-policy.json";
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/FamilyStore.tsx:430: <p>{returnsPolicy}</p>
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/FamilyStore.tsx:645: <p className="privacy-note">{returnsPolicy}</p>
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/OrderHistoryCard.tsx:81: <p className="muted">{returnsPolicy}</p>
+512be6123f688b9cb82915f9d20aeadec6311198:scripts/store-functions/store-preview/returns-policy.cjs:1: module.exports = 'All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.';
+512be6123f688b9cb82915f9d20aeadec6311198:scripts/store-functions/store-preview/store.mjs:128: returnsPolicy: policy.returns,
+512be6123f688b9cb82915f9d20aeadec6311198:scripts/store-preview/store.mjs:221: policySummary.append(element('p', policy.returns, { class: 'store-policy-text' }));
+512be6123f688b9cb82915f9d20aeadec6311198:scripts/store-preview/store.mjs:432,433: receipt.returnsPolicy
+512be6123f688b9cb82915f9d20aeadec6311198:scripts/store-functions/store-preview/store.mjs:30: sku: 'GIFT-BOX', group: 'Gift Box', name: 'No-Fear Gift Box', cents: 6999
+512be6123f688b9cb82915f9d20aeadec6311198:scripts/store-functions/store-preview/store.mjs:44: sku: 'SHIRT-KIDS', option: 'Kids', cents: 1999
+512be6123f688b9cb82915f9d20aeadec6311198:scripts/store-functions/store-preview/store.mjs:45: sku: 'SHIRT-ADULT', option: 'Adult', cents: 2500
+512be6123f688b9cb82915f9d20aeadec6311198:scripts/store-preview/store.mjs:467: money(policy.shipping.bookStandardPerBookCents)
+512be6123f688b9cb82915f9d20aeadec6311198:scripts/store-preview/store.mjs:468: money(policy.shipping.bookPriorityPerBookCents)
+512be6123f688b9cb82915f9d20aeadec6311198:scripts/store-preview/store.mjs:69: const { standard, priority, overnight } = policy.shipping.giftBoxPerBoxCents;
+512be6123f688b9cb82915f9d20aeadec6311198:scripts/store-functions/store-preview/shipping.mjs:12: { standard: 1500, priority: 2299, overnight: 4500 }
+512be6123f688b9cb82915f9d20aeadec6311198:scripts/store-functions/store-preview/shipping.mjs:24: bookStandardPerBookCents: 799
+512be6123f688b9cb82915f9d20aeadec6311198:scripts/store-functions/store-preview/shipping.mjs:25: bookPriorityPerBookCents: 1499
+91f436295b71418cff4cf538303a59e437826777:scripts/store-functions/store-preview/returns-policy.cjs:1: module.exports = 'All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.';
+91f436295b71418cff4cf538303a59e437826777:scripts/store-functions/store-preview/store.mjs:128: returnsPolicy: policy.returns,
+91f436295b71418cff4cf538303a59e437826777:scripts/store-preview/store.mjs:221: policySummary.append(element('p', policy.returns, { class: 'store-policy-text' }));
+91f436295b71418cff4cf538303a59e437826777:scripts/store-preview/store.mjs:432,433: receipt.returnsPolicy
+91f436295b71418cff4cf538303a59e437826777:scripts/store-functions/store-preview/store.mjs:30: sku: 'GIFT-BOX', group: 'Gift Box', name: 'No-Fear Gift Box', cents: 6999
+91f436295b71418cff4cf538303a59e437826777:scripts/store-functions/store-preview/store.mjs:44: sku: 'SHIRT-KIDS', option: 'Kids', cents: 1999
+91f436295b71418cff4cf538303a59e437826777:scripts/store-functions/store-preview/store.mjs:45: sku: 'SHIRT-ADULT', option: 'Adult', cents: 2500
+91f436295b71418cff4cf538303a59e437826777:scripts/store-preview/store.mjs:467: money(policy.shipping.bookStandardPerBookCents)
+91f436295b71418cff4cf538303a59e437826777:scripts/store-preview/store.mjs:468: money(policy.shipping.bookPriorityPerBookCents)
+91f436295b71418cff4cf538303a59e437826777:scripts/store-preview/store.mjs:69: const { standard, priority, overnight } = policy.shipping.giftBoxPerBoxCents;
+91f436295b71418cff4cf538303a59e437826777:scripts/store-functions/store-preview/shipping.mjs:12: { standard: 1500, priority: 2299, overnight: 4500 }
+91f436295b71418cff4cf538303a59e437826777:scripts/store-functions/store-preview/shipping.mjs:24: bookStandardPerBookCents: 799
+91f436295b71418cff4cf538303a59e437826777:scripts/store-functions/store-preview/shipping.mjs:25: bookPriorityPerBookCents: 1499
+Traceback (most recent call last):
+  File "/workspace/work/r25-5/docs/audits/round25-r25-5/standing.py", line 114, in <module>
+    lines = read(R22, path).splitlines()
+            ^^^^^^^^^^^^^^^
+  File "/workspace/work/r25-5/docs/audits/round25-r25-5/standing.py", line 30, in read
+    return git('show', f'{ref}:{path}')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/r25-5/docs/audits/round25-r25-5/standing.py", line 26, in git
+    return run(['git', *args], check=True, capture_output=True, text=True).stdout
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', 'bc7c7bf2cadc9c485c815b94ee67464a48382446:docs/audits/round22-r22-5/club-390.log']' returned non-zero exit status 128.
+
+DIAGNOSED-AND-FIXED: referenced carried r22-5 object was absent locally; fetched its existing remote ref.
+$ git ls-remote origin refs/heads/r22-5
+bc7c7bf2cadc9c485c815b94ee67464a48382446	refs/heads/r22-5
+
+$ python3 standing.py /workspace/work/r25-5-scratch/store/store-preview-dist
+OPEN 57b37be469569b909095172de0cd5bc392a755b8:shipping-returns.html: Shipping and return details will be published before direct website orders open. Until then, book purchases may be fulfilled through third-party retailers or publishing platforms under their applicable shipping and return policies.
+OPEN 57b37be469569b909095172de0cd5bc392a755b8:gift-box.html: Final package pricing and ordering will be announced before the fall launch.
+ABSENT 57b37be469569b909095172de0cd5bc392a755b8:gear.html: zero kids/adult ruled price amounts
+OPEN 57b37be469569b909095172de0cd5bc392a755b8:dustin-courageous-netlify/shipping-returns.html: Shipping and return details will be published before direct website orders open. Until then, book purchases may be fulfilled through third-party retailers or publishing platforms under their applicable shipping and return policies.
+OPEN 57b37be469569b909095172de0cd5bc392a755b8:dustin-courageous-netlify/gift-box.html: Final package pricing and ordering will be announced before the fall launch.
+ABSENT 57b37be469569b909095172de0cd5bc392a755b8:dustin-courageous-netlify/gear.html: zero kids/adult ruled price amounts
+57b37be469569b909095172de0cd5bc392a755b8 git ls-tree shipping config / Club tier config: []
+PASS 5d80e59c2e8411774401bd0292e82f88708c6132:shipping-returns.html#direct-order-returns-policy: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS 5d80e59c2e8411774401bd0292e82f88708c6132:gift-box.html: $69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.
+ABSENT 5d80e59c2e8411774401bd0292e82f88708c6132:gear.html: zero kids/adult ruled price amounts
+PASS 5d80e59c2e8411774401bd0292e82f88708c6132:dustin-courageous-netlify/shipping-returns.html#direct-order-returns-policy: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS 5d80e59c2e8411774401bd0292e82f88708c6132:dustin-courageous-netlify/gift-box.html: $69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.
+ABSENT 5d80e59c2e8411774401bd0292e82f88708c6132:dustin-courageous-netlify/gear.html: zero kids/adult ruled price amounts
+5d80e59c2e8411774401bd0292e82f88708c6132 git ls-tree shipping config / Club tier config: []
+PASS ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:shipping-returns.html#direct-order-returns-policy: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+OPEN ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:gift-box.html: Final package pricing and ordering will be announced before the fall launch.
+ABSENT ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:gear.html: zero kids/adult ruled price amounts
+PASS ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:dustin-courageous-netlify/shipping-returns.html#direct-order-returns-policy: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+OPEN ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:dustin-courageous-netlify/gift-box.html: Final package pricing and ordering will be announced before the fall launch.
+ABSENT ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:dustin-courageous-netlify/gear.html: zero kids/adult ruled price amounts
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2 git ls-tree shipping config / Club tier config: ['shared/club-membership-tiers.json']
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:shared/club-membership-tiers.json: Child $9.99 / month
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:shared/club-membership-tiers.json: Family $19.99 / month
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:shared/club-membership-tiers.json: Ministry or homeschool $49.00 / month
+PASS 512be6123f688b9cb82915f9d20aeadec6311198:shipping-returns.html#direct-order-returns-policy: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS 512be6123f688b9cb82915f9d20aeadec6311198:gift-box.html: $69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.
+PASS 512be6123f688b9cb82915f9d20aeadec6311198:gear.html: Kids’ sizes are $19.99. Adult sizes are $25.00. Website ordering is not open yet.
+PASS 512be6123f688b9cb82915f9d20aeadec6311198:dustin-courageous-netlify/shipping-returns.html#direct-order-returns-policy: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS 512be6123f688b9cb82915f9d20aeadec6311198:dustin-courageous-netlify/gift-box.html: $69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.
+PASS 512be6123f688b9cb82915f9d20aeadec6311198:dustin-courageous-netlify/gear.html: Kids’ sizes are $19.99. Adult sizes are $25.00. Website ordering is not open yet.
+512be6123f688b9cb82915f9d20aeadec6311198 git ls-tree shipping config / Club tier config: ['scripts/store-functions/store-preview/shipping.mjs', 'shared/club-membership-tiers.json']
+512be6123f688b9cb82915f9d20aeadec6311198:shared/club-membership-tiers.json: Child $9.99 / month
+512be6123f688b9cb82915f9d20aeadec6311198:shared/club-membership-tiers.json: Family $19.99 / month
+512be6123f688b9cb82915f9d20aeadec6311198:shared/club-membership-tiers.json: Ministry or homeschool $49.00 / month
+PASS 91f436295b71418cff4cf538303a59e437826777:shipping-returns.html#direct-order-returns-policy: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS 91f436295b71418cff4cf538303a59e437826777:gift-box.html: $69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.
+PASS 91f436295b71418cff4cf538303a59e437826777:gear.html: Kids’ sizes are $19.99. Adult sizes are $25.00. Website ordering is not open yet.
+PASS 91f436295b71418cff4cf538303a59e437826777:dustin-courageous-netlify/shipping-returns.html#direct-order-returns-policy: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+PASS 91f436295b71418cff4cf538303a59e437826777:dustin-courageous-netlify/gift-box.html: $69.99 plus shipping and handling. Per box: standard $15.00, priority $22.99, overnight $45.00. Website ordering is not open yet.
+PASS 91f436295b71418cff4cf538303a59e437826777:dustin-courageous-netlify/gear.html: Kids’ sizes are $19.99. Adult sizes are $25.00. Website ordering is not open yet.
+91f436295b71418cff4cf538303a59e437826777 git ls-tree shipping config / Club tier config: ['scripts/store-functions/store-preview/shipping.mjs', 'shared/club-membership-tiers.json']
+91f436295b71418cff4cf538303a59e437826777:shared/club-membership-tiers.json: Child $9.99 / month
+91f436295b71418cff4cf538303a59e437826777:shared/club-membership-tiers.json: Family $19.99 / month
+91f436295b71418cff4cf538303a59e437826777:shared/club-membership-tiers.json: Ministry or homeschool $49.00 / month
+PASS ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:shared/returns-policy.json: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/FamilyStore.tsx:5: import returnsPolicy from "../../../shared/returns-policy.json";
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/FamilyStore.tsx:430: <p>{returnsPolicy}</p>
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/FamilyStore.tsx:645: <p className="privacy-note">{returnsPolicy}</p>
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/components/OrderHistoryCard.tsx:81: <p className="muted">{returnsPolicy}</p>
+512be6123f688b9cb82915f9d20aeadec6311198:scripts/store-functions/store-preview/returns-policy.cjs:1: module.exports = 'All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.';
+512be6123f688b9cb82915f9d20aeadec6311198:scripts/store-functions/store-preview/store.mjs:128: returnsPolicy: policy.returns,
+512be6123f688b9cb82915f9d20aeadec6311198:scripts/store-preview/store.mjs:221: policySummary.append(element('p', policy.returns, { class: 'store-policy-text' }));
+512be6123f688b9cb82915f9d20aeadec6311198:scripts/store-preview/store.mjs:432,433: receipt.returnsPolicy
+512be6123f688b9cb82915f9d20aeadec6311198:scripts/store-functions/store-preview/store.mjs:30: sku: 'GIFT-BOX', group: 'Gift Box', name: 'No-Fear Gift Box', cents: 6999
+512be6123f688b9cb82915f9d20aeadec6311198:scripts/store-functions/store-preview/store.mjs:44: sku: 'SHIRT-KIDS', option: 'Kids', cents: 1999
+512be6123f688b9cb82915f9d20aeadec6311198:scripts/store-functions/store-preview/store.mjs:45: sku: 'SHIRT-ADULT', option: 'Adult', cents: 2500
+512be6123f688b9cb82915f9d20aeadec6311198:scripts/store-preview/store.mjs:467: money(policy.shipping.bookStandardPerBookCents)
+512be6123f688b9cb82915f9d20aeadec6311198:scripts/store-preview/store.mjs:468: money(policy.shipping.bookPriorityPerBookCents)
+512be6123f688b9cb82915f9d20aeadec6311198:scripts/store-preview/store.mjs:69: const { standard, priority, overnight } = policy.shipping.giftBoxPerBoxCents;
+512be6123f688b9cb82915f9d20aeadec6311198:scripts/store-functions/store-preview/shipping.mjs:12: { standard: 1500, priority: 2299, overnight: 4500 }
+512be6123f688b9cb82915f9d20aeadec6311198:scripts/store-functions/store-preview/shipping.mjs:24: bookStandardPerBookCents: 799
+512be6123f688b9cb82915f9d20aeadec6311198:scripts/store-functions/store-preview/shipping.mjs:25: bookPriorityPerBookCents: 1499
+91f436295b71418cff4cf538303a59e437826777:scripts/store-functions/store-preview/returns-policy.cjs:1: module.exports = 'All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.';
+91f436295b71418cff4cf538303a59e437826777:scripts/store-functions/store-preview/store.mjs:128: returnsPolicy: policy.returns,
+91f436295b71418cff4cf538303a59e437826777:scripts/store-preview/store.mjs:221: policySummary.append(element('p', policy.returns, { class: 'store-policy-text' }));
+91f436295b71418cff4cf538303a59e437826777:scripts/store-preview/store.mjs:432,433: receipt.returnsPolicy
+91f436295b71418cff4cf538303a59e437826777:scripts/store-functions/store-preview/store.mjs:30: sku: 'GIFT-BOX', group: 'Gift Box', name: 'No-Fear Gift Box', cents: 6999
+91f436295b71418cff4cf538303a59e437826777:scripts/store-functions/store-preview/store.mjs:44: sku: 'SHIRT-KIDS', option: 'Kids', cents: 1999
+91f436295b71418cff4cf538303a59e437826777:scripts/store-functions/store-preview/store.mjs:45: sku: 'SHIRT-ADULT', option: 'Adult', cents: 2500
+91f436295b71418cff4cf538303a59e437826777:scripts/store-preview/store.mjs:467: money(policy.shipping.bookStandardPerBookCents)
+91f436295b71418cff4cf538303a59e437826777:scripts/store-preview/store.mjs:468: money(policy.shipping.bookPriorityPerBookCents)
+91f436295b71418cff4cf538303a59e437826777:scripts/store-preview/store.mjs:69: const { standard, priority, overnight } = policy.shipping.giftBoxPerBoxCents;
+91f436295b71418cff4cf538303a59e437826777:scripts/store-functions/store-preview/shipping.mjs:12: { standard: 1500, priority: 2299, overnight: 4500 }
+91f436295b71418cff4cf538303a59e437826777:scripts/store-functions/store-preview/shipping.mjs:24: bookStandardPerBookCents: 799
+91f436295b71418cff4cf538303a59e437826777:scripts/store-functions/store-preview/shipping.mjs:25: bookPriorityPerBookCents: 1499
+Exact-candidate carried runtime read-back via git show bc7c7bf2cadc9c485c815b94ee67464a48382446:docs/audits/round22-r22-5/club-390.log
+phone-390 PASS signup-tiers Child $9.99 / month
+phone-390 PASS signup-tiers Family $19.99 / month
+phone-390 PASS signup-tiers Ministry or homeschool $49.00 / month
+phone-390 PASS membership-tiers Child $9.99 / month
+phone-390 PASS membership-tiers Family $19.99 / month
+phone-390 PASS membership-tiers Ministry or homeschool $49.00 / month
+phone-390 PASS policy .order-history-card All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+phone-390 PASS policy .store-cart All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+phone-390 PASS policy .store-return-status All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+Exact-candidate carried runtime read-back via git show bc7c7bf2cadc9c485c815b94ee67464a48382446:docs/audits/round22-r22-5/store-spot.log
+PASS preview API returns "All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded."
+PASS visible returns /shipping-returns.html #direct-order-returns-policy "All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded."
+PASS visible returns /dustin-courageous-netlify/shipping-returns.html #direct-order-returns-policy "All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded."
+PASS visible returns /store-preview/policy.html #returns-policy "All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded."
+PASS visible price GIFT-BOX "$69.99"
+PASS visible price SHIRT-KIDS "$19.99"
+PASS visible price SHIRT-ADULT "$25.00"
+PASS gift review {"pending":false,"standardLine":"Standard Gift Box shipping and handling · $15.00","paymentGated":true,"returns":"All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded."}
+PASS gift synthetic persistence and receipt {"http":201,"status":"payment_gated","chargeCents":0,"fulfillment":"disabled","payDisabled":true,"persisted":true,"returns":"All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded."}
+PASS saved order returnsPolicy "All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded."
+PASS exact PR #3 built /store-preview/policy.html#returns-policy: All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.

@@ -1,0 +1,26 @@
+$ GitHub get_pr_info(repository_full_name="eaglevisiondigital/dustincourageous", pr_number=2) [selected fields]
+{"number":2,"url":"https://github.com/eaglevisiondigital/dustincourageous/pull/2","state":"open","draft":true,"merged":false,"merged_at":null,"head":"handoff/02-club-merge-readiness","head_sha":"ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2","base":"build/adventure-club-app","base_sha":"29301138b40644a9f38973048834c656b497b1a9"}
+$ GitHub get_pr_info(repository_full_name="eaglevisiondigital/dustincourageous", pr_number=3) [selected fields]
+{"number":3,"url":"https://github.com/eaglevisiondigital/dustincourageous/pull/3","state":"open","draft":true,"merged":false,"merged_at":null,"head":"work/dustin-store-preview","head_sha":"512be6123f688b9cb82915f9d20aeadec6311198","base":"main","base_sha":"57b37be469569b909095172de0cd5bc392a755b8"}
+$ Netlify get_project(siteId="ef2fca5e-08b2-4c3d-960e-e5c2c4fad6be") [selected fields]
+{"id":"ef2fca5e-08b2-4c3d-960e-e5c2c4fad6be","name":"dustincourageous","currentDeploy":{"state":"current","currentDeploy":{"id":"6aa23a457443fc00089deafe","state":"ready"}}}
+$ Netlify get_deploy(deployId="6aa23a457443fc00089deafe") [selected fields]
+{"id":"6aa23a457443fc00089deafe","state":"ready","context":"production","branch":"main","commit_ref":"57b37be469569b909095172de0cd5bc392a755b8","available_functions":[],"url":"https://dustincourageous.com"}
+
+$ git ls-remote origin refs/heads/main refs/heads/build/adventure-club-app refs/heads/codex/r25-* refs/pull/2/head refs/pull/3/head
+29301138b40644a9f38973048834c656b497b1a9	refs/heads/build/adventure-club-app
+74e824b7f40296ee4789e47c36d012b1c1a5571a	refs/heads/codex/r25-1
+2737ee941484f7df4eaa525648643dad7015820f	refs/heads/codex/r25-2
+1a6d150061879c4782f9432b91793be9daabf097	refs/heads/codex/r25-3
+8d635c7590a2affa61368f41a272afe43f53dc25	refs/heads/codex/r25-4
+57b37be469569b909095172de0cd5bc392a755b8	refs/heads/main
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2	refs/pull/2/head
+512be6123f688b9cb82915f9d20aeadec6311198	refs/pull/3/head
+
+$ git ls-tree -r --name-only 57b37be -- club-app supabase netlify/functions scripts/store-functions
+exit=0
+
+$ curl --max-time 12 -sS -o /dev/null -w HTTP_CODE https://dustincourageous.com/
+curl: (56) CONNECT tunnel failed, response 403
+HTTP 000
+curl exit=56

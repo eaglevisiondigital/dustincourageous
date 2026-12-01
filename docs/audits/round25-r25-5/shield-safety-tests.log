@@ -1,0 +1,44 @@
+$ git apply --check shield-icons.patch on exact detached PR #2 archive
+exit=0
+$ git apply shield-icons.patch
+$ node --test tests/globalTemplate.test.mjs tests/approvedSkin.test.mjs tests/bookActions.test.mjs
+✔ locked approved skin is applied only to Kid View (1.572299ms)
+✔ kid navigation appears once in the working header (0.384339ms)
+✔ approved hero remains personalized and never embeds static test names or mock progress (0.407875ms)
+✔ only exact approved screenshot crops, not full screen pictures, are reused for artwork (2.711385ms)
+✔ approved three-shield hero art keeps its landscape ratio and cannot push greeting off-screen (0.371039ms)
+✔ approved sidebar scenic artwork is cropped without repeating child names (0.236977ms)
+✔ Book 1 cover uses natural proportions and selected child's greeting is dynamic (0.352852ms)
+✔ October 16 hero refinement is decoration behind dynamic text only (0.367133ms)
+✔ approved UI polish is included after the locked skin and never hardcodes a child (0.476067ms)
+✔ Book 1 coloring retains approved printable completion and removes outdated copy (0.599203ms)
+✔ Bookshelf adventure and companion content span full width without changing auth logic (4.684428ms)
+✔ single-card Bible screens and activity shield stay within the approved skin (0.387654ms)
+✔ Bible Devotionals and Kid Challenge modal retain approved blue contrast (0.29188ms)
+✔ Challenge approval copy follows the parent or guardian preference (0.19232ms)
+✔ founder-approved rail gradient and scenic fade remain decorative (0.328115ms)
+✔ challenge badge reflects real count and no fictional challenge filler (0.306442ms)
+✔ prayer spacing and hero crop stay faithful and accessible (0.208945ms)
+✔ completed cannot be downgraded by starting reading (1.543525ms)
+✔ adventure_completed cannot be downgraded by starting reading (0.193421ms)
+✔ book completion guards prior status and preserves start time (1.556785ms)
+✔ new reading progress does not overwrite a competing completion (0.34565ms)
+✔ unconfirmed book completion cannot return success (0.845354ms)
+✔ failed book lookup cannot send a write (0.308124ms)
+✔ full adventure requires true RPC response and saved completion (1.970789ms)
+✔ adventure reads scope both RPCs and reject missing summary (0.54386ms)
+✔ identity step verifies the child, source, and learned state (0.609529ms)
+✔ prayer completion preserves existing completion and verifies the saved record (0.39825ms)
+✔ unrecognized steps never report a successful save (0.260292ms)
+✔ QR invitation is display-only and never selects a household or child (2.829743ms)
+✔ one global version is used by all households and all children (1.085355ms)
+✔ parent shows household book access without requesting private book pages (0.490539ms)
+✔ QR flow retains real Auth, guardian PIN, and RLS-based family access (0.255265ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 189.094387

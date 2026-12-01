@@ -1,0 +1,78 @@
+$ git ls-tree -r 2737ee941484f7df4eaa525648643dad7015820f docs/audits/round25-r25-2/screenshots
+100644 blob f4604410001db3288743d7b6b93a85d323b5b811	docs/audits/round25-r25-2/screenshots/after-1440.png
+100644 blob a4ac8044933a68df1bb81893ddf65e04792f0034	docs/audits/round25-r25-2/screenshots/after-390.png
+100644 blob 1b3836c0add6e56807904830b176e76bda27b8f2	docs/audits/round25-r25-2/screenshots/after-hero-1440.png
+100644 blob b4501a8132601cb51049533582ee87c7ace7378f	docs/audits/round25-r25-2/screenshots/after-hero-390.png
+100644 blob 2c130652938fb1db3509bdce7b4c380436b62638	docs/audits/round25-r25-2/screenshots/before-1440.png
+100644 blob 1de7e253d9b4f6b3bb5657ac9ae22d40e84b167e	docs/audits/round25-r25-2/screenshots/before-390.png
+
+$ git show 2737ee941484f7df4eaa525648643dad7015820f:docs/audits/round25-r25-2/browser.log | rg HTTP and layout results
+before 1440px HTTP 200 http://127.0.0.1:43224/ template=dc-global-v1 profileCount=3 pageErrors=0
+after 1440px HTTP 200 http://127.0.0.1:43225/ template=dc-global-v1 profileCount=3 pageErrors=0
+PASS 1440px: three profiles per render use the shared Adventure Home; label order, native dimensions, and layout within 1 CSS pixel.
+before 390px HTTP 200 http://127.0.0.1:43224/ template=dc-global-v1 profileCount=3 pageErrors=0
+after 390px HTTP 200 http://127.0.0.1:43225/ template=dc-global-v1 profileCount=3 pageErrors=0
+PASS 390px: three profiles per render use the shared Adventure Home; label order, native dimensions, and layout within 1 CSS pixel.
+
+$ git grep -nF faith-courage-victory.webp <exact PR #2 and target> -- club-app/src/App.tsx
+ade4bb83ae8ad263c2d5dc783c1b171c1ec9e2e2:club-app/src/App.tsx:913:                    <img className="dc-approved-motto" src="/assets/approved-ui/faith-courage-victory.webp" alt="Faith. Courage. Victory." />
+29301138b40644a9f38973048834c656b497b1a9:club-app/src/App.tsx:905:                    <img className="dc-approved-motto" src="/assets/approved-ui/faith-courage-victory.webp" alt="Faith. Courage. Victory." />
+
+$ git show 1a6d150061879c4782f9432b91793be9daabf097:docs/audits/round25-r25-3/prayer-after.log | rg PASS or SQL exit
+NOTICE:  PASS prayer prompt save / literal "Dear God,": accepted
+NOTICE:  PASS devotional day save / literal "Dear God,": accepted
+NOTICE:  PASS Family Faith save / literal "Dear God,": accepted
+NOTICE:  PASS prayer prompt save / literal plus prayer body: accepted
+NOTICE:  PASS devotional day save / literal plus prayer body: accepted
+NOTICE:  PASS Family Faith save / literal plus prayer body: accepted
+NOTICE:  PASS prayer prompt save / lowercase "dear God,": rejected exact opening
+NOTICE:  PASS devotional day save / lowercase "dear God,": rejected exact opening
+NOTICE:  PASS Family Faith save / lowercase "dear God,": rejected exact opening
+NOTICE:  PASS prayer prompt save / upper-case "DEAR GOD,": rejected exact opening
+NOTICE:  PASS devotional day save / upper-case "DEAR GOD,": rejected exact opening
+NOTICE:  PASS Family Faith save / upper-case "DEAR GOD,": rejected exact opening
+NOTICE:  PASS prayer prompt save / double space "Dear  God,": rejected exact opening
+NOTICE:  PASS devotional day save / double space "Dear  God,": rejected exact opening
+NOTICE:  PASS Family Faith save / double space "Dear  God,": rejected exact opening
+NOTICE:  PASS prayer prompt save / space before comma "Dear God ,": rejected exact opening
+NOTICE:  PASS devotional day save / space before comma "Dear God ,": rejected exact opening
+NOTICE:  PASS Family Faith save / space before comma "Dear God ,": rejected exact opening
+NOTICE:  PASS prayer prompt save / leading space " Dear God,": rejected exact opening
+NOTICE:  PASS devotional day save / leading space " Dear God,": rejected exact opening
+NOTICE:  PASS Family Faith save / leading space " Dear God,": rejected exact opening
+NOTICE:  PASS prayer prompt save / embedded tab: rejected exact opening
+NOTICE:  PASS devotional day save / embedded tab: rejected exact opening
+NOTICE:  PASS Family Faith save / embedded tab: rejected exact opening
+NOTICE:  PASS prayer prompt save / leading tab: rejected exact opening
+NOTICE:  PASS devotional day save / leading tab: rejected exact opening
+NOTICE:  PASS Family Faith save / leading tab: rejected exact opening
+NOTICE:  PASS prayer prompt save / leading newline: rejected exact opening
+NOTICE:  PASS devotional day save / leading newline: rejected exact opening
+NOTICE:  PASS Family Faith save / leading newline: rejected exact opening
+NOTICE:  PASS prayer prompt save / nonbreaking space between words: rejected exact opening
+NOTICE:  PASS devotional day save / nonbreaking space between words: rejected exact opening
+NOTICE:  PASS Family Faith save / nonbreaking space between words: rejected exact opening
+NOTICE:  PASS prayer prompt save / missing comma "Dear God": rejected exact opening
+NOTICE:  PASS devotional day save / missing comma "Dear God": rejected exact opening
+NOTICE:  PASS Family Faith save / missing comma "Dear God": rejected exact opening
+NOTICE:  PASS prayer prompt save / different address "Dear Jesus,": rejected Jesus address
+NOTICE:  PASS devotional day save / different address "Dear Jesus,": rejected Jesus address
+NOTICE:  PASS Family Faith save / different address "Dear Jesus,": rejected Jesus address
+NOTICE:  PASS required prayer save / blank rejected: rejected exact opening
+NOTICE:  PASS optional devotional prayer remains omittable: accepted
+NOTICE:  PASS optional Family Faith draft prayer remains omittable: accepted
+NOTICE:  PASS launch theology check / literal prayers accepted
+NOTICE:  PASS preflight prayer_prompt / stored variant: prayer_opening (error)
+NOTICE:  PASS preflight devotional_series / stored variant: devotional_prayer_opening (error)
+NOTICE:  PASS preflight family_faith_guide / stored variant: family_prayer_opening (error)
+NOTICE:  PASS launch theology check / stored variants rejected
+Fixed SQL exit=0
+
+$ git show 1a6d150061879c4782f9432b91793be9daabf097:docs/audits/round25-r25-3/prayer-launch-regression.log | rg PASS or exit status
+Admin launch SQL exit=0
+
+$ git show 1a6d150061879c4782f9432b91793be9daabf097:docs/audits/round25-r25-3/club-tests.log | rg total counts and syntax exit
+ℹ tests 348
+ℹ pass 348
+ℹ fail 0
+Edge syntax exit=0
