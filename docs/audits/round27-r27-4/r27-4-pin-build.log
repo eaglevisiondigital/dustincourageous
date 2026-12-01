@@ -1,0 +1,9 @@
+$ git rev-parse HEAD
+91f436295b71418cff4cf538303a59e437826777
+$ npm ci --ignore-scripts --no-audit --no-fund --cache <temporary cache>
+npm warn deprecated @opentelemetry/sdk-trace-node@2.12.0: Use @opentelemetry/sdk-trace package
+npm warn deprecated @opentelemetry/sdk-trace-base@2.12.0: Use @opentelemetry/sdk-trace package
+
+added 52 packages in 3s
+$ COMMIT_REF=$(git rev-parse HEAD) node scripts/build-store-preview.cjs
+{"commit":"91f436295b71418cff4cf538303a59e437826777"}

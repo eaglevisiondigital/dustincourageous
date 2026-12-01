@@ -1,0 +1,68 @@
+$ sha256sum <current Round 27 bundle>
+82531fdb4359e09a7f537d64e8eb0c2475962bf1b9929d25116355035b650f77  /workspace/attachments/2383abdc-e230-4d92-8e04-e2430dde0c27/engineer-bundle-dustin-round27-20261201.md
+$ Verify standing assertions and separately re-read the current foundation intake
+Current bundle attests: no Dustin merchant account or VAR exists yet
+Current bundle attests: No NMI sandbox account exists under Eagle Vision Payments
+Current bundle attests: Credentials never transit chat
+| Authorized Eagle Vision Payments NMI sandbox account and hosted component compatibility | **NOT ARRIVED.** Merchant Side confirms account scope, Sale and recurring capabilities and the matching sandbox namespace. David enters the matched fields privately after confirmation. |
+| Approved payment scenarios, sanctioned methods and reconciliation lookup | **NOT ARRIVED.** David owns case approvals. Merchant Side supplies sanctioned methods, the lookup and its actor. |
+| First-Sale contract, linked-renewal method and applicable access | **NOT ARRIVED.** Merchant Side supplies the contract, method, lookup and mapping. David approves the method and arranges applicable access. Engineering's original-order and subscription linkage is pending a first authorized charge. |
+| Isolated shirt test quote | **NOT ARRIVED.** David owns the approved method and quote. |
+| Dustin Courageous merchant account and VAR under Eagle Vision Payments | **NOT ARRIVED.** Merchant Side owns setup. David's secure production entry and separate last live-switch word remain gated. |
+$ Test named process fields with Bash [[ -v "$field" ]] (presence only)
+DC_NMI_SANDBOX_MERCHANT_ID=ABSENT
+DC_NMI_SANDBOX_PRIVATE_API_KEY=ABSENT
+DC_NMI_SANDBOX_PUBLIC_TOKENIZATION_KEY=ABSENT
+DC_NMI_SANDBOX_ENABLED=ABSENT
+DC_NMI_MERCHANT_ID=ABSENT
+DC_NMI_PRIVATE_API_KEY=ABSENT
+DC_NMI_PUBLIC_TOKENIZATION_KEY=ABSENT
+DC_NMI_LIVE=ABSENT
+STORE_SHIPPING_METHOD=ABSENT
+STORE_SHIPPING_HANDLING_CENTS=ABSENT
+NETLIFY_AUTH_TOKEN=ABSENT
+NETLIFY_DEV=ABSENT
+$ Test local configuration path presence (metadata only)
+/workspace/dustincourageous
+  .env=ABSENT
+  .env.local=ABSENT
+  .env.development=ABSENT
+  .env.development.local=ABSENT
+  .netlify/state.json=ABSENT
+  netlify/config.json=ABSENT
+  .config/netlify/config.json=ABSENT
+/workspace/work/r27-4
+  .env=ABSENT
+  .env.local=ABSENT
+  .env.development=ABSENT
+  .env.development.local=ABSENT
+  .netlify/state.json=ABSENT
+  netlify/config.json=ABSENT
+  .config/netlify/config.json=ABSENT
+/workspace/work/r27-4-pin
+  .env=ABSENT
+  .env.local=ABSENT
+  .env.development=ABSENT
+  .env.development.local=ABSENT
+  .netlify/state.json=PRESENT
+  netlify/config.json=ABSENT
+  .config/netlify/config.json=ABSENT
+/workspace/work/r27-4-pr3
+  .env=ABSENT
+  .env.local=ABSENT
+  .env.development=ABSENT
+  .env.development.local=ABSENT
+  .netlify/state.json=ABSENT
+  netlify/config.json=ABSENT
+  .config/netlify/config.json=ABSENT
+/workspace/work/r27-4-scratch/local-profile
+  .env=ABSENT
+  .env.local=ABSENT
+  .env.development=ABSENT
+  .env.development.local=ABSENT
+  .netlify/state.json=ABSENT
+  netlify/config.json=PRESENT
+  .config/netlify/config.json=ABSENT
+Approved merchant channel, internal QA plan and hosted Functions secret store were outside the observed surfaces.
+The offline CLI used a separate profile created for this run and inherited only the fields shown in the invocation.
+No named credential value was read at any configuration destination.

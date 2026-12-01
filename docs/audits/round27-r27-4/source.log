@@ -1,0 +1,45 @@
+$ git remote get-url origin
+https://github.com/eaglevisiondigital/dustincourageous.git
+$ git ls-remote origin refs/heads/main refs/pull/3/head refs/heads/codex/r26-4 refs/heads/codex/r27-1
+9ecb5e799bf0761363014e372f9ad992daf6b5a3	refs/heads/codex/r26-4
+8d601c54a448cc86037c2f2e92c92f3f41fd9cf4	refs/heads/codex/r27-1
+57b37be469569b909095172de0cd5bc392a755b8	refs/heads/main
+512be6123f688b9cb82915f9d20aeadec6311198	refs/pull/3/head
+$ git rev-parse HEAD (R27-4 branch basis)
+57b37be469569b909095172de0cd5bc392a755b8
+$ git ls-tree -r --name-only HEAD -- <Store runtime and package paths> | wc -l
+0
+$ git rev-parse HEAD on pinned and PR #3 detached worktrees
+91f436295b71418cff4cf538303a59e437826777
+512be6123f688b9cb82915f9d20aeadec6311198
+$ git diff --exit-code <pack pin> <exact PR #3> -- <Store runtime and package paths>
+Code/package diff exit=0
+$ git diff -U0 <pack pin> <exact PR #3> -- netlify.toml
+diff --git a/netlify.toml b/netlify.toml
+index ac50a59..43a9e75 100644
+--- a/netlify.toml
++++ b/netlify.toml
+@@ -33,4 +32,0 @@
+-
+-[dev]
+-  publish = "store-preview-dist"
+-  functions = "scripts/store-functions"
+$ git diff --exit-code HEAD in both detached worktrees
+Both tracked source trees exact; diff exits=0
+$ Verify checked source quotes and retired Gift Box field
+91f436295b71418cff4cf538303a59e437826777:scripts/store-functions/store-preview/shipping.mjs:12:const giftBoxPerBoxCents = Object.freeze({ standard: 1500, priority: 2299, overnight: 4500 });
+91f436295b71418cff4cf538303a59e437826777:scripts/store-functions/store-preview/shipping.mjs:21:  const otherMethod = env('STORE_SHIPPING_METHOD')?.trim();
+91f436295b71418cff4cf538303a59e437826777:scripts/store-functions/store-preview/shipping.mjs:22:  const otherCents = centsFromConfig(env('STORE_SHIPPING_HANDLING_CENTS')?.trim());
+91f436295b71418cff4cf538303a59e437826777:scripts/store-functions/store-preview/shipping.mjs:26:    giftBoxPerBoxCents,
+91f436295b71418cff4cf538303a59e437826777:scripts/store-functions/store-preview/shipping.mjs:56:      cents: config.giftBoxPerBoxCents[giftBoxSelection] * boxQuantity,
+$ git grep for the retired Gift Box scalar on Store runtime and tests
+91f436295b71418cff4cf538303a59e437826777:scripts/store-functions/store-preview/store.test.mjs:110:  assert.deepEqual(readPolicy(key => ({ STORE_GIFT_BOX_SHIPPING_PER_BOX_CENTS: '456' })[key]), pendingPolicy);
+Retired Gift Box scalar references in Store runtime: 0. The one test proves this retired field does not affect policy.
+$ git diff --exit-code <pack pin> <exact PR #3> -- scripts/store-preview scripts/store-preview-walkthrough.mjs scripts/store-sandbox-preflight.mjs scripts/store-functions scripts/build-store-preview.cjs package.json package-lock.json
+Store browser, Function, preflight, build and package source diff exit=0
+$ diff -qr -x revision.json <pin build>/store-preview <PR #3 build>/store-preview
+Built Store subtree diff exit=0. The revision marker identifies each separate checkout.
+$ diff -qr -x revision.json <pin build> <PR #3 build> (marketing comparison)
+Files /workspace/work/r27-4-pin/store-preview-dist/books.html and /workspace/work/r27-4-pr3/store-preview-dist/books.html differ
+Files /workspace/work/r27-4-pin/store-preview-dist/index.html and /workspace/work/r27-4-pr3/store-preview-dist/index.html differ
+Full build diff exit=1; root marketing pages differ.

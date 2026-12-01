@@ -1,0 +1,11 @@
+$ cmp (R27-1 exact pack, R27-4 re-issued pack)
+cmp exit=0
+$ git hash-object for R27-1/R27-4 and prior committed pack
+69e4811de520b014cf1f4ea7fb59e1948fb0607f
+69e4811de520b014cf1f4ea7fb59e1948fb0607f
+69e4811de520b014cf1f4ea7fb59e1948fb0607f
+$ sha256sum for R27-1 and R27-4
+743e67c91f2a702022b5d93802bb4655663c9dfab0f7cf989539f7588f9f7e2d  /workspace/work/r27-1/docs/audits/round27-r27-1/activation-input-pack.md
+743e67c91f2a702022b5d93802bb4655663c9dfab0f7cf989539f7588f9f7e2d  /workspace/work/r27-4/docs/audits/round27-r27-4/activation-input-pack.md
+$ Count exact pack input rows in Sittings A / B / C
+Sitting A=5; Sitting B=10; Sitting C=5; payment pack total=20

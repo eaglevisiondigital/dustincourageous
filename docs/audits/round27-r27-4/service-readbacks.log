@@ -1,0 +1,7 @@
+$ Netlify get-project by site id (selected non-credential fields)
+{"id":"ef2fca5e-08b2-4c3d-960e-e5c2c4fad6be","name":"dustincourageous","current_deploy":{"state":"current","currentDeploy":{"id":"6aa23a457443fc00089deafe","state":"ready"}}}
+$ Netlify get-deploy by current deploy id (selected non-credential fields)
+{"id":"6aa23a457443fc00089deafe","state":"ready","context":"production","branch":"main","commit_ref":"57b37be469569b909095172de0cd5bc392a755b8","available_functions":[]}
+No functions deployed / No edge functions deployed
+$ GitHub get_pr_info PR #3 (selected metadata)
+{"number":3,"state":"open","merged":false,"draft":true,"base":"main","base_sha":"57b37be469569b909095172de0cd5bc392a755b8","head":"work/dustin-store-preview","head_sha":"512be6123f688b9cb82915f9d20aeadec6311198"}

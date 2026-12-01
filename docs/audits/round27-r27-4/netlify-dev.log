@@ -1,0 +1,28 @@
+⬥ No app server detected. Using simple static server
+⬥ Running static server from "r27-4-pin/store-preview-dist"
+⬥ Setting up local dev server
+
+⬥ Static server listening to 3999
+⬥ Edge functions are disabled. Run without the --internal-disable-edge-functions flag to enable them.
+
+   ╭──────────────────────── ⬥  ────────────────────────╮
+   │                                                    │
+   │   Local dev server ready: http://localhost:48893   │
+   │                                                    │
+   ╰────────────────────────────────────────────────────╯
+
+⬥ Loaded function store-preview
+(node:9372) [DEP0060] DeprecationWarning: The `util._extend` API is deprecated. Please use Object.assign() instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Request from 127.0.0.1: GET /api/store-preview
+Response with status 200 in 253 ms.
+Request from 127.0.0.1: GET /api/store-preview
+Response with status 200 in 161 ms.
+Request from 127.0.0.1: POST /api/store-preview
+Response with status 400 in 131 ms.
+Request from 127.0.0.1: POST /api/store-preview
+Response with status 400 in 136 ms.
+Request from 127.0.0.1: POST /api/store-preview
+Response with status 503 in 120 ms.
+Request from 127.0.0.1: GET /api/store-preview
+Response with status 200 in 167 ms.
