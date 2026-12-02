@@ -1,0 +1,55 @@
+{
+  "id": "TEST-c1535b3f-5254-4b99-933c-3d3c36f1dd8e",
+  "createdAt": "2026-11-29T21:09:08.672Z",
+  "synthetic": true,
+  "merchant": {
+    "legalName": "Dustin Courageous LLC",
+    "tradeName": "Dustin Courageous"
+  },
+  "currency": "USD",
+  "status": "payment_gated",
+  "payment": {
+    "status": "disabled",
+    "chargeCents": 0
+  },
+  "fulfillment": "disabled",
+  "contact": {
+    "name": "Preview Tester",
+    "email": "store-preview@example.com"
+  },
+  "shipping": {
+    "status": "pending_approval",
+    "method": "Gift Box shipping and handling",
+    "handlingAndShippingCents": null,
+    "components": [
+      {
+        "method": "Gift Box shipping and handling",
+        "cents": null
+      }
+    ],
+    "selection": "standard",
+    "address": {
+      "line1": "123 Example Street",
+      "city": "Example City",
+      "region": "TX",
+      "postalCode": "00000",
+      "country": "US"
+    }
+  },
+  "returnsPolicy": "All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.",
+  "totals": {
+    "merchandiseCents": 6999,
+    "monthlyCents": 0
+  },
+  "items": [
+    {
+      "sku": "GIFT-BOX",
+      "name": "No-Fear Gift Box",
+      "option": null,
+      "quantity": 1,
+      "unitCents": 6999,
+      "interval": null,
+      "shippable": true
+    }
+  ]
+}

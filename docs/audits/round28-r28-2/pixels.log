@@ -1,0 +1,5 @@
+faith 108x122 alpha {'clear': 8766, 'partial': 375, 'opaque': 4035} RGB differences {'clear': 0, 'partial': 0, 'opaque': 0}
+courage 108x122 alpha {'clear': 8318, 'partial': 419, 'opaque': 4439} RGB differences {'clear': 0, 'partial': 0, 'opaque': 0}
+victory 108x122 alpha {'clear': 8476, 'partial': 400, 'opaque': 4300} RGB differences {'clear': 0, 'partial': 0, 'opaque': 0}
+390px full Kid Adventure Home 390x2845: 1085397 pixels outside shield area identical. Change bounds=(33, 880, 278, 973).
+1440px full Kid Adventure Home 1440x1719: 2438160 pixels outside shield area identical. Change bounds=(319, 339, 624, 454).

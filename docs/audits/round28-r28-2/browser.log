@@ -1,0 +1,24 @@
+before 1440x960 HTTP 200 http://127.0.0.1:45282/ template=dc-global-v1 profiles=3 pageErrors=0
+rendered assets=[{"asset":"/assets/approved-ui/faith-courage-victory.webp","alt":"Faith. Courage. Victory.","w":324,"h":122}]
+local public art=["/assets/images/dc-shield.jpeg"]
+local API fixture endpoints=15 external requests blocked=[]
+shield crop=318x124 at 313,337
+hero context crop=1148x378 at 269,108
+after 1440x960 HTTP 200 http://127.0.0.1:45283/ template=dc-global-v1 profiles=3 pageErrors=0
+rendered assets=[{"asset":"/assets/approved-ui/faith-courage-victory-faith.png","alt":"Faith.","w":108,"h":122},{"asset":"/assets/approved-ui/faith-courage-victory-courage.png","alt":"Courage.","w":108,"h":122},{"asset":"/assets/approved-ui/faith-courage-victory-victory.png","alt":"Victory.","w":108,"h":122}]
+local public art=["/assets/images/dc-shield.jpeg"]
+local API fixture endpoints=15 external requests blocked=[]
+shield crop=318x124 at 313,337
+PASS 1440px geometry: hero, greeting, intro, shields and next section within 1 CSS pixel.
+before 390x844 HTTP 200 http://127.0.0.1:45282/ template=dc-global-v1 profiles=3 pageErrors=0
+rendered assets=[{"asset":"/assets/approved-ui/faith-courage-victory.webp","alt":"Faith. Courage. Victory.","w":324,"h":122}]
+local public art=["/assets/images/dc-shield.jpeg"]
+local API fixture endpoints=15 external requests blocked=[]
+shield crop=257x101 at 27,878
+hero context crop=366x457 at 12,540
+after 390x844 HTTP 200 http://127.0.0.1:45283/ template=dc-global-v1 profiles=3 pageErrors=0
+rendered assets=[{"asset":"/assets/approved-ui/faith-courage-victory-faith.png","alt":"Faith.","w":108,"h":122},{"asset":"/assets/approved-ui/faith-courage-victory-courage.png","alt":"Courage.","w":108,"h":122},{"asset":"/assets/approved-ui/faith-courage-victory-victory.png","alt":"Victory.","w":108,"h":122}]
+local public art=["/assets/images/dc-shield.jpeg"]
+local API fixture endpoints=15 external requests blocked=[]
+shield crop=257x101 at 27,878
+PASS 390px geometry: hero, greeting, intro, shields and next section within 1 CSS pixel.

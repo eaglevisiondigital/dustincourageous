@@ -1,0 +1,16 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+[build]
+command = "npm run build"
+publish = "dist"
+
+[context.production]
+  # Netlify can resolve this file from the configured club-app base directory.
+  ignore = "exit 0"
+  # Build hooks can bypass the ignore command. Fail before building Club assets.
+  command = "exit 1"
+
+[[redirects]]
+from = "/*"
+to = "/index.html"
+status = 200
