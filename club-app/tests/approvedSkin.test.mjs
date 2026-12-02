@@ -35,7 +35,7 @@ test("approved hero remains personalized and never embeds static test names or m
 });
 
 test("only exact approved screenshot crops, not full screen pictures, are reused for artwork", () => {
-  for (const name of ["home-hero-art.webp","adventure-sidebar-path.webp","faith-courage-victory.webp"]) {
+  for (const name of ["home-hero-art.webp","adventure-sidebar-path.webp"]) {
     const file = join(root, "public", "assets", "approved-ui", name);
     const bytes = readFileSync(file);
     assert.equal(bytes.toString("ascii", 0, 4), "RIFF");
@@ -43,15 +43,30 @@ test("only exact approved screenshot crops, not full screen pictures, are reused
     assert.ok(bytes.length > 5000 && bytes.length < 300000);
     assert.match(skin + source, new RegExp(name.replace(/\./g, '\\.')));
   }
+  const motto = source.slice(source.indexOf('<div className="dc-approved-motto">'), source.indexOf('<img className="dc-approved-hero-art"'));
+  const shields = [...motto.matchAll(/<img src="\/assets\/approved-ui\/(faith-courage-victory-\w+\.png)" width=\{108\} height=\{122\} alt="(\w+)\." \/>/g)];
+  assert.deepEqual(shields.map(([, , label]) => label), ["Faith", "Courage", "Victory"]);
+  assert.doesNotMatch(source, /faith-courage-victory\.webp/);
+  for (const [, name] of shields) {
+    const bytes = readFileSync(join(root, "public", "assets", "approved-ui", name));
+    assert.equal(bytes.toString("hex", 0, 8), "89504e470d0a1a0a");
+    assert.equal(bytes.readUInt32BE(16), 108);
+    assert.equal(bytes.readUInt32BE(20), 122);
+    assert.equal(bytes[25], 6, "PNG has an RGBA color channel");
+  }
 });
 
 
 test("approved three-shield hero art keeps its landscape ratio and cannot push greeting off-screen",()=>{
   const patch = skin.slice(skin.indexOf("/* Exact-reference Adventure Home visual correction: October 16, 2026 */"));
   assert.ok(patch.length > 500, "visual correction block present");
-  assert.match(patch, /\.kid-hero-motto img\.dc-approved-motto \{/);
+  assert.match(patch, /\.kid-hero-motto \.dc-approved-motto \{/);
+  assert.match(skin, /grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
   assert.match(patch, /aspect-ratio:\s*324\s*\/\s*122/);
-  assert.match(patch, /max-height:\s*115px/);
+  assert.match(patch, /\.kid-hero-motto \{\s*display:\s*block;\s*width:\s*min\(305px, 100%\)/);
+  assert.match(patch, /\.kid-adventure-hero \{\s*height:\s*auto;\s*min-height:\s*378px/);
+  assert.match(patch, /img\.dc-approved-hero-art \{\s*width:\s*auto;\s*max-width:\s*100%;\s*object-fit:\s*contain/);
+  assert.match(patch, /img\.dc-approved-hero-art \{\s*position:\s*relative;\s*grid-area:\s*1 \/ 1;\s*width:\s*100%;\s*height:\s*auto/);
   assert.match(patch, /overflow-wrap:\s*anywhere/);
   assert.match(patch, /\.kid-adventure-hero:before \{ display: none; \}/);
 });

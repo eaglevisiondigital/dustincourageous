@@ -1,5 +1,14 @@
 # Verified build state
 
+## December 1 Round 28 Adventure Home shields
+
+[Round 28 shield evidence](docs/audits/round28-r28-2/README.md) records the
+three original Faith, Courage and Victory shields with transparent
+backgrounds on isolated candidate `8c8fb40b234d243f2a1ff3cbde8d5dd9abf2e86b`.
+The desktop and mobile previews verified the shared template and unchanged
+pixels outside the shield region. All 348 Club tests, the Vite build and
+the Edge syntax check passed. Integration into the shared Club build is pending.
+
 ## November 29 Round 9 Club candidate
 
 [Round 9 Club and Store evidence](docs/audits/round9-r9-2/README.md) records

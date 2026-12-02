@@ -910,10 +910,14 @@ function FamilyPortal({
                   <h1><span>Hey, </span><span className="dc-approved-name">{selectedChild?.display_name}!</span></h1>
                   <p>Ready for today’s adventure? Grow stronger in faith, walk in courage, and keep moving toward victory.</p>
                   <div className="kid-hero-motto">
-                    <img className="dc-approved-motto" src="/assets/approved-ui/faith-courage-victory.webp" alt="Faith. Courage. Victory." />
+                    <div className="dc-approved-motto">
+                      <img src="/assets/approved-ui/faith-courage-victory-faith.png" width={108} height={122} alt="Faith." />
+                      <img src="/assets/approved-ui/faith-courage-victory-courage.png" width={108} height={122} alt="Courage." />
+                      <img src="/assets/approved-ui/faith-courage-victory-victory.png" width={108} height={122} alt="Victory." />
+                    </div>
                   </div>
                 </div>
-                <img className="dc-approved-hero-art" src="/assets/approved-ui/home-hero-art.webp" alt="Dustin Courageous and his friends on an adventure" />
+                <img className="dc-approved-hero-art" src="/assets/approved-ui/home-hero-art.webp" width={839} height={372} alt="Dustin Courageous and his friends on an adventure" />
               </section>
 
               {selectedChild && (
