@@ -16,7 +16,7 @@ const IMAGE_ALT = 'Dustin Courageous in his red cape with a foot resting on the 
 const FALLBACK_DESCRIPTION = 'Faith-filled books, gear, the Adventure Club, and free printable resources to help kids grow in faith, courage, and victory in Christ.';
 const START = '<!-- DUSTIN COURAGEOUS SOCIAL PREVIEW: START -->';
 const END = '<!-- DUSTIN COURAGEOUS SOCIAL PREVIEW: END -->';
-const SKIP = new Set(['.git', '.netlify', 'node_modules', 'scripts', 'tests']);
+const SKIP = new Set(['.git', '.netlify', 'node_modules', 'scripts', 'store-preview-dist', 'tests']);
 
 function decode(value) {
   return value.replace(/&(#x[0-9a-f]+|#\d+|amp|quot|apos|lt|gt|nbsp);/gi, (whole, token) => {

@@ -1,0 +1,15 @@
+{
+  "name": "dustin-courageous-store-preview",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test scripts/store-functions/store-preview/*.test.mjs"
+  },
+  "dependencies": {
+    "@netlify/blobs": "11.1.12"
+  },
+  "devDependencies": {
+    "@nmipayments/nmi-pay": "1.1.1",
+    "esbuild": "0.27.7"
+  }
+}

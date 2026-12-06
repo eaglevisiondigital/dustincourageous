@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Dustin Courageous Store preview for synthetic checkout testing.">
+  <title>Store Preview | Dustin Courageous</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="stylesheet" href="./store.css">
+  <script type="module" src="./store.mjs"></script>
+</head>
+<body class="store-page">
+  <header class="store-header">
+    <div class="container store-header-inner">
+      <a class="brand" href="/"><img src="/assets/images/dc-shield.jpeg" alt="">
+        <span class="brand-copy"><strong>Dustin<br>Courageous</strong></span>
+      </a>
+      <nav aria-label="Store"><a href="#catalog">Catalog</a><a href="#cart">Cart <span id="cart-count">0</span></a></nav>
+    </div>
+  </header>
+  <main class="container">
+    <section class="store-heading">
+      <h1 class="display">Dustin Courageous Store</h1>
+      <p>Preview checkout uses sample orders. Payments are disabled.</p>
+    </section>
+    <p id="load-status" role="status">Loading the preview catalog…</p>
+    <noscript><p>Enable JavaScript to use the preview catalog and checkout.</p></noscript>
+    <div class="store-layout" id="store-layout" hidden>
+      <section id="catalog" aria-label="Catalog"></section>
+      <aside class="store-cart" id="cart" aria-labelledby="cart-title">
+        <h2 id="cart-title">Your cart</h2>
+        <div id="cart-items"></div>
+        <div id="totals"></div>
+        <section id="prior-priority-attempt" hidden>
+          <p>Priority shipping is now available for one book. Check the status of your saved test order.</p>
+          <p id="prior-priority-reference"></p>
+          <p id="prior-priority-status" role="status"></p>
+          <button class="button" id="check-priority-attempt" type="button">Check saved test order</button>
+          <button class="button" id="replace-priority-attempt" type="button" hidden>Start a new test order with standard shipping</button>
+        </section>
+        <button class="button" id="review" type="button" disabled>Review test order</button>
+        <form id="checkout" hidden>
+          <h3 id="checkout-title" tabindex="-1">Review test order</h3>
+          <p>Checkout uses sample contact details and a sample address for physical items.</p>
+          <div id="shipping-options" hidden>
+            <label for="book-shipping">Book shipping</label>
+            <select id="book-shipping"></select>
+          </div>
+          <div id="gift-box-shipping-options" hidden>
+            <label for="gift-box-shipping">Gift Box shipping</label>
+            <select id="gift-box-shipping"></select>
+          </div>
+          <div class="store-policy" id="checkout-policy"></div>
+          <p>Live payment step is gated.</p>
+          <div id="sandbox-payment" hidden>
+            <p id="sandbox-payment-status" role="status"></p>
+            <div id="sandbox-fields"></div>
+          </div>
+          <div id="synthetic-payment" hidden>
+            <label for="payment-token">Synthetic payment outcome</label>
+            <select id="payment-token">
+              <option value="">Save at the payment gate</option>
+            </select>
+            <p>Test mode only. This step uses a sample token and never charges a card.</p>
+          </div>
+          <button class="button" id="save-synthetic" type="submit">Save synthetic order</button>
+          <button class="return-link" id="edit-cart" type="button">Edit cart</button>
+        </form>
+        <section id="receipt" aria-labelledby="receipt-title" hidden>
+          <h3 id="receipt-title" tabindex="-1">Payment is disabled</h3>
+          <p id="receipt-record">Synthetic order recorded.</p>
+          <p id="receipt-payment" hidden></p>
+          <p id="receipt-subscription" hidden></p>
+          <p id="receipt-policy" class="store-policy-text" hidden></p>
+          <button class="button" id="pay" type="button" disabled>Pay</button>
+          <button class="return-link" id="start-over" type="button">Start another test</button>
+        </section>
+        <p id="cart-status" role="status"></p>
+      </aside>
+    </div>
+  </main>
+  <footer class="container store-footer">Dustin Courageous LLC, DBA Dustin Courageous</footer>
+</body>
+</html>
