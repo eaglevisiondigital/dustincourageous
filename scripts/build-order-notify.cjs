@@ -19,13 +19,12 @@ function storeUrl(value) {
 function buildPage(html, destination) {
   if (html.includes('id="order-notify"')) return html;
   if (destination) {
-    html = html.replace(/<a class="button(?: ([^"]+))?"[^>]*>(Get Pre-Order Updates|Get Book #1 Updates)<\/a>/g,
+    html = html.replace(/<a class="button(?: ([^"]+))?"[^>]*>(Books on sale today|Get Book Updates|Get Book #1 Updates)<\/a>/g,
       (_, classes, text) => {
         const label = classes === 'small' ? 'Order Now' :
           text === 'Get Book #1 Updates' ? 'Order Book #1' : 'Buy the Book';
         return `<a class="button${classes ? ' ' + classes : ''}" data-order href="${destination}">${label}</a>`;
-      })
-      .replace('<div class="notice"><strong>Pre-order purchase link coming soon.</strong><br>Join the launch list below so you know the moment ordering opens.</div><br>', '');
+      });
   }
 
   // Preserve the individual href of any existing purchase link.
@@ -51,7 +50,7 @@ function build(preview) {
       count += (page.match(/<a\b[^>]*\bdata-order\b/g) || []).length;
     }
   }
-  console.log(`[order-notify] ${count} order links. ${destination ? 'Public link configured.' : 'Pre-order updates preserved.'}`);
+  console.log(`[order-notify] ${count} order links. ${destination ? 'Public link configured.' : 'Original links preserved.'}`);
 }
 
 if (require.main === module) build(process.argv.includes('--preview'));
