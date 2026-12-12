@@ -66,14 +66,27 @@ button,input,select,textarea{font:inherit}
 /* King's Kids Foster Care Project */
 .kings-kids{
   --navy:#1E2A4A;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  align-items:center;
+  gap:clamp(22px,3vw,44px);
   margin-top:clamp(20px,4vw,48px);
-  scroll-margin-top:120px;
-  padding:clamp(28px,4vw,44px) clamp(16px,4vw,40px);
+  scroll-margin-top:96px;
+  padding:clamp(16px,2.5vw,32px);
   background:#FBF6EC;
   border:1px solid #E7DCC3;
   border-radius:16px;
   text-align:center;
   text-wrap:balance;
+}
+.kings-kids img{width:100%;height:auto;border-radius:10px}
+.kings-kids-copy{max-width:46rem;justify-self:center}
+@media (min-width:861px){
+  .kings-kids:has(> img){grid-template-columns:43% minmax(0,1fr)}
+}
+@media (max-width:860px){
+  .kings-kids{padding-bottom:28px}
+  .kings-kids img{max-width:28rem;justify-self:center}
 }
 .kings-kids .eyebrow{
   /* Deepen the accent gold for small text on cream. */
@@ -100,8 +113,17 @@ button,input,select,textarea{font:inherit}
   line-height:1.15;
   text-transform:none;
 }
-.kings-kids p{max-width:46rem;margin:0 auto;font-size:clamp(1rem,1.5vw,1.125rem)}
+.kings-kids p{margin:0;font-size:clamp(1rem,1.5vw,1.125rem)}
 .kings-kids .muted{margin-top:10px;font-size:.9rem}
+.kings-kids .kings-kids-note{
+  grid-column:1/-1;
+  justify-self:center;
+  max-width:56rem;
+  padding-top:18px;
+  border-top:1px solid #E7DCC3;
+  color:#555;
+  font-size:.9rem;
+}
 .kings-kids a{
   display:inline-block;
   margin-top:22px;

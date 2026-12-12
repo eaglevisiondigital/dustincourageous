@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 'use strict';
 
-// Add server-delivered social preview metadata without changing page bodies.
+// Add social preview metadata and include the King's Kids artwork when supplied.
 // Keep marked Book One prices in sync with the catalog. Other products and shipping are independent.
 const fs = require('node:fs');
 const path = require('node:path');
@@ -11,6 +11,7 @@ const bookPrices = require('../shared/book-one-prices-cents.json');
 const ROOT = path.resolve(__dirname, '..');
 const ORIGIN = 'https://dustincourageous.com';
 const IMAGE_NAME = 'dustin-courageous-share-v1.jpg';
+const KINGS_KIDS_IMAGE = 'assets/images/marketing-kingskids-book1.png';
 const IMAGE_URL = `${ORIGIN}/${IMAGE_NAME}`;
 const IMAGE_SHA256 = '6056aca7cd5eac56188f5c5c6c77eef7d80a6d2a1fe8b76e49116be07edf2c30';
 const IMAGE_ALT = 'Dustin Courageous in his red cape with a foot resting on the defeated cartoon devil, beside the words No Fear Here! Faith. Courage. Victory.';
@@ -149,6 +150,10 @@ function main() {
   const updates = pages.map(file => {
     const rel = path.relative(ROOT, file).split(path.sep).join('/');
     let html = applyPricing(fs.readFileSync(file, 'utf8'));
+    if (rel === 'index.html' && fs.existsSync(path.join(ROOT, KINGS_KIDS_IMAGE))) {
+      html = html.replace("<!-- King's Kids artwork -->",
+        `<img src="${KINGS_KIDS_IMAGE}" width="1254" height="1254" loading="lazy" alt="Dustin Courageous and the No-Fear Secret book cover. Sow a book into the life of a foster child.">`);
+    }
     if (hasApprovedImage) html = apply(html, rel, rewrites);
     return [file, html];
   });
