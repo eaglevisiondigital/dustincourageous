@@ -63,6 +63,57 @@ button,input,select,textarea{font:inherit}
 .hero-mobile-bottom{padding:16px 0 4px}
 .hero-mobile-bottom p{margin:0 auto;color:#ddd;max-width:34rem;font-size:1rem}
 
+/* King's Kids Foster Care Project */
+.kings-kids{
+  --navy:#1E2A4A;
+  margin-top:clamp(20px,4vw,48px);
+  scroll-margin-top:120px;
+  padding:clamp(28px,4vw,44px) clamp(16px,4vw,40px);
+  background:#FBF6EC;
+  border:1px solid #E7DCC3;
+  border-radius:16px;
+  text-align:center;
+  text-wrap:balance;
+}
+.kings-kids .eyebrow{
+  /* Deepen the accent gold for small text on cream. */
+  color:#906922;
+  font-size:.8rem;
+  font-weight:800;
+  letter-spacing:.12em;
+}
+@media (min-width:520px){
+  .kings-kids .eyebrow::before,.kings-kids .eyebrow::after{
+    content:"";
+    display:inline-block;
+    width:28px;
+    margin:0 14px;
+    border-top:1px solid #D8AA3C;
+    vertical-align:middle;
+  }
+}
+.kings-kids h2{
+  margin:12px 0 16px;
+  color:var(--navy);
+  font-size:clamp(1.9rem,4vw,2.75rem);
+  font-weight:400;
+  line-height:1.15;
+  text-transform:none;
+}
+.kings-kids p{max-width:46rem;margin:0 auto;font-size:clamp(1rem,1.5vw,1.125rem)}
+.kings-kids .muted{margin-top:10px;font-size:.9rem}
+.kings-kids a{
+  display:inline-block;
+  margin-top:22px;
+  padding:12px 30px;
+  border-radius:999px;
+  background:var(--navy);
+  color:white;
+  font-weight:700;
+}
+.kings-kids a:hover{background:#2D406C}
+.kings-kids a:focus-visible{outline:3px solid #B8862B;outline-offset:4px}
+
 /* Mobile-only values */
 .mobile-pillars{display:none;background:#080808;color:white;border-top:1px solid #242424;border-bottom:1px solid #242424}
 .mobile-pillar-grid{display:grid;grid-template-columns:1fr 1fr}
@@ -204,6 +255,7 @@ textarea{min-height:130px;resize:vertical}
   .hero-actions{padding:14px 0 16px}
   .hero-actions-inner{display:grid;grid-template-columns:1fr;gap:10px}
   .hero-actions .button{width:100%;min-width:0}
+  .kings-kids{margin-bottom:20px}
   .mobile-pillars{display:block}
   .mobile-pillar-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .display,.mobile-pillar,.resource{overflow-wrap:anywhere}
