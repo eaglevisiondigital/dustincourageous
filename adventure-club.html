@@ -4,10 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Adventure Club | Dustin Courageous</title>
-  <meta name="description" content="The Dustin Courageous Adventure Club — biblical truth, bold courage, big adventures.">
+  <meta name="description" content="The Adventure Club launches December 31. Explore Bible Basecamp, faith challenges and new adventures with Dustin. Sign up for a launch email.">
   <link rel="icon" type="image/x-icon" href="/dc-shield-favicon-v23-2.ico?v=20260801-232">
 <link rel="alternate icon" href="/favicon.ico?v=20260801-232"><link rel="shortcut icon" type="image/x-icon" href="/dc-shield-favicon-v23-2.ico?v=20260801-232"><link rel="icon" type="image/png" sizes="32x32" href="/dc-shield-favicon-v23-2-32.png?v=20260801-232"><link rel="apple-touch-icon" sizes="180x180" href="/dc-shield-apple-touch-v23-2.png?v=20260801-232"><link rel="manifest" href="/site.webmanifest?v=20260801-v23-1"><meta name="theme-color" content="#050505">
   <link rel="stylesheet" href="assets/css/styles.css?v=20260731-v5">
+  <link rel="stylesheet" href="assets/css/adventure-club.css">
 </head>
 <body class="adventure-club-page">
 <header class="site-header">
@@ -28,36 +29,114 @@
           <strong>Bold Courage.</strong>
           <span>Big Adventures.</span>
         </h1>
-        <p>Helping kids know who they are in Christ, walk in courage, and discover God's purpose.</p>
-        <div class="adventure-hero-actions">
-          <a class="button" href="meet-dustin.html">Meet Dustin</a>
-          <a class="button outline" href="books.html">Our Books</a>
-        </div>
       </div>
-      <div class="adventure-hero-visual"><img src="assets/images/adventure-club-hero-CLEAN-FINAL.png?v=20260731-final" alt="Dustin Courageous and friends running through a glowing cave for the Adventure Club" fetchpriority="high"></div>
-    </div>
-  </section>
+      <div class="adventure-hero-visual">
+        <img src="assets/images/adventure-club-hero-CLEAN-FINAL.png?v=20260731-final" alt="Dustin Courageous and friends running through a glowing cave for the Adventure Club" fetchpriority="high" width="1254" height="1254">
+      </div>
 
-  <section class="adventure-signup-section" id="reserve">
-    <div class="container">
-      <div class="adventure-signup-shell">
-        <div class="adventure-signup-copy">
-          <div class="adventure-coming">Something Big Is Coming...</div>
-          <h2 class="adventure-club-heading"><span>The Dustin Courageous™</span><strong>Adventure Club</strong></h2>
-          <p>A future members-only experience where courageous kids can grow in faith, take on challenges, learn God's Word, earn rewards, and join Dustin on new adventures.</p>
-          <p class="adventure-reserve"><strong>Reserve your child's spot now.</strong> All communication goes through the parent or guardian.</p>
-          <p>We’ll email you when new Dustin Courageous books come out and when the Dustin Courageous Adventure Club goes live.</p>
-        </div>
-
+      <div class="club-launch" id="notify">
+        <h2 class="display" id="club-launch-title">The Adventure Club launches <span>December 31</span></h2>
+        <p>We'll email you when new Dustin Courageous books come out and when the Dustin Courageous Adventure Club goes live.</p>
         <div class="adventure-signup-form">
-          <form name="adventure-club-page" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+          <form name="adventure-club-page" method="POST" data-netlify="true" netlify-honeypot="bot-field" aria-labelledby="club-launch-title">
             <input type="hidden" name="form-name" value="adventure-club-page">
             <p hidden><label>Don't fill this out: <input name="bot-field"></label></p>
             <div class="form-grid">
-              <div class="field"><label>Parent / Guardian Name</label><input required name="parent-name" autocomplete="name"></div>
-              <div class="field"><label>Email Address</label><input required type="email" name="email" autocomplete="email"></div>
-              <div class="field"><label>Child's First Name</label><input name="child-first-name" autocomplete="off"></div>
-              <div class="field"><label>Child's Age</label><input name="child-age" inputmode="numeric" autocomplete="off"></div>
+              <div class="field"><label for="notify-parent-name">Parent / Guardian Name</label><input id="notify-parent-name" required name="parent-name" autocomplete="name"></div>
+              <div class="field"><label for="notify-email">Email Address</label><input id="notify-email" required type="email" name="email" autocomplete="email"></div>
+              <div class="field"><label for="notify-child-first-name">Child's First Name</label><input id="notify-child-first-name" name="child-first-name" autocomplete="off"></div>
+              <div class="field"><label for="notify-child-age">Child's Age</label><input id="notify-child-age" name="child-age" inputmode="numeric" autocomplete="off"></div>
+            </div>
+            <label class="checkline adventure-consent"><input required type="checkbox" name="parent-consent" value="yes"><span>I am the parent/guardian and want to receive Dustin Courageous book, product, and Adventure Club updates.</span></label>
+            <button class="button adventure-reserve-button" type="submit">Reserve My Child's Spot</button>
+            <p class="form-note">We do not ask children for an email address. Updates are sent to the parent/guardian.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section club-inside" aria-labelledby="inside-title">
+    <div class="container">
+      <div class="eyebrow">Dustin Courageous™ Adventure Club</div>
+      <h2 class="display" id="inside-title">What’s inside</h2>
+      <p>Kids discover who they are in Christ and put their faith into action at home and at school.</p>
+      <a class="club-home-preview" href="assets/images/adventure-club-kids-home-approved-20261128.png" target="_blank" rel="noopener">
+        <img src="assets/images/adventure-club-kids-home-approved-20261128.png" width="1672" height="941" loading="lazy" decoding="async"
+             alt="Adventure Club home screen with Dustin and friends, a book in progress, a Power Verse, and today’s adventures.">
+        <span>View the full-size home screen in a new tab</span>
+      </a>
+      <ul class="club-features">
+        <li>
+          <span class="pillar-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M32 4 54 12v18c0 14-8.8 24-22 30C18.8 54 10 44 10 30V12L32 4Z"/><path d="M32 17v25M22 29h20"/></svg></span>
+          <h3 class="display">Faith challenges &amp; missions</h3>
+          <p>Choose a courage mission, like saying hello to someone new or praying out loud.</p>
+        </li>
+        <li>
+          <span class="pillar-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M32 16Q20 7 6 11v39q14-4 26 5 12-9 26-5V11q-14-4-26 5v39M13 23q6-1 12 2m-12 8q6-1 12 2m14-10q6-3 12-2M39 35q6-3 12-2"/></svg></span>
+          <h3 class="display">Bible Basecamp</h3>
+          <p>Learn God’s Word one Power Verse at a time. Say it aloud and explore what it means.</p>
+        </li>
+        <li>
+          <span class="pillar-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M17 8h30v14c0 10-6 18-15 18s-15-8-15-18V8Zm0 6H6q0 18 15 18m26-18h11q0 18-15 18M32 40v10m-13 7h26l-4-7H23Z"/></svg></span>
+          <h3 class="display">Earn rewards</h3>
+          <p>Earn stars for weekly challenges and see your badges in the Trophy Room.</p>
+        </li>
+        <li>
+          <span class="pillar-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26"/><path d="m46 18-9 19-19 9 9-19Z M27 27l10 10"/></svg></span>
+          <h3 class="display">New adventures with Dustin</h3>
+          <p>Join Dustin and his friends as they trust God and face their fears.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="section club-details">
+    <div class="container content-grid">
+      <section aria-labelledby="memberships-title">
+        <div class="eyebrow">Memberships</div>
+        <h2 class="display" id="memberships-title">Free and Premium</h2>
+        <p>Start with the free version or choose a Premium membership.</p>
+        <dl class="club-prices">
+          <div><dt>Child</dt><dd><strong>$9.99</strong>/month</dd></div>
+          <div><dt>Family</dt><dd><strong>$19.99</strong>/month</dd></div>
+          <div><dt>Ministry &amp; Homeschool</dt><dd><strong>$49</strong>/month</dd></div>
+        </dl>
+      </section>
+      <section aria-labelledby="family-title">
+        <div class="eyebrow">For parents &amp; guardians</div>
+        <h2 class="display" id="family-title">Family Hub</h2>
+        <p>Keep up with the whole family in one place.</p>
+        <ul class="list-check">
+          <li>Manage every child with one parent login.</li>
+          <li>See each child’s progress and celebrate their rewards.</li>
+          <li>All communication goes through the parent or guardian.</li>
+        </ul>
+      </section>
+      <aside class="notice club-gift" aria-labelledby="club-gift-title">
+        <h3 class="display" id="club-gift-title">A place in the Club for life</h3>
+        <p>Every child in foster care who receives a book through the King’s Kids Foster Care Project also gets a code for <strong>free lifetime access</strong> to the Dustin Courageous Adventure Club.</p>
+      </aside>
+    </div>
+  </div>
+
+  <section class="adventure-signup-section" id="reserve" aria-labelledby="reserve-title">
+    <div class="container">
+      <div class="adventure-signup-shell">
+        <div class="adventure-signup-copy">
+          <div class="eyebrow">Adventure Club</div>
+          <h2 class="adventure-club-heading" id="reserve-title"><span>Reserve your</span><strong>child’s spot</strong></h2>
+          <p class="adventure-reserve">We'll email you when new Dustin Courageous books come out and when the Dustin Courageous Adventure Club goes live.</p>
+        </div>
+        <div class="adventure-signup-form">
+          <form name="adventure-club-page" method="POST" data-netlify="true" netlify-honeypot="bot-field" aria-labelledby="reserve-title">
+            <input type="hidden" name="form-name" value="adventure-club-page">
+            <p hidden><label>Don't fill this out: <input name="bot-field"></label></p>
+            <div class="form-grid">
+              <div class="field"><label for="reserve-parent-name">Parent / Guardian Name</label><input id="reserve-parent-name" required name="parent-name" autocomplete="name"></div>
+              <div class="field"><label for="reserve-email">Email Address</label><input id="reserve-email" required type="email" name="email" autocomplete="email"></div>
+              <div class="field"><label for="reserve-child-first-name">Child's First Name</label><input id="reserve-child-first-name" name="child-first-name" autocomplete="off"></div>
+              <div class="field"><label for="reserve-child-age">Child's Age</label><input id="reserve-child-age" name="child-age" inputmode="numeric" autocomplete="off"></div>
             </div>
             <label class="checkline adventure-consent"><input required type="checkbox" name="parent-consent" value="yes"><span>I am the parent/guardian and want to receive Dustin Courageous book, product, and Adventure Club updates.</span></label>
             <button class="button adventure-reserve-button" type="submit">Reserve My Child's Spot</button>

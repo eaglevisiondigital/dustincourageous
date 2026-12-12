@@ -1,0 +1,170 @@
+/* Match the condensed headings while Anton loads. */
+@font-face {
+  font-family: "Club title fallback";
+  src: local("Arial Bold"), local("Liberation Sans Bold"), local("Roboto Bold");
+  size-adjust: 64%;
+}
+.adventure-main :is(.display, .adventure-hero-title, .adventure-club-heading) {
+  font-family: Anton, Impact, "Club title fallback", sans-serif;
+}
+
+/* Keep the cave and the launch signup together on wide screens. */
+.adventure-hero-grid {
+  grid-template-columns: minmax(0, 43fr) minmax(0, 57fr);
+  column-gap: 20px;
+}
+.adventure-hero-copy {
+  padding: 34px 0 24px;
+  background: none;
+}
+.adventure-hero-title {
+  font-size: clamp(3rem, 5.5vw, 4.8rem);
+  line-height: 1.04;
+  margin: 0;
+}
+.adventure-hero-visual {
+  grid-area: 1 / 2 / 3 / 3;
+  align-self: center;
+  width: 100%;
+  min-height: 0;
+  aspect-ratio: 1;
+}
+.adventure-hero-visual img {
+  object-fit: contain;
+  min-height: 0;
+}
+.adventure-hero-visual::after {
+  background: linear-gradient(90deg, #050505, transparent 14%, transparent 96%, #050505),
+              linear-gradient(0deg, #050505, transparent 12%, transparent 90%, #050505);
+}
+.club-launch {
+  padding: 22px 0 38px;
+  border-top: 2px solid var(--yellow);
+}
+.club-launch h2 {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.3vw, 1.85rem);
+  line-height: 1.2;
+  font-weight: 400;
+  text-wrap: balance;
+}
+.club-launch h2 span { color: var(--yellow); white-space: nowrap; }
+.club-launch > p { margin: 6px 0 18px; color: #eee; }
+.club-launch .adventure-signup-form { padding: 0; border: 0; background: none; }
+.adventure-signup-form .field { min-width: 0; }
+.adventure-signup-form input:not([type=checkbox]) { min-height: 46px; padding-block: 9px; }
+.adventure-consent input { flex: none; width: 18px; height: 18px; accent-color: var(--red); }
+.adventure-reserve-button { width: 100%; min-width: 0; }
+.adventure-signup-form .form-note { color: #bdbdbd; }
+.adventure-signup-form :focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+.adventure-signup-section, .club-launch, .adventure-signup-form input { scroll-margin-top: 100px; }
+
+.club-inside { background: #101010; text-align: center; }
+.club-inside h2 + p { margin: 0 auto; max-width: 40em; color: #ddd; text-wrap: balance; }
+.club-inside .eyebrow, .adventure-signup-copy .eyebrow { color: var(--yellow); }
+.club-inside h2, .club-details h2 {
+  margin: 10px 0 16px;
+  font-size: clamp(2.4rem, 4.2vw, 3.65rem);
+  line-height: 1.05;
+}
+.club-home-preview {
+  display: block;
+  max-width: 1080px;
+  margin: 32px auto 0;
+  color: var(--yellow);
+  font-size: .875rem;
+  font-weight: 700;
+}
+.club-home-preview img { width: 100%; height: auto; margin-bottom: 12px; box-shadow: var(--shadow); }
+.club-home-preview span { text-decoration: underline; text-underline-offset: 3px; }
+.club-home-preview:hover { color: white; }
+.club-home-preview:focus-visible { outline: 3px solid var(--yellow); outline-offset: 5px; }
+.club-features {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 42px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.club-features li { padding: 0 clamp(10px, 5vw - 40px, 22px); }
+.club-features li + li { border-left: 1px solid #343434; }
+.club-features .pillar-icon { margin: 0 auto 18px; width: 52px; height: 52px; }
+.club-features .display { font-size: clamp(1.12rem, 1.66vw, 1.34rem); line-height: 1.2; font-weight: 400; }
+.club-features p { font-size: .95rem; color: #ddd; margin: 10px 0 0; text-wrap: pretty; }
+
+.club-details { color: var(--ink); background: #f7f7f5; }
+.club-details .content-grid { align-items: start; column-gap: 10%; }
+.club-details p { margin: 0; max-width: 32em; }
+.club-prices, .club-details .list-check { margin: 22px 0 0; }
+.club-prices div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid #d9d9d9;
+  padding: 10px 0;
+}
+.club-prices dt { font-weight: 800; }
+.club-prices dd { margin: 0; font-size: .9rem; }
+.club-prices strong { font-size: 1.3rem; color: var(--red); }
+.club-details .list-check li { margin: 14px 0; }
+.club-details .list-check li::before { color: var(--red); }
+.club-gift { grid-column: 1 / -1; padding: clamp(20px, 3vw, 32px); }
+.club-gift .display {
+  color: var(--red-dark);
+  font-size: clamp(1.3rem, 6.85vw, 1.65rem);
+  line-height: 1.15;
+  margin: 0 0 8px;
+  text-wrap: balance;
+}
+.club-gift p { max-width: 64em; }
+.adventure-signup-section { padding: 64px 0 24px; }
+.adventure-signup-copy { display: flex; flex-direction: column; justify-content: center; }
+.adventure-club-heading { margin: 16px 0; gap: 6px; }
+.adventure-signup-copy .adventure-reserve { margin: 0; max-width: 25em; }
+
+@media (max-width: 1000px) {
+  .adventure-hero-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .adventure-hero-visual { grid-area: 1 / 2; }
+  .adventure-hero-copy { text-align: left; align-items: start; }
+  .adventure-hero-title { font-size: 6.5vw; }
+  .club-launch { grid-column: 1 / -1; }
+  .club-launch h2 { font-size: 2rem; }
+  .club-features { grid-template-columns: 1fr 1fr; gap: 34px 0; }
+  .club-features .display { font-size: 1.38rem; }
+  .club-features li:nth-child(odd) { border-left: 0; }
+  .club-details .content-grid { grid-template-columns: 1fr 1fr; column-gap: 6%; }
+  .adventure-signup-shell { max-width: 720px; margin: auto; }
+}
+@media (max-width: 680px) {
+  .adventure-hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .adventure-hero-copy { text-align: center; align-items: center; padding: 24px 0 0; }
+  .adventure-hero-title { font-size: clamp(2.3rem, 11.5vw, 3.35rem); margin-bottom: 8px; }
+  .adventure-hero-visual {
+    grid-area: auto;
+    width: min(100%, 350px);
+    max-width: max(220px, 42svh);
+    justify-self: center;
+  }
+  .club-launch { padding-top: 18px; }
+  .club-launch h2, .club-launch > p { text-align: center; }
+  .club-launch h2 { font-size: clamp(1.45rem, 6.6vw, 2rem); }
+  .club-launch h2 span { display: block; font-size: 1.4em; }
+  .club-launch > p { font-size: .93rem; text-wrap: balance; }
+  .adventure-reserve-button { padding-inline: 10px; font-size: .95rem; }
+  .club-inside .eyebrow { text-wrap: balance; }
+  .club-inside, .club-details { padding: 44px 0; }
+  .club-features { grid-template-columns: 1fr; gap: 26px; margin-top: 30px; text-align: left; }
+  .club-features li { display: grid; grid-template-columns: auto 1fr; column-gap: 16px; padding: 0; }
+  .club-features li + li { border-left: 0; }
+  .club-features .pillar-icon { grid-row: span 2; width: 44px; height: 44px; margin: 0; }
+  .club-features .display { font-size: clamp(1.15rem, 5.35vw, 1.38rem); margin: 0; }
+  .club-features p { margin-top: 5px; }
+  .club-details .content-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .club-gift { grid-row: 2; }
+  .club-prices dt { font-size: .93rem; }
+  .club-prices dd { flex: none; }
+  .club-prices strong { font-size: 1.15rem; }
+  .adventure-signup-section { padding-top: 36px; }
+  .adventure-signup-copy, .adventure-signup-form { padding-inline: 18px; }
+}
