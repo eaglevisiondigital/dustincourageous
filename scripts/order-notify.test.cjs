@@ -60,6 +60,10 @@ test("King's Kids keeps its artwork, gift prices and direct links through the or
   const section = banner(home);
   assert.ok(section);
   assert.equal(banner(buildPage(home, destination)), section);
+  const intro = section.split('<ul class="kings-kids-choices"')[0];
+  assert.ok(intro.includes("Your gift covers it all: the book, printing, handling, and shipping wherever it's needed to put it in a child's hands. Nothing extra is charged."));
+  assert.ok(intro.includes('Every child who receives a book also receives a code for free lifetime access to the Dustin Courageous Adventure Club.'));
+  assert.ok(intro.includes('Books are hand-delivered to local foster children.'));
   const image = 'assets/images/marketing-kingskids-book1.png';
   assert.ok(section.includes(`src="${image}"`) && fs.existsSync(path.join(root, image)));
   const gifts = Array.from(section.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g), match => match[1]);

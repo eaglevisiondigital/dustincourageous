@@ -111,6 +111,8 @@ button,input,select,textarea{font:inherit}
   text-transform:none;
 }
 .kings-kids p{margin:0;font-size:clamp(1rem,1.5vw,1.125rem)}
+.kings-kids-copy p+p{margin-top:16px}
+.kings-kids-club{color:var(--navy);font-weight:600}
 .kings-kids .muted{margin-top:10px;font-size:.9rem}
 .kings-kids-choices{
   grid-column:1/-1;
