@@ -67,6 +67,18 @@
   font-size: clamp(2.4rem, 4.2vw, 3.65rem);
   line-height: 1.05;
 }
+.club-home-preview {
+  display: block;
+  max-width: 1080px;
+  margin: 32px auto 0;
+  color: var(--yellow);
+  font-size: .875rem;
+  font-weight: 700;
+}
+.club-home-preview img { width: 100%; height: auto; margin-bottom: 12px; box-shadow: var(--shadow); }
+.club-home-preview span { text-decoration: underline; text-underline-offset: 3px; }
+.club-home-preview:hover { color: white; }
+.club-home-preview:focus-visible { outline: 3px solid var(--yellow); outline-offset: 5px; }
 .club-features {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -81,7 +93,7 @@
 .club-features p { font-size: .95rem; color: #ddd; margin: 10px 0 0; text-wrap: pretty; }
 
 .club-details { color: var(--ink); background: #f7f7f5; }
-.club-details .content-grid { align-items: start; gap: 10%; }
+.club-details .content-grid { align-items: start; column-gap: 10%; }
 .club-details p { margin: 0; max-width: 32em; }
 .club-prices, .club-details .list-check { margin: 22px 0 0; }
 .club-prices div {
@@ -97,6 +109,15 @@
 .club-prices strong { font-size: 1.3rem; color: var(--red); }
 .club-details .list-check li { margin: 14px 0; }
 .club-details .list-check li::before { color: var(--red); }
+.club-gift { grid-column: 1 / -1; padding: clamp(20px, 3vw, 32px); }
+.club-gift .display {
+  color: var(--red-dark);
+  font-size: clamp(1.3rem, 6.85vw, 1.65rem);
+  line-height: 1.15;
+  margin: 0 0 8px;
+  text-wrap: balance;
+}
+.club-gift p { max-width: 64em; }
 .adventure-signup-section { padding: 64px 0 24px; }
 .adventure-signup-copy { display: flex; flex-direction: column; justify-content: center; }
 .adventure-club-heading { margin: 16px 0; gap: 6px; }
@@ -112,7 +133,7 @@
   .club-features { grid-template-columns: 1fr 1fr; gap: 34px 0; }
   .club-features .display { font-size: 1.38rem; }
   .club-features li:nth-child(odd) { border-left: 0; }
-  .club-details .content-grid { grid-template-columns: 1fr 1fr; gap: 6%; }
+  .club-details .content-grid { grid-template-columns: 1fr 1fr; column-gap: 6%; }
   .adventure-signup-shell { max-width: 720px; margin: auto; }
 }
 @media (max-width: 680px) {
@@ -140,6 +161,7 @@
   .club-features .display { font-size: clamp(1.15rem, 5.35vw, 1.38rem); margin: 0; }
   .club-features p { margin-top: 5px; }
   .club-details .content-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .club-gift { grid-row: 2; }
   .club-prices dt { font-size: .93rem; }
   .club-prices dd { flex: none; }
   .club-prices strong { font-size: 1.15rem; }
