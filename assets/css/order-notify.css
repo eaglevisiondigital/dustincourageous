@@ -1,0 +1,120 @@
+/* Uses the site's Adventure Club artwork, type, colors, form fields and buttons. */
+@font-face {
+  font-family:"Order title fallback";
+  src:local("Arial Bold"), local("Liberation Sans Bold"), local("Roboto Bold");
+  size-adjust:70%;
+}
+body:has(#order-notify[open]) { overflow:hidden }
+#order-notify {
+  width:min(490px,calc(100% - 24px));
+  max-width:none;
+  max-height:calc(100vh - 24px);
+  max-height:calc(100dvh - 24px);
+  padding:0;
+  border:2px solid #e5bd00;
+  border-radius:12px;
+  background:var(--black);
+  color:white;
+  box-shadow:0 20px 70px rgba(0,0,0,.5);
+  overscroll-behavior:contain;
+}
+#order-notify:not([open]) { display:none }
+#order-notify::backdrop { background:rgba(0,0,0,.74); backdrop-filter:blur(4px) }
+.order-banner {
+  position:relative;
+  display:flex;
+  align-items:center;
+  min-height:clamp(116px,33vw,158px);
+  padding:22px 6% 12px;
+  background:linear-gradient(0deg,var(--black),transparent 22%),
+    linear-gradient(90deg,var(--black) 26%,rgba(7,7,7,.87) 43%,transparent 68%),
+    url('/.netlify/images?url=/assets/images/adventure-club-hero-approved-final-v4.png&w=620&fm=webp&q=85') right 6% / 58% auto no-repeat;
+}
+#order-title {
+  font-family:Anton,Impact,"Order title fallback",sans-serif;
+  margin:0;
+  font-weight:400;
+  font-size:clamp(1.65rem,8.5vw,2.8rem);
+  line-height:1.08;
+  outline:none;
+  text-shadow:0 2px 6px #000;
+}
+#order-title span { display:block; color:var(--yellow) }
+.order-close {
+  position:absolute;
+  inset:7px 7px auto auto;
+  display:grid;
+  place-items:center;
+  color:white;
+  background:rgba(0,0,0,.8);
+  border:1px solid #ffffff66;
+  border-radius:50%;
+  width:40px;
+  height:40px;
+  font-size:1.65rem;
+  line-height:1;
+  cursor:pointer;
+}
+.order-close:hover { background:var(--red) }
+#order-notify form { padding:0 6% 6% }
+#order-invite { margin:4px 0 18px; font-size:1rem; line-height:1.5; color:#eee; text-wrap:pretty }
+#order-invite strong { color:white }
+#order-invite strong:last-child { color:var(--yellow); white-space:nowrap }
+#order-notify .form-grid { grid-template-columns:minmax(0,2fr) minmax(0,3fr) }
+#order-notify input { min-width:0; font-size:1rem; padding:10px 12px }
+.order-actions { display:grid; gap:10px; margin-top:20px; grid-auto-rows:1fr }
+.order-actions .button {
+  padding:12px 10px;
+  min-height:50px;
+  font-size:.91rem;
+  text-align:center;
+  line-height:1.32;
+  text-wrap:balance;
+}
+#order-notify :is(input,button,a):focus-visible { outline:3px solid var(--yellow); outline-offset:3px }
+.order-status { margin:12px 0 0; font-size:.9rem; text-align:center }
+.order-status:empty { display:none }
+@media (max-width:460px) {
+  #order-notify .form-grid { grid-template-columns:minmax(0,1fr); gap:10px }
+  #order-invite { font-size:.93rem; margin-bottom:13px }
+  .order-actions { margin-top:16px }
+  .order-actions .button { font-size:.87rem; padding:9px 12px }
+  .order-close { width:36px; height:36px }
+}
+@media (max-height:540px) {
+  .order-banner { min-height:0; padding-block:11px; background-position:center,center,right 10% }
+  #order-title { font-size:1.65rem }
+  #order-notify form { padding-bottom:12px }
+  #order-invite { font-size:.875rem; line-height:1.35; margin:0 0 8px }
+  #order-notify .form-grid { grid-template-columns:minmax(0,2fr) minmax(0,3fr) }
+  #order-notify .field { gap:2px }
+  #order-notify input { padding:7px 9px }
+  .order-actions { margin-top:10px; gap:7px }
+  .order-actions .button { min-height:44px; padding:7px 10px }
+}
+@media (max-height:350px) and (min-width:480px) {
+  .order-banner { padding-block:19px; background-size:auto,auto,39% auto; background-position:center,center,90% 8% }
+  #order-title { font-size:1.4rem }
+  #order-title span { display:inline }
+  .order-actions { grid-template-columns:1fr 2fr }
+}
+/* The original long update label was hidden on phones. Keep Order Now within reach. */
+@media (max-width:1000px) {
+  .site-header .nav { gap:8px }
+  .site-header .nav .button.small[data-order] {
+    display:inline-flex;
+    order:1;
+    flex-shrink:0;
+    min-height:44px;
+    padding:8px 11px;
+    font-size:.78rem;
+  }
+  .site-header .menu-toggle { order:2; margin-left:0 }
+  .site-header .brand { margin-right:auto }
+}
+@media (max-width:385px) {
+  .site-header .brand-copy small { display:none }
+  .site-header .brand { gap:6px }
+  .site-header .brand img { width:40px; height:40px }
+  .site-header .nav .button.small[data-order] { padding-inline:7px; font-size:.72rem }
+}

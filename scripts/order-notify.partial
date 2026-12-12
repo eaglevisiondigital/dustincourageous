@@ -1,0 +1,27 @@
+<dialog id="order-notify" aria-labelledby="order-title" aria-describedby="order-invite">
+  <div class="order-banner">
+    <h2 id="order-title" class="display" tabindex="-1" autofocus>Don't Miss <span>What's Next!</span></h2>
+    <button class="order-close" type="button" aria-label="Close and return to the page">×</button>
+  </div>
+  <form name="order-notify" data-netlify="true" netlify-honeypot="bot-field" method="post" action="/">
+    <input type="hidden" name="form-name" value="order-notify">
+    <input type="hidden" name="source-page">
+    <p hidden><label>Leave this empty<input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+    <p id="order-invite">Parents and guardians, get new book alerts and a reminder when the <strong>Dustin Courageous Adventure Club</strong> launches <strong>December 31</strong>.</p>
+    <div class="form-grid">
+      <div class="field">
+        <label for="order-name">First name</label>
+        <input id="order-name" name="first-name" autocomplete="given-name" maxlength="80" required pattern=".*\S.*">
+      </div>
+      <div class="field">
+        <label for="order-email">Email</label>
+        <input id="order-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+      </div>
+    </div>
+    <div class="order-actions">
+      <button class="button" type="submit">Notify Me</button>
+      <a class="button light" data-skip>No thanks, I just want to buy the book</a>
+    </div>
+    <p class="order-status" role="status"></p>
+  </form>
+</dialog>

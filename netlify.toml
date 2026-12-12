@@ -1,6 +1,9 @@
 [build]
-  command = "node scripts/social-preview.cjs"
+  command = "node scripts/social-preview.cjs && node scripts/build-order-notify.cjs"
   publish = "."
+
+[build.environment]
+  BOOK_ONE_STORE_URL = "https://dustin-courageous.square.site/"
 
 [[headers]]
   for = "/*"
@@ -25,7 +28,7 @@
     Cache-Control = "no-cache, no-store, must-revalidate"
 
 [context.deploy-preview]
-  command = "node scripts/social-preview.cjs && node scripts/build-store-preview.cjs"
+  command = "node scripts/social-preview.cjs && node scripts/build-store-preview.cjs && node scripts/build-order-notify.cjs --preview"
   publish = "store-preview-dist"
 
 [context.deploy-preview.functions]
