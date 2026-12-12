@@ -55,7 +55,6 @@ fs.writeFileSync(booksPage, booksTemplate
 
 const destinations = {
   'books.html': ['book-one', 'Preview Book One checkout'],
-  'gift-box.html': ['gift-box', 'Preview Gift Box checkout'],
   'gear.html': ['t-shirts', 'Preview T-shirt checkout'],
   'adventure-club.html': ['adventure-club', 'Preview Club checkout'],
 };
