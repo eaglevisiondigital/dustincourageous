@@ -7,7 +7,7 @@
     <input type="hidden" name="form-name" value="order-notify">
     <input type="hidden" name="source-page">
     <p hidden><label>Leave this empty<input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-    <p id="order-invite">Parents and guardians, get new book alerts and a reminder when the <strong>Dustin Courageous Adventure Club</strong> launches <strong>December 31</strong>.</p>
+    <p id="order-invite">Parents and guardians, we’ll email you when new Dustin Courageous books come out and when the <strong>Dustin Courageous Adventure Club</strong> goes live on <strong>December 31</strong>.</p>
     <div class="form-grid">
       <div class="field">
         <label for="order-name">First name</label>
