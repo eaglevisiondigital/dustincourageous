@@ -33,8 +33,8 @@ function fixture(deployContext = 'deploy-preview', policy = pendingPolicy) {
 }
 
 const examples = [
-  ['BOOK1-PB', 1499, 0],
-  ['BOOK1-HC', 1999, 0],
+  ['BOOK1-PB', 1699, 0],
+  ['BOOK1-HC', 2499, 0],
   ['GIFT-BOX', 6999, 0],
   ['CLUB-CHILD', 0, 999],
   ['CLUB-FAMILY', 0, 1999],
@@ -158,7 +158,7 @@ test('shipping quotes apply separately selected book and Gift Box rates', async 
     { method: 'Overnight Gift Box shipping and handling', cents: 4500 },
   ]);
   assert.equal(mixedOrder.shipping.handlingAndShippingCents, 5999);
-  assert.equal(mixedOrder.totals.merchandiseCents, 8998);
+  assert.equal(mixedOrder.totals.merchandiseCents, 9498);
   assert.equal((await request({
     ...payload, requestId: randomUUID(), items: [{ sku: 'GIFT-BOX', quantity: 1 }], shippingMethod: 'priority',
   })).status, 400);

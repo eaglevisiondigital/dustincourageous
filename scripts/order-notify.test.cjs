@@ -53,3 +53,36 @@ test('Netlify sends both builds to the exact Square homepage without store or cu
   const hrefs = Array.from(html.matchAll(/data-order href="([^"]+)"/g), m => m[1]);
   assert.deepEqual(hrefs, [url, url, url, url]);
 });
+
+test('Book One prices agree in the original HTML, built pages and order catalog', async () => {
+  const { applyPricing } = require('./social-preview.cjs');
+  const { catalog } = await import('./store-functions/store-preview/store.mjs');
+  const expected = [['BOOK1-PB', 'Paperback', 1699], ['BOOK1-HC', 'Hardcover', 2499]];
+  const expectedRow = expected.map(([sku, format, cents]) => {
+    const item = catalog.find(product => product.sku === sku);
+    assert.equal(item.option, format);
+    assert.equal(item.cents, cents);
+    return '<div><small>' + format + '</small><strong data-book-price="' + sku + '">$' +
+      (cents / 100).toFixed(2) + '</strong></div>';
+  }).join('');
+  for (const dir of [root, path.join(root, 'dustin-courageous-netlify')]) {
+    for (const page of ['index.html', 'books.html']) {
+      const source = fs.readFileSync(path.join(dir, page), 'utf8');
+      const built = buildPage(applyPricing(source), destination);
+      for (const html of [source, built]) {
+        assert.ok(html.includes(expectedRow), page);
+        assert.equal(html.match(/data-book-price=/g).length, 2);
+        assert.doesNotMatch(html, /\$(?:12|14|19)\.99/);
+      }
+    }
+  }
+});
+
+test('only tagged Book One amounts are corrected during a rebuild', () => {
+  const { applyPricing } = require('./social-preview.cjs');
+  const other = 'Kids tee $19.99, priority shipping $14.99';
+  const product = '<strong data-book-price="BOOK1-PB">$14.99</strong><strong data-book-price="BOOK1-HC">$19.99</strong>';
+  assert.equal(applyPricing(product + other),
+    '<strong data-book-price="BOOK1-PB">$16.99</strong><strong data-book-price="BOOK1-HC">$24.99</strong>' + other);
+  assert.throws(() => applyPricing('<strong data-book-price="UNKNOWN">$0.00</strong>'), /Unknown book price/);
+});

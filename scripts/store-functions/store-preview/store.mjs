@@ -1,3 +1,4 @@
+import bookPrices from '../../../shared/book-one-prices-cents.json' with { type: 'json' };
 import clubMembershipTiers from '../../../shared/club-membership-tiers.json' with { type: 'json' };
 import returnsPolicy from './returns-policy.cjs';
 import { bookShippingMethods, checkBookShippingQuantity, countBookItems, giftBoxShippingMethods, quoteShipping, readShippingConfig } from './shipping.mjs';
@@ -24,8 +25,8 @@ const shirt = {
 };
 
 export const catalog = [
-  { ...book, sku: 'BOOK1-PB', option: 'Paperback', cents: 1499 },
-  { ...book, sku: 'BOOK1-HC', option: 'Hardcover', cents: 1999 },
+  { ...book, sku: 'BOOK1-PB', option: 'Paperback', cents: bookPrices['BOOK1-PB'] },
+  { ...book, sku: 'BOOK1-HC', option: 'Hardcover', cents: bookPrices['BOOK1-HC'] },
   {
     sku: 'GIFT-BOX', group: 'Gift Box', name: 'No-Fear Gift Box', cents: 6999,
     image: 'giftbox-approved-final.png', alt: 'Approved Dustin Courageous No-Fear Gift Box and contents',

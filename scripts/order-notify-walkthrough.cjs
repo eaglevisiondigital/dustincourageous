@@ -62,6 +62,11 @@ async function check(browser) {
   }
   for (const path of ['/', '/books.html']) {
     await go(path);
+    for (const [sku, price] of [['BOOK1-PB', '$16.99'], ['BOOK1-HC', '$24.99']]) {
+      const amount = page.locator(`[data-book-price="${sku}"]`);
+      assert.ok(await amount.isVisible());
+      assert.equal(await amount.innerText(), price);
+    }
     await open(page.locator('.book-preorder-button'));
     await page.keyboard.press('Escape');
     assert.ok(await dialog.isHidden());
