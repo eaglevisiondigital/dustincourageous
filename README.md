@@ -6,7 +6,7 @@ Static multi-page site using the approved Dustin Courageous assets supplied in t
 1. Upload this folder (or the ZIP contents) to a Netlify site, or connect it to a Git repository.
 2. Publish directory: `.`
 3. Netlify Forms will detect the contact and Adventure Club forms after deployment.
-4. Add the final pre-order/purchase URLs when available.
+4. Check the Book One purchase link in the deploy preview before publishing.
 5. Connect `dustincourageous.com` in Netlify Domain Management when ready.
 
 ## Current launch data
@@ -73,8 +73,8 @@ V17 mobile homepage update:
 
 ## Book One order pop-up
 
-The deploy preview points Order and Buy links to the existing test-only Book One catalog. Public builds keep the original update links until the approved public HTTPS product URL is set as `BOOK_ONE_STORE_URL` in the Netlify production build environment and the site is rebuilt. Never use a checkout preview as the public product URL. For additional purchase links, keep the real product URL in the anchor's `href` and add `data-order`.
+Netlify sets `BOOK_ONE_STORE_URL` to [the Dustin Courageous Square homepage](https://dustin-courageous.square.site/) in `netlify.toml`. Both production and deploy previews use that address. Notify Me posts only to Netlify, then opens Square. The direct purchase link skips the form entirely. Customer data stays out of the store URL. The internal checkout simulator remains separate from public ordering. For additional purchase links, keep the real product URL in the anchor's `href` and add `data-order`.
 
-**DT export** — Open [Netlify Forms](https://app.netlify.com/projects/dustincourageous/forms), choose **order-notify**, then **Export CSV**. Use `first-name`, `email`, Netlify's submission creation time and `source-page`. The source is the page origin and path, excluding query strings and fragments. Filter to the public site origin for launch mail. Check spam separately if a test is missing. This opt-in does not register a child, create a Club account, or send mail.
+**DT export** — Open [Netlify Forms](https://app.netlify.com/projects/dustincourageous/forms), choose **order-notify**, then **Download as CSV**. Use `first-name`, `email`, Netlify's submission creation time and `source-page`. The source is the page origin and path, excluding query strings and fragments. Filter to the public site origin for launch mail. Check spam separately if a test is missing. This opt-in does not register a child, create a Club account, or send mail.
 
-**Verification** — Run `npm ci` and `npm test`. Build with `node scripts/build-store-preview.cjs && node scripts/build-order-notify.cjs --preview`, serve `store-preview-dist` at `http://127.0.0.1:8271`, and run `node scripts/order-notify-walkthrough.cjs` with Playwright and Chromium installed. Set `STORE_PREVIEW_CHROMIUM` for a system browser. The walkthrough mocks POSTs and store responses. Confirm a separate hosted opt-in in Forms before launch. On a signup error or timeout the site continues to the store without promising enrollment.
+**Verification** — Run `npm ci` and `npm test`. Build with `export BOOK_ONE_STORE_URL=https://dustin-courageous.square.site/ && node scripts/build-store-preview.cjs && node scripts/build-order-notify.cjs --preview`, serve `store-preview-dist` at `http://127.0.0.1:8271`, and run `node scripts/order-notify-walkthrough.cjs` with Playwright and Chromium installed. Set `STORE_PREVIEW_CHROMIUM` for a system browser. The walkthrough mocks POSTs and store responses. Confirm a separate hosted opt-in in Forms before launch. On a signup error or timeout the site continues to the store without promising enrollment.

@@ -4,7 +4,6 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const root = path.resolve(__dirname, '..');
-const previewStore = '/store-preview/#book-one';
 
 function storeUrl(value) {
   if (!value) return null;
@@ -40,7 +39,7 @@ function buildPage(html, destination) {
 
 function build(preview) {
   const output = preview ? path.join(root, 'store-preview-dist') : root;
-  const destination = preview ? previewStore : storeUrl(process.env.BOOK_ONE_STORE_URL);
+  const destination = storeUrl(process.env.BOOK_ONE_STORE_URL);
   const directories = preview ? [output] : [output, path.join(root, 'dustin-courageous-netlify')];
   let count = 0;
   for (const dir of directories) {
@@ -52,7 +51,7 @@ function build(preview) {
       count += (page.match(/<a\b[^>]*\bdata-order\b/g) || []).length;
     }
   }
-  console.log(`[order-notify] ${count} order links. ${preview ? 'Test store only.' : destination ? 'Public link configured.' : 'Pre-order updates preserved.'}`);
+  console.log(`[order-notify] ${count} order links. ${destination ? 'Public link configured.' : 'Pre-order updates preserved.'}`);
 }
 
 if (require.main === module) build(process.argv.includes('--preview'));

@@ -8,7 +8,7 @@ const path = require('node:path');
 const { chromium } = require('playwright');
 
 const origin = new URL(process.env.ORDER_NOTIFY_URL || 'http://127.0.0.1:8271').origin;
-const destination = origin + '/store-preview/#book-one';
+const destination = 'https://dustin-courageous.square.site/';
 const root = path.join(__dirname, '..');
 const pages = fs.readdirSync(root).filter(name => name.endsWith('.html') &&
   fs.readFileSync(path.join(root, name), 'utf8').includes('site-header'));
@@ -30,8 +30,10 @@ async function check(browser) {
       if (response === 'offline') return route.abort('failed');
       return route.fulfill({ status: response, body: 'Mock signup' });
     }
+    if (request.method() === 'GET' && url.href === destination) {
+      return route.fulfill({ contentType: 'text/html', body: 'Mock Square homepage' });
+    }
     if (request.method() !== 'GET' || url.origin !== origin) return route.abort();
-    if (url.pathname === '/store-preview/') return route.fulfill({ contentType: 'text/html', body: 'Mock store' });
     if (request.resourceType() === 'image') return route.abort();
     return route.continue();
   });
@@ -49,6 +51,7 @@ async function check(browser) {
     await trigger.click();
     await dialog.waitFor();
     assert.ok(await dialog.evaluate(el => el.matches(':modal')));
+    assert.equal(await skip.getAttribute('href'), destination);
   }
 
   for (const file of pages) {

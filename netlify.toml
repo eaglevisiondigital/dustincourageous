@@ -2,6 +2,9 @@
   command = "node scripts/social-preview.cjs && node scripts/build-order-notify.cjs"
   publish = "."
 
+[build.environment]
+  BOOK_ONE_STORE_URL = "https://dustin-courageous.square.site/"
+
 [[headers]]
   for = "/*"
   [headers.values]

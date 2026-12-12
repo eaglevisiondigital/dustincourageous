@@ -44,3 +44,12 @@ test('existing Buy and Order links keep their own destinations, unrelated links 
   assert.ok(html.includes('<a href="/store/hardcover" data-order>Order hardcover</a>'));
   assert.ok(html.includes('<a href="/club">Join the Club</a>'));
 });
+
+test('Netlify sends both builds to the exact Square homepage without store or customer parameters', () => {
+  const config = fs.readFileSync(path.join(root, 'netlify.toml'), 'utf8');
+  const url = config.match(/BOOK_ONE_STORE_URL = "([^"]+)"/)?.[1];
+  assert.equal(url, 'https://dustin-courageous.square.site/');
+  const html = buildPage(fs.readFileSync(path.join(root, 'index.html'), 'utf8'), storeUrl(url));
+  const hrefs = Array.from(html.matchAll(/data-order href="([^"]+)"/g), m => m[1]);
+  assert.deepEqual(hrefs, [url, url, url, url]);
+});
