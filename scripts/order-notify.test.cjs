@@ -19,7 +19,7 @@ test('public builds without an approved URL keep the original update links', () 
   }
 });
 
-test('every Book One placement has a direct purchase link and one static Netlify dialog per page', () => {
+test('book orders have direct purchase links and one static Netlify dialog per page', () => {
   for (const [directory, expected] of [[root, 18], [path.join(root, 'dustin-courageous-netlify'), 14]]) {
     let total = 0;
     for (const file of fs.readdirSync(directory).filter(file => file.endsWith('.html'))) {
@@ -32,6 +32,12 @@ test('every Book One placement has a direct purchase link and one static Netlify
       assert.match(html, /<form name="order-notify" data-netlify="true"/);
       const links = html.split('data-order href="https://shop.example.org/book?format=print&amp;lang=en#one"').length - 1;
       assert.ok(links > 0, file);
+      if (file === 'books.html') {
+        const bookTwo = html.match(/<article id="book2"[\s\S]*?<\/article>/)[0];
+        assert.ok(bookTwo.includes('<small>Paperback</small><strong>$16.99</strong>'));
+        assert.ok(bookTwo.includes('<small>Hardcover</small><strong>$24.99</strong>'));
+        assert.ok(bookTwo.includes(`data-order href="${destination}">Buy the Book</a>`));
+      }
       total += links;
       for (const [form] of original.matchAll(/<form\b[\s\S]*?<\/form>/g)) assert.ok(html.includes(form));
     }
@@ -62,19 +68,19 @@ test("King's Kids keeps its goals, artwork, gift prices and direct links through
   assert.ok(section);
   assert.equal(banner(buildPage(home, destination)), section);
   const intro = section.split('<ul class="kings-kids-choices"')[0];
-  assert.ok(intro.includes('Our goal is to place 10,000 Just Encourage books into the hands of foster children across the United States, so every child can find their identity in Him.'));
+  assert.ok(intro.includes('Our goal is to sow 10,000 Dustin Courageous books into the hands of foster children across the United States, so every child can find their identity in Him.'));
   assert.match(intro, /stretch goal.*every foster child under 10 in America.*about 180,000/);
   assert.match(intro, /share this with your friends.*each do our part.*massive impact together/);
   assert.ok(section.includes('The Fowler family has spent years helping foster kids and families in need'));
   assert.ok(intro.includes("Your gift covers it all: the book, printing, handling, and shipping wherever it's needed to put it in a child's hands. Nothing extra is charged."));
-  assert.ok(intro.includes('Every child who receives a book also receives a code for free lifetime access to the Dustin Courageous Adventure Club.'));
+  assert.ok(intro.includes("Every child in foster care who receives a book through the King's Kids Foster Care Project also gets a code for free lifetime access to the Dustin Courageous Adventure Club."));
   assert.ok(intro.includes('Books are hand-delivered to local foster children.'));
   const image = 'assets/images/marketing-kingskids-book1.png';
   assert.ok(section.includes(`src="${image}"`) && fs.existsSync(path.join(root, image)));
   const gifts = Array.from(section.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g), match => match[1]);
-  assert.deepEqual(gifts.map(gift => gift.match(/\$\d+(?:\.\d\d)?/g)), [
-    ['$11.99', '$19.99'], ['$14.99'], ['$25']
-  ]);
+  assert.doesNotMatch(gifts[0], /Just Encourage|\$/);
+  assert.ok(gifts[1].includes('Kids <strong>$19.99</strong> / Adult <strong>$25</strong>'));
+  assert.deepEqual(gifts[2].match(/\$\d+(?:\.\d\d)?/g), ['$25']);
   const links = gifts.map(gift => gift.match(/<a href="(https:\/\/dustin-courageous\.square\.site\/[^"]*)">/)?.[1]);
   assert.ok(links.every(Boolean));
   assert.equal(new Set(links).size, 3);
@@ -98,7 +104,7 @@ test('Book One prices agree in the original HTML, built pages and order catalog'
       for (const html of [source, built]) {
         assert.ok(html.includes(expectedRow), page);
         assert.equal(html.match(/data-book-price=/g).length, 2);
-        // The King's Kids gifts have their own discounted tee and hardcover prices.
+        // The kids' tee price also appears on the homepage.
         const retail = html.replace(/<ul class="kings-kids-choices"[^>]*>[\s\S]*?<\/ul>/, '');
         assert.doesNotMatch(retail, /\$(?:12|14|19)\.99/);
       }

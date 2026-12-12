@@ -75,6 +75,9 @@ async function check(browser) {
       assert.deepEqual(await progress.evaluate(bar => [bar.value, bar.max]), [Math.min(sown, 10000), 10000]);
     } else {
       assert.match(await page.locator('.page-hero p').textContent(), /Books 1 and 2 are on sale today/);
+      await open(page.locator('#book2 a[data-order]'));
+      await page.keyboard.press('Escape');
+      assert.ok(await dialog.isHidden());
     }
     for (const [sku, price] of [['BOOK1-PB', '$16.99'], ['BOOK1-HC', '$24.99']]) {
       const amount = page.locator(`[data-book-price="${sku}"]`);
@@ -97,7 +100,7 @@ async function check(browser) {
     await skip.click();
     await store();
   }
-  console.log(`Passed ${pages.length} headers, both Book One cards and both preview finales`);
+  console.log(`Passed ${pages.length} headers, both Book One cards, Book Two and both preview finales`);
 
   await page.setViewportSize({ width: 375, height: 667 });
   for (const path of ['/parents.html', '/parents-updated.html']) {
@@ -108,7 +111,8 @@ async function check(browser) {
   await go('/');
   await open(hero);
   assert.match(await dialog.textContent(), /Don't Miss What's Next!/);
-  assert.match(await dialog.textContent(), /Dustin Courageous.*Adventure Club.*December 31/is);
+  assert.equal(await dialog.locator('#order-invite').textContent(),
+    "We'll email you when new Dustin Courageous books come out and when the Dustin Courageous Adventure Club goes live.");
   assert.equal(await dialog.locator('input:visible').count(), 2);
   const [primary, secondary] = await Promise.all([notify.boundingBox(), skip.boundingBox()]);
   for (const box of [primary, secondary]) {
