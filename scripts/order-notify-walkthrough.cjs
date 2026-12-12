@@ -60,8 +60,16 @@ async function check(browser) {
     await skip.click();
     await store();
   }
+  const availability = ['On sale today', 'On sale today', 'Coming soon', 'Coming soon', 'Coming soon'];
   for (const path of ['/', '/books.html']) {
     await go(path);
+    const labels = await page.locator('.launch-grid .book-copy .eyebrow').allTextContents();
+    assert.deepEqual(labels.map(label => label.split(' · ').at(-1)), availability.slice(0, 2));
+    if (path === '/') {
+      assert.deepEqual(await page.locator('.road-item p').allTextContents(), availability);
+    } else {
+      assert.match(await page.locator('.page-hero p').textContent(), /Books 1 and 2 are on sale today/);
+    }
     for (const [sku, price] of [['BOOK1-PB', '$16.99'], ['BOOK1-HC', '$24.99']]) {
       const amount = page.locator(`[data-book-price="${sku}"]`);
       assert.ok(await amount.isVisible());
@@ -72,6 +80,8 @@ async function check(browser) {
     assert.ok(await dialog.isHidden());
     await page.locator('[data-book-preview]').first().click();
     await page.locator('.preview-dot').last().click();
+    const cards = await page.locator('.series-preview-card small').allInnerTexts();
+    assert.deepEqual(cards.map(text => text.split('\n').at(-1)), availability);
     const finale = page.locator('.preview-cta');
     await open(finale);
     await firstName.press('ArrowLeft');
@@ -84,6 +94,11 @@ async function check(browser) {
   console.log(`Passed ${pages.length} headers, both Book One cards and both preview finales`);
 
   await page.setViewportSize({ width: 375, height: 667 });
+  for (const path of ['/parents.html', '/parents-updated.html']) {
+    await go(path);
+    assert.match(await page.locator('.future-resource-card.featured .release-date').textContent(), /Book #2 is on sale today/);
+    assert.deepEqual(await page.locator('.future-resource-card:not(.featured) h3').allTextContents(), availability.slice(2));
+  }
   await go('/');
   await open(hero);
   assert.match(await dialog.textContent(), /Don't Miss What's Next!/);

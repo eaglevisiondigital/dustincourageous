@@ -6,13 +6,12 @@ Static multi-page site using the approved Dustin Courageous assets supplied in t
 1. Upload this folder (or the ZIP contents) to a Netlify site, or connect it to a Git repository.
 2. Publish directory: `.`
 3. Netlify Forms will detect the contact and Adventure Club forms after deployment.
-4. Add the final pre-order/purchase URLs when available.
+4. Check the Book One purchase link in the deploy preview before publishing.
 5. Connect `dustincourageous.com` in Netlify Domain Management when ready.
 
 ## Current launch data
-- Book 1: December 11, 2026
-- Book 2: December 31, 2026
-- Books 3–5: planned by Thanksgiving 2026
+- Books 1 and 2 are on sale today in the Square store.
+- Books 3–5 are coming soon.
 - Paperback: $16.99
 - Hardcover: $24.99
 - Contact: info@dustincourageous.com

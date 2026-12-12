@@ -26,7 +26,8 @@ test('every Book One placement has a direct purchase link and one static Netlify
       const original = fs.readFileSync(path.join(directory, file), 'utf8');
       const html = buildPage(original, destination);
       assert.equal(buildPage(html, destination), html);
-      assert.doesNotMatch(html, /Get Pre-Order Updates|Get Book #1 Updates|Pre-order purchase link coming soon|store-preview/);
+      assert.doesNotMatch(original, /pre[- ]order/i, file);
+      assert.doesNotMatch(html, /pre[- ]order|>Books on sale today<\/a>|Get Book (?:#1 )?Updates|store-preview/i, file);
       assert.equal(html.split('id="order-notify"').length, 2);
       assert.match(html, /<form name="order-notify" data-netlify="true"/);
       const links = html.split('data-order href="https://shop.example.org/book?format=print&amp;lang=en#one"').length - 1;
