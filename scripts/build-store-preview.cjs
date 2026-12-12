@@ -58,7 +58,7 @@ const destinations = {
 
 for (const [file, [fragment, label]] of Object.entries(destinations)) {
   const target = path.join(output, file);
-  const link = `<section class="container section-tight"><a class="button secondary" href="/store-preview/#${fragment}">${label}</a></section>`;
+  const link = `<section class="container section-tight"><a class="button secondary"${fragment === 'book-one' ? ' data-order' : ''} href="/store-preview/#${fragment}">${label}</a></section>`;
   const html = fs.readFileSync(target, 'utf8');
   fs.writeFileSync(target, html.replace('</main>', `${link}</main>`));
 }
