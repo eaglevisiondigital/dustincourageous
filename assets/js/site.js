@@ -12,60 +12,6 @@ document.querySelectorAll('[data-preorder]').forEach(el => {
   });
 });
 
-// Release dates: Dec. 11, 2026 for Book 1, Dec. 31, 2026 for Book 2.
-(function syncReleaseDates(){
-  const preorderCards = document.querySelectorAll('#preorder .coming-book');
-  if (preorderCards[0]) {
-    const eyebrow = preorderCards[0].querySelector('.book-copy .eyebrow');
-    if (eyebrow) eyebrow.textContent = 'The Adventure Begins · December 11, 2026';
-  }
-  if (preorderCards[1]) {
-    const eyebrow = preorderCards[1].querySelector('.book-copy .eyebrow');
-    if (eyebrow) eyebrow.textContent = 'The Adventure Continues · December 31, 2026';
-  }
-
-  const roadmapItems = document.querySelectorAll('.roadmap .road-item');
-  if (roadmapItems[0]) {
-    const date = roadmapItems[0].querySelector('p');
-    if (date) date.textContent = 'Dec 11, 2026';
-  }
-  if (roadmapItems[1]) {
-    const date = roadmapItems[1].querySelector('p');
-    if (date) date.textContent = 'Dec 31, 2026';
-  }
-
-  const bookFeatures = document.querySelectorAll('.books-page .launch-grid .book-feature');
-  if (bookFeatures[0]) {
-    const eyebrow = bookFeatures[0].querySelector('.book-copy .eyebrow');
-    if (eyebrow) eyebrow.textContent = 'Book #1 · December 11, 2026';
-  }
-  if (bookFeatures[1]) {
-    const eyebrow = bookFeatures[1].querySelector('.book-copy .eyebrow');
-    if (eyebrow) eyebrow.textContent = 'Book #2 · December 31, 2026';
-  }
-
-  const booksHeroCopy = document.querySelector('.books-page .page-hero p');
-  if (booksHeroCopy && /series begins in August 2026/i.test(booksHeroCopy.textContent)) {
-    booksHeroCopy.textContent = 'The series begins on December 11, 2026, and continues with new faith-filled adventures.';
-  }
-
-  document.querySelectorAll('.series-preview-grid').forEach(grid => {
-    const cards = grid.querySelectorAll('.series-preview-card');
-    if (cards[0]) {
-      const info = cards[0].querySelector('small');
-      if (info) info.innerHTML = info.innerHTML.replace(/(?:August|September) 31, 2026|August 31, 2026|September 30, 2026/g, 'December 11, 2026');
-    }
-    if (cards[1]) {
-      const info = cards[1].querySelector('small');
-      if (info) info.innerHTML = info.innerHTML.replace(/September 30, 2026|October 30, 2026/g, 'December 31, 2026');
-    }
-  });
-
-  const book2ResourceDate = document.querySelector('.future-resource-card.featured .release-date');
-  if (book2ResourceDate) book2ResourceDate.textContent = 'Coming December 31, 2026';
-})();
-
-
 // Book story popups
 let activeBookModal = null;
 let lastBookModalTrigger = null;
