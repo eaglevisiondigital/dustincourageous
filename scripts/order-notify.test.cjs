@@ -54,6 +54,27 @@ test('Netlify sends both builds to the exact Square homepage without store or cu
   assert.deepEqual(hrefs, [url, url, url, url]);
 });
 
+test("King's Kids keeps its artwork, gift prices and direct links through the order build", () => {
+  const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const banner = html => html.match(/<section [^>]*id="kings-kids"[^>]*>[\s\S]*?<\/section>/)?.[0];
+  const section = banner(home);
+  assert.ok(section);
+  assert.equal(banner(buildPage(home, destination)), section);
+  const intro = section.split('<ul class="kings-kids-choices"')[0];
+  assert.ok(intro.includes("Your gift covers it all: the book, printing, handling, and shipping wherever it's needed to put it in a child's hands. Nothing extra is charged."));
+  assert.ok(intro.includes('Every child who receives a book also receives a code for free lifetime access to the Dustin Courageous Adventure Club.'));
+  assert.ok(intro.includes('Books are hand-delivered to local foster children.'));
+  const image = 'assets/images/marketing-kingskids-book1.png';
+  assert.ok(section.includes(`src="${image}"`) && fs.existsSync(path.join(root, image)));
+  const gifts = Array.from(section.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g), match => match[1]);
+  assert.deepEqual(gifts.map(gift => gift.match(/\$\d+(?:\.\d\d)?/g)), [
+    ['$11.99', '$19.99'], ['$14.99'], ['$25']
+  ]);
+  const links = gifts.map(gift => gift.match(/<a href="(https:\/\/dustin-courageous\.square\.site\/[^"]*)">/)?.[1]);
+  assert.ok(links.every(Boolean));
+  assert.equal(new Set(links).size, 3);
+});
+
 test('Book One prices agree in the original HTML, built pages and order catalog', async () => {
   const { applyPricing } = require('./social-preview.cjs');
   const { catalog } = await import('./store-functions/store-preview/store.mjs');
@@ -72,7 +93,9 @@ test('Book One prices agree in the original HTML, built pages and order catalog'
       for (const html of [source, built]) {
         assert.ok(html.includes(expectedRow), page);
         assert.equal(html.match(/data-book-price=/g).length, 2);
-        assert.doesNotMatch(html, /\$(?:12|14|19)\.99/);
+        // The King's Kids gifts have their own discounted tee and hardcover prices.
+        const retail = html.replace(/<ul class="kings-kids-choices"[^>]*>[\s\S]*?<\/ul>/, '');
+        assert.doesNotMatch(retail, /\$(?:12|14|19)\.99/);
       }
     }
   }
