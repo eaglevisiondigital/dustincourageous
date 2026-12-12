@@ -13,8 +13,8 @@ Static multi-page site using the approved Dustin Courageous assets supplied in t
 - Book 1: December 11, 2026
 - Book 2: December 31, 2026
 - Books 3–5: planned by Thanksgiving 2026
-- Paperback: $12.99
-- Hardcover: $19.99
+- Paperback: $16.99
+- Hardcover: $24.99
 - Contact: info@dustincourageous.com
 
 ## Latest update

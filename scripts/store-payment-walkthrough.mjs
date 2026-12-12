@@ -25,8 +25,8 @@ page.on('pageerror', error => errors.push(error.message));
 const expectedReturnsPolicy = 'All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.';
 
 const cases = [
-  ['BOOK1-PB', 2298, 799, 0],
-  ['BOOK1-HC', 3498, 1499, 0],
+  ['BOOK1-PB', 2498, 799, 0],
+  ['BOOK1-HC', 3998, 1499, 0],
   ['GIFT-BOX', 6999 + giftBoxShipping, giftBoxShipping, 0],
   ['SHIRT-KIDS', 1999 + shirtShipping, shirtShipping, 0],
   ['SHIRT-ADULT', 2500 + shirtShipping, shirtShipping, 0],
@@ -37,13 +37,8 @@ const cases = [
 const records = [];
 
 async function review(sku) {
-  if (sku.startsWith('CLUB-')) {
-    await page.goto(`${origin}/adventure-club.html`);
-    await page.getByRole('link', { name: 'Preview Club checkout' }).click();
-    await page.waitForURL('**/store-preview/#adventure-club');
-  } else {
-    await page.goto(`${origin}/store-preview/`);
-  }
+  // The Square-linked website keeps the synthetic catalog off its public pages.
+  await page.goto(`${origin}/store-preview/`);
   await page.locator(`[data-sku="${sku}"]`).getByRole('button', { name: /Add/ }).click();
   await page.getByRole('button', { name: 'Review test order' }).click();
   await page.locator('#synthetic-payment').waitFor();

@@ -67,9 +67,9 @@ test('the deployment boundary exposes named test tokens only in preview and loca
 });
 
 for (const [sku, initialCents, monthlyCents, shippingCents, shippingMethod = 'standard', quantity = 1] of [
-  ['BOOK1-PB', 2298, 0, 799],
-  ['BOOK1-HC', 3498, 0, 1499, 'priority'],
-  ['BOOK1-PB', 4596, 0, 1598, 'standard', 2],
+  ['BOOK1-PB', 2498, 0, 799],
+  ['BOOK1-HC', 3998, 0, 1499, 'priority'],
+  ['BOOK1-PB', 4996, 0, 1598, 'standard', 2],
   ['GIFT-BOX', 8499, 0, 1500],
   ['SHIRT-KIDS', 1999, 0, null],
   ['SHIRT-ADULT', 2500, 0, null],
@@ -179,11 +179,11 @@ test('a partial mixed quote includes configured shipping and separates the recur
   assert.deepEqual(order.shipping.components.map(({ cents }) => cents), [1598, null]);
   assert.equal(order.payment.quoteComplete, false);
   assert.equal(order.payment.chargeCents, 0);
-  assert.equal(order.payment.simulatedAmountCents, 8594);
+  assert.equal(order.payment.simulatedAmountCents, 8994);
   assert.equal(order.subscription.monthlyCents, 1999);
   assert.equal(order.subscription.clubAccess, 'disabled');
   assert.equal(requests[0].path, '/subscriptions');
-  assert.equal(requests[0].body.amount, 85.94);
+  assert.equal(requests[0].body.amount, 89.94);
   assert.equal(requests[0].body.plan_amount, 19.99);
 });
 
@@ -369,7 +369,7 @@ test('the NMI recurring transport sends JSON numbers and preserves both provider
     send: async (url, options) => {
       assert.equal(url, 'https://secure.nmi.com/api/v5/subscriptions');
       const payload = JSON.parse(options.body);
-      assert.equal(payload.amount, 65.95);
+      assert.equal(payload.amount, 69.95);
       assert.equal(payload.plan_amount, 19.99);
       assert.equal(payload.type, 'sale');
       assert.equal(payload.plan_payments, 0);
@@ -533,7 +533,7 @@ test('the normal checkout route uses the authenticated adapter only with explici
   t.diagnostic('Unset shirt quotes: HTTP 422. Invalid token and client price: HTTP 400. Test dispatches: 0.');
 
   for (const [sku, amount, monthly] of [
-    ['BOOK1-PB', 22.98], ['BOOK1-HC', 27.98], ['GIFT-BOX', 84.99],
+    ['BOOK1-PB', 24.98], ['BOOK1-HC', 32.98], ['GIFT-BOX', 84.99],
     ['CLUB-CHILD', 9.99, 9.99], ['CLUB-FAMILY', 19.99, 19.99], ['CLUB-MINISTRY', 49, 49],
   ]) {
     const checkout = cart(sku, randomUUID());

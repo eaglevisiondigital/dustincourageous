@@ -2,11 +2,12 @@
 'use strict';
 
 // Add server-delivered social preview metadata without changing page bodies.
-// Also enforce the current paperback price across every HTML page at deploy time.
+// Keep marked Book One prices in sync with the catalog. Other products and shipping are independent.
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 
+const bookPrices = require('../shared/book-one-prices-cents.json');
 const ROOT = path.resolve(__dirname, '..');
 const ORIGIN = 'https://dustincourageous.com';
 const IMAGE_NAME = 'dustin-courageous-share-v1.jpg';
@@ -124,7 +125,11 @@ function apply(html, rel, rewrites) {
   return html.slice(0, offset) + head + block + html.slice(ending);
 }
 function applyPricing(html) {
-  return html.replace(/\$12\.99/g, '$14.99');
+  return html.replace(/(<strong data-book-price="([^"]+)">)[^<]*(<\/strong>)/g, (_, start, sku, end) => {
+    const cents = bookPrices[sku];
+    if (!Number.isSafeInteger(cents) || cents <= 0) throw new Error('Unknown book price for ' + sku);
+    return start + '$' + (cents / 100).toFixed(2) + end;
+  });
 }
 function main() {
   const rewrites = aliases();
@@ -149,7 +154,7 @@ function main() {
   });
 
   for (const [file, html] of updates) fs.writeFileSync(file, html, 'utf8');
-  console.log(`[site-update] Paperback price set to $14.99 across ${updates.length} HTML pages.`);
+  console.log(`[site-update] Book One prices synchronized across ${updates.length} HTML pages.`);
   if (hasApprovedImage) {
     console.log(`[social-preview] Approved 1200x630 artwork connected to ${updates.length} HTML pages.`);
   }

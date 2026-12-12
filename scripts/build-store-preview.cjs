@@ -38,6 +38,10 @@ fs.copyFileSync(path.join(__dirname, 'store-functions', 'store-preview', 'shippi
 const commit = process.env.COMMIT_REF ?? execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim();
 fs.writeFileSync(path.join(output, 'store-preview', 'revision.json'), JSON.stringify({ commit }));
 
+// Keep the synthetic catalog available by direct URL for checkout tests.
+// With public ordering configured, preview the same pages and shipping copy as production.
+if (process.env.BOOK_ONE_STORE_URL) return;
+
 const booksPage = path.join(output, 'books.html');
 const bookShipping = readShippingConfig(() => undefined);
 const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
