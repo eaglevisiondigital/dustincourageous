@@ -42,10 +42,27 @@
   <div class="kings-kids-copy">
     <div class="eyebrow">KING'S KIDS FOSTER CARE PROJECT</div>
     <h2 class="display" id="kings-kids-title">Into the Life of a Valuable Child</h2>
-    <p>Our goal is to place 1,000 Just Encourage books into the hands of foster children across the United States, so every child can find their identity in Him.</p>
+    <p>Our goal is to place 10,000 Just Encourage books into the hands of foster children across the United States, so every child can find their identity in Him.</p>
+    <p>Our stretch goal is a book for every foster child under 10 in America. That’s about 180,000 children.</p>
     <p class="kings-kids-club">Every child who receives a book also receives a code for free lifetime access to the Dustin Courageous Adventure Club.</p>
     <p>Your gift covers it all: the book, printing, handling, and shipping wherever it's needed to put it in a child's hands. Nothing extra is charged.</p>
     <p class="muted">Sow a book at the discounted price. Books are hand-delivered to local foster children.</p>
+  </div>
+  <div class="kings-kids-campaign">
+    <div class="kings-kids-counter" hidden>
+      <label for="kings-kids-progress">Books sown so far</label>
+      <span><strong id="kings-kids-count"></strong> of 10,000</span>
+      <progress id="kings-kids-progress" max="10000"></progress>
+    </div>
+    <script>
+      // Update only this number as books are sown.
+      const KINGS_KIDS_BOOKS_SOWN = 100;
+      const booksProgress = document.getElementById('kings-kids-progress');
+      document.getElementById('kings-kids-count').textContent = KINGS_KIDS_BOOKS_SOWN.toLocaleString('en-US');
+      booksProgress.value = KINGS_KIDS_BOOKS_SOWN;
+      booksProgress.parentElement.hidden = false;
+    </script>
+    <p><strong>Please share this with your friends.</strong> When we each do our part, we can make a massive impact together.</p>
   </div>
   <ul class="kings-kids-choices" aria-label="Ways to sow a gift">
     <li>

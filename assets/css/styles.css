@@ -114,6 +114,36 @@ button,input,select,textarea{font:inherit}
 .kings-kids-copy p+p{margin-top:16px}
 .kings-kids-club{color:var(--navy);font-weight:600}
 .kings-kids .muted{margin-top:10px;font-size:.9rem}
+.kings-kids-campaign{
+  --gold:#FFD557;
+  grid-column:1/-1;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:18px clamp(24px,4vw,64px);
+  padding:22px clamp(16px,3vw,40px);
+  background:var(--navy);
+  color:white;
+  border-radius:12px;
+}
+.kings-kids-counter,.kings-kids-campaign p{flex:1 1 20rem}
+.kings-kids-counter label{display:block;font-size:.9rem;letter-spacing:.1em}
+.kings-kids-counter span{font-size:1.25rem;font-weight:600}
+.kings-kids-counter strong{font:2.5rem/1.3 Anton,Impact,sans-serif;color:var(--gold)}
+.kings-kids-counter progress{
+  display:block;
+  width:100%;
+  height:12px;
+  margin-top:10px;
+  appearance:none;
+  border:0;
+  border-radius:6px;
+  overflow:hidden;
+  background:#667592;
+}
+.kings-kids-counter progress::-webkit-progress-bar{background:transparent}
+.kings-kids-counter progress::-webkit-progress-value{background:var(--gold)}
+.kings-kids-counter progress::-moz-progress-bar{background:var(--gold)}
 .kings-kids-choices{
   grid-column:1/-1;
   display:grid;

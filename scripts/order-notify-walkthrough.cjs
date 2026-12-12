@@ -67,6 +67,12 @@ async function check(browser) {
     assert.deepEqual(labels.map(label => label.split(' · ').at(-1)), availability.slice(0, 2));
     if (path === '/') {
       assert.deepEqual(await page.locator('.road-item p').allTextContents(), availability);
+      const progress = page.getByRole('progressbar', { name: 'Books sown so far' });
+      assert.ok(await progress.isVisible());
+      const count = await page.locator('#kings-kids-count').innerText();
+      assert.match(count, /^\d{1,3}(,\d{3})*$/);
+      const sown = Number(count.replaceAll(',', ''));
+      assert.deepEqual(await progress.evaluate(bar => [bar.value, bar.max]), [Math.min(sown, 10000), 10000]);
     } else {
       assert.match(await page.locator('.page-hero p').textContent(), /Books 1 and 2 are on sale today/);
     }

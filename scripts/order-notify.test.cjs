@@ -55,13 +55,17 @@ test('Netlify sends both builds to the exact Square homepage without store or cu
   assert.deepEqual(hrefs, [url, url, url, url]);
 });
 
-test("King's Kids keeps its artwork, gift prices and direct links through the order build", () => {
+test("King's Kids keeps its goals, artwork, gift prices and direct links through the order build", () => {
   const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const banner = html => html.match(/<section [^>]*id="kings-kids"[^>]*>[\s\S]*?<\/section>/)?.[0];
   const section = banner(home);
   assert.ok(section);
   assert.equal(banner(buildPage(home, destination)), section);
   const intro = section.split('<ul class="kings-kids-choices"')[0];
+  assert.ok(intro.includes('Our goal is to place 10,000 Just Encourage books into the hands of foster children across the United States, so every child can find their identity in Him.'));
+  assert.match(intro, /stretch goal.*every foster child under 10 in America.*about 180,000/);
+  assert.match(intro, /share this with your friends.*each do our part.*massive impact together/);
+  assert.ok(section.includes('The Fowler family has spent years helping foster kids and families in need'));
   assert.ok(intro.includes("Your gift covers it all: the book, printing, handling, and shipping wherever it's needed to put it in a child's hands. Nothing extra is charged."));
   assert.ok(intro.includes('Every child who receives a book also receives a code for free lifetime access to the Dustin Courageous Adventure Club.'));
   assert.ok(intro.includes('Books are hand-delivered to local foster children.'));
