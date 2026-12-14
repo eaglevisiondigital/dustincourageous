@@ -52,11 +52,18 @@ async function busy(button,task) {
   const state = controller;
   const operation={};
   pending=operation;
-  if (button) { button.disabled=true; button.setAttribute('aria-busy','true'); }
+  // A slow bookshelf refresh used to leave the previous buttons actionable.
+  // Disable that old view until the response replaces it, or restore on failure.
+  const controls = [...document.querySelectorAll('nav button:enabled, main button:enabled')];
+  for (const control of controls) control.disabled=true;
+  main.setAttribute('aria-busy','true');
+  button?.setAttribute('aria-busy','true');
   try { await task(); }
   catch(e) { if (state===controller) showError(e); }
   finally {
-    if (button) { button.disabled=false; button.removeAttribute('aria-busy'); }
+    for (const control of controls) if (control.isConnected) control.disabled=false;
+    main.removeAttribute('aria-busy');
+    button?.removeAttribute('aria-busy');
     if (pending===operation) pending=null;
   }
 }
