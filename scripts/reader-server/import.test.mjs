@@ -147,10 +147,11 @@ test('handler denies demo session and test grants, then opens a private page on 
   }
   // Deliberately pre-seed demo access to exercise the sample/private boundary.
   await request('signup', user);
+  await request('purchase');
   const issued = await (await request('issue')).json();
   const demo = await (await request('redeem', issued)).json();
   assert.equal(demo.lifetime, true);
-  const code = randomUUID();
+  const { code } = await (await request('issue')).json();
   const codeHashes = batch();
   codeHashes[999] = sha(code.toUpperCase());
   const editions = [await (await fixture(t)).save()];
@@ -162,6 +163,13 @@ test('handler denies demo session and test grants, then opens a private page on 
   assert.equal((await request('issue')).status, 404);
   assert.equal((await request('purchase')).status, 404);
   assert.equal((await request('redeem', issued)).status, 400);
+  const denied = await request('redeem', { code, id: demo.id, purchases: ['book-1'] });
+  assert.equal(denied.status, 403);
+  assert.equal((await denied.json()).code, 'purchase_required');
+  assert.equal((await (await request('me')).json()).lifetime, false);
+  assert.ok(![...store.data.keys()].some(k => /^private\/(redemptions|codes|lifetime)\//.test(k)));
+  // Private fulfillment is server-side only. Buying Book Two leaves Book One locked.
+  await store.setJSON('private/grants/' + account.id, { purchases: ['book-2'] }, { onlyIfNew: true });
   assert.equal((await request('open', { bookId: 'book-1' })).status, 403);
   assert.equal((await (await request('redeem', { code: ' ' + code + ' ' })).json()).lifetime, true);
   const { study } = await (await request('open', { bookId: 'book-1' })).json();

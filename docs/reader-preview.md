@@ -8,7 +8,7 @@ This branch prepares a standalone, synthetic Netlify Deploy Preview at its root.
 2. Choose **Try a Book One purchase**. This records a fixed simulated digital purchase with no charge. Open Book One, choose **Field trip day** from Contents, advance to page 2 and wait for **Saved**.
 3. Sign in with the same address in two other browser profiles. Reopen the book to see the saved position. A fourth distinct browser profile is refused. Under **Account → My devices**, remove a registration and retry. Clearing site cookies counts as a new profile. Signing out keeps the slot.
 4. The second cover stays locked for this purchaser. The API checks authorization on every open, page and position, even before looking up an unreleased edition. The proof script requests both a Book Two open and a page.
-5. Open **Club → Create a test code**. Redeem that code or use it at signup instead. Verify Lifetime on another signed-in profile. A separate account cannot redeem the same code.
+5. On a second test account with no purchase, open **Club → Create a test code**. Try redeeming it. Expect `403 purchase_required` and verify after signing back in that both books remain locked. Redeem that same code on the Book One purchaser's account. Check Lifetime on another signed-in profile. Retrying on that account keeps the same grant. Another purchaser receives `409 code_used`.
 6. **Coloring** offers the four digital originals. Tap inside a shape or use the arrow keys and Space. White erases. Colors are local to the profile and account. [Compare old and new edges](evidence/reader-coloring/comparison.png) and [inspect the measurements](evidence/reader-coloring/results.json).
 
 ## What this exercises
@@ -20,6 +20,8 @@ The reader currently shows eight selections. The complete interior remains pendi
 Only the reader preview branch builds this dedicated static directory. The server uses a deploy-scoped store for disposable test identities. Slots use immutable conditional claims. Sessions and long-lived device registrations use separate random HttpOnly cookies. Browser profiles are the device boundary. Access controls cannot prevent screenshots or deliberate copying of rendered pixels. Pages are delivered inline, individually, with private no-store headers. There is no book download, permanent page URL or offline copy.
 
 The monthly SKU and prices come from `shared/club-membership-tiers.json`. Each title's monthly eligibility and the free-tier launch flag are in `shared/reader-catalog.json`. Both listed titles currently include all three paid tiers because no exclusions were specified. A current year commitment includes every title. Lifetime is treated as full Club access. Release availability remains independent. Server-side fulfillment input is keyed by account ID under `private/grants/`, with a `purchases` array of digital book IDs and an optional `membership` object with `sku`, `active`, `until` (Unix milliseconds), and `commitment` (`month` or `year`). Physical purchases grant no digital rights. These are preview policies, with no live billing, receipt synchronization or production identity linkage.
+
+Lifetime requires a digital title in the signed-in account's stored `purchases` array. The sample purchase writes to `test/grants/<accountId>`. Private previews use only `private/grants/<accountId>`. A membership alone does not qualify. The server checks eligibility before reserving a code or writing a receipt. Signup with a code is rejected before account creation.
 
 ## Verification
 

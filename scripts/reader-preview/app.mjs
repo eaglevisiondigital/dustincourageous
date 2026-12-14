@@ -86,7 +86,6 @@ function auth(signup=false,notice='') {
           <label>Parent email<input name="email" type="email" maxlength="77" placeholder="explorer@example.test" required autocomplete="username"></label>
           <label>Password<input name="password" type="password" minlength="10" maxlength="128" autocomplete="${signup?'new-password':'current-password'}" placeholder="At least 10 characters" required></label>
           <label>Device name<input name="deviceName" autocomplete="off" maxlength="40" value="${device}" required></label>
-          ${signup?'<label>King’s Kids code <small>(optional)</small><input name="code" autocomplete="off" maxlength="256" placeholder="Preview code only"></label>':''}
           ${message}
           <button type="submit" class="primary">${signup?'Create test account':'Sign in'}</button>
         </form>
@@ -144,10 +143,10 @@ function club() {
         <span class="badge" ${user.lifetime?'data-lifetime':''}>${icon('club')}${escape(user.club)}</span>
         ${user.lifetime?`<h2>Welcome to the Club!</h2><p>Your King’s Kids code gives you lifetime Adventure Club access. There’s nothing to renew.</p>
           <button class="primary" data-nav="library">Visit my bookshelf</button>`:`
-          <h2>King’s Kids</h2><p>Redeem a code for free lifetime Adventure Club access.</p>
+          <h2>King’s Kids</h2><p>Redeem your code on the account with your digital book purchase for free lifetime Adventure Club access.</p>
           <form data-redeem><label>Lifetime code<input name="code" autocomplete="off" maxlength="256" required placeholder="Enter your code"></label>${message}
           <button class="primary" type="submit">Redeem code</button></form>
-          ${user.sampleMode?`<div class="test"><strong>Test codes only</strong><p>Use a new preview code here or on the signup form. Keep real codes private.</p>
+          ${user.sampleMode?`<div class="test"><strong>Test codes only</strong><p>Try a Book One purchase in My books first. Keep real codes private.</p>
             <button class="link" data-issue>Create a test code</button><output data-code></output></div>`:''}
         `}
       </section>

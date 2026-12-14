@@ -43,7 +43,7 @@ const password = randomBytes(24).toString('base64url');
 const report = {
   environment: local ? 'Local preview' : 'Hosted Netlify Deploy Preview',
   origin, commit: await verifyRevision(), started: new Date().toISOString(),
-  account: email, fixture: 'Simulated Book One purchase and single-use staging code',
+  account: email, fixture: 'Simulated Book One purchases and a single-use staging code',
   devices: 'Independent Chromium browser contexts, including phone and tablet emulation',
   checks: [],
 };
@@ -105,7 +105,7 @@ async function request(page, action, body, status) {
     // An error response must never include a chapter list or a page payload.
     assert.deepEqual(Object.keys(data).sort(), ['code', 'error']);
     if (status === 401) assert.equal(data.code, 'login_required');
-    if (status === 403) assert.equal(data.code, 'book_locked');
+    if (status === 403 && ['open', 'page'].includes(action)) assert.equal(data.code, 'book_locked');
   }
   return data;
 }
@@ -232,8 +232,9 @@ async function runProof() {
   await signIn(other, 'Other family', { signup: true, address: otherAddress });
   const nonbuyer = await me(other);
   assert.notEqual(nonbuyer.id, purchaser.id);
-  assert.deepEqual(nonbuyer.books.filter(item => item.owned), []);
-  assert.equal(book(nonbuyer, 'book-1').entitled, false);
+  assert.equal(nonbuyer.lifetime, false);
+  assert.equal(nonbuyer.club, 'No membership');
+  assert.ok(nonbuyer.books.every(item => !item.owned && !item.entitled));
   await request(other, 'open', { bookId: 'book-1' }, 403);
   await request(other, 'page', pageData, 403);
   assert.equal(await other.locator('[data-open=book-1]').count(), 0);
@@ -309,32 +310,72 @@ async function runProof() {
     await form.locator('[name=code]').fill(code);
     return act(page, 'redeem', () => form.locator('button[type=submit]').click(), status);
   }
-  const grant = await redeem(other);
-  await other.locator('[data-lifetime]').filter({ hasText: /lifetime/i }).first().waitFor();
-  const member = await me(other);
-  assert.equal(member.lifetime, true);
-  assert.equal(member.club, 'Lifetime');
-  assert.equal(book(member, 'book-1').owned, false);
-  assert.equal(book(member, 'book-1').entitled, true);
-  assert.match(await other.getByText(/nothing to renew/i).innerText(), /lifetime/i);
-  assert.equal(await other.getByText('No charges or subscriptions in this preview.').count(), 1);
+  const rejected = await redeem(other, 403);
+  const failure = await rejected.json();
+  assert.deepEqual(Object.keys(failure).sort(), ['code', 'error']);
+  assert.equal(failure.code, 'purchase_required');
+  assert.equal(await alert(other), failure.error);
+  assert.deepEqual(await me(other), nonbuyer);
+  await record('no-purchase-refused', { status: rejected.status(), code: failure.code,
+    owned: [], lifetime: false, entitled: [], accountUnchanged: true }, other);
   await signOut(other);
   await signIn(other, 'Other family', { address: otherAddress });
-  assert.equal((await me(other)).lifetime, true);
-  await nav(other, 'club');
-  await record('08-lifetime', { redeemed: grant.status(), lifetimeBefore: false, lifetimeAfter: true,
-    club: member.club, confirmedAfterSignIn: true, ownedBookOne: false, charge: 'none (preview)' }, other);
-  await openBook(other);
-  await record('lifetime-reader', { ownedBookOne: false, memberOpenedBookOne: true }, other);
+  assert.deepEqual(await me(other), nonbuyer);
+  await request(other, 'open', { bookId: 'book-1' }, 403);
+  await request(other, 'page', pageData, 403);
+  await record('no-purchase-recheck', { afterSignIn: true, lifetime: false, club: nonbuyer.club,
+    entitled: [], bookOneOpen: 403, bookOnePage: 403 }, other);
 
+  // A stale signup client cannot spend the unused code or create a partial account.
+  await third.reload();
+  const replayAddress = 'replay-' + run + '@example.test';
+  const signup = await request(third, 'signup', { email: replayAddress, password, code }, 403);
+  assert.equal(signup.code, 'purchase_required');
+  await request(third, 'me', {}, 401);
+  await signIn(third, 'Second buyer', { signup: true, address: replayAddress });
+  await act(third, 'purchase', () => third.locator('[data-purchase]').click());
+  const replayBuyer = await me(third);
+  assert.notEqual(replayBuyer.id, purchaser.id);
+  assert.equal(book(replayBuyer, 'book-1').owned, true);
+  assert.equal(replayBuyer.lifetime, false);
+  await record('signup-code-refused', { status: 403, code: signup.code, sessionCheck: 401,
+    sameAddressSignupWithoutCode: true });
+
+  // Use the very same code on the original purchaser. Both refusals left it unspent.
   await nav(first, 'club');
-  const reused = await redeem(first, 409);
-  assert.equal((await reused.json()).code, 'code_used');
-  assert.equal((await me(first)).lifetime, false);
-  await record('09-replay-refused', { secondAccount: 409, code: 'code_used', lifetime: false,
-    message: await alert(first) }, first);
+  const grant = await redeem(first, 200);
+  await first.locator('[data-lifetime]').filter({ hasText: /lifetime/i }).first().waitFor();
+  const member = await me(first);
+  assert.equal(member.lifetime, true);
+  assert.equal(member.club, 'Lifetime');
+  assert.equal(book(member, 'book-1').owned, true);
+  assert.equal(book(member, 'book-2').owned, false);
+  assert.equal(book(member, 'book-2').entitled, true);
+  assert.match(await first.getByText(/nothing to renew/i).innerText(), /lifetime/i);
+  assert.equal(await first.getByText('No charges or subscriptions in this preview.').count(), 1);
+  assert.deepEqual(await request(first, 'redeem', { code }, 200), member);
+  assert.equal((await me(second)).lifetime, true);
+  await signOut(first);
+  await signIn(first, 'Laptop');
+  assert.deepEqual(await me(first), member);
+  await nav(first, 'club');
+  await first.locator('[data-lifetime]').waitFor();
+  await record('08-lifetime', { redeemed: grant.status(), lifetimeBefore: false, lifetimeAfter: true,
+    sameCodeAfterRefusals: true, retry: 200, retryUnchanged: true, confirmedOnPhone: true,
+    club: member.club, confirmedAfterSignIn: true, ownedBookOne: true, bookTwoIncluded: true,
+    charge: 'none (preview)' }, first);
+  await openBook(first);
+  await record('lifetime-reader', { ownedBookOne: true, memberOpenedBookOne: true }, first);
 
-  await colorSheet(other);
+  await nav(third, 'club');
+  const reused = await redeem(third, 409);
+  assert.equal((await reused.json()).code, 'code_used');
+  assert.deepEqual(await me(third), replayBuyer);
+  assert.deepEqual(await me(other), nonbuyer);
+  await record('09-replay-refused', { secondAccount: 409, code: 'code_used', ownedBookOne: true,
+    lifetime: false, nonbuyerStillUnchanged: true, message: await alert(third) }, third);
+
+  await colorSheet(first);
   assert.deepEqual(errors, []);
 }
 

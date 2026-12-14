@@ -1,7 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createHash, randomUUID } from 'node:crypto';
+import { createHash } from 'node:crypto';
 import { accounts, AccountError } from './accounts.mjs';
+import { handleReader } from './handler.mjs';
+import { tiers } from './catalog.mjs';
 
 const signup = { email: 'family@example.test', password: 'only for unit tests', deviceName: 'Phone' };
 const hash = text => createHash('sha256').update(text).digest('hex');
@@ -9,8 +11,6 @@ const origin = 'https://preview.example.test/reader';
 
 function fixture() {
   const records = new Map();
-  const first = randomUUID().toUpperCase();
-  const second = randomUUID().toUpperCase();
   const store = {
     async get(key, options) {
       assert.equal(options.type, 'json');
@@ -34,9 +34,16 @@ function fixture() {
     const sent = [];
     async function call(method, input) {
       const cookie = Object.entries(jar).map(([name, value]) => name + '=' + value).join('; ');
-      // Simulate a lookup for only the submitted code, never the entire batch.
-      const submitted = input?.code?.trim().toUpperCase();
-      const codeHashes = new Set([first, second].filter(code => code === submitted).map(hash));
+      if (method === 'issue' || method === 'purchase') {
+        const response = await handleReader(new Request(new URL('/api/reader', origin), {
+          method: 'POST', headers: { cookie, origin: new URL(origin).origin, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: method })
+        }), { deployContext: 'dev', openStore: () => store });
+        assert.equal(response.status, 200);
+        return response.json();
+      }
+      const submitted = hash(input?.code?.trim().toUpperCase() ?? '');
+      const codeHashes = new Set(records.has('test/issued/' + submitted) ? [submitted] : []);
       const auth = accounts({ request: new Request(origin, { headers: { cookie } }), store, codeHashes, namespace });
       const response = await auth[method](input);
       for (const header of auth.cookies) {
@@ -49,7 +56,7 @@ function fixture() {
     }
     return { jar, sent, call };
   }
-  return { browser, records, first, second, store };
+  return { browser, records, store };
 }
 
 function rejects(operation, status, code) {
@@ -124,28 +131,88 @@ test('session alone cannot read, device alone cannot read, expired sessions cann
   await rejects(phone.call('current'), 401, 'login_required');
 });
 
-test('sign-up validates synthetic identities, passwords, and code before granting access', async () => {
-  const { browser, records, first } = fixture();
+test('sign-up validates synthetic identities and rejects codes before creating an account', async () => {
+  const { browser, records } = fixture();
   const family = browser();
   await rejects(family.call('signup', { ...signup, email: 'real@example.org' }), 400, 'invalid_email');
   await rejects(family.call('signup', { ...signup, password: '123456789' }), 400, 'invalid_password');
   await rejects(family.call('signup', { ...signup, deviceName: '<script>' }), 400, 'invalid_device');
   await rejects(family.call('signup', { ...signup, code: 'unknown' }), 400, 'invalid_code');
   assert.equal([...records.keys()].filter(key => key.startsWith('sample/accounts/')).length, 0);
-  const account = await family.call('signup', { ...signup, email: ' FAMILY@example.test ', code: ' ' + first.toLowerCase() + ' ' });
+  const account = await family.call('signup', { ...signup, email: ' FAMILY@example.test ' });
   assert.equal(account.email, signup.email);
-  assert.equal(account.lifetime, true);
+  assert.equal(account.lifetime, false);
+  const { code: first } = await family.call('issue');
+  const other = { ...signup, email: 'different@example.test', code: first };
+  await rejects(browser().call('signup', other), 403, 'purchase_required');
+  assert.equal([...records.keys()].filter(key => key.startsWith('sample/accounts/')).length, 1);
+  await family.call('purchase');
+  await family.call('redeem', { code: ' ' + first.toLowerCase() + ' ' });
   assert.ok(!JSON.stringify([...records]).includes(first));
   await rejects(browser().call('signup', signup), 409, 'email_taken');
-  await rejects(browser().call('signup', { ...signup, email: 'different@example.test', code: first }), 409, 'code_used');
+  await rejects(browser().call('signup', other), 409, 'code_used');
   await rejects(browser().call('login', { ...signup, password: 'different password' }), 401, 'invalid_credentials');
   assert.equal((await browser().call('login', signup)).lifetime, true);
 });
 
+test('an issued code alone leaves no reservation, owner or Lifetime receipt, even after sign-in', async () => {
+  const { browser, records } = fixture();
+  const buyer = browser();
+  await buyer.call('signup', signup);
+  const { id } = await buyer.call('purchase');
+  const nonbuyer = browser();
+  const login = { ...signup, email: 'other@example.test' };
+  const account = await nonbuyer.call('signup', login);
+  const { code } = await nonbuyer.call('issue');
+  const attempts = () => [...records].filter(([key]) => /^sample\/(redemptions|codes|lifetime)\//.test(key));
+  await rejects(nonbuyer.call('redeem', { code, id, purchases: ['book-1'], lifetime: true }), 403, 'purchase_required');
+  assert.deepEqual(attempts(), []);
+  assert.deepEqual(await nonbuyer.call('current'), account);
+  await nonbuyer.call('logout');
+  assert.deepEqual(await nonbuyer.call('login', login), account);
+  assert.equal((await buyer.call('redeem', { code })).lifetime, true);
+  const committed = attempts();
+  assert.deepEqual(committed, [
+    ['sample/redemptions/' + id + '/0', hash(code)],
+    ['sample/codes/' + hash(code), id],
+    ['sample/lifetime/' + id, true]
+  ]);
+  assert.equal((await buyer.call('redeem', { code })).lifetime, true);
+  assert.deepEqual(attempts(), committed);
+  assert.equal((await nonbuyer.call('current')).lifetime, false);
+});
+
+test('only a verified digital purchase qualifies, and failed reads cannot spend a code', async () => {
+  const { browser, store, records } = fixture();
+  const family = browser();
+  const { id } = await family.call('signup', signup);
+  const issued = await family.call('issue');
+  const key = 'test/grants/' + id;
+  const read = store.get;
+  for (const grants of [{}, { purchases: [] }, { purchases: 'book-1' }, { purchases: ['BOOK1-HC', 'unknown'] },
+    { membership: { sku: tiers[0].sku, active: true, until: Date.now() + 60000 } }]) {
+    store.get = (k, opts) => k === key ? grants : read(k, opts);
+    await rejects(family.call('redeem', issued), 403, 'purchase_required');
+  }
+  store.get = (k, opts) => {
+    if (k === key) throw new Error('read interrupted');
+    return read(k, opts);
+  };
+  await assert.rejects(family.call('redeem', issued), /read interrupted/);
+  assert.equal((await family.call('current')).lifetime, false);
+  assert.ok(![...records.keys()].some(k => /^sample\/(redemptions|codes|lifetime)\//.test(k)));
+  store.get = read;
+  await family.call('purchase');
+  assert.equal((await family.call('redeem', issued)).lifetime, true);
+});
+
 test('one code, two accounts, one grant. The winner can retry and the other account can use another code', async () => {
-  const { browser, first, second } = fixture();
+  const { browser } = fixture();
   const families = [browser(), browser()];
   const [one] = await Promise.all(families.map((b, i) => b.call('signup', { ...signup, email: i + '@example.test' })));
+  await Promise.all(families.map(b => b.call('purchase')));
+  const { code: first } = await families[0].call('issue');
+  const { code: second } = await families[1].call('issue');
   await rejects(families[1].call('remove', { deviceId: one.devices[0].id }), 404, 'device_not_found');
   await rejects(browser().call('redeem', { code: first }), 401, 'login_required');
   const outcomes = await Promise.allSettled(families.map(b => b.call('redeem', { code: first })));
@@ -158,18 +225,22 @@ test('one code, two accounts, one grant. The winner can retry and the other acco
 });
 
 test('parallel redemption cannot spend two codes on the same account', async () => {
-  const { browser, first, second, records } = fixture();
+  const { browser, records } = fixture();
   const family = browser();
   await family.call('signup', signup);
-  await Promise.all([first, second].map(code => family.call('redeem', { code })));
+  await family.call('purchase');
+  const issued = await Promise.all([family.call('issue'), family.call('issue')]);
+  await Promise.all(issued.map(input => family.call('redeem', input)));
   assert.equal([...records.keys()].filter(key => key.startsWith('sample/codes/')).length, 1);
   assert.equal((await family.call('current')).lifetime, true);
 });
 
 test('a retry after a lost receipt completes the same lifetime grant', async () => {
-  const { browser, first, store } = fixture();
+  const { browser, store } = fixture();
   const family = browser();
   await family.call('signup', signup);
+  await family.call('purchase');
+  const { code: first } = await family.call('issue');
   const write = store.setJSON;
   store.setJSON = (key, ...rest) => {
     if (key.startsWith('sample/lifetime/')) throw new Error('simulated interruption');
@@ -183,21 +254,26 @@ test('a retry after a lost receipt completes the same lifetime grant', async () 
 });
 
 test('redemption attempts are limited per account', async t => {
-  const { browser, first } = fixture();
+  const { browser } = fixture();
   const family = browser();
   await family.call('signup', signup);
+  const { code: first } = await family.call('issue');
   t.mock.method(Date, 'now', () => 1000000);
   for (let i = 0; i < 12; i++) await rejects(family.call('redeem', { code: 'incorrect' }), 400, 'invalid_code');
   await rejects(family.call('redeem', { code: first }), 429, 'rate_limited');
   const other = browser();
   await other.call('signup', { ...signup, email: 'other@example.test' });
+  await other.call('purchase');
   assert.equal((await other.call('redeem', { code: first })).lifetime, true);
 });
 
 test('sample sessions and lifetime receipts never carry over to private content', async () => {
-  const { browser, first } = fixture();
+  const { browser } = fixture();
   const sample = browser();
-  const account = await sample.call('signup', { ...signup, code: first });
+  await sample.call('signup', signup);
+  await sample.call('purchase');
+  const account = await sample.call('redeem', await sample.call('issue'));
+  assert.equal(account.lifetime, true);
   const isolated = browser(sample.jar, 'private');
   await rejects(isolated.call('current'), 401, 'login_required');
   await rejects(isolated.call('login', signup), 401, 'invalid_credentials');

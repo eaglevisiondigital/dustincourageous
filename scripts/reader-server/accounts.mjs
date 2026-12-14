@@ -2,6 +2,7 @@
 // A persistent browser cookie identifies a registration, never a signed-in user.
 import { createHash, randomBytes, randomUUID, scrypt, timingSafeEqual } from 'node:crypto';
 import { promisify } from 'node:util';
+import { digitalPurchases } from './catalog.mjs';
 
 const derive = promisify(scrypt);
 const digest = value => createHash('sha256').update(value).digest('hex');
@@ -43,6 +44,7 @@ export function accounts({ store, request, codeHashes = new Set(), namespace = '
   // Switching to private content must never promote sample grants or sessions.
   if (!['sample', 'private'].includes(namespace)) throw new Error('Invalid account namespace.');
   const scoped = key => namespace + '/' + key;
+  const grantsKey = id => (namespace === 'sample' ? 'test/' : 'private/') + 'grants/' + id;
   const read = key => store.get(scoped(key), { type: 'json', consistency: 'strong' });
   const claim = async (key, value) => (await store.setJSON(scoped(key), value, { onlyIfNew: true })).modified;
   const { hostname, protocol } = new URL(request.url);
@@ -157,6 +159,11 @@ export function accounts({ store, request, codeHashes = new Set(), namespace = '
     return new AccountError(409, 'code_used', 'This King’s Kids code has already been redeemed.');
   }
 
+  function purchaseRequired() {
+    return new AccountError(403, 'purchase_required',
+      'Sign in to the account with your digital book purchase, then redeem your code in Club.');
+  }
+
   async function grantLifetime(id, hash) {
     // Pin a pending attempt per account, then claim ownership per code.
     // Concurrent requests cannot spend two codes for one account. A retry
@@ -182,23 +189,18 @@ export function accounts({ store, request, codeHashes = new Set(), namespace = '
   async function signup(input) {
     const { email, password, name } = credentials(input);
     await throttle('access', email);
-    const hash = input.code == null || input.code === '' ? null : validateCode(input.code);
-    if (hash && await read(`codes/${hash}`)) throw codeUsed();
+    // A new account has no purchase. Reject older clients before creating it.
+    if (input.code != null && input.code !== '') {
+      const hash = validateCode(input.code);
+      if (await read(`codes/${hash}`)) throw codeUsed();
+      throw purchaseRequired();
+    }
     const salt = token();
     const account = {
       id: randomUUID(), email, salt, verifier: (await passwordHash(password, salt)).toString('hex'),
     };
     if (!await claim(`accounts/${digest(email)}`, account)) {
       throw new AccountError(409, 'email_taken', 'That preview address is already registered. Sign in instead.');
-    }
-    if (hash) {
-      try { await grantLifetime(account.id, hash); }
-      catch (error) {
-        if (error.code === 'code_used') {
-          throw new AccountError(409, 'code_used', 'Account created. That code was just used. Sign in to redeem a different code.');
-        }
-        throw error;
-      }
     }
     return start(account, name);
   }
@@ -233,9 +235,14 @@ export function accounts({ store, request, codeHashes = new Set(), namespace = '
     const { account } = await verify();
     await throttle('redeem', account.id);
     const hash = validateCode(code);
+    // Check the verified account's fulfillment record before reserving anything.
+    const grants = await store.get(grantsKey(account.id), { type: 'json', consistency: 'strong' });
+    if (!digitalPurchases(grants).size) throw purchaseRequired();
+    const owner = await read(`codes/${hash}`);
+    if (owner && owner !== account.id) throw codeUsed();
     if (!account.lifetime) await grantLifetime(account.id, hash);
     return { ...account, lifetime: true };
   }
 
-  return { cookies, signup, login, logout, current: async () => (await verify()).account, redeem, remove };
+  return { cookies, signup, login, logout, current: async () => (await verify()).account, redeem, remove, grantsKey };
 }

@@ -7,8 +7,13 @@ export const sha = value => createHash('sha256').update(value).digest('hex');
 
 // A title's release state never grants access. Only trusted fulfillment records
 // belong here. Physical SKUs, the client and the store simulator are not issuers.
+export function digitalPurchases(grants, config = catalog) {
+  const ids = Array.isArray(grants?.purchases) ? grants.purchases : [];
+  return new Set(ids.filter(id => config.titles.some(book => book.id === id)));
+}
+
 export function access(account, grants = {}, now = Date.now(), config = catalog) {
-  const purchases = new Set((grants.purchases || []).filter(id => config.titles.some(b => b.id === id)));
+  const purchases = digitalPurchases(grants, config);
   const plan = grants.membership;
   const tier = plan?.active === true && Number.isFinite(plan.until) && plan.until > now
     ? tiers.find(t => t.sku === plan.sku) : null;

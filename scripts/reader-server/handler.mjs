@@ -13,7 +13,7 @@ const json = (value, status=200) => Response.json(value, { status, headers });
 const error = (status,code,message) => json({code,error:message},status);
 const invalid = () => error(400,'invalid_request','Check the request and try again.');
 const unavailable = () => error(404,'unavailable','This edition is not available yet.');
-const get = (store,key) => store.get(key,{type:'json'});
+const get = (store,key) => store.get(key,{type:'json',consistency:'strong'});
 
 // Previews have their own deployment-specific state. No production adapter.
 // 'sampleMode' allows test grants only for public sample material and only
@@ -72,7 +72,7 @@ async function route(body, auth, store, privateSet, sampleMode) {
     default: account = await auth.current();
   }
   if (!account) return json({signedOut:true});
-  const grantsKey = (sampleMode ? 'test/' : 'private/') + 'grants/' + account.id;
+  const grantsKey = auth.grantsKey(account.id);
   if (action === 'issue' || action === 'purchase') {
     if (!sampleMode) return unavailable();
     if (action === 'issue') {
