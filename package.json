@@ -3,7 +3,10 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "test": "node --test scripts/store-functions/store-preview/*.test.mjs scripts/order-notify.test.cjs"
+    "test": "node --test scripts/store-functions/store-preview/*.test.mjs scripts/order-notify.test.cjs scripts/reader-server/*.test.mjs",
+    "reader:build": "CONTEXT=dev node scripts/build-reader-preview.mjs",
+    "reader:serve": "node scripts/serve-reader-preview.mjs",
+    "reader:proof": "node scripts/reader-proof.mjs"
   },
   "dependencies": {
     "@netlify/blobs": "11.1.12"

@@ -1,0 +1,45 @@
+name: Adventure Club hosted preview evidence
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  reader-preview:
+    if: github.event.pull_request.head.ref == 'codex/club-reader-preview' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      READER_PREVIEW_URL: https://deploy-preview-${{ github.event.pull_request.number }}--dustincourageous.netlify.app
+      READER_COMMIT: ${{ github.event.pull_request.head.sha }}
+      READER_EVIDENCE: reader-evidence
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: npm install --no-save --ignore-scripts --no-package-lock playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - name: Verify only the matching Netlify preview
+        run: node scripts/reader-proof.mjs
+      - name: Check all four approved sheets from the same preview
+        if: always() && hashFiles('reader-evidence/reader-proof.json') != ''
+        run: |
+          python3 -m venv "$RUNNER_TEMP/qa"
+          "$RUNNER_TEMP/qa/bin/pip" install playwright==1.56.0 pillow numpy scipy
+          "$RUNNER_TEMP/qa/bin/python" scripts/reader-coloring/qa.py reader-evidence/coloring --module-url "$READER_PREVIEW_URL/coloring/engine.mjs"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reader-preview-evidence
+          path: reader-evidence/
+          if-no-files-found: warn
