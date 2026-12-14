@@ -1,9 +1,8 @@
 import { createHash } from 'node:crypto';
-import { createRequire } from 'node:module';
 import { readFile } from 'node:fs/promises';
-const require = createRequire(import.meta.url);
-export const catalog = require('../../shared/reader-catalog.json');
-export const tiers = require('../../shared/club-membership-tiers.json');
+import catalog from '../../shared/reader-catalog.json' with { type: 'json' };
+import tiers from '../../shared/club-membership-tiers.json' with { type: 'json' };
+export { catalog, tiers };
 export const sha = value => createHash('sha256').update(value).digest('hex');
 
 // A title's release state never grants access. Only trusted fulfillment records
