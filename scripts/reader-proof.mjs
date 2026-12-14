@@ -128,14 +128,28 @@ async function signIn(page, deviceName, { signup = false, address = email, statu
   return response;
 }
 
-async function read(page, resume = false) {
+async function signOut(page) {
+  await nav(page, 'account');
+  const response = await act(page, 'logout', () => page.locator('[data-logout]').click());
+  await page.locator('form[data-auth]').waitFor();
+  await request(page, 'me', {}, 401);
+  return response.status();
+}
+
+async function openBook(page) {
   await nav(page, 'library');
   const opened = await act(page, 'open', () => page.locator('[data-open=book-1]').click());
   const { study, progress } = await opened.json();
   assert.equal(study.sample, true, 'Evidence capture is limited to approved marketing samples.');
-  if (resume) assert.deepEqual(progress, { chapterId: 'field-trip', page: 1 });
   const image = page.locator('[data-study-page] img[data-ready=true]');
   await image.waitFor();
+  assert.ok(await image.evaluate(node => node.complete && node.naturalWidth > 0));
+  return { study, progress, image };
+}
+
+async function read(page, resume = false) {
+  const { study, progress, image } = await openBook(page);
+  if (resume) assert.deepEqual(progress, { chapterId: 'field-trip', page: 1 });
   const chapters = page.locator('[data-study-chapter]');
   if (!resume) {
     await act(page, 'progress', () => chapters.selectOption('1'));
@@ -152,6 +166,32 @@ async function read(page, resume = false) {
   assert.deepEqual([chapterId, index], ['field-trip', 1]);
   return { chapterId, index, position, chapter: await chapters.locator('option:checked').innerText(),
     revision: study.revision };
+}
+
+async function colorSheet(page) {
+  await nav(page, 'coloring');
+  await page.locator('[data-sheet="1"]').click();
+  const canvas = page.locator('canvas');
+  const status = page.getByRole('status');
+  await status.filter({ hasText: 'Choose a color' }).waitFor();
+
+  // Sheet 1 tree and sky coordinates match the independent pixel regression.
+  const points = [[662, 295], [1000, 100]];
+  const pixels = () => canvas.evaluate((node, points) => points.map(([x, y]) =>
+    Array.from(node.getContext('2d').getImageData(x, y, 1, 1).data)), points);
+  const before = await pixels();
+  assert.deepEqual(before[0], [255, 255, 255, 255]);
+  await record('coloring-before', { sheet: 1, painter: 'Lifetime member' }, page);
+
+  await page.locator('[data-color="#A36C43"]').click();
+  const size = await canvas.boundingBox();
+  assert.ok(size);
+  await canvas.click({ position: { x: size.width * 662.5 / 1426, y: size.height * 295.5 / 1102 } });
+  await status.filter({ hasText: 'Saved in this browser' }).waitFor();
+  const after = await pixels();
+  assert.deepEqual(after[0], [163, 108, 67, 255]);
+  assert.deepEqual(after[1], before[1]);
+  await record('coloring-after', { sheet: 1, interiorFilled: true, skyPixelUnchanged: true }, page);
 }
 
 async function runProof() {
@@ -187,6 +227,19 @@ async function runProof() {
     error: denied.error, pagePayloadDisclosed: false,
   }, first);
 
+  const otherAddress = 'other-' + run + '@example.test';
+  const other = await device();
+  await signIn(other, 'Other family', { signup: true, address: otherAddress });
+  const nonbuyer = await me(other);
+  assert.notEqual(nonbuyer.id, purchaser.id);
+  assert.deepEqual(nonbuyer.books.filter(item => item.owned), []);
+  assert.equal(book(nonbuyer, 'book-1').entitled, false);
+  await request(other, 'open', { bookId: 'book-1' }, 403);
+  await request(other, 'page', pageData, 403);
+  assert.equal(await other.locator('[data-open=book-1]').count(), 0);
+  await record('purchase-isolated', { owned: [], buyerOwned: ['book-1'], bookOneOpen: 403,
+    bookOnePage: 403, pagePayloadDisclosed: false }, other);
+
   const second = await device({ width: 390, height: 844 }, true);
   const phoneLogin = await signIn(second, 'Phone');
   const third = await device({ width: 820, height: 1100 }, true);
@@ -202,6 +255,15 @@ async function runProof() {
     registered: names(trio), phone: phoneLogin.status(), tablet: tabletLogin.status(),
   }, first);
 
+  const saved = await read(first);
+  await record('05-saved', { device: 'Laptop', ...saved }, first);
+  const tabletOpened = await read(third, true);
+  assert.deepEqual(tabletOpened, saved);
+  await record('tablet-reader', { device: 'Tablet', viewport: third.viewportSize(), ...tabletOpened }, third);
+  const phoneOpened = await read(second, true);
+  assert.deepEqual(phoneOpened, saved);
+  await record('phone-reader', { device: 'Phone', viewport: second.viewportSize(), ...phoneOpened }, second);
+
   const fourth = await device();
   const refusal = await signIn(fourth, 'Spare', { status: 403 });
   assert.equal((await refusal.json()).code, 'device_limit');
@@ -213,11 +275,13 @@ async function runProof() {
   await record('04-fourth-refused', { login: 403, code: 'device_limit', message,
     sessionCheck: 401, registered: names(trio) }, fourth);
 
-  const saved = await read(first);
-  await record('05-saved', { device: 'Laptop', ...saved }, first);
-  const resumed = await read(second, true);
+  const logout = await signOut(first);
+  const login = await signIn(first, 'Laptop');
+  assert.deepEqual(names(await me(first)), names(trio));
+  const resumed = await read(first, true);
   assert.deepEqual(resumed, saved);
-  await record('06-resumed', { device: 'Phone', viewport: second.viewportSize(), ...resumed }, second);
+  await record('06-resumed', { device: 'Laptop', logout, signedOutSession: 401, login: login.status(),
+    ...resumed }, first);
 
   await nav(first, 'account');
   await first.locator('[data-device]').filter({ hasText: 'Tablet' }).locator('[data-remove]').click();
@@ -234,10 +298,10 @@ async function runProof() {
   await record('07-replacement', { removed: 'Tablet', revokedSession: 401, revokedPage: 401,
     newLogin: replacement.status(), registered: names(updated) }, fourth);
 
-  await nav(first, 'club');
-  await first.locator('[data-issue]').click();
-  await first.locator('[data-code]').filter({ hasText: /TEST-KK-/ }).waitFor();
-  const code = (await first.locator('[data-code]').innerText()).trim();
+  await nav(other, 'club');
+  await other.locator('[data-issue]').click();
+  await other.locator('[data-code]').filter({ hasText: /TEST-KK-/ }).waitFor();
+  const code = (await other.locator('[data-code]').innerText()).trim();
   assert.ok(/^TEST-KK-[A-F0-9]+$/.test(code));
   secrets.push(code);
   async function redeem(page, status) {
@@ -245,23 +309,32 @@ async function runProof() {
     await form.locator('[name=code]').fill(code);
     return act(page, 'redeem', () => form.locator('button[type=submit]').click(), status);
   }
-  const grant = await redeem(first);
-  await first.locator('[data-lifetime]').filter({ hasText: /lifetime/i }).first().waitFor();
-  const member = await me(first);
+  const grant = await redeem(other);
+  await other.locator('[data-lifetime]').filter({ hasText: /lifetime/i }).first().waitFor();
+  const member = await me(other);
   assert.equal(member.lifetime, true);
   assert.equal(member.club, 'Lifetime');
-  assert.equal((await me(fourth)).lifetime, true);
-  await record('08-lifetime', { redeemed: grant.status(), lifetimeBefore: false, lifetimeAfter: true,
-    club: member.club, confirmedOnOtherDevice: true }, first);
-
-  const other = await device();
-  await signIn(other, 'Other family', { signup: true, address: 'other-' + run + '@example.test' });
+  assert.equal(book(member, 'book-1').owned, false);
+  assert.equal(book(member, 'book-1').entitled, true);
+  assert.match(await other.getByText(/nothing to renew/i).innerText(), /lifetime/i);
+  assert.equal(await other.getByText('No charges or subscriptions in this preview.').count(), 1);
+  await signOut(other);
+  await signIn(other, 'Other family', { address: otherAddress });
+  assert.equal((await me(other)).lifetime, true);
   await nav(other, 'club');
-  const reused = await redeem(other, 409);
+  await record('08-lifetime', { redeemed: grant.status(), lifetimeBefore: false, lifetimeAfter: true,
+    club: member.club, confirmedAfterSignIn: true, ownedBookOne: false, charge: 'none (preview)' }, other);
+  await openBook(other);
+  await record('lifetime-reader', { ownedBookOne: false, memberOpenedBookOne: true }, other);
+
+  await nav(first, 'club');
+  const reused = await redeem(first, 409);
   assert.equal((await reused.json()).code, 'code_used');
-  assert.equal((await me(other)).lifetime, false);
+  assert.equal((await me(first)).lifetime, false);
   await record('09-replay-refused', { secondAccount: 409, code: 'code_used', lifetime: false,
-    message: await alert(other) }, other);
+    message: await alert(first) }, first);
+
+  await colorSheet(other);
   assert.deepEqual(errors, []);
 }
 
