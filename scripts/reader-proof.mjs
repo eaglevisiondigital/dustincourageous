@@ -175,7 +175,7 @@ async function colorSheet(page) {
   const status = page.getByRole('status');
   await status.filter({ hasText: 'Choose a color' }).waitFor();
 
-  // Sheet 1 tree and sky coordinates match the independent pixel regression.
+  // Use the hair seed from the pixel regression and a point outside the hair.
   const points = [[662, 295], [1000, 100]];
   const pixels = () => canvas.evaluate((node, points) => points.map(([x, y]) =>
     Array.from(node.getContext('2d').getImageData(x, y, 1, 1).data)), points);
@@ -191,7 +191,7 @@ async function colorSheet(page) {
   const after = await pixels();
   assert.deepEqual(after[0], [163, 108, 67, 255]);
   assert.deepEqual(after[1], before[1]);
-  await record('coloring-after', { sheet: 1, interiorFilled: true, skyPixelUnchanged: true }, page);
+  await record('coloring-after', { sheet: 1, hairFilled: true, outsidePixelUnchanged: true }, page);
 }
 
 async function runProof() {
