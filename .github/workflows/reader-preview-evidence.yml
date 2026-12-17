@@ -41,12 +41,21 @@ jobs:
           echo "READER_PREVIEW_URL=http://127.0.0.1:8273" >> "$GITHUB_ENV"
       - name: Verify the exact PR head in preview
         run: node scripts/reader-proof.mjs
+      - name: Get the original PR 13 fill engine for matched before captures
+        uses: actions/checkout@v4
+        with:
+          ref: 77c20db5093504c593425e6260263c59e10d2fe5
+          path: original-reader
+          sparse-checkout: scripts/reader-coloring/engine.mjs
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
       - name: Check all four approved sheets from the same preview
         if: always() && hashFiles('reader-evidence/reader-proof.json') != ''
         run: |
           python3 -m venv "$RUNNER_TEMP/qa"
           "$RUNNER_TEMP/qa/bin/pip" install playwright==1.56.0 pillow numpy scipy
-          "$RUNNER_TEMP/qa/bin/python" scripts/reader-coloring/qa.py reader-evidence/coloring --module-url "$READER_PREVIEW_URL/coloring/engine.mjs"
+          "$RUNNER_TEMP/qa/bin/python" -B scripts/reader-coloring/qa.py reader-evidence/coloring \
+            --module-url "$READER_PREVIEW_URL/coloring/engine.mjs" --compare-pr13 original-reader
       - name: Recheck the hosted PR 13 reader on its exact revision
         if: github.base_ref == 'codex/club-reader-preview' && !cancelled()
         env:
