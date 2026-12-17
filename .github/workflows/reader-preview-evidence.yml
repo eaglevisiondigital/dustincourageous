@@ -1,8 +1,8 @@
-name: Adventure Club hosted preview evidence
+name: Adventure Club preview evidence
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, codex/club-reader-preview]
     types: [opened, synchronize, reopened]
 
 permissions:
@@ -10,7 +10,10 @@ permissions:
 
 jobs:
   reader-preview:
-    if: github.event.pull_request.head.ref == 'codex/club-reader-preview' && github.event.pull_request.head.repo.full_name == github.repository
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      ((github.base_ref == 'main' && github.head_ref == 'codex/club-reader-preview') ||
+       (github.base_ref == 'codex/club-reader-preview' && github.head_ref == 'codex/dustin-coloring-reader-preview'))
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     env:
@@ -29,14 +32,37 @@ jobs:
       - run: npm test
       - run: npm install --no-save --ignore-scripts --no-package-lock playwright@1.56.1
       - run: npx playwright install --with-deps chromium
-      - name: Verify only the matching Netlify preview
+      # Netlify may skip PRs targeting a non-production branch.
+      - name: Start the stacked preview from the checked-out head
+        if: github.base_ref == 'codex/club-reader-preview'
+        run: |
+          npm run reader:build
+          node scripts/serve-reader-preview.mjs &
+          echo "READER_PREVIEW_URL=http://127.0.0.1:8273" >> "$GITHUB_ENV"
+      - name: Verify the exact PR head in preview
         run: node scripts/reader-proof.mjs
+      - name: Get the original PR 13 fill engine for matched before captures
+        uses: actions/checkout@v4
+        with:
+          ref: 77c20db5093504c593425e6260263c59e10d2fe5
+          path: original-reader
+          sparse-checkout: scripts/reader-coloring/engine.mjs
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
       - name: Check all four approved sheets from the same preview
         if: always() && hashFiles('reader-evidence/reader-proof.json') != ''
         run: |
           python3 -m venv "$RUNNER_TEMP/qa"
           "$RUNNER_TEMP/qa/bin/pip" install playwright==1.56.0 pillow numpy scipy
-          "$RUNNER_TEMP/qa/bin/python" scripts/reader-coloring/qa.py reader-evidence/coloring --module-url "$READER_PREVIEW_URL/coloring/engine.mjs"
+          "$RUNNER_TEMP/qa/bin/python" -B scripts/reader-coloring/qa.py reader-evidence/coloring \
+            --module-url "$READER_PREVIEW_URL/coloring/engine.mjs" --compare-pr13 original-reader
+      - name: Recheck the hosted PR 13 reader on its exact revision
+        if: github.base_ref == 'codex/club-reader-preview' && !cancelled()
+        env:
+          READER_PREVIEW_URL: https://deploy-preview-13--dustincourageous.netlify.app
+          READER_COMMIT: ${{ github.event.pull_request.base.sha }}
+          READER_EVIDENCE: reader-evidence/hosted-pr13
+        run: node scripts/reader-proof.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -29,7 +29,8 @@
 
 [context.deploy-preview]
   command = """
-if [ "$HEAD" = "codex/club-reader-preview" ] || [ "$BRANCH" = "codex/club-reader-preview" ]; then
+if [ "$HEAD" = "codex/club-reader-preview" ] || [ "$BRANCH" = "codex/club-reader-preview" ] ||
+   [ "$HEAD" = "codex/dustin-coloring-reader-preview" ] || [ "$BRANCH" = "codex/dustin-coloring-reader-preview" ]; then
   node scripts/build-reader-preview.mjs
 else
   node scripts/social-preview.cjs && node scripts/build-store-preview.cjs && node scripts/build-order-notify.cjs --preview
