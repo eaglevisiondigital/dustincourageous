@@ -2,7 +2,7 @@ name: Adventure Club hosted preview evidence
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, codex/club-reader-preview]
     types: [opened, synchronize, reopened]
 
 permissions:
@@ -10,7 +10,10 @@ permissions:
 
 jobs:
   reader-preview:
-    if: github.event.pull_request.head.ref == 'codex/club-reader-preview' && github.event.pull_request.head.repo.full_name == github.repository
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      ((github.base_ref == 'main' && github.head_ref == 'codex/club-reader-preview') ||
+       (github.base_ref == 'codex/club-reader-preview' && github.head_ref == 'codex/dustin-coloring-reader-preview'))
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     env:
