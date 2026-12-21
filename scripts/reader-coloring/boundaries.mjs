@@ -96,3 +96,65 @@ export const boundaries = {
     [1204, 726, 1211, 726], [873, 754, 873, 758], [831, 776, 835, 776],
   ],
 };
+
+// Separate white islands in a single detail. The first saved ID owns the
+// remaining fragments on that row. Never bridge arbitrary black pixels.
+// These IDs belong to the four hash-checked Book One originals only.
+export const details = {
+  1: [
+    // Right emphasis stroke
+    [61, 65, 66],
+    // Left emphasis stroke
+    [72, 71],
+    // Gap behind pillow
+    [105, 103],
+    // Bed rail shading
+    [148, 155],
+    // Bedpost shadow
+    [178, 175, 177, 179, 174],
+    // Bed shadow hatching
+    [226, 193, 200, 201, 205, 210, 211, 215, 217, 220],
+    // Boot shadow hatching
+    [308, 297, 302, 305, 312],
+    // Gap in H of HERE
+    [348, 345, 346],
+  ],
+  2: [
+    // Underline beneath HERE
+    [161, 174],
+    // Collar highlight below ear
+    [223, 215, 216, 218],
+    // Wing shading behind ear
+    [469, 476, 480, 482, 484],
+    // Rear foot hatching
+    [530, 547, 554, 557, 558, 559, 560, 568],
+    // Shading below cheek
+    [569, 549, 566, 584, 586, 588, 596],
+    // Hatching beside tongue
+    [664, 604, 606, 611, 617, 621, 625, 632, 638, 644, 651, 656, 658],
+  ],
+  3: [
+    // Gap between W and A
+    [2, 42, 49, 51, 52, 53],
+    // Raised boot tread
+    [246, 248, 249, 250, 251, 252, 254, 256, 257, 258, 259, 260, 261, 262, 265, 266, 268, 269, 270, 271, 272, 274, 275, 277, 278, 280, 283, 284, 285, 287, 288, 289, 290, 291, 292, 293, 294, 295],
+    // Hatching at elbow
+    [397, 402, 404, 407],
+    // Hatching above cuff
+    [410, 424, 428, 432, 433, 435],
+  ],
+  4: [
+    // Sky between hair spikes
+    [2, 58],
+    // Foliage around right pine
+    [65515, 131, 135],
+    // Rock on near bank
+    [65521, 245],
+    // Near bank shrub
+    [65516, 208],
+    // Shrub by the verse
+    [65517, 176],
+    // Ground between leaves
+    [65521, 250],
+  ],
+};

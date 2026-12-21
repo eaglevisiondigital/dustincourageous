@@ -1,0 +1,223 @@
+page,shape,id,detail,x,y,regions,pixels,inkEdgePixels,color,priorMissed
+1,1,4,Framed cross area,1295,36,1,7,6,#a92828,0
+1,2,3,Wordmark area,307,43,1,2249,453,#2554c4,0
+1,3,5,Framed cross area,1295,50,1,658,122,#90de23,0
+1,4,20,Wordmark area,218,54,1,118,33,#e831d1,0
+1,5,9,Title detail,684,54,1,933,145,#40f1d3,0
+1,6,19,Wordmark area,86,55,1,1507,251,#dda96c,0
+1,7,21,Wordmark area,297,58,1,85,36,#967be6,0
+1,8,23,Title detail,589,66,1,50,30,#22b61b,0
+1,9,24,Title detail,946,66,1,38,26,#d21756,0
+1,10,30,Title detail,1101,69,1,23,22,#149ced,0
+1,11,32,Wordmark area,96,71,1,25,23,#c8d346,0
+1,12,25,Wordmark area,165,71,1,584,130,#c153de,0
+1,13,27,Framed cross area,1295,71,1,1648,265,#61e7a4,0
+1,14,22,Wordmark area,195,73,1,705,140,#ef8c72,0
+1,15,26,Wordmark area,247,74,1,865,174,#0f1ec2,0
+1,16,6,Title detail,533,74,1,1978,285,#63bd2c,0
+1,17,7,Title detail,569,74,1,1628,242,#d72b9e,0
+1,18,8,Title detail,614,74,1,2154,300,#38dbe1,0
+1,19,11,Title detail,803,74,1,2860,376,#eac146,0
+1,20,13,Title detail,927,74,1,1412,208,#9e57f2,0
+1,21,18,Title detail,1061,74,1,904,143,#80e190,0
+1,22,17,Title detail,465,75,1,2769,374,#b02134,0
+1,23,14,Title detail,967,75,1,1997,261,#1e67cb,0
+1,24,10,Title detail,735,81,1,1945,262,#abe61b,0
+1,25,12,Title detail,875,81,1,1945,264,#ee2aef,0
+1,26,15,Title detail,1018,81,1,1946,264,#59d8b3,0
+1,27,35,Title detail,994,86,1,46,26,#e29a67,0
+1,28,37,Title detail,588,90,1,5,5,#8476eb,0
+1,29,16,Title detail,1104,90,1,1987,256,#31bc15,0
+1,30,28,Wordmark area,127,91,1,791,168,#d9106d,0
+1,31,29,Wordmark area,214,92,1,374,85,#32a8cf,0
+1,32,38,Title detail,1129,104,1,298,60,#dad33f,0
+1,33,43,Title detail,410,126,5,6,6,#b14de4,0
+1,34,40,Wordmark area,153,129,1,90,31,#5ced92,0
+1,35,61,Right emphasis stroke,1170,130,5,5,5,#f4786d,2
+1,36,41,Wordmark area,83,139,1,281,66,#2843a9,0
+1,37,48,Title detail,750,139,1,1796,260,#75c425,0
+1,38,42,Wordmark area,280,140,1,275,68,#de23b8,0
+1,39,57,Title detail,650,140,1,1853,254,#31e8d8,0
+1,40,64,Wordmark area,187,141,1,53,31,#f1ae40,0
+1,41,50,Title detail,552,141,1,1660,245,#916cdd,0
+1,42,58,Title detail,700,141,1,1804,254,#7be67f,0
+1,43,54,Title detail,983,142,1,1326,196,#b61b43,0
+1,44,46,Title detail,1070,150,1,676,113,#177dd2,0
+1,45,67,Title detail,882,153,1,68,34,#caed14,0
+1,46,39,Framed cross area,1295,155,1,2448,326,#c146d3,0
+1,47,56,Title detail,492,156,1,976,146,#53dea3,0
+1,48,51,Title detail,597,161,1,1984,288,#e78861,0
+1,49,59,Title detail,793,161,1,1614,244,#7272ef,0
+1,50,52,Title detail,862,161,1,1429,212,#44c20f,0
+1,51,60,Title detail,944,161,1,912,144,#bd2c82,0
+1,52,55,Title detail,1037,161,1,1993,286,#2bc2d7,0
+1,53,33,Framed cross area,1233,162,1,2526,386,#e1c438,0
+1,54,70,Title detail,704,163,1,22,22,#9e46ea,0
+1,55,31,Framed cross area,1366,163,1,393,393,#57f27c,0
+1,56,69,Title detail,654,165,1,27,27,#e18085,0
+1,57,68,Title detail,560,166,1,146,62,#2152b0,0
+1,58,72,Left emphasis stroke,413,167,2,5,5,#8bcb1e,2
+1,59,53,Title detail,900,168,1,2005,267,#e61bd6,0
+1,60,36,Framed cross background,1317,169,1,11903,877,#2aefc4,0
+1,61,73,Title detail,732,170,1,2,2,#d89859,0
+1,62,34,Framed cross area,1356,176,1,2170,384,#8067e2,0
+1,63,74,Title detail,1062,186,1,197,42,#81eb76,0
+1,64,76,Wordmark area,203,192,1,32,18,#bc1555,0
+1,65,77,Wordmark area,267,193,1,30,17,#1098d9,0
+1,66,75,Wordmark area,121,197,1,69,32,#cacf32,0
+1,67,78,Wordmark area,183,197,1,18,16,#b23fda,0
+1,68,65526,Window area,240,250,1,104,104,#4de491,0
+1,69,65525,Window area,192,252,1,4987,209,#ed735c,0
+1,70,81,Framed cross area,1296,254,1,1808,266,#6d7ff4,0
+1,71,82,Head area,505,256,1,10,10,#5fa928,0
+1,72,80,Bed area,984,258,1,798,88,#c42597,0
+1,73,65528,Window area,321,279,1,1874,174,#23dedc,0
+1,74,83,Bed area,984,282,1,162,53,#e8b131,0
+1,75,84,Bed area,1147,292,1,7222,748,#8840f1,0
+1,76,86,Window area,190,297,1,1856,227,#6cdd79,0
+1,77,85,Bed area,1326,298,1,908,95,#e67b8e,0
+1,78,65529,Window sky,309,313,1,12369,667,#1b64b6,0
+1,79,2,Bedroom wall,777,314,1,290731,15050,#a5d217,0
+1,80,91,Bed area,1320,323,1,217,63,#e214ed,0
+1,81,88,Bed area,1148,324,1,9629,848,#46d3a3,0
+1,82,65524,Curtain,103,330,3,11293,667,#de8653,0
+1,83,65523,Window area,48,331,1,10787,423,#6b61e7,0
+1,84,65530,Window area,364,336,1,3751,511,#8def72,0
+1,85,79,Hair,617,341,8,42789,3040,#c20f6b,0
+1,86,65527,Window area,252,345,1,4354,516,#2ca0bd,0
+1,87,65522,Window area,166,351,1,1474,144,#d7c62b,0
+1,88,87,Bed area,980,355,1,2903,306,#a038e1,0
+1,89,89,Window area,183,377,1,7425,480,#46ea7b,0
+1,90,94,Window area,307,388,1,1752,263,#f25b57,0
+1,91,90,Window area,240,389,1,239,239,#8099e1,0
+1,92,65531,Pillow,1115,399,2,25301,943,#70b021,0
+1,93,93,Window area,122,410,1,2206,355,#cb1eb0,0
+1,94,98,Window area,199,418,1,2774,203,#1be6ca,0
+1,95,102,Bed area,1227,422,1,276,86,#ef9b2a,0
+1,96,105,Behind pillow,1254,439,3,92,62,#7c59d8,1
+1,97,109,Window area,308,443,1,18,18,#68e267,0
+1,98,111,Head area,754,448,1,8,8,#eb769a,0
+1,99,106,Window area,184,453,1,3389,358,#1579bc,0
+1,100,101,Window area,304,453,1,3051,463,#c2d910,0
+1,101,108,Window area,39,457,1,1959,254,#b332cf,0
+1,102,120,Head area,721,464,3,39,24,#3fda91,0
+1,103,95,Face,583,470,2,29951,1846,#e4714d,0
+1,104,121,Window area,242,477,1,1311,520,#5c64ed,0
+1,105,122,Window area,243,491,1,4430,595,#9cf46d,0
+1,106,112,Sheet,1272,494,1,5569,327,#a9287b,0
+1,107,124,Clothing and hands,703,502,1,306,93,#25b9c4,0
+1,108,125,Clothing and hands,477,503,1,374,106,#deb523,0
+1,109,65534,Blanket,959,504,1,78593,3048,#8a31e8,0
+1,110,92,Bed area,1339,504,1,11182,1115,#40f163,0
+1,111,65521,Clothing and hands,471,523,1,1562,268,#dd6c77,0
+1,112,126,Clothing and hands,437,532,1,3134,377,#7ba5e6,0
+1,113,127,Clothing and hands,532,567,1,679,158,#85b61b,0
+1,114,135,Verse lettering,1006,568,1,8,8,#d217cd,0
+1,115,137,Verse lettering,1073,571,1,33,20,#14edb4,0
+1,116,136,Verse lettering,1045,572,1,34,20,#d38446,0
+1,117,138,Clothing and hands,648,577,1,77,33,#6853de,0
+1,118,129,Bed area,1293,578,1,3968,247,#74e761,0
+1,119,139,Clothing and hands,553,590,1,134,71,#ef72a8,0
+1,120,140,Clothing and hands,657,596,1,113,43,#0f91c2,0
+1,121,123,Clothing and hands,51,597,1,14537,1022,#bdbb2c,0
+1,122,141,Clothing and hands,552,603,1,378,102,#a22bd7,0
+1,123,134,Clothing and hands,509,611,1,3934,272,#38e17c,0
+1,124,147,Verse lettering,1055,615,1,10,9,#ea5846,0
+1,125,146,Verse lettering,988,617,1,41,21,#5773f2,0
+1,126,148,Bed rail shading,1311,618,10,20,20,#aee180,10
+1,127,153,Verse lettering,932,621,1,9,8,#b0218e,0
+1,128,154,Verse lettering,1069,621,1,7,6,#1ecbc1,0
+1,129,159,Clothing and hands,642,625,1,2,2,#e69f1b,0
+1,130,143,Bed area,1384,625,1,2498,200,#712aef,0
+1,131,133,Praying hand,594,632,1,8024,706,#59d861,0
+1,132,142,Clothing and hands,212,639,1,9419,543,#e26783,0
+1,133,145,Clothing and hands,643,642,1,1373,189,#76b2eb,0
+1,134,161,Clothing and hands,671,647,1,345,76,#9cbc15,0
+1,135,130,Sleeve,459,655,3,25616,1173,#c510d9,0
+1,136,163,Verse lettering,889,661,1,90,38,#32cf91,0
+1,137,168,Verse lettering,980,661,1,6,6,#da703f,0
+1,138,164,Bed area,1294,661,1,205,66,#504de4,0
+1,139,172,Verse lettering,1010,662,1,7,7,#83ed5c,0
+1,140,65533,Bed rail,1223,663,1,3405,413,#f46db9,0
+1,141,166,Verse lettering,905,665,1,38,21,#2896a9,0
+1,142,167,Verse lettering,964,665,1,36,21,#c4ad25,0
+1,143,171,Verse lettering,995,665,1,32,20,#8d23de,0
+1,144,169,Verse lettering,1039,665,1,36,22,#31e863,0
+1,145,170,Verse lettering,1064,665,1,39,21,#f14044,0
+1,146,178,Bedpost shadow,1279,677,7,206,206,#6c8fdd,99
+1,147,165,Clothing and hands,650,680,1,999,213,#bbe67b,0
+1,148,128,Verse panel,984,689,1,88194,6823,#b61ba6,0
+1,149,173,Clothing and hands,652,709,1,4916,388,#17d2af,0
+1,150,184,Clothing and hands,50,711,1,6,6,#ed8514,0
+1,151,183,Verse lettering,945,712,1,34,20,#6646d3,0
+1,152,182,Verse lettering,997,712,1,35,21,#5bde53,0
+1,153,185,Clothing and hands,55,715,2,21,21,#e76191,0
+1,154,132,Cape,274,720,3,25463,1664,#72c3ef,0
+1,155,187,Clothing and hands,355,730,1,136,46,#b7c20f,0
+1,156,188,Clothing and hands,555,733,2,98,50,#9c2cbd,0
+1,157,191,Kneeling figure detail,558,747,1,102,36,#2bd77d,0
+1,158,190,Kneeling figure detail,385,751,1,902,129,#e15838,0
+1,159,195,Kneeling figure detail,549,752,1,63,35,#4658ea,0
+1,160,207,Verse lettering,942,755,1,10,9,#94f257,0
+1,161,197,Kneeling figure detail,538,757,1,195,52,#e180c3,0
+1,162,206,Verse lettering,926,757,1,36,22,#21adb0,0
+1,163,208,Verse lettering,1025,757,1,35,21,#cb9c1e,0
+1,164,209,Verse lettering,1064,757,1,32,20,#741be6,0
+1,165,199,Kneeling figure detail,421,761,1,330,69,#2aef47,0
+1,166,218,Verse lettering,995,762,1,9,8,#d8596c,0
+1,167,214,Kneeling figure detail,438,766,1,198,72,#679de2,0
+1,168,212,Kneeling figure detail,507,766,1,249,67,#cbeb76,0
+1,169,202,Kneeling figure detail,524,768,1,218,135,#b915bc,0
+1,170,181,Kneeling figure detail,613,768,1,3002,473,#10d99a,0
+1,171,226,Bed shadow hatching,786,770,17,107,103,#cf7032,56
+1,172,227,Kneeling figure detail,473,771,1,18,18,#4f3fda,0
+1,173,219,Kneeling figure detail,389,778,1,987,154,#69e44d,0
+1,174,233,Kneeling figure detail,506,793,1,270,62,#ed5ca2,0
+1,175,243,Verse lettering,878,810,1,33,19,#6dd5f4,0
+1,176,244,Verse lettering,1084,810,1,23,14,#a9a128,0
+1,177,247,Verse lettering,933,816,1,8,7,#8b25c4,0
+1,178,246,Verse lettering,904,820,1,38,23,#23de65,0
+1,179,248,Verse lettering,960,820,1,42,22,#e83c31,0
+1,180,249,Verse lettering,1083,822,1,32,17,#4069f1,0
+1,181,241,Kneeling figure detail,693,823,2,1302,167,#a7dd6c,0
+1,182,245,Kneeling figure detail,324,824,3,785,284,#e67bd2,0
+1,183,213,Right trouser leg,591,838,2,15004,682,#1bb6a5,0
+1,184,198,Left trouser leg,451,851,1,25180,1147,#d28717,0
+1,185,65532,Floor,712,866,6,242835,14008,#5714ed,0
+1,186,250,Boot,335,883,3,4365,412,#46d348,0
+1,187,260,Kneeling figure detail,377,883,1,1351,259,#de5379,0
+1,188,272,Kneeling figure detail,194,889,1,4,4,#61ade7,0
+1,189,276,Kneeling figure detail,285,893,1,10,10,#ddef72,0
+1,190,271,Kneeling figure detail,353,895,2,93,50,#a80fc2,0
+1,191,270,Kneeling figure detail,346,899,1,89,50,#2cbd7d,0
+1,192,280,Kneeling figure detail,339,901,2,26,18,#d7582b,0
+1,193,290,Kneeling figure detail,356,916,1,1,1,#383ce1,0
+1,194,296,Kneeling figure detail,567,923,1,49,35,#7aea46,0
+1,195,303,Kneeling figure detail,601,928,1,12,12,#f257b5,0
+1,196,298,Kneeling figure detail,570,929,1,95,72,#80d7e1,0
+1,197,308,Boot shadow hatching,372,936,5,99,99,#b09421,60
+1,198,333,Bottom lettering and stars,1011,1020,1,970,132,#771ecb,0
+1,199,351,Bottom lettering and stars,702,1023,1,5,5,#1be649,0
+1,200,352,Bottom lettering and stars,912,1023,1,7,7,#ef2a37,0
+1,201,348,Gap in H of HERE,796,1024,4,14,14,#5987d8,5
+1,202,347,Bottom lettering and stars,545,1025,1,119,51,#b7e267,0
+1,203,350,Bottom lettering and stars,872,1026,1,158,58,#eb76e4,0
+1,204,349,Bottom lettering and stars,989,1026,1,183,67,#15bc95,0
+1,205,337,Bottom lettering and stars,624,1028,1,2753,314,#d96f10,0
+1,206,332,Bottom lettering and stars,255,1029,1,2066,234,#4f32cf,0
+1,207,334,Bottom lettering and stars,1097,1029,1,2061,235,#50da3f,0
+1,208,335,Bottom lettering and stars,523,1034,1,2045,252,#e44d8a,0
+1,209,336,Bottom lettering and stars,574,1034,1,2315,293,#5cc1ed,0
+1,210,340,Bottom lettering and stars,848,1034,1,2332,291,#f2f46d,0
+1,211,342,Bottom lettering and stars,964,1034,1,2324,290,#8528a9,0
+1,212,343,Bottom lettering and stars,369,1035,1,3122,356,#25c46a,0
+1,213,344,Bottom lettering and stars,417,1035,1,2693,301,#de3d23,0
+1,214,339,Bottom lettering and stars,802,1035,1,2828,336,#314de8,0
+1,215,354,Bottom lettering and stars,436,1039,1,109,56,#8ff140,0
+1,216,338,Bottom lettering and stars,699,1041,1,2853,315,#dd6cbf,0
+1,217,341,Bottom lettering and stars,909,1041,1,2865,315,#7be6e3,0
+1,218,355,Bottom lettering and stars,931,1051,1,144,46,#b6841b,0
+1,219,366,Bottom lettering and stars,596,1053,1,18,14,#6017d2,0
+1,220,364,Bottom lettering and stars,871,1054,1,37,24,#14ed29,0
+1,221,363,Bottom lettering and stars,989,1054,1,52,26,#d34661,0
+1,222,367,Bottom lettering and stars,1001,1065,1,252,49,#5397de,0

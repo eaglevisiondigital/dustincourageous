@@ -1,0 +1,115 @@
+page,x,y,pixels,parentX,parentY,parentID,detail
+1,1167,132,1,1171,129,61,Right emphasis stroke
+1,1165,133,1,1171,129,61,Right emphasis stroke
+1,409,166,2,412,167,72,Left emphasis stroke
+1,1259,419,1,1258,421,105,Gap behind pillow
+1,1313,620,10,1314,614,148,Bed rail shading
+1,1255,670,14,1247,673,178,Bedpost shadow
+1,1272,672,6,1247,673,178,Bedpost shadow
+1,1279,673,30,1247,673,178,Bedpost shadow
+1,1265,667,49,1247,673,178,Bedpost shadow
+1,783,743,7,785,769,226,Bed shadow hatching
+1,781,749,1,785,769,226,Bed shadow hatching
+1,784,750,2,785,769,226,Bed shadow hatching
+1,788,751,33,785,769,226,Bed shadow hatching
+1,811,754,1,785,769,226,Bed shadow hatching
+1,814,755,1,785,769,226,Bed shadow hatching
+1,793,759,2,785,769,226,Bed shadow hatching
+1,808,760,3,785,769,226,Bed shadow hatching
+1,802,761,6,785,769,226,Bed shadow hatching
+1,363,923,5,359,936,308,Boot shadow hatching
+1,363,927,16,359,936,308,Boot shadow hatching
+1,361,931,32,359,936,308,Boot shadow hatching
+1,406,939,7,359,936,308,Boot shadow hatching
+1,799,1012,2,797,1020,348,Gap in H of HERE
+1,798,1016,3,797,1020,348,Gap in H of HERE
+2,345,621,1,487,586,161,Underline beneath HERE
+2,242,782,4,235,786,223,Collar highlight below ear
+2,245,782,1,235,786,223,Collar highlight below ear
+2,239,784,3,235,786,223,Collar highlight below ear
+2,702,1147,1,707,1143,469,Wing shading behind ear
+2,700,1150,1,707,1143,469,Wing shading behind ear
+2,702,1152,1,707,1143,469,Wing shading behind ear
+2,699,1153,1,707,1143,469,Wing shading behind ear
+2,803,1191,2,800,1183,530,Rear foot hatching
+2,805,1194,2,800,1183,530,Rear foot hatching
+2,796,1195,1,800,1183,530,Rear foot hatching
+2,801,1195,2,800,1183,530,Rear foot hatching
+2,816,1195,1,800,1183,530,Rear foot hatching
+2,805,1196,6,800,1183,530,Rear foot hatching
+2,800,1201,1,800,1183,530,Rear foot hatching
+2,644,1192,4,637,1202,569,Shading below cheek
+2,636,1200,1,637,1202,569,Shading below cheek
+2,629,1208,1,637,1202,569,Shading below cheek
+2,627,1209,1,637,1202,569,Shading below cheek
+2,625,1210,1,637,1202,569,Shading below cheek
+2,622,1214,1,637,1202,569,Shading below cheek
+2,511,1217,1,506,1242,664,Hatching beside tongue
+2,508,1219,3,506,1242,664,Hatching beside tongue
+2,499,1222,2,506,1242,664,Hatching beside tongue
+2,497,1225,2,506,1242,664,Hatching beside tongue
+2,499,1228,3,506,1242,664,Hatching beside tongue
+2,505,1229,6,506,1242,664,Hatching beside tongue
+2,503,1231,3,506,1242,664,Hatching beside tongue
+2,510,1232,2,506,1242,664,Hatching beside tongue
+2,511,1234,1,506,1242,664,Hatching beside tongue
+2,511,1237,3,506,1242,664,Hatching beside tongue
+2,507,1239,1,506,1242,664,Hatching beside tongue
+2,515,1240,2,506,1242,664,Hatching beside tongue
+3,865,204,1,24,13,2,Gap between W and A
+3,855,234,1,24,13,2,Gap between W and A
+3,854,237,1,24,13,2,Gap between W and A
+3,851,247,1,24,13,2,Gap between W and A
+3,850,250,2,24,13,2,Gap between W and A
+3,577,980,2,579,948,246,Raised boot tread
+3,607,980,2,579,948,246,Raised boot tread
+3,570,981,9,579,948,246,Raised boot tread
+3,561,982,10,579,948,246,Raised boot tread
+3,619,982,5,579,948,246,Raised boot tread
+3,611,983,2,579,948,246,Raised boot tread
+3,555,984,22,579,948,246,Raised boot tread
+3,603,984,3,579,948,246,Raised boot tread
+3,628,984,21,579,948,246,Raised boot tread
+3,574,985,3,579,948,246,Raised boot tread
+3,618,985,10,579,948,246,Raised boot tread
+3,596,986,4,579,948,246,Raised boot tread
+3,604,986,1,579,948,246,Raised boot tread
+3,552,987,3,579,948,246,Raised boot tread
+3,601,987,1,579,948,246,Raised boot tread
+3,546,988,1,579,948,246,Raised boot tread
+3,556,988,12,579,948,246,Raised boot tread
+3,575,988,2,579,948,246,Raised boot tread
+3,621,988,3,579,948,246,Raised boot tread
+3,626,988,5,579,948,246,Raised boot tread
+3,597,989,1,579,948,246,Raised boot tread
+3,612,989,3,579,948,246,Raised boot tread
+3,553,990,9,579,948,246,Raised boot tread
+3,616,990,2,579,948,246,Raised boot tread
+3,631,991,16,579,948,246,Raised boot tread
+3,638,994,2,579,948,246,Raised boot tread
+3,613,995,1,579,948,246,Raised boot tread
+3,620,995,1,579,948,246,Raised boot tread
+3,616,996,2,579,948,246,Raised boot tread
+3,622,996,6,579,948,246,Raised boot tread
+3,629,996,8,579,948,246,Raised boot tread
+3,614,998,1,579,948,246,Raised boot tread
+3,620,998,9,579,948,246,Raised boot tread
+3,628,998,1,579,948,246,Raised boot tread
+3,630,999,2,579,948,246,Raised boot tread
+3,620,1001,4,579,948,246,Raised boot tread
+3,627,1001,1,579,948,246,Raised boot tread
+3,785,1213,1,783,1210,397,Hatching at elbow
+3,791,1216,1,783,1210,397,Hatching at elbow
+3,788,1218,1,783,1210,397,Hatching at elbow
+3,619,1230,2,621,1219,410,Hatching above cuff
+3,615,1232,1,621,1219,410,Hatching above cuff
+3,617,1233,2,621,1219,410,Hatching above cuff
+3,624,1233,9,621,1219,410,Hatching above cuff
+3,620,1234,1,621,1219,410,Hatching above cuff
+4,341,324,1,1185,19,2,Sky between hair spikes
+4,1220,689,1,1254,615,65515,Foliage around right pine
+4,1177,708,11,1254,615,65515,Foliage around right pine
+4,814,937,1,1066,718,65521,Rock on near bank
+4,833,899,4,860,873,65516,Near bank shrub
+4,867,853,1,816,814,65517,Shrub by the verse
+4,65,941,1,1066,718,65521,Ground between leaves

@@ -1,0 +1,250 @@
+page,shape,id,detail,x,y,regions,pixels,inkEdgePixels,color,priorMissed
+4,1,3,Wordmark area,315,47,1,1815,423,#a92828,0
+4,2,7,Wordmark area,227,55,1,97,29,#2554c4,0
+4,3,4,Wordmark area,100,56,1,1362,233,#90de23,0
+4,4,16,Wordmark area,305,61,1,53,30,#e831d1,0
+4,5,15,Wordmark area,205,71,1,598,125,#40f1d3,0
+4,6,20,Wordmark area,246,73,1,755,158,#dda96c,0
+4,7,22,Title detail,532,86,1,10,9,#967be6,0
+4,8,18,Wordmark area,138,89,1,755,154,#22b61b,0
+4,9,21,Title detail,660,90,1,88,49,#d21756,0
+4,10,17,Wordmark area,179,91,1,579,130,#149ced,0
+4,11,19,Wordmark area,224,91,1,346,79,#c8d346,0
+4,12,8,Title detail,572,93,1,3542,343,#c153de,0
+4,13,9,Title detail,639,94,1,3795,350,#61e7a4,0
+4,14,12,Title detail,741,94,1,1720,196,#ef8c72,0
+4,15,13,Title detail,864,94,1,1712,195,#0f1ec2,0
+4,16,14,Title detail,910,94,1,4065,400,#63bd2c,0
+4,17,10,Title detail,1026,94,1,5402,498,#d72b9e,0
+4,18,11,Title detail,1094,94,1,2987,318,#38dbe1,0
+4,19,6,Title detail,780,97,1,3338,345,#eac146,0
+4,20,23,Title detail,590,98,1,86,57,#9e57f2,0
+4,21,5,Title detail,532,104,1,3625,376,#80e190,0
+4,22,24,Title detail,759,105,1,21,15,#b02134,0
+4,23,25,Wordmark area,164,125,1,88,32,#1e67cb,0
+4,24,28,Title detail,1131,132,1,409,71,#abe61b,0
+4,25,26,Wordmark area,98,134,1,242,59,#ee2aef,0
+4,26,27,Wordmark area,287,134,1,250,60,#59d8b3,0
+4,27,29,Wordmark area,196,136,1,39,26,#e29a67,0
+4,28,46,Wordmark area,211,184,1,28,16,#8476eb,0
+4,29,47,Wordmark area,271,184,1,30,16,#31bc15,0
+4,30,31,Title detail,1261,187,1,1056,141,#d9106d,0
+4,31,45,Wordmark area,134,188,1,73,31,#32a8cf,0
+4,32,48,Wordmark area,192,189,1,13,12,#dad33f,0
+4,33,50,Title detail,1065,189,1,67,33,#b14de4,0
+4,34,49,Title detail,1118,191,1,165,57,#5ced92,0
+4,35,33,Title detail,466,200,1,2964,315,#f4786d,0
+4,36,43,Title detail,561,201,1,1444,178,#2843a9,0
+4,37,34,Title detail,631,201,1,3054,351,#75c425,0
+4,38,36,Title detail,769,201,1,2684,305,#de23b8,0
+4,39,37,Title detail,810,201,1,2511,291,#31e8d8,0
+4,40,38,Title detail,941,201,1,2941,314,#f1ae40,0
+4,41,39,Title detail,1045,201,1,2165,254,#916cdd,0
+4,42,40,Title detail,1094,201,1,2492,292,#7be67f,0
+4,43,44,Title detail,896,202,1,3405,365,#b61b43,0
+4,44,51,Title detail,960,204,1,47,40,#177dd2,0
+4,45,32,Title detail,423,205,1,2842,315,#caed14,0
+4,46,52,Title detail,484,205,1,44,36,#c146d3,0
+4,47,42,Title detail,1212,206,1,3111,324,#53dea3,0
+4,48,41,Title detail,1142,209,1,2927,321,#e78861,0
+4,49,35,Title detail,690,210,1,2876,321,#7272ef,0
+4,50,54,Title detail,1113,218,1,3,3,#44c20f,0
+4,51,53,Title detail,1236,218,1,161,45,#bd2c82,0
+4,52,55,Title detail,1252,234,1,276,51,#2bc2d7,0
+4,53,65496,Left cloud,138,300,1,22488,661,#e1c438,0
+4,54,65494,Middle cloud,719,318,1,7728,433,#9e46ea,0
+4,55,59,Large shield area,1031,351,1,607,96,#57f27c,0
+4,56,2,Sky,713,367,3,387084,17346,#e18085,1
+4,57,56,Hair,439,373,4,23533,2374,#2152b0,0
+4,58,65495,Mountains and trees,62,406,1,3520,227,#8bcb1e,0
+4,59,66,Right cloud,1292,429,1,5818,378,#e61bd6,0
+4,60,63,Large shield area,964,454,1,8038,635,#2aefc4,0
+4,61,68,Large shield area,987,454,1,1344,183,#d89859,0
+4,62,64,Large shield area,1056,454,1,6260,516,#8067e2,0
+4,63,69,Standing figure area,410,456,1,62,23,#81eb76,0
+4,64,71,Standing figure area,485,456,1,53,21,#bc1555,0
+4,65,62,Face,439,472,2,20143,1937,#1098d9,0
+4,66,65534,Mountains and trees,191,473,1,29814,1878,#cacf32,0
+4,67,72,Standing figure area,542,481,1,456,124,#b23fda,0
+4,68,73,Standing figure area,533,486,1,26,20,#4de491,0
+4,69,74,Mountains and trees,1359,505,1,70,39,#ed735c,0
+4,70,60,Large shield,1033,514,1,28809,2164,#6d7ff4,0
+4,71,75,Standing figure area,448,521,1,280,94,#5fa928,0
+4,72,77,Mountains and trees,130,527,1,63,36,#c42597,0
+4,73,76,Mountains and trees,1357,531,1,78,50,#23dedc,0
+4,74,79,Standing figure area,447,532,1,210,61,#e8b131,0
+4,75,80,Mountains and trees,1296,532,2,24,19,#8840f1,0
+4,76,78,Mountains and trees,66,537,1,88,40,#6cdd79,0
+4,77,84,Mountains and trees,1297,549,1,67,39,#e67b8e,0
+4,78,85,Mountains and trees,127,551,1,99,46,#1b64b6,0
+4,79,83,Mountains and trees,1357,551,1,239,101,#a5d217,0
+4,80,65533,Mountains and trees,79,553,1,6710,574,#e214ed,0
+4,81,87,Standing figure area,403,560,1,85,41,#46d3a3,0
+4,82,65510,Mountain ridge,643,569,1,16749,1139,#de8653,0
+4,83,90,Mountains and trees,1293,573,1,150,95,#6b61e7,0
+4,84,96,Mountains and trees,126,576,4,355,126,#8def72,0
+4,85,88,Standing figure area,380,577,1,1514,377,#c20f6b,0
+4,86,97,Standing figure area,467,577,1,7,6,#2ca0bd,0
+4,87,94,Standing figure area,494,579,1,701,205,#d7c62b,0
+4,88,65493,Mountains and trees,1328,580,1,1374,200,#a038e1,0
+4,89,89,Standing figure area,449,582,1,736,114,#46ea7b,0
+4,90,82,Large shield area,1032,582,1,2501,305,#f25b57,0
+4,91,92,Mountains and trees,1362,584,1,627,187,#8099e1,0
+4,92,86,Mountains and trees,63,585,1,1477,349,#70b021,0
+4,93,65531,Mountains and trees,229,594,1,10437,842,#cb1eb0,0
+4,94,65514,Mountains and trees,1189,607,1,6541,329,#1be6ca,0
+4,95,100,Mountains and trees,134,608,1,723,195,#ef9b2a,0
+4,96,65532,Mountains and trees,36,610,1,1887,230,#7c59d8,0
+4,97,65491,Mountains and trees,1386,613,1,3215,408,#68e267,0
+4,98,65497,Mountains and trees,265,616,1,651,141,#eb769a,0
+4,99,105,Standing figure area,456,617,1,21,13,#1579bc,0
+4,100,57,Large shield area,966,619,1,13921,1793,#c2d910,0
+4,101,65499,Mountains and trees,207,620,2,2405,386,#b332cf,0
+4,102,65509,Mountains and trees,828,621,1,15727,982,#3fda91,0
+4,103,65492,Mountains and trees,1321,621,1,301,69,#e4714d,0
+4,104,104,Standing figure area,418,622,1,583,455,#5c64ed,0
+4,105,102,Mountains and trees,1351,626,1,1226,252,#9cf46d,0
+4,106,111,Standing figure area,465,630,1,265,113,#a9287b,0
+4,107,65498,Mountains and trees,239,631,1,498,68,#25b9c4,0
+4,108,110,Standing figure area,437,631,1,380,152,#deb523,0
+4,109,98,Mountains and trees,1291,631,1,1199,392,#8a31e8,0
+4,110,107,Mountains and trees,112,633,1,89,40,#40f163,0
+4,111,108,Mountains and trees,91,639,1,242,69,#dd6c77,0
+4,112,65528,Mountains and trees,140,641,1,701,137,#7ba5e6,0
+4,113,112,Standing figure area,444,642,1,59,33,#85b61b,0
+4,114,65511,Mountains and trees,622,644,1,4840,441,#d217cd,0
+4,115,65527,Mountains and trees,116,648,1,432,92,#14edb4,0
+4,116,99,Shirt,408,653,3,19684,1382,#d38446,0
+4,117,116,Mountains and trees,1326,656,1,195,56,#6853de,0
+4,118,65523,Mountains and trees,64,657,1,3942,699,#74e761,0
+4,119,65513,Large shield area,1121,660,1,4057,220,#ef72a8,0
+4,120,113,Mountains and trees,1351,665,1,4062,718,#0f91c2,0
+4,121,106,Standing figure area,442,667,1,1315,479,#bdbb2c,0
+4,122,65530,Mountains and trees,147,669,1,266,92,#a22bd7,0
+4,123,118,Standing figure area,458,670,1,82,57,#38e17c,0
+4,124,122,Mountains and trees,47,675,2,5,5,#ea5846,0
+4,125,117,Mountains and trees,99,677,1,192,72,#5773f2,0
+4,126,121,Mountains and trees,27,680,1,308,69,#aee180,0
+4,127,65529,Mountains and trees,138,680,1,1336,218,#b0218e,0
+4,128,65512,Mountains and trees,819,683,1,11629,961,#1ecbc1,0
+4,129,65504,Mountains and trees,1209,683,1,1960,386,#e69f1b,0
+4,130,127,Mountains and trees,36,687,2,21,17,#712aef,0
+4,131,124,Standing figure area,518,688,1,48,34,#59d861,0
+4,132,128,Mountains and trees,1322,692,1,83,48,#e26783,0
+4,133,126,Mountains and trees,1396,693,1,480,148,#76b2eb,0
+4,134,65508,Mountains and trees,612,694,1,2696,239,#9cbc15,0
+4,135,115,Mountains and trees,1300,695,1,2299,567,#c510d9,0
+4,136,101,Mountains and trees,231,697,2,11468,605,#32cf91,0
+4,137,129,Mountains and trees,676,701,1,325,83,#da703f,0
+4,138,65515,Foliage behind pine,1075,701,3,15972,1374,#504de4,12
+4,139,133,Mountains and trees,710,703,1,61,27,#83ed5c,0
+4,140,132,Standing figure area,340,711,1,972,149,#f46db9,0
+4,141,134,Mountains and trees,686,713,1,94,34,#2896a9,0
+4,142,137,Mountains and trees,95,714,1,6,6,#c4ad25,0
+4,143,65505,Mountains and trees,766,715,1,2487,316,#8d23de,0
+4,144,65526,Mountains and trees,116,723,1,2138,219,#31e863,0
+4,145,142,Standing figure area,474,723,1,260,201,#f14044,0
+4,146,130,Standing figure area,529,723,1,1704,294,#6c8fdd,0
+4,147,65519,Mountains and trees,844,724,1,2244,465,#bbe67b,0
+4,148,139,Standing figure area,506,727,1,103,39,#b61ba6,0
+4,149,65524,Foreground detail,32,730,1,768,130,#17d2af,0
+4,150,138,Standing figure area,496,730,1,129,53,#ed8514,0
+4,151,141,Standing figure area,414,731,1,184,57,#6646d3,0
+4,152,143,Standing figure area,402,732,1,143,47,#5bde53,0
+4,153,144,Standing figure area,486,732,1,173,48,#e76191,0
+4,154,147,River banks,1323,732,1,6,6,#72c3ef,0
+4,155,145,Standing figure area,429,733,1,302,64,#b7c20f,0
+4,156,146,Standing figure area,460,733,1,353,70,#9c2cbd,0
+4,157,136,Standing figure area,368,735,1,1831,207,#2bd77d,0
+4,158,140,River banks,793,735,1,993,186,#e15838,0
+4,159,119,Foreground detail,275,758,1,18784,701,#4658ea,0
+4,160,65525,Foreground detail,79,766,1,3987,502,#94f257,0
+4,161,65520,River banks,764,766,1,4711,646,#e180c3,0
+4,162,155,Verse lettering,934,781,1,17,11,#21adb0,0
+4,163,156,Verse lettering,994,782,1,14,11,#cb9c1e,0
+4,164,157,Verse lettering,958,785,1,8,8,#741be6,0
+4,165,158,Verse lettering,1095,785,1,7,7,#2aef47,0
+4,166,151,Standing figure area,538,796,1,1179,214,#d8596c,0
+4,167,65518,River banks,857,812,1,909,172,#679de2,0
+4,168,148,Trousers,417,820,1,19115,1086,#cbeb76,0
+4,169,163,Standing figure area,440,826,1,932,119,#b915bc,0
+4,170,165,Verse lettering,990,827,1,48,26,#10d99a,0
+4,171,166,Verse lettering,1055,827,1,6,6,#cf7032,0
+4,172,167,River banks,779,830,1,53,32,#4f3fda,0
+4,173,164,Foreground detail,59,836,1,3085,329,#69e44d,0
+4,174,65522,Foreground detail,182,844,1,16284,1361,#ed5ca2,0
+4,175,65507,River,695,844,1,34062,2622,#6dd5f4,0
+4,176,65517,Right bank,834,847,2,3177,477,#a9a128,1
+4,177,168,Foreground detail,52,852,1,127,50,#8b25c4,0
+4,178,174,Foreground detail,111,852,1,30,19,#23de65,0
+4,179,150,Verse panel,1010,853,1,41678,4308,#e83c31,0
+4,180,175,Foreground detail,39,858,1,94,35,#4069f1,0
+4,181,65506,River banks,639,859,1,16304,1574,#a7dd6c,0
+4,182,184,Verse lettering,1092,864,1,17,12,#e67bd2,0
+4,183,180,Foreground detail,66,865,1,62,26,#1bb6a5,0
+4,184,188,Verse lettering,932,868,1,7,7,#d28717,0
+4,185,186,Verse lettering,1115,868,1,38,23,#5714ed,0
+4,186,185,Verse lettering,1078,869,1,49,26,#46d348,0
+4,187,65500,Standing figure area,435,887,1,4249,325,#de5379,0
+4,188,65516,Near bank shrub,858,896,2,1295,204,#61ade7,4
+4,189,197,Standing figure area,516,897,1,203,62,#ddef72,0
+4,190,181,Foreground detail,117,899,1,2472,340,#a80fc2,0
+4,191,201,Standing figure area,539,899,1,49,32,#2cbd7d,0
+4,192,202,Standing figure area,355,901,1,316,68,#d7582b,0
+4,193,204,Standing figure area,329,902,1,76,45,#383ce1,0
+4,194,203,Foreground detail,99,903,1,208,51,#7aea46,0
+4,195,210,Standing figure area,527,903,1,50,34,#f257b5,0
+4,196,193,Foreground detail,178,904,1,1859,228,#80d7e1,0
+4,197,215,Standing figure area,524,910,1,64,34,#b09421,0
+4,198,214,Standing figure area,344,911,1,171,57,#771ecb,0
+4,199,219,Foreground detail,42,916,1,54,30,#1be649,0
+4,200,189,Foreground detail,77,919,1,4564,658,#ef2a37,0
+4,201,225,Verse lettering,1046,920,1,8,7,#5987d8,0
+4,202,226,Verse lettering,1068,920,1,7,7,#b7e267,0
+4,203,222,Verse lettering,993,921,1,58,29,#eb76e4,0
+4,204,230,Foreground detail,229,922,1,57,29,#15bc95,0
+4,205,224,Standing figure area,532,922,1,62,40,#d96f10,0
+4,206,231,Standing figure area,326,924,1,23,18,#4f32cf,0
+4,207,223,Standing figure area,345,925,2,301,105,#50da3f,0
+4,208,235,Foreground detail,166,927,1,38,19,#e44d8a,0
+4,209,236,Standing figure area,518,929,1,18,11,#5cc1ed,0
+4,210,232,Foreground detail,27,932,1,286,62,#f2f46d,0
+4,211,240,Standing figure area,540,933,1,64,37,#8528a9,0
+4,212,209,Standing figure area,512,937,2,2363,441,#25c46a,0
+4,213,244,Standing figure area,329,939,1,133,75,#de3d23,0
+4,214,241,Standing figure area,353,940,1,127,80,#314de8,0
+4,215,213,Standing figure area,367,945,1,1620,286,#8ff140,0
+4,216,255,Standing figure area,331,947,1,116,64,#dd6cbf,0
+4,217,246,Standing figure area,559,952,1,1311,134,#7be6e3,0
+4,218,258,Foreground detail,830,955,1,267,58,#b6841b,0
+4,219,256,Standing figure area,377,959,1,146,54,#6017d2,0
+4,220,257,Foreground detail,44,969,1,1330,236,#14ed29,0
+4,221,265,Foreground detail,315,973,1,1848,155,#d34661,0
+4,222,270,Foreground detail,1058,976,1,7,6,#5397de,0
+4,223,65521,Foreground,693,981,3,109982,10815,#cae761,2
+4,224,267,Foreground detail,100,987,1,1913,250,#e672ef,0
+4,225,285,Foreground detail,35,996,1,10,7,#0fc281,0
+4,226,284,Foreground detail,149,997,1,93,34,#bd5e2c,0
+4,227,278,Bottom lettering,488,997,1,2173,270,#342bd7,0
+4,228,269,Foreground detail,330,999,1,742,226,#60e138,0
+4,229,274,Bottom lettering,982,1004,1,774,120,#ea469d,0
+4,230,287,Bottom lettering,589,1009,1,63,34,#57d7f2,0
+4,231,288,Bottom lettering,863,1009,1,55,32,#e1d680,0
+4,232,286,Bottom lettering,636,1010,1,112,47,#7621b0,0
+4,233,289,Bottom lettering,962,1010,1,85,42,#1ecb53,0
+4,234,290,Foreground detail,1057,1010,1,17,12,#e61e1b,0
+4,235,277,Bottom lettering,433,1018,1,2533,314,#2a61ef,0
+4,236,65501,Bottom lettering,570,1018,1,1640,217,#a2d859,0
+4,237,65502,Bottom lettering,615,1018,1,1896,253,#e267d1,0
+4,238,279,Bottom lettering,805,1018,1,2214,296,#76ebd8,0
+4,239,280,Bottom lettering,844,1019,1,1825,249,#bc7115,0
+4,240,276,Bottom lettering,887,1019,1,2251,277,#4510d9,0
+4,241,281,Bottom lettering,942,1019,1,1808,247,#37cf32,0
+4,242,291,Bottom lettering,492,1021,1,50,41,#da3f71,0
+4,243,65503,Bottom lettering,657,1025,1,2130,265,#4daae4,0
+4,244,275,Bottom lettering,718,1025,1,2258,280,#dfed5c,0
+4,245,292,Bottom lettering,913,1033,1,54,26,#d96df4,0
+4,246,294,Bottom lettering,632,1034,1,3,3,#28a96a,0
+4,247,295,Bottom lettering,862,1035,1,5,5,#c44825,0
+4,248,293,Bottom lettering,963,1035,1,35,17,#2331de,0
+4,249,296,Bottom lettering,974,1047,1,186,42,#74e831,0

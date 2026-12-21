@@ -1,4 +1,4 @@
-import { boundaries } from './boundaries.mjs';
+import { boundaries, details } from './boundaries.mjs';
 
 // Approved, bilevel Book One pages from the Adventure Club. Keep all ink,
 // outer margins and the invitation / QR panels as they were supplied.
@@ -129,6 +129,15 @@ function regions({ data, width, height }, { id: sheetId, panelX, panelY }) {
     for (const part of group) {
       for (const p of small.get(part)) labels[p] = owner;
     }
+  }
+  // Apply the reviewed islands after assigning stable save IDs. For old
+  // work the main region keeps its color, including when it is erased.
+  const owner = new Map();
+  for (const [target, ...parts] of details[sheetId]) {
+    for (const part of parts) owner.set(part, target);
+  }
+  for (let id = 1; id < reserved; id++) {
+    if (owner.has(savedId[id])) savedId[id] = owner.get(savedId[id]);
   }
   for (let p = 0; p < count; p++) labels[p] = savedId[labels[p]];
   return labels;

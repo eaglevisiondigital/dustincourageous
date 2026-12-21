@@ -21,6 +21,7 @@ from playwright.sync_api import sync_playwright
 from scipy import ndimage
 
 import spills
+from exhaustive import check_all
 
 ROOT = Path(__file__).resolve().parent
 REVISION = 'e3eae4809fcd38f3c2d93047b9bf5b14068c307f'
@@ -143,7 +144,8 @@ def check(page, output, index, source, compare_pr13):
         assert np.array_equal(canvas(page)[30, 30], original[30, 30])
 
     contours = spills.check(page, output, index, original, canvas, compare_pr13)
-    return dict(page=index, title=info['title'], sha256=DIGESTS[index-1], regions=cases, contours=contours)
+    exhaustive = check_all(page, index, original, canvas, output)
+    return dict(exhaustive=exhaustive, page=index, title=info['title'], sha256=DIGESTS[index-1], regions=cases, contours=contours)
 
 
 def compare(page, output, result):
@@ -233,6 +235,12 @@ def main():
         (args.output / 'results.json').write_text(json.dumps(result, indent=2)+'\n')
         compare(browser.new_page(), args.output, result)
         browser.close()
+
+    # Only capture the coloring app after all four pages pass at both scales.
+    if commit and args.module_url.startswith('http://127.0.0.1:') and os.environ.get('READER_EVIDENCE'):
+        subprocess.run(['node', 'scripts/reader-proof.mjs'], check=True, cwd=ROOT.parents[1],
+                       env={**os.environ, 'VERIFIED_COLORING_COMMIT': commit,
+                            'READER_EVIDENCE': str(args.output.resolve() / 'portraits')})
 
 
 if __name__ == '__main__':

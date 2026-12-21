@@ -1,4 +1,5 @@
 """Full-canvas regression checks for open contours on the four approved rasters."""
+import csv
 import subprocess
 from pathlib import Path
 from urllib.parse import urljoin
@@ -112,7 +113,7 @@ def check_saved_regions(page, index, original, canvas):
 
     old, new = labels('pr13'), labels('engine')
     assert np.array_equal(old == 0, new == 0), 'Paintable footprint changed'
-    # The only intended joins are four orphaned tips into their own highlights.
+    # First check the original four orphaned tips.
     # Each entry gives the tip, its size, and a pixel in the adjoining highlight.
     tips = {1: [(62, 716, 2, 61, 715)],
             2: [(909, 44, 3, 908, 45), (682, 149, 1, 681, 150), (366, 1305, 2, 365, 1304)]}
@@ -120,6 +121,20 @@ def check_saved_regions(page, index, original, canvas):
         tip = old == old[y, x]
         assert tip.sum() == size and np.all(new[tip] == old[py, px])
         old[tip] = old[py, px]
+
+    # The additional reviewed islands were distinct PR 13 components.
+    # Verify both their old areas and their exact new owners before comparing
+    # the remaining partition, including the largest-piece rule.
+    with (ROOT / 'islands.csv').open() as f:
+        for row in csv.DictReader(f):
+            if int(row['page']) != index:
+                continue
+            x, y, size, px, py, target = (int(row[key]) for key in
+                ('x', 'y', 'pixels', 'parentX', 'parentY', 'parentID'))
+            tip = old == old[y, x]
+            assert old[y, x] and old[py, px] and old[y, x] != old[py, px]
+            assert tip.sum() == size and new[py, px] == target and np.all(new[tip] == target)
+            old[tip] = old[py, px]
 
     # Every new shape belongs to one old shape. The largest piece of each
     # split must retain the old saved color, including when the first is smaller.

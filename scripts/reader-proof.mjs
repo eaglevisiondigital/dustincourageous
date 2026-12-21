@@ -5,6 +5,7 @@ import { randomBytes } from 'node:crypto';
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
+import { reviewScreens } from './reader-review.mjs';
 import { chromium } from 'playwright';
 
 const {
@@ -74,7 +75,8 @@ async function record(check, facts, page) {
 }
 
 async function device(viewport = { width: 1440, height: 980 }, mobile = false) {
-  const context = await browser.newContext({ viewport, isMobile: mobile, hasTouch: mobile });
+  const context = await browser.newContext({ viewport, isMobile: mobile, hasTouch: mobile,
+    deviceScaleFactor: mobile ? (viewport.width < 600 ? 3 : 2) : 1 });
   const page = await context.newPage();
   active = page;
   page.on('pageerror', error => errors.push(error.name));
@@ -168,7 +170,7 @@ async function read(page, resume = false) {
     revision: study.revision };
 }
 
-async function colorSheet(page) {
+async function colorSheet(page, capture) {
   await nav(page, 'coloring');
   await page.locator('[data-sheet="1"]').click();
   const canvas = page.locator('canvas');
@@ -181,7 +183,8 @@ async function colorSheet(page) {
     Array.from(node.getContext('2d').getImageData(x, y, 1, 1).data)), points);
   const before = await pixels();
   assert.deepEqual(before[0], [255, 255, 255, 255]);
-  await record('coloring-before', { sheet: 1, painter: 'Lifetime member' }, page);
+  if (capture) await capture('coloring-blank', '.studio');
+  else await record('coloring-before', { sheet: 1, painter: 'Lifetime member' }, page);
 
   await page.locator('[data-color="#A36C43"]').click();
   const size = await canvas.boundingBox();
@@ -191,7 +194,8 @@ async function colorSheet(page) {
   const after = await pixels();
   assert.deepEqual(after[0], [163, 108, 67, 255]);
   assert.deepEqual(after[1], before[1]);
-  await record('coloring-after', { sheet: 1, hairFilled: true, outsidePixelUnchanged: true }, page);
+  if (capture) await capture('coloring-filled', '.studio');
+  else await record('coloring-after', { sheet: 1, hairFilled: true, outsidePixelUnchanged: true }, page);
 }
 
 async function runProof() {
@@ -267,6 +271,10 @@ async function runProof() {
   const phoneOpened = await read(second, true);
   assert.deepEqual(phoneOpened, saved);
   await record('phone-reader', { device: 'Phone', viewport: second.viewportSize(), ...phoneOpened }, second);
+
+  if (!local && report.commit === '77c20db5093504c593425e6260263c59e10d2fe5') {
+    await reviewScreens({phone:second, tablet:third, commit:report.commit, output, nav, coloring:false});
+  }
 
   const fourth = await device();
   const refusal = await signIn(fourth, 'Spare', { status: 403 });
@@ -402,7 +410,17 @@ async function runProof() {
 }
 
 try {
-  await runProof();
+  if (local && expected && process.env.VERIFIED_COLORING_COMMIT === report.commit) {
+    // The exhaustive Chromium test starts this second pass only on success.
+    const phone = await device({width:390, height:844}, true);
+    const tablet = await device({width:820, height:1100}, true);
+    await signIn(phone, 'Phone', {signup:true});
+    await signIn(tablet, 'Tablet');
+    await reviewScreens({phone, tablet, commit:report.commit, output, nav, colorSheet, coloring:true});
+    assert.deepEqual(errors, []);
+  } else {
+    await runProof();
+  }
   if (expected) assert.equal(await verifyRevision(), expected);
   report.passed = true;
 } catch (error) {
