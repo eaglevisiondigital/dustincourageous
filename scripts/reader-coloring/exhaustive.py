@@ -74,9 +74,9 @@ def check_all(page, index, original, canvas, output):
         dest = output / f'{index:02}-verified-{scale * 100}.png'
         page.locator('canvas').screenshot(path=dest, animations='disabled')
         actual = np.asarray(Image.open(dest).convert('RGB'))
-        ref = np.asarray(Image.open(RECORD / f'{index:02}-after-{scale * 100}.png').convert('RGB'))
-        assert np.array_equal(actual, ref)
-        assert np.array_equal(actual, rgb.repeat(scale, 0).repeat(scale, 1))
+        # Derive both view sizes directly from the native reference.
+        assert np.array_equal(actual, rgb.repeat(scale, 0).repeat(scale, 1)), (index, scale, actual.shape)
+        Image.fromarray(actual).save(dest, dpi=(300, 300))
     page.evaluate('c.style.cssText = ""; window.scrollTo(0,0)')
     record = dict(page=index, shapes=len(rows), pixels=sum(int(r['pixels']) for r in rows),
                   missed=0, outside=0, zoom=[100, 200])

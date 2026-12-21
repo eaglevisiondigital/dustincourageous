@@ -1,8 +1,27 @@
 // Portrait review captures. Keep these separate from customer-facing images.
 // Use the running app, two existing device profiles and native scroll only.
+import { crc32 } from 'node:zlib';
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import assert from 'node:assert/strict';
+
+// Store a 300 dpi print hint without decoding or resampling the screenshot.
+function printDensity(png) {
+  const chunk = Buffer.alloc(21);
+  chunk.writeUInt32BE(9, 0);
+  chunk.write('pHYs', 4);
+  chunk.writeUInt32BE(11811, 8);
+  chunk.writeUInt32BE(11811, 12);
+  chunk[16] = 1;
+  chunk.writeUInt32BE(crc32(chunk.subarray(4, 17)), 17);
+  const chunks = [png.subarray(0, 33), chunk];
+  for (let p = 33; p < png.length;) {
+    const end = p + png.readUInt32BE(p) + 12;
+    if (png.toString('ascii', p + 4, p + 8) !== 'pHYs') chunks.push(png.subarray(p, end));
+    p = end;
+  }
+  return Buffer.concat(chunks);
+}
 
 export async function reviewScreens({ phone, tablet, commit, output, nav, colorSheet, coloring }) {
   const folder = path.join(output, 'review');
@@ -29,11 +48,23 @@ export async function reviewScreens({ phone, tablet, commit, output, nav, colorS
             return r.bottom > 0 && r.top < innerHeight && r.width && r.height;
           };
           const text = document.body.innerText;
+          const visibleText = [];
+          const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+          const range = new Range();
+          while (walker.nextNode()) {
+            const child = walker.currentNode;
+            if (!child.textContent.trim()) continue;
+            range.selectNodeContents(child);
+            if (visible(range)) visibleText.push(child.textContent);
+          }
+          const copy = visibleText.join(' ');
           return {
             fits:rect.left >= 0 && rect.right <= innerWidth && rect.top >= 0 && rect.bottom <= innerHeight,
             covers:[...document.querySelectorAll('.books .book img')].filter(visible).length,
             hasPrice:/\$\s*\d/.test(text),
-            previewCopy:/test purchases|preview|sample|coming soon|@example\.test/i.test(text),
+            previewCopy:/test purchases|preview|selected pages|sample|coming soon|@example\.test/i.test(copy),
+            visibleNotes:[...new Set(copy.match(/test purchases only|preview|selected pages|sample|coming soon|@example\.test|3 of 3/gi) || [])],
+            art:[...document.images].filter(visible).map(image => image.alt).filter(Boolean),
           };
         });
         assert.equal(checks.hasPrice, false);
@@ -41,7 +72,7 @@ export async function reviewScreens({ phone, tablet, commit, output, nav, colorS
         const filename = screen + '-' + device + '-' + size + '.png';
         const png = await page.screenshot({ animations:'disabled', scale:'device' });
         assert.equal(png.readUInt32BE(16) + 'x' + png.readUInt32BE(20), size);
-        await writeFile(path.join(folder, filename), png);
+        await writeFile(path.join(folder, filename), printDensity(png));
         const row = { filename, screen, device, size, commit, reviewOnly:true, ...checks };
         files.push(row);
         console.log('Portrait ' + JSON.stringify(row));
