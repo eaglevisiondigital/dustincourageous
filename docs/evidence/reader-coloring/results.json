@@ -1,0 +1,244 @@
+{
+  "browser": "156.0.8078.79",
+  "origin": "local",
+  "legacyRun": true,
+  "revision": "e3eae4809fcd38f3c2d93047b9bf5b14068c307f",
+  "pages": [
+    {
+      "page": 1,
+      "title": "When I Am Afraid, I Choose Faith!",
+      "sha256": "1262262d17d1e77accf8a2d23ed1bdf6217d7217e15d2535b09e31c09abd9ff9",
+      "regions": [
+        {
+          "region": "Hair",
+          "seed": [
+            662,
+            295
+          ],
+          "color": "#a36c43",
+          "targetPixels": 42789,
+          "edgePixels": 4195,
+          "priorMissed": 9,
+          "missed": 0,
+          "outsideChanges": 0
+        },
+        {
+          "region": "Cape",
+          "seed": [
+            192,
+            824
+          ],
+          "color": "#e13239",
+          "targetPixels": 25463,
+          "edgePixels": 2442,
+          "priorMissed": 3,
+          "missed": 0,
+          "outsideChanges": 0
+        },
+        {
+          "region": "Sleeve",
+          "seed": [
+            425,
+            599
+          ],
+          "color": "#2467d5",
+          "targetPixels": 25616,
+          "edgePixels": 1634,
+          "priorMissed": 2,
+          "missed": 0,
+          "outsideChanges": 0
+        },
+        {
+          "region": "Boot trim",
+          "seed": [
+            329,
+            819
+          ],
+          "color": "#55b64d",
+          "targetPixels": 785,
+          "edgePixels": 389,
+          "priorMissed": 3,
+          "missed": 0,
+          "outsideChanges": 0
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "title": "No Fear Here! Climbing Wall",
+      "sha256": "78a9f484e1b33ad2039b55e86589094484ff8488bd03f280361817a7639258e0",
+      "regions": [
+        {
+          "region": "Hair",
+          "seed": [
+            189,
+            695
+          ],
+          "color": "#a36c43",
+          "targetPixels": 13442,
+          "edgePixels": 2119,
+          "priorMissed": 19,
+          "missed": 0,
+          "outsideChanges": 0
+        },
+        {
+          "region": "Handhold",
+          "seed": [
+            948,
+            439
+          ],
+          "color": "#e13239",
+          "targetPixels": 1587,
+          "edgePixels": 353,
+          "priorMissed": 2,
+          "missed": 0,
+          "outsideChanges": 0
+        },
+        {
+          "region": "Belt buckle",
+          "seed": [
+            311,
+            920
+          ],
+          "color": "#2467d5",
+          "targetPixels": 764,
+          "edgePixels": 357,
+          "priorMissed": 18,
+          "missed": 0,
+          "outsideChanges": 0
+        },
+        {
+          "region": "Sole",
+          "seed": [
+            185,
+            1206
+          ],
+          "color": "#55b64d",
+          "targetPixels": 856,
+          "edgePixels": 379,
+          "priorMissed": 41,
+          "missed": 0,
+          "outsideChanges": 0
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "title": "We Always Win in Christ!",
+      "sha256": "9cbe3ee9d7a53d416bc9fa7d448fbd7d0b3ba61afd540ad41ad9edbe676c81d4",
+      "regions": [
+        {
+          "region": "Hair",
+          "seed": [
+            236,
+            279
+          ],
+          "color": "#a36c43",
+          "targetPixels": 34393,
+          "edgePixels": 4062,
+          "priorMissed": 14,
+          "missed": 0,
+          "outsideChanges": 0
+        },
+        {
+          "region": "Sleeve trim",
+          "seed": [
+            483,
+            518
+          ],
+          "color": "#e13239",
+          "targetPixels": 1477,
+          "edgePixels": 369,
+          "priorMissed": 11,
+          "missed": 0,
+          "outsideChanges": 0
+        },
+        {
+          "region": "Face",
+          "seed": [
+            378,
+            346
+          ],
+          "color": "#f2c693",
+          "targetPixels": 28990,
+          "edgePixels": 3208,
+          "priorMissed": 13,
+          "missed": 0,
+          "outsideChanges": 0
+        },
+        {
+          "region": "Shoelace",
+          "seed": [
+            190,
+            1124
+          ],
+          "color": "#55b64d",
+          "targetPixels": 171,
+          "edgePixels": 119,
+          "priorMissed": 1,
+          "missed": 0,
+          "outsideChanges": 0
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "title": "God Is in Me!",
+      "sha256": "7d19b0514338832b24761f3fed4f0c2b17c6464878262cb0d18d2794c5ebde41",
+      "regions": [
+        {
+          "region": "Hair",
+          "seed": [
+            442,
+            315
+          ],
+          "color": "#a36c43",
+          "targetPixels": 23533,
+          "edgePixels": 3231,
+          "priorMissed": 3,
+          "missed": 0,
+          "outsideChanges": 0
+        },
+        {
+          "region": "Cape",
+          "seed": [
+            161,
+            750
+          ],
+          "color": "#e13239",
+          "targetPixels": 11468,
+          "edgePixels": 966,
+          "priorMissed": 1,
+          "missed": 0,
+          "outsideChanges": 0
+        },
+        {
+          "region": "Shirt",
+          "seed": [
+            370,
+            614
+          ],
+          "color": "#2467d5",
+          "targetPixels": 19684,
+          "edgePixels": 1962,
+          "priorMissed": 2,
+          "missed": 0,
+          "outsideChanges": 0
+        },
+        {
+          "region": "Pine tip",
+          "seed": [
+            122,
+            580
+          ],
+          "color": "#55b64d",
+          "targetPixels": 355,
+          "edgePixels": 184,
+          "priorMissed": 13,
+          "missed": 0,
+          "outsideChanges": 0
+        }
+      ]
+    }
+  ]
+}
