@@ -88,7 +88,7 @@ function renderCatalog() {
     }
     content.append(list);
     if (group === 'Adventure Club') {
-      content.append(element('p','Families can sign up on their own and connect with a church tag. For church coverage, add the church plan and enter the number of kids in the cart.'));
+      content.append(element('p','Families can use a church tag when enrollment opens. For church coverage, add the church plan and enter the number of kids in the cart.'));
       content.append(element('p','The e-reader allows 3 registered devices per account. Each digital book purchase includes free club access.'));
     }
     article.append(figure, content);

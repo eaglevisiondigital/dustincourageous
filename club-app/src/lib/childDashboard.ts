@@ -18,7 +18,7 @@ export async function readChildDashboard(client: SupabaseClient<Database>, child
     client.from("child_token_totals").select("total").eq("child_profile_id", childId).eq("token_type", "weekly_star").maybeSingle(),
     client.from("child_streaks").select("current_count").eq("child_profile_id", childId).eq("streak_key", "challenge_completion").maybeSingle(),
     client.from("child_challenge_progress").select("id", { count: "exact", head: true }).eq("child_profile_id", childId).eq("status", "completed"),
-    client.from("challenges").select("id,title,description,challenge_type,xp_reward,access_level,parent_approval_required")
+    client.from("challenges").select("id,slug,title,description,challenge_type,xp_reward,access_level,parent_approval_required")
       .eq("status", "published").order("is_featured", { ascending: false }).order("created_at", { ascending: false }).limit(6)
   ]);
   const error = results.find(result => result.error)?.error;
@@ -32,6 +32,6 @@ export async function readChildDashboard(client: SupabaseClient<Database>, child
       streak: streak.data?.current_count ?? 0,
       completedChallenges: progress.count ?? 0
     } satisfies ChildSnapshot,
-    challenges: challenges.data ?? []
+    challenges: (challenges.data ?? []).filter(item => item.slug !== "alpha-demo-choose-faith")
   };
 }

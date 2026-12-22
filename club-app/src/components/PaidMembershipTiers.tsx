@@ -25,7 +25,7 @@ export function PaidMembershipTiers() {
         ))}
       </div>
       <h3>Church plans</h3>
-      <p>Families can join on their own and use a church tag. Churches can also pay for kids. Add {money(first.cents)} a month for up to {first.kids} kids or {money(repeat.cents)} for up to {repeat.kids}. Each additional group of {repeat.kids} or fewer costs {money(repeat.cents)} a month.</p>
+      <p>When enrollment opens, families can join on their own with a church tag. Churches can also cover kids. Add {money(first.cents)} a month for up to {first.kids} kids or {money(repeat.cents)} for up to {repeat.kids}. Each additional group of {repeat.kids} or fewer costs {money(repeat.cents)} a month.</p>
       <label>How many kids will the church pay for?
         <input type="number" min="0" step="1" value={count} onChange={event => setCount(event.target.value)} />
       </label>

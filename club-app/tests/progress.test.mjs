@@ -80,3 +80,12 @@ for (const result of [
     await assert.rejects(saveChallengeCompletion(client, "progress", "child-a", "in_progress", "completed"));
   });
 }
+
+test("the public dashboard skips the alpha demo and keeps completed progress", async () => {
+  const client = clientWith({ ...dashboard, challenges: {
+    data: [{ slug: "alpha-demo-choose-faith" }, { slug: "verse-echo" }], error: null
+  }});
+  const result = await readChildDashboard(client, "child-a");
+  assert.deepEqual(result.challenges, [{ slug: "verse-echo" }]);
+  assert.equal(result.snapshot.completedChallenges, 6);
+});

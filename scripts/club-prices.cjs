@@ -9,7 +9,7 @@ function renderMemberships() {
     ...tiers.map(t => '<div><dt>' + escape(t.option) + '<small>' + escape(t.terms) +
       '</small></dt><dd><strong>' + usd(t.cents) + '</strong> / month</dd></div>'),
     '</dl>',
-    '<p>Families can join on their own and use a church tag. A church can also pay for kids. Add ' +
+    '<p>When enrollment opens, families can join on their own with a church tag. Churches can also cover kids. Add ' +
       usd(first.cents) + ' a month for up to ' + first.kids + ' kids or ' +
       usd(repeat.cents) + ' for up to ' + repeat.kids + '. Each additional group of ' +
       repeat.kids + ' or fewer costs ' + usd(repeat.cents) + ' a month.</p>'

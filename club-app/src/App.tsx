@@ -727,6 +727,7 @@ function FamilyPortal({
       .from("challenges")
       .select("id,title,description,challenge_type,xp_reward,access_level,parent_approval_required")
       .eq("id", challengeId)
+      .neq("slug", "alpha-demo-choose-faith")
       .single();
 
     if (version !== challengeRequestVersion.current || currentChildId.current !== childId) return;

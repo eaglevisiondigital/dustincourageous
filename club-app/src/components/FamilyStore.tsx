@@ -406,7 +406,7 @@ export function FamilyStore({ householdId }: { householdId: string }) {
           <p className="eyebrow gold">Courageous Kids Store</p>
           <h1>Books, Gear & Adventure Extras</h1>
           <p>
-            Explore approved Dustin Courageous books and adventure extras for your family.
+            Find books, shirts and activities for your family.
             Available discounts and your final total are confirmed before payment.
           </p>
         </div>
@@ -531,10 +531,9 @@ export function FamilyStore({ householdId }: { householdId: string }) {
           ) : (
             <div className="empty-state">
               <div className="empty-icon">◆</div>
-              <h3>The store catalog is being prepared.</h3>
+              <h3>More items are coming soon.</h3>
               <p>
-                Products will appear only after their DC brand review is approved and they are
-                activated through Governance.
+                You can still browse the club plans above.
               </p>
             </div>
           )}
@@ -650,8 +649,7 @@ export function FamilyStore({ householdId }: { householdId: string }) {
               <p className="privacy-note">{returnsPolicy}</p>
 
               <p className="privacy-note">
-                Adventure Club does not collect or store your card number or CVV. Payment is
-                completed only through the configured hosted payment provider.
+                Our payment partner handles your card details. Adventure Club doesn’t store your card number or security code.
               </p>
             </>
           ) : (
