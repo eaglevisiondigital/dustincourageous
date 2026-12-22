@@ -5,6 +5,7 @@ import { randomBytes } from 'node:crypto';
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
+import { reviewScreens } from './reader-review.mjs';
 import { chromium } from 'playwright';
 
 const {
@@ -74,7 +75,8 @@ async function record(check, facts, page) {
 }
 
 async function device(viewport = { width: 1440, height: 980 }, mobile = false) {
-  const context = await browser.newContext({ viewport, isMobile: mobile, hasTouch: mobile });
+  const context = await browser.newContext({ viewport, isMobile: mobile, hasTouch: mobile,
+    deviceScaleFactor: mobile ? (viewport.width < 600 ? 3 : 2) : 1 });
   const page = await context.newPage();
   active = page;
   page.on('pageerror', error => errors.push(error.name));
@@ -168,7 +170,7 @@ async function read(page, resume = false) {
     revision: study.revision };
 }
 
-async function colorSheet(page) {
+async function colorSheet(page, capture) {
   await nav(page, 'coloring');
   await page.locator('[data-sheet="1"]').click();
   const canvas = page.locator('canvas');
@@ -181,7 +183,8 @@ async function colorSheet(page) {
     Array.from(node.getContext('2d').getImageData(x, y, 1, 1).data)), points);
   const before = await pixels();
   assert.deepEqual(before[0], [255, 255, 255, 255]);
-  await record('coloring-before', { sheet: 1, painter: 'Lifetime member' }, page);
+  if (capture) await capture('coloring-blank', '.studio');
+  else await record('coloring-before', { sheet: 1, painter: 'Lifetime member' }, page);
 
   await page.locator('[data-color="#A36C43"]').click();
   const size = await canvas.boundingBox();
@@ -191,7 +194,8 @@ async function colorSheet(page) {
   const after = await pixels();
   assert.deepEqual(after[0], [163, 108, 67, 255]);
   assert.deepEqual(after[1], before[1]);
-  await record('coloring-after', { sheet: 1, hairFilled: true, outsidePixelUnchanged: true }, page);
+  if (capture) await capture('coloring-filled', '.studio');
+  else await record('coloring-after', { sheet: 1, hairFilled: true, outsidePixelUnchanged: true }, page);
 }
 
 async function runProof() {
@@ -247,13 +251,16 @@ async function runProof() {
   const tabletLogin = await signIn(third, 'Tablet');
   const trio = await me(third);
   assert.equal(trio.id, account.id);
+  assert.equal(book(trio, 'book-1').owned, true);
   assert.equal((await me(second)).id, account.id);
   assert.deepEqual(names(trio), ['Laptop', 'Phone', 'Tablet']);
   await nav(first, 'account');
   await first.locator('[data-device]').filter({ hasText: 'Tablet' }).waitFor();
+  await first.getByText('3 of 3', { exact: true }).waitFor();
   assert.equal(await first.locator('[data-device]').count(), 3);
   await record('03-three-devices', {
-    registered: names(trio), phone: phoneLogin.status(), tablet: tabletLogin.status(),
+    registered: names(trio), laptop: creation.status(), phone: phoneLogin.status(),
+    tablet: tabletLogin.status(), ownedBookOne: true,
   }, first);
 
   const saved = await read(first);
@@ -265,39 +272,62 @@ async function runProof() {
   assert.deepEqual(phoneOpened, saved);
   await record('phone-reader', { device: 'Phone', viewport: second.viewportSize(), ...phoneOpened }, second);
 
+  if (!local && report.commit === '77c20db5093504c593425e6260263c59e10d2fe5') {
+    await reviewScreens({phone:second, tablet:third, commit:report.commit, output, nav, coloring:false});
+  }
+
   const fourth = await device();
   const refusal = await signIn(fourth, 'Spare', { status: 403 });
-  assert.equal((await refusal.json()).code, 'device_limit');
   const message = await alert(fourth);
-  assert.match(message, /(3|three)/i);
-  assert.match(message, /device/i);
+  assert.equal(message, 'This account already has 3 devices. On a registered device, open My devices and remove one before signing in here.');
+  assert.deepEqual(await refusal.json(), { code: 'device_limit', error: message });
+  const protectedPage = { bookId: 'book-1', chapterId: saved.chapterId, page: saved.index, revision: saved.revision };
   await request(fourth, 'me', {}, 401);
+  await request(fourth, 'open', { bookId: 'book-1' }, 401);
+  await request(fourth, 'page', protectedPage, 401);
   assert.deepEqual(names(await me(first)), names(trio));
-  await record('04-fourth-refused', { login: 403, code: 'device_limit', message,
-    sessionCheck: 401, registered: names(trio) }, fourth);
+  await record('04-fourth-refused', { device: 'Spare', login: refusal.status(), code: 'device_limit',
+    message, sessionCheck: 401, bookOneOpen: 401, bookOnePage: 401, registered: names(trio) }, fourth);
 
   const logout = await signOut(first);
+  const afterLogout = names(await me(second));
+  assert.deepEqual(afterLogout, names(trio));
   const login = await signIn(first, 'Laptop');
   assert.deepEqual(names(await me(first)), names(trio));
   const resumed = await read(first, true);
   assert.deepEqual(resumed, saved);
   await record('06-resumed', { device: 'Laptop', logout, signedOutSession: 401, login: login.status(),
-    ...resumed }, first);
+    registeredAfterLogout: afterLogout, ...resumed }, first);
 
   await nav(first, 'account');
   await first.locator('[data-device]').filter({ hasText: 'Tablet' }).locator('[data-remove]').click();
-  await act(first, 'remove', () => first.locator('[data-confirm]').click());
+  const dialog = first.getByRole('dialog');
+  await dialog.getByText('Remove Tablet?', { exact: true }).waitFor();
+  await record('06a-remove-tablet', { device: 'Laptop', removing: 'Tablet' }, first);
+  const removal = await act(first, 'remove', () => dialog.locator('[data-confirm]').click());
+  await first.getByText('2 of 3', { exact: true }).waitFor();
+  assert.equal(await first.locator('[data-device]').count(), 2);
   await request(third, 'me', {}, 401);
-  await request(third, 'page', pageData, 401);
-  assert.deepEqual(names(await me(first)), ['Laptop', 'Phone']);
+  await request(third, 'open', { bookId: 'book-1' }, 401);
+  await request(third, 'page', protectedPage, 401);
+  const remaining = names(await me(first));
+  assert.deepEqual(remaining, ['Laptop', 'Phone']);
+  await record('06b-slot-freed', { removed: 'Tablet', remove: removal.status(), registered: remaining,
+    revokedSession: 401, revokedOpen: 401, revokedPage: 401 }, first);
   await fourth.reload();
   const replacement = await signIn(fourth, 'Spare');
   const updated = await me(fourth);
+  assert.equal(updated.id, account.id);
+  assert.equal(book(updated, 'book-1').owned, true);
   assert.deepEqual(names(updated), ['Laptop', 'Phone', 'Spare']);
   await nav(fourth, 'account');
   await fourth.locator('[data-device]').filter({ hasText: 'Spare' }).waitFor();
+  await fourth.getByText('3 of 3', { exact: true }).waitFor();
   await record('07-replacement', { removed: 'Tablet', revokedSession: 401, revokedPage: 401,
     newLogin: replacement.status(), registered: names(updated) }, fourth);
+  const spareOpened = await read(fourth, true);
+  assert.deepEqual(spareOpened, saved);
+  await record('07a-replacement-reader', { device: 'Spare', ownedBookOne: true, ...spareOpened }, fourth);
 
   await nav(other, 'club');
   await other.locator('[data-issue]').click();
@@ -380,7 +410,17 @@ async function runProof() {
 }
 
 try {
-  await runProof();
+  if (local && expected && process.env.VERIFIED_COLORING_COMMIT === report.commit) {
+    // The exhaustive Chromium test starts this second pass only on success.
+    const phone = await device({width:390, height:844}, true);
+    const tablet = await device({width:820, height:1100}, true);
+    await signIn(phone, 'Phone', {signup:true});
+    await signIn(tablet, 'Tablet');
+    await reviewScreens({phone, tablet, commit:report.commit, output, nav, colorSheet, coloring:true});
+    assert.deepEqual(errors, []);
+  } else {
+    await runProof();
+  }
   if (expected) assert.equal(await verifyRevision(), expected);
   report.passed = true;
 } catch (error) {

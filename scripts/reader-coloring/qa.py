@@ -9,6 +9,7 @@ import base64
 import hashlib
 import io
 import json
+import os
 import shutil
 import subprocess
 from pathlib import Path
@@ -18,6 +19,9 @@ import numpy as np
 from PIL import Image, ImageColor
 from playwright.sync_api import sync_playwright
 from scipy import ndimage
+
+import spills
+from exhaustive import check_all
 
 ROOT = Path(__file__).resolve().parent
 REVISION = 'e3eae4809fcd38f3c2d93047b9bf5b14068c307f'
@@ -57,7 +61,7 @@ def legacy_source():
                                    input=source.stdout).decode()
 
 
-def check(page, output, index, source):
+def check(page, output, index, source, compare_pr13):
     info = page.evaluate('''async id => {
         window.art = await engine.openSheet(c, id);
         window.before = c.cloneNode();
@@ -139,7 +143,9 @@ def check(page, output, index, source):
         assert page.evaluate('art.fill(445,769,"#55b64d")')
         assert np.array_equal(canvas(page)[30, 30], original[30, 30])
 
-    return dict(page=index, title=info['title'], sha256=DIGESTS[index-1], regions=cases)
+    contours = spills.check(page, output, index, original, canvas, compare_pr13)
+    exhaustive = check_all(page, index, original, canvas, output)
+    return dict(exhaustive=exhaustive, page=index, title=info['title'], sha256=DIGESTS[index-1], regions=cases, contours=contours)
 
 
 def compare(page, output, result):
@@ -189,6 +195,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output', type=Path)
     parser.add_argument('--module-url', default=STATIC)
+    parser.add_argument('--compare-pr13', nargs='?', type=Path, const=ROOT, metavar='CHECKOUT',
+                        help='Replay the original PR 13 head from git in this or a separate checkout')
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     source = legacy_source()
@@ -199,22 +207,40 @@ def main():
         page.route(harness, lambda r: r.fulfill(body='<body style="margin:0"><canvas id="c"></canvas>',
                                                 content_type='text/html'))
         if args.module_url == STATIC:
-            page.route(STATIC, lambda r: r.fulfill(path=ROOT / 'engine.mjs', content_type='text/javascript'))
+            page.route('https://coloring.test/*.mjs',
+                       lambda r: r.fulfill(path=ROOT / r.request.url.split('/')[-1], content_type='text/javascript'))
             page.route('https://coloring.test/sheets/*.png',
                        lambda r: r.fulfill(path=ROOT / 'sheets' / r.request.url.split('/')[-1]))
+        commit = os.environ.get('READER_COMMIT') if args.module_url != STATIC else None
+
+        def verify_revision():
+            if commit:
+                response = page.request.get(urljoin(args.module_url, '/revision.json'), max_redirects=0)
+                assert response.ok and response.json()['commit'] == commit, 'Wrong preview revision'
+
+        verify_revision()
         page.goto(harness)
         page.evaluate('''async ([url, old]) => {
             window.engine = await import(url);
             if (old) window.legacy = await import(URL.createObjectURL(new Blob([old], {type:"text/javascript"})));
             c.onclick = e => art.fill(e.clientX, e.clientY, color);
         }''', [args.module_url, source])
+        if args.compare_pr13:
+            spills.load_baseline(page, args.module_url, args.compare_pr13)
         result = dict(browser=browser.version, origin='local' if args.module_url == STATIC else args.module_url,
-                      legacyRun=bool(source), revision=REVISION,
-                      pages=[check(page, args.output, i, source) for i in range(1, 5)])
+                      legacyRun=bool(source), artworkRevision=REVISION, previewCommit=commit,
+                      pages=[check(page, args.output, i, source, bool(args.compare_pr13)) for i in range(1, 5)])
+        verify_revision()
         print(json.dumps(result, indent=2))
         (args.output / 'results.json').write_text(json.dumps(result, indent=2)+'\n')
         compare(browser.new_page(), args.output, result)
         browser.close()
+
+    # Only capture the coloring app after all four pages pass at both scales.
+    if commit and args.module_url.startswith('http://127.0.0.1:') and os.environ.get('READER_EVIDENCE'):
+        subprocess.run(['node', 'scripts/reader-proof.mjs'], check=True, cwd=ROOT.parents[1],
+                       env={**os.environ, 'VERIFIED_COLORING_COMMIT': commit,
+                            'READER_EVIDENCE': str(args.output.resolve() / 'portraits')})
 
 
 if __name__ == '__main__':

@@ -1,3 +1,5 @@
+import { boundaries, details } from './boundaries.mjs';
+
 // Approved, bilevel Book One pages from the Adventure Club. Keep all ink,
 // outer margins and the invitation / QR panels as they were supplied.
 export const sheets = [
@@ -10,17 +12,54 @@ export const sheets = [
   src: new URL('./sheets/digital-coloring-0' + (i + 1) + '.png', import.meta.url).href,
 }));
 
-// At these pages' intrinsic resolution, trace the open spaces once. The old
-// four-neighbor paint bucket missed chains of dots at diagonal tips. Simply
-// using eight neighbors throughout also joins shapes across thin ink strokes.
-function regions({ data, width, height }, { panelX, panelY }) {
+// A boundary blocks travel between pixels. Painting a line of "barrier
+// pixels" instead would leave a white hairline when both sides are colored.
+const LEFT = 1, TOP = 2, CORNER = 4;
+function traceEdges(width, height, lines) {
+  const edges = new Uint8Array(width * height);
+  function mark(x, y, side) {
+    const p = y * width + x;
+    edges[p] |= side | CORNER;
+    edges[p + (side === LEFT ? width : 1)] |= CORNER;
+  }
+  // Step along the longer axis. Connect steps at grid corners so no
+  // four-way path can slip through a slope in either direction.
+  for (const line of lines) {
+    for (let i = 0; i + 3 < line.length; i += 2) {
+      const [x, y, endX, endY] = line.slice(i, i + 4);
+      const steep = Math.abs(endY - y) > Math.abs(endX - x);
+      let [u, v, end, last] = steep ? [y, x, endY, endX] : [x, y, endX, endY];
+      if (u > end) [u, v, end, last] = [end, last, u, v];
+      let offset = v;
+      for (let t = u; t < end; t++) {
+        if (steep) mark(offset, t, LEFT);
+        else mark(t, offset, TOP);
+        const next = v + Math.round((t + 1 - u) * (last - v) / (end - u));
+        if (next === offset) continue;
+        const from = Math.min(offset, next);
+        if (steep) mark(from, t + 1, TOP);
+        else mark(t + 1, from, LEFT);
+        offset = next;
+      }
+    }
+  }
+  return edges;
+}
+
+function regions({ data, width, height }, { id: sheetId, panelX, panelY }) {
   const count = width * height;
+  const edges = traceEdges(width, height, boundaries[sheetId]);
   const labels = new Uint16Array(count);
   const queue = new Uint32Array(count);
   const small = new Map();
-  let id = 0, tail;
-  function add(p) {
-    if (!labels[p] && data[p * 4]) {
+  const pending = [];
+  const reserved = 65535;
+  const savedId = new Uint16Array(reserved + 1);
+  let originalId = 0, splitId = reserved, id, tail;
+  function add(p, blocked) {
+    if (labels[p] || !data[p * 4]) return;
+    if (blocked) pending.push(p);
+    else {
       labels[p] = id;
       queue[tail++] = p;
     }
@@ -30,22 +69,38 @@ function regions({ data, width, height }, { panelX, panelY }) {
     if (labels[start] || !data[start * 4]) continue;
     const protectedArea = start === 0 ||
       (start % width >= panelX && start >= panelY * width);
-    id++;
-    tail = 0;
-    add(start);
-    for (let head = 0; head < tail; head++) {
-      const p = queue[head], x = p % width;
-      if (x) add(p - 1);
-      if (x + 1 < width) add(p + 1);
-      if (p >= width) add(p - width);
-      if (p + width < count) add(p + width);
+    // Finish all pieces of one original component before moving on. This
+    // keeps every other saved label stable. Old saves had no tap position,
+    // so the largest piece inherits the original color after a split.
+    originalId++;
+    let largest = originalId, size = 0;
+    pending.push(start);
+    while (pending.length) {
+      const seed = pending.pop();
+      if (labels[seed]) continue;
+      id = seed === start ? originalId : --splitId;
+      savedId[id] = id;
+      tail = 0;
+      add(seed, false);
+      for (let head = 0; head < tail; head++) {
+        const p = queue[head], x = p % width;
+        if (x) add(p - 1, edges[p] & LEFT);
+        if (x + 1 < width) add(p + 1, edges[p + 1] & LEFT);
+        if (p >= width) add(p - width, edges[p] & TOP);
+        if (p + width < count) add(p + width, edges[p + width] & TOP);
+      }
+      if (tail > size) {
+        largest = id;
+        size = tail;
+      }
+      if (protectedArea) {
+        for (let j = 0; j < tail; j++) labels[queue[j]] = reserved;
+      } else if (tail <= 16) {
+        small.set(id, queue.slice(0, tail));
+      }
     }
-    if (protectedArea) {
-      // Reserved marker to exclude this space from all subsequent fills.
-      for (let j = 0; j < tail; j++) labels[queue[j]] = 65535;
-    } else if (tail <= 16) {
-      small.set(id, queue.slice(0, tail));
-    }
+    savedId[largest] = originalId;
+    savedId[originalId] = largest;
   }
 
   // Only absorb small, corner-connected fragments with a single unambiguous
@@ -60,9 +115,12 @@ function regions({ data, width, height }, { panelX, panelY }) {
       for (const p of small.get(part)) {
         for (const neighbor of [p-width-1, p-width+1, p+width-1, p+width+1]) {
           if (Math.abs(neighbor % width - p % width) !== 1) continue;
+          // Never rejoin fragments diagonally across a traced boundary.
+          const corner = Math.max(p, neighbor) + (Math.abs(neighbor - p) === width - 1 ? 1 : 0);
+          if (edges[corner] & CORNER) continue;
           const next = labels[neighbor];
           if (small.has(next)) group.add(next);
-          else if (next && next !== 65535) parents.add(next);
+          else if (next && next !== reserved) parents.add(next);
         }
       }
     }
@@ -72,7 +130,16 @@ function regions({ data, width, height }, { panelX, panelY }) {
       for (const p of small.get(part)) labels[p] = owner;
     }
   }
-  for (let p = 0; p < count; p++) if (labels[p] === 65535) labels[p] = 0;
+  // Apply the reviewed islands after assigning stable save IDs. For old
+  // work the main region keeps its color, including when it is erased.
+  const owner = new Map();
+  for (const [target, ...parts] of details[sheetId]) {
+    for (const part of parts) owner.set(part, target);
+  }
+  for (let id = 1; id < reserved; id++) {
+    if (owner.has(savedId[id])) savedId[id] = owner.get(savedId[id]);
+  }
+  for (let p = 0; p < count; p++) labels[p] = savedId[labels[p]];
   return labels;
 }
 
@@ -96,13 +163,14 @@ export async function openSheet(canvas, id, saved = []) {
   allowed.delete(0);
   let colors = new Map();
   const undo = [], redo = [];
+  const palette = new Uint32Array(65536);
 
   function draw() {
-    const palette = [];
+    palette.fill(0xffffff);
     for (const [label, hex] of colors) palette[label] = parseInt(hex.slice(1), 16);
     for (let p = 0; p < labels.length; p++) {
       if (!labels[p]) continue;
-      const rgb = palette[labels[p]] ?? 0xffffff;
+      const rgb = palette[labels[p]];
       frame.data[p * 4] = rgb >>> 16;
       frame.data[p * 4 + 1] = (rgb >>> 8) & 255;
       frame.data[p * 4 + 2] = rgb & 255;

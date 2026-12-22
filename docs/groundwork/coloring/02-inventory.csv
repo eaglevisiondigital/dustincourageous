@@ -1,0 +1,527 @@
+page,shape,id,detail,x,y,regions,pixels,inkEdgePixels,color,priorMissed
+2,1,4,Climbing wall area,736,21,1,13,10,#a92828,0
+2,2,5,Climbing wall area,833,22,1,16,11,#2554c4,0
+2,3,7,Climbing wall area,1013,32,1,5,5,#90de23,0
+2,4,10,Climbing wall area,897,36,1,11,8,#e831d1,0
+2,5,6,Climbing wall area,892,41,1,526,122,#40f1d3,0
+2,6,13,Climbing wall area,792,44,1,6,6,#dda96c,0
+2,7,17,Climbing wall area,689,48,2,5,5,#967be6,0
+2,8,9,Climbing wall area,798,48,1,601,134,#22b61b,0
+2,9,15,Climbing wall area,901,49,4,39,37,#d21756,0
+2,10,11,Climbing wall area,684,55,8,588,142,#149ced,0
+2,11,25,Climbing wall area,786,58,1,10,10,#c8d346,0
+2,12,31,Climbing wall area,1061,71,1,6,6,#c153de,0
+2,13,32,Climbing wall area,980,76,1,19,12,#61e7a4,0
+2,14,29,Climbing wall area,1055,76,1,409,100,#ef8c72,0
+2,15,33,Climbing wall area,719,82,1,43,21,#0f1ec2,0
+2,16,27,Climbing wall area,986,82,1,944,159,#63bd2c,0
+2,17,36,Climbing wall area,1059,84,1,13,13,#d72b9e,0
+2,18,35,Climbing wall area,867,86,1,35,18,#38dbe1,0
+2,19,39,Climbing wall area,786,92,1,20,13,#eac146,0
+2,20,38,Climbing wall area,654,93,1,21,14,#9e57f2,0
+2,21,12,Title and sky,576,95,1,9164,459,#80e190,0
+2,22,37,Climbing wall area,983,99,1,60,53,#b02134,0
+2,23,40,Climbing wall area,818,102,1,43,20,#1e67cb,0
+2,24,8,Title and sky,352,122,1,16066,684,#abe61b,0
+2,25,34,Title and sky,383,125,1,1864,180,#ee2aef,0
+2,26,44,Climbing wall area,883,131,1,15,10,#59d8b3,0
+2,27,45,Climbing wall area,952,135,1,24,14,#e29a67,0
+2,28,41,Climbing wall area,877,136,1,851,210,#8476eb,0
+2,29,43,Climbing wall area,675,137,1,583,124,#31bc15,0
+2,30,47,Climbing wall area,767,142,1,16,11,#d9106d,0
+2,31,48,Climbing wall area,670,143,1,9,8,#32a8cf,0
+2,32,16,Title and sky,236,144,1,18932,820,#dad33f,0
+2,33,49,Climbing wall area,1001,147,1,25,15,#b14de4,0
+2,34,42,Climbing wall area,773,148,1,943,185,#5ced92,0
+2,35,52,Climbing wall area,1054,155,1,17,10,#f4786d,0
+2,36,51,Climbing wall area,674,156,2,37,37,#2843a9,0
+2,37,46,Climbing wall area,1059,161,1,952,163,#75c425,0
+2,38,53,Climbing wall area,768,164,1,26,23,#de23b8,0
+2,39,56,Climbing wall area,808,169,1,20,12,#31e8d8,0
+2,40,55,Climbing wall area,846,169,1,25,15,#f1ae40,0
+2,41,54,Climbing wall area,704,170,1,48,22,#916cdd,0
+2,42,57,Climbing wall area,1049,175,1,23,23,#7be67f,0
+2,43,59,Climbing wall area,635,185,1,44,21,#b61b43,0
+2,44,60,Climbing wall area,895,195,1,34,18,#177dd2,0
+2,45,62,Climbing wall area,964,199,1,22,13,#caed14,0
+2,46,61,Climbing wall area,784,201,1,42,20,#c146d3,0
+2,47,58,Climbing wall area,970,205,1,1313,232,#53dea3,0
+2,48,65,Climbing wall area,1048,216,1,33,17,#e78861,0
+2,49,66,Climbing wall area,1076,221,1,24,15,#7272ef,0
+2,50,64,Climbing wall area,656,223,2,687,156,#44c20f,0
+2,51,69,Climbing wall area,651,228,1,8,7,#bd2c82,0
+2,52,72,Climbing wall area,862,240,1,11,9,#2bc2d7,0
+2,53,68,Climbing wall area,857,245,1,751,152,#e1c438,0
+2,54,75,Climbing wall area,645,246,1,4,4,#9e46ea,0
+2,55,73,Title and sky,532,250,1,351,70,#57f27c,0
+2,56,76,Climbing wall area,748,254,1,16,12,#e18085,0
+2,57,70,Climbing wall area,753,260,1,1028,186,#2152b0,0
+2,58,78,Climbing wall area,984,264,1,23,14,#8bcb1e,0
+2,59,80,Climbing wall area,1046,271,1,18,12,#e61bd6,0
+2,60,81,Climbing wall area,747,275,1,50,38,#2aefc4,0
+2,61,77,Climbing wall area,1041,276,2,1018,184,#d89859,0
+2,62,82,Climbing wall area,642,279,1,8,7,#8067e2,0
+2,63,83,Climbing wall area,828,281,1,23,15,#81eb76,0
+2,64,63,Title and sky,527,285,1,13697,686,#bc1555,0
+2,65,85,Climbing wall area,1034,287,2,19,17,#1098d9,0
+2,66,86,Climbing wall area,680,294,1,31,17,#cacf32,0
+2,67,87,Climbing wall area,886,294,1,31,16,#b23fda,0
+2,68,90,Climbing wall area,784,297,1,48,21,#4de491,0
+2,69,67,Title and sky,380,310,1,13616,692,#ed735c,0
+2,70,92,Climbing wall area,949,311,1,23,13,#6d7ff4,0
+2,71,91,Title and sky,400,315,1,132,54,#5fa928,0
+2,72,89,Climbing wall area,955,317,2,1360,229,#c42597,0
+2,73,94,Climbing wall area,758,323,1,41,20,#23dedc,0
+2,74,97,Climbing wall area,630,328,2,10,9,#e8b131,0
+2,75,96,Climbing wall area,1036,328,1,42,20,#8840f1,0
+2,76,99,Climbing wall area,1070,331,1,17,12,#6cdd79,0
+2,77,71,Title and sky,273,332,1,13887,743,#e67b8e,0
+2,78,93,Climbing wall area,624,334,3,1091,195,#1b64b6,0
+2,79,102,Climbing wall area,842,342,1,18,11,#a5d217,0
+2,80,95,Climbing wall area,848,348,1,1368,222,#e214ed,0
+2,81,79,Title and sky,141,359,1,12206,652,#46d3a3,0
+2,82,104,Climbing wall area,663,362,1,19,12,#de8653,0
+2,83,106,Climbing wall area,919,368,1,23,15,#6b61e7,0
+2,84,107,Climbing wall area,976,371,1,63,25,#8def72,0
+2,85,109,Climbing wall area,877,375,1,39,19,#c20f6b,0
+2,86,110,Climbing wall area,725,381,1,23,14,#2ca0bd,0
+2,87,105,Climbing wall area,731,388,2,1359,240,#d7c62b,0
+2,88,112,Climbing wall area,1037,389,1,33,16,#a038e1,0
+2,89,113,Climbing wall area,642,393,1,28,17,#46ea7b,0
+2,90,108,Climbing wall area,1044,395,1,1493,251,#f25b57,0
+2,91,2,Sky,386,399,2,148495,8459,#8099e1,0
+2,92,115,Climbing wall area,808,407,1,26,15,#70b021,0
+2,93,117,Climbing wall area,869,414,1,63,24,#cb1eb0,0
+2,94,121,Climbing wall area,1068,430,1,21,14,#1be6ca,0
+2,95,111,Head and trees,554,438,1,3476,266,#ef9b2a,0
+2,96,120,Climbing wall area,612,439,5,1001,165,#7c59d8,0
+2,97,123,Climbing wall area,933,441,1,26,15,#68e267,0
+2,98,122,Climbing wall area,756,442,1,55,24,#eb769a,0
+2,99,125,Climbing wall area,608,445,1,10,9,#1579bc,0
+2,100,126,Climbing wall area,688,447,1,31,18,#c2d910,0
+2,101,119,Climbing wall area,939,448,2,1587,258,#b332cf,0
+2,102,132,Climbing wall area,1013,460,1,36,19,#3fda91,0
+2,103,129,Title and sky,371,465,1,380,70,#e4714d,0
+2,104,136,Climbing wall area,733,466,1,31,18,#5c64ed,0
+2,105,139,Climbing wall area,605,470,1,14,12,#9cf46d,0
+2,106,137,Climbing wall area,1062,471,1,87,29,#a9287b,0
+2,107,140,Climbing wall area,821,473,1,21,13,#25b9c4,0
+2,108,114,Title and sky,475,475,1,9670,616,#deb523,0
+2,109,128,Climbing wall area,827,480,1,1569,223,#8a31e8,0
+2,110,141,Climbing wall area,635,489,1,54,24,#40f163,0
+2,111,65531,Wall panel 2,700,492,1,89739,6638,#dd6c77,0
+2,112,118,Title and sky,366,496,1,12253,657,#7ba5e6,0
+2,113,124,Title and sky,416,501,1,995,194,#85b61b,0
+2,114,142,Climbing wall area,1003,503,1,23,14,#d217cd,0
+2,115,65534,Wall panel 1,592,509,1,83542,5282,#14edb4,0
+2,116,65532,Wall panel 3,807,514,1,88946,5954,#d38446,0
+2,117,145,Climbing wall area,900,514,1,44,21,#6853de,0
+2,118,146,Climbing wall area,959,514,1,37,18,#74e761,0
+2,119,3,Wall panel 5,1006,516,1,69920,6139,#ef72a8,0
+2,120,65515,First E in HERE,258,517,1,10555,637,#0f91c2,0
+2,121,148,Climbing wall area,720,517,1,1,1,#bdbb2c,0
+2,122,65527,Wall panel 4,916,517,1,81748,6215,#a22bd7,0
+2,123,147,Climbing wall area,595,521,1,33,18,#38e17c,0
+2,124,144,Head and trees,542,524,1,1106,105,#ea5846,0
+2,125,149,Climbing wall area,697,527,1,22,13,#5773f2,0
+2,126,143,Climbing wall area,691,534,1,1410,219,#aee180,0
+2,127,151,Climbing wall area,847,540,1,50,22,#b0218e,0
+2,128,127,Title and sky,145,541,1,12527,744,#1ecbc1,0
+2,129,152,Climbing wall area,784,541,1,30,17,#e69f1b,0
+2,130,153,Climbing wall area,1024,552,1,35,17,#712aef,0
+2,131,154,Climbing wall area,736,556,1,25,16,#59d861,0
+2,132,150,Climbing wall area,1031,559,1,1704,261,#e26783,0
+2,133,155,Climbing wall area,584,573,4,1084,199,#76b2eb,0
+2,134,157,Climbing wall area,660,577,1,20,13,#9cbc15,0
+2,135,158,Climbing wall area,578,580,1,13,11,#c510d9,0
+2,136,159,Climbing wall area,912,586,1,27,15,#32cf91,0
+2,137,156,Climbing wall area,919,593,1,1639,232,#da703f,0
+2,138,162,Climbing wall area,1056,594,1,18,12,#504de4,0
+2,139,65514,Left cloud,47,595,1,3989,230,#83ed5c,0
+2,140,161,Underline below HERE,428,598,2,744,308,#f46db9,1
+2,141,163,Climbing wall area,711,598,1,43,20,#2896a9,0
+2,142,167,Climbing wall area,576,604,1,13,12,#c4ad25,0
+2,143,168,Climbing wall area,794,605,1,23,13,#8d23de,0
+2,144,160,Climbing wall area,800,613,1,1475,244,#31e863,0
+2,145,172,Climbing wall area,670,619,1,38,20,#f14044,0
+2,146,173,Climbing wall area,950,621,1,33,17,#6c8fdd,0
+2,147,175,Climbing wall area,607,627,1,66,26,#bbe67b,0
+2,148,176,Climbing wall area,1050,632,1,45,21,#b61ba6,0
+2,149,177,Climbing wall area,992,640,1,45,21,#17d2af,0
+2,150,171,Head and trees,473,646,1,3895,298,#ed8514,0
+2,151,178,Climbing wall area,577,652,1,17,12,#6646d3,0
+2,152,179,Climbing wall area,531,656,1,59,25,#5bde53,0
+2,153,65516,Sky below lettering,390,657,1,36020,2438,#e76191,0
+2,154,181,Climbing wall area,933,662,1,56,23,#72c3ef,0
+2,155,183,Climbing wall area,877,663,1,44,20,#b7c20f,0
+2,156,184,Climbing wall area,820,673,1,70,27,#9c2cbd,0
+2,157,185,Climbing wall area,762,674,1,33,18,#2bd77d,0
+2,158,186,Climbing wall area,596,679,1,16,11,#e15838,0
+2,159,187,Climbing wall area,666,679,1,24,15,#4658ea,0
+2,160,182,Climbing wall area,672,686,1,1680,244,#94f257,0
+2,161,191,Head and trees,313,688,1,2,2,#e180c3,0
+2,162,169,Hair,209,693,5,13442,1507,#21adb0,0
+2,163,189,Head and trees,310,695,1,54,34,#cb9c1e,0
+2,164,193,Head and trees,274,700,1,10,7,#741be6,0
+2,165,192,Climbing wall area,1006,700,1,31,16,#2aef47,0
+2,166,195,Climbing wall area,548,706,1,20,13,#d8596c,0
+2,167,188,Climbing wall area,1013,708,1,1612,244,#679de2,0
+2,168,190,Climbing wall area,553,713,1,1282,212,#cbeb76,0
+2,169,198,Climbing wall area,701,720,1,63,24,#b915bc,0
+2,170,199,Climbing wall area,1045,728,1,30,17,#10d99a,0
+2,171,201,Climbing wall area,892,732,1,38,18,#cf7032,0
+2,172,180,Face,270,733,2,11537,1158,#4f3fda,0
+2,173,197,Climbing wall area,899,740,1,1705,248,#69e44d,0
+2,174,205,Climbing wall area,775,750,1,38,18,#ed5ca2,0
+2,175,204,Climbing wall area,577,752,1,75,28,#6dd5f4,0
+2,176,206,Climbing wall area,505,755,1,35,19,#a9a128,0
+2,177,200,Climbing wall area,782,757,3,1756,275,#8b25c4,0
+2,178,131,Climbing wall area,1072,757,1,4977,1261,#23de65,0
+2,179,210,Climbing wall area,882,760,1,1,1,#e83c31,0
+2,180,208,Climbing wall area,695,761,1,30,17,#4069f1,0
+2,181,209,Climbing wall area,642,764,1,46,22,#a7dd6c,0
+2,182,211,Climbing wall area,1036,770,1,35,18,#e67bd2,0
+2,183,65520,Left trees and shrubs,63,777,2,8767,1512,#1bb6a5,0
+2,184,212,Climbing wall area,1086,777,1,3,3,#d28717,0
+2,185,223,Collar highlight below ear,235,787,5,25,23,#5714ed,8
+2,186,220,Climbing wall area,973,788,1,38,20,#46d348,0
+2,187,222,Climbing wall area,812,790,1,60,24,#de5379,0
+2,188,227,Head and trees,254,791,1,7,7,#61ade7,0
+2,189,228,Climbing wall area,926,796,1,62,25,#ddef72,0
+2,190,230,Climbing wall area,1082,799,1,36,30,#a80fc2,0
+2,191,231,Head and trees,320,800,2,132,51,#2cbd7d,0
+2,192,229,Head and trees,257,806,1,770,260,#d7582b,0
+2,193,236,Climbing wall area,854,814,1,40,20,#383ce1,0
+2,194,65513,Clothes and shrubs,382,819,3,1743,386,#7aea46,0
+2,195,65519,Left trees and shrubs,121,821,3,1903,389,#f257b5,0
+2,196,237,Climbing wall area,1080,825,1,160,64,#80d7e1,0
+2,197,242,Climbing wall area,641,826,1,35,18,#b09421,0
+2,198,234,Climbing wall area,649,834,2,1879,293,#771ecb,0
+2,199,247,Climbing wall area,517,836,1,28,16,#1be649,0
+2,200,248,Climbing wall area,800,837,1,43,20,#ef2a37,0
+2,201,244,Left trees and shrubs,21,842,1,156,63,#5987d8,0
+2,202,251,Clothes and shrubs,283,842,1,440,142,#b7e267,0
+2,203,252,Climbing wall area,736,843,1,81,28,#eb76e4,0
+2,204,238,Climbing wall area,523,844,2,1594,259,#15bc95,0
+2,205,254,Climbing wall area,991,847,1,47,20,#d96f10,0
+2,206,257,Left trees and shrubs,99,850,1,16,16,#4f32cf,0
+2,207,196,Clothes and shrubs,419,853,3,6941,1267,#50da3f,0
+2,208,260,Clothes and shrubs,176,855,1,2,2,#e44d8a,0
+2,209,255,Clothes and shrubs,202,855,1,439,104,#5cc1ed,0
+2,210,240,Climbing wall area,999,855,1,2066,282,#f2f46d,0
+2,211,226,Shirt,254,856,2,8936,985,#8528a9,0
+2,212,253,Clothes and shrubs,361,856,1,279,69,#25c46a,0
+2,213,250,Clothes and shrubs,310,860,1,307,108,#de3d23,0
+2,214,241,Clothes and shrubs,270,864,1,397,354,#314de8,0
+2,215,266,Clothes and shrubs,443,870,1,7,7,#8ff140,0
+2,216,263,Climbing wall area,873,870,1,33,16,#dd6cbf,0
+2,217,259,Clothes and shrubs,373,873,1,874,122,#7be6e3,0
+2,218,264,Climbing wall area,673,875,1,80,28,#b6841b,0
+2,219,265,Clothes and shrubs,305,876,1,63,50,#6017d2,0
+2,220,267,Climbing wall area,552,876,1,72,27,#14ed29,0
+2,221,269,Climbing wall area,982,877,1,1,1,#d34661,0
+2,222,256,Climbing wall area,879,878,1,1819,268,#5397de,0
+2,223,272,Clothes and shrubs,210,882,1,10,10,#cae761,0
+2,224,271,Climbing wall area,1029,884,1,40,19,#e672ef,0
+2,225,261,Clothes and shrubs,183,886,1,1727,149,#0fc281,0
+2,226,268,Clothes and shrubs,353,886,1,91,43,#bd5e2c,0
+2,227,273,Clothes and shrubs,211,892,1,121,40,#342bd7,0
+2,228,65521,Left trees and shrubs,53,895,2,3160,355,#60e138,0
+2,229,270,Clothes and shrubs,225,900,1,354,71,#ea469d,0
+2,230,281,Clothes and shrubs,414,901,1,2,2,#57d7f2,0
+2,231,279,Climbing wall area,633,905,1,53,22,#e1d680,0
+2,232,275,Clothes and shrubs,357,906,1,519,184,#7621b0,0
+2,233,280,Clothes and shrubs,366,906,1,53,49,#1ecb53,0
+2,234,249,Climbing wall area,1068,910,3,2799,599,#e61e1b,0
+2,235,283,Clothes and shrubs,376,911,1,31,31,#2a61ef,0
+2,236,285,Climbing wall area,985,914,1,64,25,#a2d859,0
+2,237,284,Clothes and shrubs,203,915,1,44,40,#e267d1,0
+2,238,287,Climbing wall area,540,917,1,24,15,#76ebd8,0
+2,239,293,Climbing wall area,749,917,1,1,1,#bc7115,0
+2,240,290,Climbing wall area,752,919,1,30,16,#4510d9,0
+2,241,291,Clothes and shrubs,192,921,1,65,56,#37cf32,0
+2,242,288,Clothes and shrubs,311,922,10,764,270,#da3f71,0
+2,243,299,Clothes and shrubs,198,923,1,18,11,#4daae4,0
+2,244,276,Climbing wall area,759,926,2,1780,270,#dfed5c,0
+2,245,298,Clothes and shrubs,348,927,1,39,31,#d96df4,0
+2,246,301,Clothes and shrubs,335,930,1,60,38,#28a96a,0
+2,247,297,Clothes and shrubs,342,930,1,97,47,#c44825,0
+2,248,302,Clothes and shrubs,260,932,1,90,49,#2331de,0
+2,249,286,Clothes and shrubs,361,932,1,406,94,#74e831,0
+2,250,304,Climbing wall area,907,933,1,96,31,#f140b4,0
+2,251,300,Clothes and shrubs,268,934,1,173,54,#6cd7dd,0
+2,252,303,Clothes and shrubs,281,934,1,166,63,#e6cc7b,0
+2,253,305,Clothes and shrubs,304,934,1,46,26,#641bb6,0
+2,254,65517,Clothes and shrubs,415,935,2,5368,694,#17d238,0
+2,255,307,Climbing wall area,595,936,1,58,24,#ed142d,0
+2,256,278,Clothes and shrubs,203,938,1,714,200,#467fd3,0
+2,257,289,Clothes and shrubs,231,938,2,1190,158,#b4de53,0
+2,258,245,Cape edge,102,940,2,8060,493,#e761e6,0
+2,259,310,Climbing wall area,1059,940,2,3,3,#72efcc,0
+2,260,308,Climbing wall area,1049,942,1,27,17,#c25b0f,0
+2,261,311,Clothes and shrubs,348,945,1,15,15,#402cbd,0
+2,262,317,Clothes and shrubs,325,947,3,3,3,#46d72b,0
+2,263,65522,Left trees and shrubs,35,948,1,1747,235,#e13884,0
+2,264,309,Climbing wall area,651,950,1,260,76,#46c0ea,0
+2,265,323,Climbing wall area,957,953,1,76,28,#f2ed57,0
+2,266,319,Clothes and shrubs,248,955,1,59,38,#c180e1,0
+2,267,313,Climbing wall area,513,959,1,526,114,#21b058,0
+2,268,329,Climbing wall area,711,963,1,39,19,#cb2e1e,0
+2,269,327,Clothes and shrubs,312,964,1,158,51,#1b44e6,0
+2,270,274,Cape,164,970,1,11733,731,#8bef2a,0
+2,271,330,Climbing wall area,603,970,1,110,47,#d859bd,0
+2,272,332,Climbing wall area,785,972,1,36,17,#67e2d9,0
+2,273,333,Climbing wall area,840,978,1,77,28,#ebc076,0
+2,274,334,Climbing wall area,561,983,1,54,26,#4e15bc,0
+2,275,335,Climbing wall area,898,984,1,36,18,#10d91a,0
+2,276,336,Climbing wall area,750,985,1,30,17,#cf3258,0
+2,277,315,Shorts,292,987,1,9081,581,#3f92da,0
+2,278,65529,Climbing wall area,1005,988,2,6478,744,#cae44d,0
+2,279,331,Clothes and shrubs,223,998,1,329,117,#dc5ced,0
+2,280,339,Clothes and shrubs,417,999,1,34,20,#6df4bc,0
+2,281,340,Climbing wall area,460,1001,1,24,16,#a94e28,0
+2,282,342,Clothes and shrubs,712,1012,1,7,6,#2625c4,0
+2,283,65530,Clothes and shrubs,612,1013,1,226,38,#59de23,0
+2,284,65528,Clothes and shrubs,1045,1017,1,2185,290,#e8319b,0
+2,285,343,Clothes and shrubs,815,1018,1,26,17,#40daf1,0
+2,286,345,Boots and grass,409,1021,1,10,9,#ddca6c,0
+2,287,349,Fallen figure and grass,897,1023,1,7,7,#b57be6,0
+2,288,347,Boots and grass,215,1026,1,57,25,#1bb643,0
+2,289,338,Fallen figure and grass,640,1028,1,1746,413,#d2171e,0
+2,290,354,Fallen figure and grass,691,1031,1,12,9,#145bed,0
+2,291,355,Fallen figure and grass,964,1031,1,1,1,#9ed346,0
+2,292,353,Boots and grass,303,1033,1,69,29,#de53d2,0
+2,293,344,Boots and grass,336,1034,1,516,124,#61e7cc,0
+2,294,357,Fallen figure and grass,819,1035,1,1,1,#efb172,0
+2,295,351,Boots and grass,250,1039,1,650,143,#350fc2,0
+2,296,360,Fallen figure and grass,939,1042,1,4,4,#38bd2c,0
+2,297,361,Fallen figure and grass,795,1046,1,1,1,#d72b6a,0
+2,298,362,Fallen figure and grass,621,1050,1,1,1,#38a8e1,0
+2,299,352,Fallen figure and grass,503,1051,1,551,142,#e3ea46,0
+2,300,365,Boots and grass,40,1055,1,1,1,#cc57f2,0
+2,301,364,Fallen figure and grass,676,1057,1,26,20,#80e1ad,0
+2,302,366,Fallen figure and grass,447,1060,3,68,29,#b03a21,0
+2,303,359,Boots and grass,332,1065,1,1620,171,#1e33cb,0
+2,304,370,Fallen figure and grass,677,1067,1,55,27,#6fe61b,0
+2,305,358,Boots and grass,230,1069,1,2026,207,#ef2ab5,0
+2,306,375,Fallen figure and grass,687,1071,3,19,16,#59d8d8,0
+2,307,373,Fallen figure and grass,495,1073,3,23,22,#e2be67,0
+2,308,379,Fallen figure and grass,663,1079,1,45,23,#a776eb,0
+2,309,388,Fallen figure and grass,501,1084,1,3,3,#15bc2a,0
+2,310,368,Fallen figure and grass,495,1086,1,87,65,#d91031,0
+2,311,383,Fallen figure and grass,632,1086,1,47,22,#327acf,0
+2,312,390,Boots and grass,351,1092,2,47,30,#b3da3f,0
+2,313,391,Boots and grass,316,1094,1,25,18,#de4de4,0
+2,314,395,Boots and grass,355,1095,1,6,6,#5cedbd,0
+2,315,392,Boots and grass,345,1096,1,41,21,#f4a06d,0
+2,316,394,Boots and grass,199,1097,1,22,16,#3328a9,0
+2,317,401,Boots and grass,356,1101,1,4,4,#46c425,0
+2,318,384,Fallen figure and grass,800,1101,2,933,275,#de2380,0
+2,319,393,Boots and grass,322,1102,1,308,135,#31c2e8,0
+2,320,403,Boots and grass,352,1102,1,2,2,#f1e240,0
+2,321,396,Boots and grass,205,1104,1,67,32,#b36cdd,0
+2,322,400,Boots and grass,240,1104,1,33,19,#7be69f,0
+2,323,397,Boots and grass,213,1105,1,85,33,#b6221b,0
+2,324,408,Fallen figure and grass,700,1105,1,1,1,#1746d2,0
+2,325,404,Boots and grass,198,1106,1,14,14,#8aed14,0
+2,326,399,Boots and grass,222,1107,1,85,33,#d346bc,0
+2,327,341,Fallen devil face,615,1112,7,22741,3144,#53decd,0
+2,328,402,Boots and grass,231,1113,1,194,71,#e7b061,0
+2,329,411,Boots and grass,363,1114,2,34,34,#9672ef,0
+2,330,417,Boots and grass,367,1114,1,11,10,#0fc20f,0
+2,331,415,Fallen figure and grass,740,1114,1,25,25,#bd2c57,0
+2,332,398,Boots and grass,344,1115,4,272,143,#2b8fd7,0
+2,333,421,Fallen figure and grass,457,1115,1,39,22,#cce138,0
+2,334,423,Boots and grass,355,1116,1,6,6,#cf46ea,0
+2,335,410,Fallen figure and grass,748,1119,4,294,87,#57f2ab,0
+2,336,427,Fallen figure and grass,499,1122,1,68,47,#e19880,0
+2,337,432,Boots and grass,193,1123,1,81,69,#2128b0,0
+2,338,414,Boots and grass,353,1123,1,64,61,#58cb1e,0
+2,339,437,Boots and grass,333,1124,1,3,3,#e61b9a,0
+2,340,435,Boots and grass,369,1124,1,4,4,#2adfef,0
+2,341,430,Boots and grass,179,1125,1,17,17,#d8bd59,0
+2,342,441,Boots and grass,194,1129,1,9,9,#a467e2,0
+2,343,436,Boots and grass,205,1129,1,65,57,#76eb8e,0
+2,344,433,Boots and grass,240,1129,1,46,26,#bc1523,0
+2,345,424,Boots and grass,339,1130,2,195,102,#105cd9,0
+2,346,445,Fallen figure and grass,757,1131,2,6,6,#9bcf32,0
+2,347,420,Boots and grass,217,1132,1,568,270,#da3fd4,0
+2,348,452,Fallen figure and grass,472,1134,1,5,5,#4de4be,0
+2,349,450,Boots and grass,361,1135,2,18,18,#ed9e5c,0
+2,350,442,Boots and grass,348,1136,1,52,51,#836df4,0
+2,351,454,Boots and grass,368,1136,1,28,28,#38a928,0
+2,352,440,Fallen figure and grass,712,1136,1,72,35,#c42568,0
+2,353,428,Fallen figure and grass,745,1136,11,380,192,#23a8de,0
+2,354,449,Boots and grass,176,1137,1,50,37,#e8e731,0
+2,355,461,Boots and grass,230,1138,1,3,3,#bc40f1,0
+2,356,456,Boots and grass,330,1140,1,37,28,#6cdd9b,0
+2,357,462,Boots and grass,365,1142,1,21,20,#e6887b,0
+2,358,464,Boots and grass,374,1142,2,33,33,#1b36b6,0
+2,359,443,Boots and grass,226,1145,1,181,98,#6ed217,0
+2,360,469,Wing shading behind ear,710,1145,5,30,20,#ed14b8,4
+2,361,471,Boots and grass,378,1146,1,35,25,#46d3cd,0
+2,362,457,Fallen figure and grass,733,1147,1,217,77,#deaf53,0
+2,363,477,Boots and grass,361,1149,1,1,1,#9361e7,0
+2,364,473,Boots and grass,212,1150,1,82,77,#72ef7b,0
+2,365,479,Boots and grass,200,1151,1,33,32,#c20f35,0
+2,366,416,Boots and grass,341,1151,3,1467,329,#2c75bd,0
+2,367,478,Fallen figure and grass,457,1152,1,148,77,#b4d72b,0
+2,368,483,Boots and grass,177,1153,1,5,5,#d238e1,0
+2,369,488,Fallen figure and grass,751,1155,1,1,1,#46eaac,0
+2,370,65533,Grass,489,1156,19,145937,15647,#f28a57,0
+2,371,486,Boots and grass,206,1157,2,16,16,#8380e1,0
+2,372,492,Boots and grass,174,1158,1,3,3,#46b021,0
+2,373,475,Boots and grass,391,1158,1,1030,122,#cb1e7d,0
+2,374,493,Boots and grass,192,1160,2,18,18,#1bc5e6,0
+2,375,485,Boots and grass,203,1160,1,46,44,#efd52a,0
+2,376,481,Boots and grass,220,1162,1,101,65,#a259d8,0
+2,377,497,Boots and grass,190,1163,2,61,61,#67e28a,0
+2,378,503,Boots and grass,331,1166,3,63,63,#eb7677,0
+2,379,506,Boots and grass,167,1168,1,6,6,#1547bc,0
+2,380,504,Boots and grass,187,1168,1,87,56,#87d910,0
+2,381,459,Boots and grass,229,1170,1,633,172,#cf32bd,0
+2,382,511,Fallen figure and grass,477,1173,1,2,2,#3fdabf,0
+2,383,516,Boots and grass,292,1175,1,1,1,#e49e4d,0
+2,384,502,Boots and grass,398,1176,1,824,293,#7f5ced,0
+2,385,494,Fallen figure and grass,730,1176,3,510,323,#74f46d,0
+2,386,518,Fallen figure and grass,578,1178,1,42,22,#a92854,0
+2,387,520,Boots and grass,210,1181,4,8,8,#258ac4,0
+2,388,519,Fallen figure and grass,557,1182,1,119,70,#d0de23,0
+2,389,528,Fallen figure and grass,451,1183,1,32,30,#c031e8,0
+2,390,510,Boots and grass,183,1185,2,1389,149,#40f197,0
+2,391,536,Boots and grass,214,1186,1,1,1,#dd836c,0
+2,392,537,Boots and grass,351,1186,1,1,1,#7b85e6,0
+2,393,530,Rear foot hatching,806,1186,9,171,104,#57b61b,15
+2,394,532,Fallen figure and grass,702,1188,1,32,20,#d21795,0
+2,395,544,Boots and grass,260,1190,1,1,1,#14e6ed,0
+2,396,545,Boots and grass,267,1190,1,5,5,#d3af46,0
+2,397,552,Boots and grass,311,1196,1,82,46,#9153de,0
+2,398,562,Boots and grass,134,1197,1,4,4,#61e777,0
+2,399,512,Puddle area,493,1197,3,1033,196,#ef7283,0
+2,400,565,Puddle area,691,1200,1,14,10,#0f5bc2,0
+2,401,487,Puddle area,752,1201,4,2042,464,#94bd2c,0
+2,402,573,Puddle area,518,1204,1,1,1,#d52bd7,0
+2,403,569,Shading below cheek,634,1205,14,16,16,#38e1ae,9
+2,404,527,Boots and grass,193,1207,9,856,319,#ea8946,0
+2,405,580,Boots and grass,403,1207,1,38,29,#6857f2,0
+2,406,575,Puddle area,437,1207,1,36,22,#91e180,0
+2,407,583,Boots and grass,224,1208,1,3,3,#b02164,0
+2,408,585,Puddle area,734,1208,1,1,1,#1ea2cb,0
+2,409,587,Boots and grass,366,1211,1,41,34,#e6db1b,0
+2,410,540,Puddle area,555,1214,1,2239,239,#ab2aef,0
+2,411,65526,Puddle area,792,1214,1,1437,185,#59d887,0
+2,412,602,Puddle area,318,1219,1,139,65,#e27067,0
+2,413,65518,Puddle area,244,1220,1,79,64,#7690eb,0
+2,414,607,Puddle area,600,1220,2,10,10,#6bbc15,0
+2,415,612,Puddle area,568,1222,1,9,9,#d910b1,0
+2,416,615,Puddle area,101,1223,1,2,2,#32cfc0,0
+2,417,613,Puddle area,589,1223,2,3,3,#da9e3f,0
+2,418,626,Puddle area,583,1230,1,27,27,#7d4de4,0
+2,419,628,Puddle area,595,1230,1,1,1,#5ced60,0
+2,420,620,Puddle area,742,1230,1,37,20,#f46d90,0
+2,421,563,Puddle area,419,1231,2,3499,765,#2870a9,0
+2,422,633,Puddle area,561,1231,2,10,10,#abc425,0
+2,423,639,Puddle area,588,1233,1,7,7,#c423de,0
+2,424,640,Puddle area,156,1234,1,40,26,#31e899,0
+2,425,642,Puddle area,328,1236,1,55,34,#f17140,0
+2,426,652,Puddle area,554,1237,1,3,3,#6c6edd,0
+2,427,645,Puddle area,570,1237,1,44,32,#9ce67b,0
+2,428,654,Puddle area,687,1237,1,2,2,#b61b78,0
+2,429,490,Forearm,616,1238,14,9257,1612,#17bdd2,0
+2,430,657,Puddle area,559,1239,1,8,8,#edc614,0
+2,431,653,Puddle area,578,1239,1,27,17,#9046d3,0
+2,432,661,Puddle area,768,1241,1,3,3,#53de74,0
+2,433,655,Puddle area,225,1242,2,103,57,#e76169,0
+2,434,666,Puddle area,793,1242,1,10,10,#729def,0
+2,435,667,Puddle area,814,1242,1,1,1,#82c20f,0
+2,436,668,Puddle area,271,1243,1,1,1,#bd2cb3,0
+2,437,664,Hatching beside tongue,515,1243,14,66,66,#2bd7b0,29
+2,438,669,Puddle area,540,1243,2,6,6,#e18a38,0
+2,439,670,Puddle area,695,1243,2,26,26,#6646ea,0
+2,440,671,Puddle area,755,1243,1,3,3,#66f257,0
+2,441,672,Puddle area,776,1243,1,3,3,#e180a6,0
+2,442,673,Puddle area,807,1243,1,7,7,#2182b0,0
+2,443,676,Puddle area,573,1244,1,2,2,#c6cb1e,0
+2,444,677,Puddle area,683,1244,1,7,7,#b01be6,0
+2,445,678,Puddle area,221,1245,1,2,2,#2aef81,0
+2,446,660,Puddle area,294,1245,2,154,93,#d86c59,0
+2,447,680,Puddle area,457,1245,1,5,5,#6778e2,0
+2,448,682,Puddle area,621,1245,1,2,2,#a9eb76,0
+2,449,688,Puddle area,682,1247,1,3,3,#bc158e,0
+2,450,689,Puddle area,632,1248,1,2,2,#10d9d5,0
+2,451,690,Puddle area,667,1248,1,4,4,#cf9f32,0
+2,452,694,Puddle area,677,1249,1,3,3,#7d3fda,0
+2,453,695,Puddle area,671,1250,1,2,2,#4de45d,0
+2,454,692,Puddle area,748,1250,1,119,53,#ed5c77,0
+2,455,693,Puddle area,482,1251,1,41,26,#6dadf4,0
+2,456,698,Puddle area,347,1252,1,1,1,#8ba928,0
+2,457,696,Puddle area,356,1252,1,8,8,#ba25c4,0
+2,458,691,Puddle area,683,1252,1,137,62,#23de9c,0
+2,459,687,Puddle area,259,1253,1,348,134,#e87231,0
+2,460,702,Puddle area,433,1253,1,1,1,#4c40f1,0
+2,461,703,Puddle area,672,1253,1,2,2,#86dd6c,0
+2,462,705,Puddle area,339,1256,3,45,29,#e67bb2,0
+2,463,708,Puddle area,345,1256,1,9,8,#1b98b6,0
+2,464,706,Puddle area,704,1258,1,120,55,#d2bf17,0
+2,465,710,Puddle area,374,1259,1,13,10,#9814ed,0
+2,466,718,Puddle area,246,1260,1,2,2,#46d372,0
+2,467,711,Puddle area,590,1260,1,39,20,#de5653,0
+2,468,719,Puddle area,243,1261,1,2,2,#6185e7,0
+2,469,715,Puddle area,228,1262,1,23,21,#b8ef72,0
+2,470,720,Puddle area,729,1262,1,2,2,#c20fa8,0
+2,471,717,Puddle area,216,1264,1,125,47,#2cbda8,0
+2,472,65525,Puddle,490,1264,16,22234,7564,#d78c2b,0
+2,473,726,Puddle area,425,1265,1,3,3,#6638e1,0
+2,474,728,Puddle area,380,1267,1,5,5,#4aea46,0
+2,475,729,Puddle area,413,1267,1,2,2,#f25787,0
+2,476,725,Puddle area,459,1267,1,130,57,#80bbe1,0
+2,477,734,Puddle area,394,1268,1,2,2,#a1b021,0
+2,478,707,Puddle area,197,1269,2,2047,697,#ab1ecb,0
+2,479,735,Puddle area,374,1269,1,3,3,#1be685,0
+2,480,727,Puddle area,607,1269,1,65,33,#ef572a,0
+2,481,736,Puddle area,644,1270,1,5,5,#5961d8,0
+2,482,739,Puddle area,703,1274,1,3,3,#92e267,0
+2,483,740,Puddle area,782,1274,1,4,4,#eb76c1,0
+2,484,741,Puddle area,790,1277,1,20,16,#15b2bc,0
+2,485,742,Puddle area,362,1280,1,90,44,#d9ab10,0
+2,486,743,Puddle area,413,1281,1,109,50,#7d32cf,0
+2,487,746,Puddle area,610,1281,2,61,57,#3fda5c,0
+2,488,748,Puddle area,50,1283,1,6,6,#e44d5d,0
+2,489,749,Puddle area,643,1284,1,2,2,#5c95ed,0
+2,490,751,Puddle area,490,1291,1,6,6,#caf46d,0
+2,491,753,Puddle area,639,1293,1,91,46,#a928a7,0
+2,492,752,Puddle area,573,1294,1,85,66,#25c499,0
+2,493,757,Puddle area,364,1298,2,20,19,#de7523,0
+2,494,762,Puddle area,501,1300,1,1,1,#4b31e8,0
+2,495,764,Puddle area,685,1300,1,2,2,#5af140,0
+2,496,763,Puddle area,595,1301,1,43,32,#dd6c9e,0
+2,497,768,Puddle area,304,1302,1,7,7,#7bc9e6,0
+2,498,767,Puddle area,748,1302,1,38,27,#b6b21b,0
+2,499,769,Puddle area,466,1303,1,1,1,#9717d2,0
+2,500,770,Puddle area,532,1303,1,1,1,#14ed69,0
+2,501,772,Puddle area,517,1304,1,2,2,#d35446,0
+2,502,775,Puddle area,406,1313,1,20,20,#536dde,0
+2,503,65524,Bottom lettering,533,1324,1,222,65,#a2e761,0
+2,504,65523,Bottom lettering,637,1324,1,247,61,#ef72d3,0
+2,505,791,Bottom lettering,668,1342,1,1,1,#0fc2b7,0
+2,506,776,Bottom lettering,777,1342,1,1013,134,#bd892c,0
+2,507,782,Bottom lettering,328,1349,1,1579,230,#672bd7,0
+2,508,784,Bottom lettering,150,1350,1,1537,212,#38e142,0
+2,509,785,Bottom lettering,188,1350,1,1063,174,#ea466d,0
+2,510,786,Bottom lettering,249,1350,1,1050,174,#57a8f2,0
+2,511,792,Bottom lettering,697,1355,3,41,41,#cfe180,0
+2,512,778,Bottom lettering,562,1356,1,3031,344,#a021b0,0
+2,513,780,Bottom lettering,680,1356,1,1609,189,#1ecb86,0
+2,514,777,Bottom lettering,714,1356,1,2225,250,#e65a1b,0
+2,515,779,Bottom lettering,641,1357,1,2960,307,#2d2aef,0
+2,516,781,Bottom lettering,483,1358,1,3443,333,#7cd859,0
+2,517,793,Bottom lettering,503,1359,1,228,61,#e267ad,0
+2,518,788,Bottom lettering,417,1362,1,1034,170,#76daeb,0
+2,519,794,Bottom lettering,335,1363,1,55,34,#bca315,0
+2,520,789,Bottom lettering,92,1365,1,1803,254,#8010d9,0
+2,521,795,Bottom lettering,288,1365,1,82,39,#32cf5c,0
+2,522,796,Bottom lettering,142,1366,1,81,38,#da3f43,0
+2,523,783,Bottom lettering,371,1372,1,1421,223,#4d7de4,0
+2,524,787,Bottom lettering,278,1380,1,1520,212,#b4ed5c,0
+2,525,806,Bottom lettering,767,1385,1,419,65,#f46de7,0
+2,526,808,Bottom lettering,436,1389,1,142,43,#28a990,0
