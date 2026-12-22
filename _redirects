@@ -9,3 +9,12 @@
 /privacy /privacy.html 200
 /terms /terms.html 200
 /shipping-returns /shipping-returns.html 200
+/join /club/index.html 200
+/join/ /club/index.html 200
+/club/* /club/index.html 200
+/admin /club/index.html 200
+/admin/* /club/index.html 200
+/invite /club/index.html 200
+/invite/* /club/index.html 200
+/org-invite /club/index.html 200
+/org-invite/* /club/index.html 200

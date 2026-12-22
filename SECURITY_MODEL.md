@@ -164,3 +164,7 @@ The prior leaked-password warning is cleared: PRIMARY CHAT supplied September 26
 2026 Work verification that hosted protection is enabled. This is an externally
 verified configuration fact; no Auth configuration is changed by this package.
 The separate Supabase Support default-ACL question remains pending, nonblocking.
+
+## December 22 web release
+
+The public artifact excludes Supabase source, audits and checkout fixtures. A price selection grants no rights. Only published content and verified provider fulfillment may be treated as available. The preview device limit and disposable grants do not apply to Supabase accounts. The proposed household and tag changes have not been applied.

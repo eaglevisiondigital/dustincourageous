@@ -1,20 +1,40 @@
 [
   {
     "sku": "CLUB-CHILD",
-    "option": "Child",
-    "cents": 999,
+    "planKey": "premium",
+    "option": "1 kid",
+    "terms": "Open Family Hub to follow your child’s progress.",
+    "cents": 995,
+    "kids": 1,
     "interval": "month"
   },
   {
     "sku": "CLUB-FAMILY",
-    "option": "Family",
+    "planKey": "family_3",
+    "option": "Up to 3 kids",
+    "terms": "Family Hub included.",
     "cents": 1999,
-    "interval": "month"
+    "kids": 3,
+    "interval": "month",
+    "churchBand": "first"
+  },
+  {
+    "sku": "CLUB-FAMILY-7",
+    "planKey": "family_7",
+    "option": "Up to 7 kids",
+    "terms": "Family Hub included.",
+    "cents": 2999,
+    "kids": 7,
+    "interval": "month",
+    "churchBand": "repeat"
   },
   {
     "sku": "CLUB-MINISTRY",
-    "option": "Ministry or homeschool",
-    "cents": 4900,
+    "planKey": "church",
+    "option": "Church",
+    "terms": "Families use Family Hub on their own accounts. Kids’ access costs extra.",
+    "cents": 4999,
+    "kids": 0,
     "interval": "month"
   }
 ]

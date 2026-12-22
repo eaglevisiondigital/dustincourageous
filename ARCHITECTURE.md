@@ -152,3 +152,7 @@ preview. The separate public main remains a static marketing site; exact
 QR routing from the physical printed Book 1 and future production domain
 still require verified launch/redirect action. See
 `docs/audits/2026-11-27-global-family-template-report.md`.
+
+## December 22 site and Club build
+
+The production publish directory is dist. Only public files, compiled Club assets and the original coloring module go into it. The Club and the store preview read shared/club-membership-tiers.json. The site build renders that same data into the membership section. The preview server recalculates the monthly charge from the SKU and church count.

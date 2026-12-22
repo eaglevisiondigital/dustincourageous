@@ -1,3 +1,4 @@
+import { churchTotal } from './church.mjs';
 import bookPrices from '../../../shared/book-one-prices-cents.json' with { type: 'json' };
 import clubMembershipTiers from '../../../shared/club-membership-tiers.json' with { type: 'json' };
 import returnsPolicy from './returns-policy.cjs';
@@ -69,14 +70,18 @@ export function parseCart(payload) {
   const seen = new Set();
   const items = payload.items.map(line => {
     const product = productsBySku.get(line?.sku);
-    if (!product || seen.has(line.sku) || Object.keys(line).some(key => !['sku', 'quantity'].includes(key)) ||
+    if (!product || seen.has(line.sku) || Object.keys(line).some(key => !['sku', 'quantity'].includes(key) && !(line.sku === 'CLUB-MINISTRY' && key === 'coveredKids')) ||
       !Number.isInteger(line.quantity) || line.quantity < 1 || line.quantity > (product.interval ? 1 : 20)) {
       throw new Error('Choose a valid item and quantity for each cart line.');
     }
     seen.add(line.sku);
     const { sku, name, option, cents, interval, shippable } = product;
+    const church = sku === 'CLUB-MINISTRY';
+    const kids = Object.hasOwn(line, 'coveredKids') ? line.coveredKids : 0;
+    const unitCents = church ? churchTotal(clubMembershipTiers, kids) : cents;
     return {
-      sku, name, option: option ?? null, quantity: line.quantity, unitCents: cents,
+      sku, name, option: option ?? null, quantity: line.quantity, unitCents,
+      ...(church ? { coveredKids: kids } : {}),
       interval: interval ?? null, shippable: Boolean(shippable),
     };
   }).sort((left, right) => left.sku.localeCompare(right.sku));

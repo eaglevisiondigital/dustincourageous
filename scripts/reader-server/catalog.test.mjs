@@ -8,13 +8,14 @@ const active = {sku:tiers[0].sku,active:true,until:1001};
 const allowed = result => result.books.filter(b=>b.entitled).map(b=>b.id);
 const all = catalog.titles.map(b=>b.id);
 
-test('ownership unlocks only the matching digital titles, free tier waits for launch',()=>{
+test('ownership unlocks only the matching digital titles, and includes the free tier',()=>{
   const one = {purchases:['book-1','BOOK1-HC','BOOK1-PB','not-a-title']};
   assert.deepEqual(allowed(access(account,one)),['book-1']);
   assert.deepEqual(allowed(access(account,{purchases:['book-2']})),['book-2']);
   assert.deepEqual(allowed(access(account,{purchases:all})),all);
   assert.deepEqual(allowed(access(account,{purchases:['BOOK1-HC']})),[]);
-  assert.equal(access(account,one).club,'Free at launch');
+  assert.equal(access(account,one).club,'Free');
+  assert.equal(access(account,one,1000,{...catalog,freeTierLive:false}).club,'Free at launch');
   const live = access(account,one,1000,{...catalog,freeTierLive:true});
   assert.equal(live.club,'Free');
   assert.deepEqual(allowed(live),['book-1']);

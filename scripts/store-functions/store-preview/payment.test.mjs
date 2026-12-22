@@ -73,9 +73,10 @@ for (const [sku, initialCents, monthlyCents, shippingCents, shippingMethod = 'st
   ['GIFT-BOX', 8499, 0, 1500],
   ['SHIRT-KIDS', 1999, 0, null],
   ['SHIRT-ADULT', 2500, 0, null],
-  ['CLUB-CHILD', 999, 999, null],
+  ['CLUB-CHILD', 995, 995, null],
   ['CLUB-FAMILY', 1999, 1999, null],
-  ['CLUB-MINISTRY', 4900, 4900, null],
+  ['CLUB-FAMILY-7', 2999, 2999, null],
+  ['CLUB-MINISTRY', 4999, 4999, null],
 ]) {
   test(`synthetic token → NMI request contract → stored confirmation for ${sku} × ${quantity} (${shippingMethod})`, async () => {
     const { call, records, requests } = setup();
@@ -390,7 +391,7 @@ test('the NMI recurring transport sends JSON numbers and preserves both provider
 
 test('the monthly plan preserves the intended billing day across a short first month', () => {
   const { body } = makeNmiPaymentRequest({
-    orderId: 'fixture-order', token: testTokens.approved, initialCents: 999, monthlyCents: 999,
+    orderId: 'fixture-order', token: testTokens.approved, initialCents: 995, monthlyCents: 995,
     now: new Date('2027-01-31T12:00:00Z'),
   });
   assert.equal(body.day_of_month, 31);
@@ -474,7 +475,7 @@ test('the normal checkout route uses the authenticated adapter only with explici
   const unavailable = await call(undefined, 'GET');
   assert.equal(unavailable.status, 200);
   const gatedCatalog = await unavailable.json();
-  assert.equal(gatedCatalog.catalog.length, 8);
+  assert.equal(gatedCatalog.catalog.length, 9);
   assert.deepEqual(gatedCatalog.payment, { live: false, mode: 'sandbox_unavailable' });
   const unavailableSubmit = await call(cart('CLUB-FAMILY'));
   const blocked = await unavailableSubmit.json();
@@ -534,7 +535,7 @@ test('the normal checkout route uses the authenticated adapter only with explici
 
   for (const [sku, amount, monthly] of [
     ['BOOK1-PB', 24.98], ['BOOK1-HC', 32.98], ['GIFT-BOX', 84.99],
-    ['CLUB-CHILD', 9.99, 9.99], ['CLUB-FAMILY', 19.99, 19.99], ['CLUB-MINISTRY', 49, 49],
+    ['CLUB-CHILD', 9.95, 9.95], ['CLUB-FAMILY', 19.99, 19.99], ['CLUB-FAMILY-7', 29.99, 29.99], ['CLUB-MINISTRY', 49.99, 49.99],
   ]) {
     const checkout = cart(sku, randomUUID());
     const { paymentToken, ...quote } = checkout;

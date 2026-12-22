@@ -22,3 +22,12 @@
 
 /site.webmanifest
   Cache-Control: no-cache, no-store, must-revalidate, max-age=0
+
+/club/*
+  Cache-Control: no-store
+  Referrer-Policy: no-referrer
+/join
+  Cache-Control: no-store
+  Referrer-Policy: no-referrer
+/activities/book1/reader/*
+  Cache-Control: no-cache

@@ -142,7 +142,7 @@ function AuthScreen({ initialMessage = "" }: { initialMessage?: string }) {
     }
     if (mode === "forgot") {
       const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
-        redirectTo: window.location.origin + "/"
+        redirectTo: window.location.origin + "/club/"
       });
       if (!error || authIsRateLimited(error)) pauseEmailRequests();
       setMessage(
@@ -1447,9 +1447,9 @@ export default function App() {
       <ResetPasswordScreen
         relationship={session.user.user_metadata?.family_relationship}
         onComplete={() => {
-          window.history.replaceState({}, document.title, "/");
+          window.history.replaceState({}, document.title, "/club/");
           setPasswordRecovery(false);
-          navigate("/", { replace: true });
+          navigate("/club/", { replace: true });
         }}
       />
     );
@@ -1484,7 +1484,7 @@ export default function App() {
             <p className="eyebrow red">Leader Invitation</p>
             <h1>Invalid Invitation Link</h1>
             <p className="muted">This organization invitation link is incomplete.</p>
-            <button className="secondary-button" onClick={() => navigate("/")}>
+            <button className="secondary-button" onClick={() => navigate("/club/")}>
               Return To Adventure Club
             </button>
           </div>
@@ -1498,10 +1498,10 @@ export default function App() {
         key={invitationId+":"+token+":"+session.user.id}
         invitationId={invitationId}
         token={token}
-        onCancel={() => navigate("/")}
+        onCancel={() => navigate("/club/")}
         onAccepted={async () => {
           await loadFamily(session.user);
-          navigate("/");
+          navigate("/club/");
         }}
       />
       </Suspense>
@@ -1521,7 +1521,7 @@ export default function App() {
             <p className="eyebrow red">Invitation</p>
             <h1>Invalid Invitation Link</h1>
             <p className="muted">This family invitation link is incomplete.</p>
-            <button className="secondary-button" onClick={() => navigate("/")}>Return To Adventure Club</button>
+            <button className="secondary-button" onClick={() => navigate("/club/")}>Return To Adventure Club</button>
           </div>
         </main>
       );
@@ -1532,12 +1532,12 @@ export default function App() {
       <InviteAccept
         key={invitationId+":"+token+":"+session.user.id}
         signedInEmail={session.user.email??"your adult account"}
-        onCancel={()=>navigate("/")}
+        onCancel={()=>navigate("/club/")}
         invitationId={invitationId}
         token={token}
         onAccepted={async () => {
           await loadFamily(session.user);
-          navigate("/");
+          navigate("/club/");
         }}
       />
       </Suspense>
@@ -1553,7 +1553,7 @@ export default function App() {
             <p className="eyebrow red">Restricted Area</p>
             <h1>Admin Access Required</h1>
             <p className="muted">This account is not currently assigned an Adventure Club admin role.</p>
-            <button className="secondary-button" onClick={() => navigate("/")}>Return To Family Area</button>
+            <button className="secondary-button" onClick={() => navigate("/club/")}>Return To Family Area</button>
           </div>
         </main>
       );
@@ -1583,7 +1583,7 @@ export default function App() {
             <button className="primary-button" type="button" onClick={() => setAdminUnlockOpen(true)}>
               Enter {accountRoleLower} PIN
             </button>
-            <button className="text-button" type="button" onClick={() => navigate("/")}>
+            <button className="text-button" type="button" onClick={() => navigate("/club/")}>
               Return to Kid View
             </button>
           </div>
@@ -1611,7 +1611,7 @@ export default function App() {
 
     return (
       <Suspense fallback={<LoadingScreen />}>
-        <AdminPortal user={session.user} role={adminRole} onExit={() => navigate("/")} />
+        <AdminPortal user={session.user} role={adminRole} onExit={() => navigate("/club/")} />
       </Suspense>
     );
   }

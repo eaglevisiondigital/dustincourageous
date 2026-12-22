@@ -197,3 +197,7 @@ the same approved design/components; their data remains isolated behind Auth
 and RLS. No per-account copies, feature forks or hardcoded Sally values.
 Production deployment and physical-QR redirect remain separately gated
 pending verified signed-in desktop/mobile acceptance.
+
+## December 22 web prices
+
+Dustin Courageous LLC offers monthly plans for one kid ($9.95), up to three ($19.99), up to seven ($29.99), and churches ($49.99). Family Hub is available to a parent on the one-kid walk and included on both family plans. The church base has no sponsored seats. Families may use a tag without transferring account control. There is no new annual price.

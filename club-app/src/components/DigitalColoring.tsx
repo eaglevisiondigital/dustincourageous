@@ -1,5 +1,13 @@
 import { useEffect, useRef, useState } from "react";
-import { paintBucketFill, parseColorHex } from "../lib/digitalColoring";
+
+// Load the merged reader module unchanged so both experiences use the same boundaries.
+type Sheet = {
+  fill: (x:number,y:number,color:string) => boolean;
+  undo: () => boolean;
+  clear: () => boolean;
+  canUndo: boolean;
+};
+const enginePath = "/activities/book1/reader/engine.mjs";
 
 const colors = [
   ["Red", "#E13239"], ["Orange", "#FF8B35"], ["Yellow", "#FFDF51"],
@@ -8,19 +16,12 @@ const colors = [
   ["Tan", "#F2C693"], ["Silver", "#C7C7D1"], ["White", "#FFFFFF"]
 ] as const;
 
-const sources = [
-  "/activities/book1/digital-coloring-01.png",
-  "/activities/book1/digital-coloring-02.png",
-  "/activities/book1/digital-coloring-03.png",
-  "/activities/book1/digital-coloring-04.png"
-] as const;
 
 export function DigitalColoring({ pageIndex, pageTitle, onClose }: {
   pageIndex: number; pageTitle: string; onClose: () => void;
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
-  const original = useRef<ImageData | null>(null);
-  const history = useRef<ImageData[]>([]);
+  const sheet = useRef<Sheet | null>(null);
   const [ready, setReady] = useState(false);
   const [undoCount, setUndoCount] = useState(0);
   const [color, setColor] = useState<string>("#E13239");
@@ -31,66 +32,45 @@ export function DigitalColoring({ pageIndex, pageTitle, onClose }: {
 
   useEffect(() => {
     let cancelled = false;
-    const img = new Image();
     setReady(false);
-    setStatus("Loading your coloring page...");
-    history.current = [];
     setUndoCount(0);
-    img.onload = () => {
-      if (cancelled || !canvas.current) return;
-      const target = canvas.current;
-      target.width = img.naturalWidth;
-      target.height = img.naturalHeight;
-      const ctx = target.getContext("2d", { willReadFrequently: true });
-      if (!ctx) {setStatus("Digital coloring is not supported by this browser."); return;}
-      ctx.imageSmoothingEnabled = false;
-      ctx.drawImage(img, 0, 0);
-      original.current = ctx.getImageData(0, 0, target.width, target.height);
-      setDimensions({width: target.width, height: target.height});
+    const target = canvas.current;
+    if (!target) return;
+    import(/* @vite-ignore */ enginePath).then(async ({openSheet}) => {
+      if (cancelled) return;
+      const opened: Sheet = await openSheet(target, pageIndex + 1);
+      if (cancelled) return;
+      sheet.current = opened;
+      setDimensions({width:target.width, height:target.height});
       setCursor({x: Math.floor(target.width / 2), y: Math.floor(target.height / 2)});
       setReady(true);
       setStatus("Choose a color, then tap an open space in the picture.");
-    };
-    img.onerror = () => { if (!cancelled) setStatus("This coloring page couldn't open. Try another page."); };
-    img.src = sources[pageIndex] ?? sources[0];
-    return () => { cancelled = true; img.onload = null; img.onerror = null; };
+    }).catch(() => {
+      if (!cancelled) setStatus("This coloring page couldn't open. Try another page.");
+    });
+    return () => { cancelled = true; sheet.current = null; };
   }, [pageIndex]);
 
-  function pushUndo(snapshot: ImageData) {
-    history.current = [...history.current.slice(-3), snapshot];
-    setUndoCount(history.current.length);
-  }
   function colorAt(x: number, y: number) {
-    if (!ready || !canvas.current) return;
-    const ctx = canvas.current.getContext("2d", { willReadFrequently: true });
-    const rgb = parseColorHex(color);
-    if (!ctx || !rgb) return;
-    const width = canvas.current.width, height = canvas.current.height;
-    const before = ctx.getImageData(0, 0, width, height);
-    const pixels = new Uint8ClampedArray(before.data);
-    const filled = paintBucketFill(pixels, width, height, x, y, rgb);
-    if (!filled) { setStatus("Try tapping inside a white or colored area, not on a black line."); return; }
-    pushUndo(before);
-    const next = ctx.createImageData(width, height);
-    next.data.set(pixels);
-    ctx.putImageData(next, 0, 0);
-    setStatus("Great coloring! Choose another area or try a new color.");
+    if (!sheet.current || !canvas.current || !ready) return;
+    const target = canvas.current;
+    const rect = target.getBoundingClientRect();
+    const changed = sheet.current.fill(
+      rect.left + (x + 0.5) * rect.width / target.width,
+      rect.top + (y + 0.5) * rect.height / target.height,
+      color
+    );
+    setUndoCount(Number(sheet.current.canUndo));
+    setStatus(changed ? "Choose another space or try a new color." : "Tap inside a shape or choose another color.");
   }
   function reset() {
-    if (!ready || !canvas.current || !original.current) return;
-    const ctx = canvas.current.getContext("2d", { willReadFrequently: true });
-    if (!ctx) return;
-    pushUndo(ctx.getImageData(0, 0, canvas.current.width, canvas.current.height));
-    ctx.putImageData(original.current, 0, 0);
-    setStatus("Page reset! Pick a color and start again.");
+    if (!sheet.current?.clear()) return;
+    setUndoCount(Number(sheet.current.canUndo));
+    setStatus("Page reset. Pick a color and start again.");
   }
   function undo() {
-    if (!canvas.current || !history.current.length) return;
-    const ctx = canvas.current.getContext("2d", { willReadFrequently: true });
-    if (!ctx) return;
-    const prev = history.current.pop();
-    if (prev) ctx.putImageData(prev, 0, 0);
-    setUndoCount(history.current.length);
+    if (!sheet.current?.undo()) return;
+    setUndoCount(Number(sheet.current.canUndo));
     setStatus("Last change undone.");
   }
   function saveArtwork() {

@@ -30,9 +30,10 @@ const cases = [
   ['GIFT-BOX', 6999 + giftBoxShipping, giftBoxShipping, 0],
   ['SHIRT-KIDS', 1999 + shirtShipping, shirtShipping, 0],
   ['SHIRT-ADULT', 2500 + shirtShipping, shirtShipping, 0],
-  ['CLUB-CHILD', 999, null, 999],
+  ['CLUB-CHILD', 995, null, 995],
   ['CLUB-FAMILY', 1999, null, 1999],
-  ['CLUB-MINISTRY', 4900, null, 4900],
+  ['CLUB-FAMILY-7', 2999, null, 2999],
+  ['CLUB-MINISTRY', 4999, null, 4999],
 ];
 const records = [];
 

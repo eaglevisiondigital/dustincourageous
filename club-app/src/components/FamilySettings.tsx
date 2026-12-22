@@ -368,7 +368,7 @@ export function FamilySettings({
           </section>
 
           <div className="membership-plan-grid">
-            {plans.filter(plan=>plan.plan_key!=="premium").map(plan=>(
+            {plans.filter(plan=>plan.plan_key==="free").map(plan=>(
               <article className={currentPlan?.id===plan.id?"membership-plan-card current":"membership-plan-card"} key={plan.id}>
                 <span>{plan.plan_key}</span>
                 <h3>{plan.name}</h3>

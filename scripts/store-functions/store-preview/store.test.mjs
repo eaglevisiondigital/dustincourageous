@@ -36,9 +36,10 @@ const examples = [
   ['BOOK1-PB', 1699, 0],
   ['BOOK1-HC', 2499, 0],
   ['GIFT-BOX', 6999, 0],
-  ['CLUB-CHILD', 0, 999],
+  ['CLUB-CHILD', 0, 995],
   ['CLUB-FAMILY', 0, 1999],
-  ['CLUB-MINISTRY', 0, 4900],
+  ['CLUB-FAMILY-7', 0, 2999],
+  ['CLUB-MINISTRY', 0, 4999],
   ['SHIRT-KIDS', 1999, 0],
   ['SHIRT-ADULT', 2500, 0],
 ];
@@ -61,7 +62,7 @@ test('every product or variant persists as a synthetic USD order at the payment 
     assert.equal(order.shipping.handlingAndShippingCents, shippingCents);
     assert.equal(order.returnsPolicy, pendingPolicy.returns);
   }
-  assert.equal(records.size, 8);
+  assert.equal(records.size, 9);
 });
 
 test('ordinary production and branch contexts cannot open preview order storage', async () => {
@@ -83,7 +84,7 @@ test('concurrent retries use one persisted order and an altered cart cannot over
   assert.deepEqual(firstTwo.map(response => response.status).sort(), [200, 201]);
   const [left, right] = await Promise.all(firstTwo.map(response => response.json()));
   assert.deepEqual(left, right);
-  assert.deepEqual(left.order.totals, { merchandiseCents: 5000, monthlyCents: 999 });
+  assert.deepEqual(left.order.totals, { merchandiseCents: 5000, monthlyCents: 995 });
   assert.equal((await request({ ...payload, items: [{ sku: 'SHIRT-KIDS', quantity: 1 }] })).status, 409);
   assert.equal(records.size, 1);
 });

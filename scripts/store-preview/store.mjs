@@ -1,3 +1,8 @@
+import { churchTotal } from './church.mjs';
+let coveredKids = 0;
+function cartLine([sku,quantity]) {
+  return sku === 'CLUB-MINISTRY' ? {sku,quantity,coveredKids} : {sku,quantity};
+}
 import { mountNmiHostedFields } from './nmi-hosted-fields.mjs';
 import { bookShippingMethods, countBookItems, giftBoxShippingMethods, quoteShipping } from './shipping.mjs';
 
@@ -75,12 +80,17 @@ function renderCatalog() {
       const item = element('li', null, { class: 'store-option', 'data-sku': option.sku });
       const info = element('span', option.option ?? option.name);
       info.append(element('strong', `${money(option.cents)}${option.interval ? ' / month' : ''}`));
+      if (option.terms) info.append(element('small', ' ' + option.terms));
       const add = button('Add', `Add ${optionName(option)}`, 'button small', () => addProduct(option));
       add.disabled = checkoutNeedsReview;
       item.append(info, add);
       list.append(item);
     }
     content.append(list);
+    if (group === 'Adventure Club') {
+      content.append(element('p','Families can sign up on their own and connect with a church tag. For church coverage, add the church plan and enter the number of kids in the cart.'));
+      content.append(element('p','The e-reader allows 3 registered devices per account. Each digital book purchase includes free club access.'));
+    }
     article.append(figure, content);
     select('catalog').append(article);
   }
@@ -98,6 +108,7 @@ function addProduct(product) {
       if (products.get(sku).interval) cart.delete(sku);
     }
   }
+  if (product.interval) coveredKids = 0;
   cart.set(product.sku, quantity + 1);
   updateCart(`${optionName(product)} added.`);
 }
@@ -105,7 +116,7 @@ function addProduct(product) {
 function saveCart() {
   try {
     sessionStorage.setItem(key, JSON.stringify({
-      items: [...cart], requestId: currentRequestId, shippingMethod, giftBoxShippingMethod,
+      items: [...cart], coveredKids, requestId: currentRequestId, shippingMethod, giftBoxShippingMethod,
       paymentToken: select('payment-token').value, checkoutNeedsReview,
     }));
     return true;
@@ -158,7 +169,25 @@ function renderCart(message = '') {
     const product = products.get(sku);
     const title = optionName(product);
     const line = element('li', null, { class: 'store-cart-line' });
-    line.append(element('span', title));
+    line.append(element('span', product.terms ? title + '. ' + product.terms : title));
+    if (sku === 'CLUB-MINISTRY') {
+      if (!reviewing && !receipt && !priorPriorityAttempt) {
+        const label = element('label','Kids covered by the church ');
+        const input = element('input',null,{type:'number',min:'0',step:'1',value:coveredKids,required:''});
+        input.addEventListener('change', () => {
+          try {
+            churchTotal([...products.values()],input.valueAsNumber);
+            coveredKids = input.valueAsNumber;
+            updateCart('Church total updated.');
+          } catch {
+            input.value = String(coveredKids);
+            select('cart-status').textContent = 'Enter a whole number of kids. The price has not changed.';
+          }
+        });
+        label.append(input);
+        line.append(label);
+      } else line.append(element('span', 'Kids covered by the church: ' + coveredKids));
+    }
     if (!reviewing && !receipt && !priorPriorityAttempt && !product.interval) {
       const input = element('input', null, { type: 'number', min: '1', max: '20', value: quantity, 'aria-label': `Quantity of ${title}` });
       input.addEventListener('change', () => {
@@ -176,13 +205,14 @@ function renderCart(message = '') {
     }
     if (!reviewing && !receipt && !priorPriorityAttempt) {
       line.append(button('Remove', `Remove ${title}`, 'return-link', () => {
+        if (sku === 'CLUB-MINISTRY') coveredKids = 0;
         cart.delete(sku);
         updateCart(`${title} removed.`);
         select('cart').querySelector('button:not(:disabled)')?.focus();
       }));
     }
     lines.append(line);
-    if (product.interval) monthly += product.cents;
+    if (product.interval) monthly += sku === 'CLUB-MINISTRY' ? churchTotal([...products.values()],coveredKids) : product.cents;
     else merchandise += product.cents * quantity;
 
   }
@@ -304,6 +334,7 @@ select('edit-cart').addEventListener('click', () => {
 
 select('start-over').addEventListener('click', () => {
   cart.clear();
+  coveredKids = 0;
   updateCart('Ready for another test checkout.');
   document.querySelector('.store-option button').focus();
 });
@@ -322,7 +353,7 @@ select('check-priority-attempt').addEventListener('click', async event => {
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({
         requestId: currentRequestId,
-        items: [...cart].map(([sku, quantity]) => ({ sku, quantity })),
+        items: [...cart].map(cartLine),
         shippingMethod,
         ...(cart.has('GIFT-BOX') && { giftBoxShippingMethod }),
         priorPriorityMode: checkoutNeedsReview ? 'sandbox' : 'synthetic',
@@ -386,7 +417,7 @@ async function submitCheckout(paymentToken, sandbox) {
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({
         requestId: currentRequestId,
-        items: [...cart].map(([sku, quantity]) => ({ sku, quantity })),
+        items: [...cart].map(cartLine),
         shippingMethod,
         ...(cart.has('GIFT-BOX') && { giftBoxShippingMethod }),
         ...(paymentToken ? { paymentToken } : {}),
@@ -487,6 +518,10 @@ try {
       return product && Number.isInteger(quantity) && quantity >= 1 && quantity <= (product.interval ? 1 : 20);
     });
     cart = new Map(valid);
+    if (cart.has('CLUB-MINISTRY') && Number.isSafeInteger(stored.coveredKids) && stored.coveredKids >= 0) {
+      churchTotal([...products.values()],stored.coveredKids);
+      coveredKids = stored.coveredKids;
+    }
     if (cart.has('GIFT-BOX') && Object.hasOwn(giftBoxShippingMethods, stored.giftBoxShippingMethod)) {
       giftBoxShippingMethod = stored.giftBoxShippingMethod;
     }

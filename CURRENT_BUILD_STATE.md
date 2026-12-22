@@ -1,5 +1,13 @@
 # Verified build state
 
+## December 22 web launch work
+
+The combined build keeps the public site at /, serves the Club at /club/ and routes /join, invite and admin entry to the same React app. The reader and payment previews remain isolated. The approved coloring engine and all four original sheets come from the merged reader work.
+
+The monthly plan catalog is shared by the site, Club, preview checkout and reader. The two family rows also set the church add-on bands. A new build picks up data changes. A church covering eight kids pays the base plus two full seven-kid bands. No charge or enrollment is made by the calculator.
+
+The dedicated database contains seven launch drafts and four monthly listing drafts. Existing review requirements still apply. Do not process these as one-time products. No provider activation, new household access rights, production reader device limit, private editions, verified code batch, signed-in walk or NMI receipt is claimed. The unapproved church link and plan migration is kept out of the migration path for review. See docs/launch-dec22.
+
 ## December 1 Round 28 Adventure Home shields
 
 [Round 28 shield evidence](docs/audits/round28-r28-2/README.md) records the

@@ -1,17 +1,27 @@
 {
-  "freeTierLive": false,
+  "freeTierLive": true,
   "titles": [
     {
       "id": "book-1",
       "title": "Dustin Courageous and the No-Fear Secret",
       "cover": "book1-front.jpeg",
-      "tiers": ["CLUB-CHILD", "CLUB-FAMILY", "CLUB-MINISTRY"]
+      "tiers": [
+        "CLUB-CHILD",
+        "CLUB-FAMILY",
+        "CLUB-FAMILY-7",
+        "CLUB-MINISTRY"
+      ]
     },
     {
       "id": "book-2",
       "title": "Dustin Courageous and the Little Kids Can Do BIG Things Miracle",
       "cover": "book2-front.jpeg",
-      "tiers": ["CLUB-CHILD", "CLUB-FAMILY", "CLUB-MINISTRY"]
+      "tiers": [
+        "CLUB-CHILD",
+        "CLUB-FAMILY",
+        "CLUB-FAMILY-7",
+        "CLUB-MINISTRY"
+      ]
     }
   ]
 }

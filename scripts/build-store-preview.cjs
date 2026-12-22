@@ -35,6 +35,8 @@ fs.writeFileSync(policyPage, policyTemplate.replace('<!-- Returns policy is inse
 fs.copyFileSync(path.join(__dirname, 'store-functions', 'store-preview', 'shipping.mjs'),
   path.join(output, 'store-preview', 'shipping.mjs'));
 
+fs.copyFileSync(path.join(__dirname, 'store-functions/store-preview/church.mjs'),
+  path.join(output, 'store-preview', 'church.mjs'));
 const commit = process.env.COMMIT_REF ?? execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim();
 fs.writeFileSync(path.join(output, 'store-preview', 'revision.json'), JSON.stringify({ commit }));
 

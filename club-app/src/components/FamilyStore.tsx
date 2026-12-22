@@ -1,3 +1,4 @@
+import { PaidMembershipTiers } from "./PaidMembershipTiers";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { supabase } from "../lib/supabase";
 import type { Database } from "../types/database";
@@ -415,6 +416,10 @@ export function FamilyStore({ householdId }: { householdId: string }) {
         </div>
       </section>
 
+      <section className="settings-card">
+        <h2>Adventure Club memberships</h2>
+        <PaidMembershipTiers />
+      </section>
       {message && <div className="form-message" role="alert">{message}</div>}
 
       {returnStatus && (
@@ -638,7 +643,7 @@ export function FamilyStore({ householdId }: { householdId: string }) {
 
               {!checkoutReadiness?.provider_configured && (
                 <p className="store-provider-note">
-                  The catalog and cart are ready. Live payment stays disabled until the approved hosted checkout provider is connected.
+                  Checkout hasn’t opened yet. You won’t be charged.
                 </p>
               )}
 
