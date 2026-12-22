@@ -9,7 +9,7 @@ const $ = selector => main.querySelector(selector);
 const escape = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fields = form => Object.fromEntries(new FormData(form));
 const message = '<p role="alert" hidden></p>';
-const listing = "E-reader edition: Your e-reader book is read inside your Dustin Courageous account. One account works on up to 3 devices (for example, a parent's phone, a parent's tablet, and your child's tablet). Logins cannot be shared beyond those 3 devices.";
+const listing = "Read the books you buy in your account. Each purchase includes free club access. Register up to 3 devices per account. Keep your login in your household.";
 const sections = {library:'My books',coloring:'Coloring',club:'Club',account:'Account'};
 let user, controller, section, pending;
 
@@ -151,7 +151,7 @@ function club() {
         `}
       </section>
       <section class="paper plans"><h2>Club plans</h2><p>Book purchases include the free tier ${user.freeTierLive?'now':'when it launches'}.</p>
-        ${user.tiers.map(t=>`<div class="plan"><strong>${escape(t.option)}</strong><span>${price.format(t.cents/100)} / ${escape(t.interval)}</span></div>`).join('')}
+        ${user.tiers.map(t=>`<div class="plan"><strong>${escape(t.option)}</strong> ${escape(t.terms)}<span>${price.format(t.cents/100)} / ${escape(t.interval)}</span></div>`).join('')}
         <p>Monthly plans include eligible e-reader books. A year commitment includes every e-reader book.</p>
         <p class="fine">No charges or subscriptions in this preview.</p>
       </section>

@@ -47,7 +47,7 @@ page.on('pageerror', error => errors.push(error.message));
 const expectedReturnsPolicy = 'All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.';
 const expected = {
   'BOOK1-PB': [1699, 0], 'BOOK1-HC': [2499, 0], 'GIFT-BOX': [6999, 0],
-  'CLUB-CHILD': [0, 999], 'CLUB-FAMILY': [0, 1999], 'CLUB-MINISTRY': [0, 4900],
+  'CLUB-CHILD': [0, 995], 'CLUB-FAMILY': [0, 1999], 'CLUB-FAMILY-7': [0, 2999], 'CLUB-MINISTRY': [0, 4999],
   'SHIRT-KIDS': [1999, 0], 'SHIRT-ADULT': [2500, 0],
 };
 assert.deepEqual(catalog.map(product => product.sku).sort(), Object.keys(expected).sort());

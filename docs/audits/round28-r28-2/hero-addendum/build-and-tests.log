@@ -1,0 +1,19 @@
+$ VITE_SUPABASE_URL=http://127.0.0.1:45121 VITE_SUPABASE_PUBLISHABLE_KEY=local-render-fixture npm run build
+> dustin-courageous-adventure-club@0.1.0 build
+> tsc --noEmit && vite build
+vite v8.3.0 building client environment for production...
+✓ 176 modules transformed.
+[plugin builtin:vite-reporter]
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 449ms
+
+$ npm test
+ℹ tests 348
+ℹ suites 0
+ℹ pass 348
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1898.866683

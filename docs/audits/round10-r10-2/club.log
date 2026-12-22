@@ -1,0 +1,439 @@
+v24.22.3
+
+added 37 packages in 2s
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+
+> dustin-courageous-adventure-club@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v8.3.0 building client environment for production...
+transforming...
+✓ 175 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                     0.63 kB │ gzip:   0.35 kB
+dist/assets/index-Dk60wDGs.css                    191.04 kB │ gzip:  35.49 kB
+dist/assets/invitationAcceptance-Bxw1lUN_.js        0.43 kB │ gzip:   0.29 kB
+dist/assets/rewardRequests-CqNRhuck.js              0.85 kB │ gzip:   0.42 kB
+dist/assets/returns-policy-BIEKh-WB.js              0.93 kB │ gzip:   0.54 kB
+dist/assets/ModalDialog-CGeYeVdT.js                 1.08 kB │ gzip:   0.54 kB
+dist/assets/LeaderOnlyPortal-BuavIi31.js            1.56 kB │ gzip:   0.64 kB
+dist/assets/InviteAccept-aYVhqKp7.js                1.88 kB │ gzip:   0.89 kB
+dist/assets/digitalBooks-Bzm98jBV.js                1.94 kB │ gzip:   0.85 kB
+dist/assets/familyActions-DWpk1Pv4.js               1.98 kB │ gzip:   0.87 kB
+dist/assets/MembershipAccessCard-BWozURty.js        2.66 kB │ gzip:   1.14 kB
+dist/assets/OrderHistoryCard-Cq8Gja2s.js            3.12 kB │ gzip:   1.33 kB
+dist/assets/OrganizationInviteAccept-D4FApo-y.js    3.13 kB │ gzip:   1.33 kB
+dist/assets/familyChallengeState-1HA803F2.js        3.79 kB │ gzip:   1.48 kB
+dist/assets/GuardianPin-CxZN4Hnx.js                 4.21 kB │ gzip:   1.57 kB
+dist/assets/RewardsPanel-CllgtExz.js                4.25 kB │ gzip:   1.54 kB
+dist/assets/KidHomeFocus-CGVA7gy9.js                4.42 kB │ gzip:   1.74 kB
+dist/assets/ParentProgressOverview-DeCMdVop.js      5.85 kB │ gzip:   1.95 kB
+dist/assets/NotificationsPanel-BVCv6QFa.js          5.94 kB │ gzip:   2.11 kB
+dist/assets/FamilyFaithAtHome-G8Z91w3y.js           5.99 kB │ gzip:   2.10 kB
+dist/assets/FamilyAssignments-iKyGmRi8.js           6.08 kB │ gzip:   2.17 kB
+dist/assets/FamilyChallengeActivity-CfoKDcGl.js     6.29 kB │ gzip:   2.28 kB
+dist/assets/ChallengeDialog-BXrPwhbb.js             6.67 kB │ gzip:   2.29 kB
+dist/assets/FamilyGroupsCard-Cz50hPpo.js            7.27 kB │ gzip:   2.53 kB
+dist/assets/ParentApprovals-DjeImv-X.js             7.52 kB │ gzip:   2.73 kB
+dist/assets/DigitalBookReader-BT8w7N6t.js           8.01 kB │ gzip:   3.11 kB
+dist/assets/FamilyActivityHistory-BmZ-cw9s.js       8.72 kB │ gzip:   2.85 kB
+dist/assets/ParentChildProgress-DfeV3g8b.js         9.04 kB │ gzip:   2.90 kB
+dist/assets/ReferralSupportCard-DfTYljac.js         9.43 kB │ gzip:   3.03 kB
+dist/assets/FamilyEventsCard-Ddc6syBP.js            9.56 kB │ gzip:   3.57 kB
+dist/assets/TrophyRoom-COvQjOYt.js                 10.59 kB │ gzip:   2.99 kB
+dist/assets/BibleHub-DvtfV-ii.js                   11.29 kB │ gzip:   2.73 kB
+dist/assets/PrivacyDataControls-CrYm8-IS.js        12.34 kB │ gzip:   3.42 kB
+dist/assets/FamilyStore-BNkF-ml7.js                12.80 kB │ gzip:   4.44 kB
+dist/assets/Bookshelf-C8kUftTZ.js                  15.59 kB │ gzip:   4.46 kB
+dist/assets/LeaderGroupsHub-CaMO9fSF.js            15.65 kB │ gzip:   4.47 kB
+dist/assets/FamilySettings-vhJxYRdS.js             21.67 kB │ gzip:   6.52 kB
+dist/assets/ActivitiesHub-CTa-4hUE.js              37.58 kB │ gzip:  11.76 kB
+dist/assets/AdminPortal-lKuCION1.js               167.53 kB │ gzip:  33.17 kB
+dist/assets/index-DiS6LKHU.js                     531.64 kB │ gzip: 151.64 kB
+
+[plugin builtin:vite-reporter]
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 412ms
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+
+> dustin-courageous-adventure-club@0.1.0 test
+> node --experimental-strip-types --test tests/*.test.mjs
+
+✔ activity links require HTTPS and reject credentials and script URLs (1.105427ms)
+✔ private files request a fresh signed URL each time they open (0.902361ms)
+✔ public links require public bucket and public visibility (0.233913ms)
+✔ failed or unsafe signed URL never opens a fallback asset (0.383419ms)
+✔ already-completed activity does not rewrite dates or repeat completion (0.364771ms)
+✔ new completion ignores competing inserts and verifies scoped saved status (0.807518ms)
+✔ existing progress preserves start time and guards previous status (0.276376ms)
+✔ read failures stop completion before writing (0.137647ms)
+✔ failed writes and unconfirmed final states never report completed (1.089313ms)
+✔ priority changes preserve resolution time and guard the loaded ticket version (1.865543ms)
+✔ reopening clears resolution time (0.161424ms)
+✔ closing a resolved ticket preserves its resolution time (0.226511ms)
+✔ stale, inaccessible, or mismatched updates cannot report success (0.418532ms)
+✔ valid launch results preserve failed blockers (0.204388ms)
+✔ launch results fail closed for empty (0.138639ms)
+✔ launch results fail closed for missing (0.102665ms)
+✔ launch results fail closed for truthy pass string (0.071508ms)
+✔ launch results fail closed for unknown severity (0.121353ms)
+✔ launch results fail closed for missing detail (0.92818ms)
+✔ launch results fail closed for duplicate checks (0.104348ms)
+✔ account details read saved profile names and current adult contact (1.621836ms)
+✔ account save updates own profile and explicitly removes optional phone without changing email or roles (1.321733ms)
+✔ changed account identity blocks reads and saves before mutations (0.945606ms)
+✔ partial save or unexpected profile never reports complete success (0.395998ms)
+✔ invalid details fail before any account write (0.797623ms)
+✔ adult contact export includes only saved contact fields, with no arbitrary Auth metadata (13.9421ms)
+✔ contact export blocks changed identities and failed profile reads (0.420074ms)
+✔ missing or invalid relationships stay unselected and absent phone exports as null (1.143605ms)
+✔ unsaved edit detection covers each editable contact field and ignores readonly email (0.460224ms)
+✔ adult signup keeps full name, private contact metadata and selected display relationship (1.44539ms)
+✔ phone is optional and never configures Auth phone or verified status (0.160702ms)
+✔ blank names, missing relationship and invalid phone are rejected (0.418081ms)
+✔ adult leader registration does not assert a family relationship (0.193432ms)
+✔ approved Activities screen retains exactly four featured working game destinations (1.161613ms)
+✔ launch choices feed real game initial state, not simulated progress (0.221855ms)
+✔ locked screenshot aesthetic does not replace protected completion controls (0.242946ms)
+✔ all five locked Activities art crops are installed byte-exact (1.994198ms)
+✔ locked approved skin is applied only to Kid View (0.971125ms)
+✔ kid navigation appears once in the working header (0.204138ms)
+✔ approved hero remains personalized and never embeds static test names or mock progress (0.295145ms)
+✔ only exact approved screenshot crops, not full screen pictures, are reused for artwork (0.660597ms)
+✔ approved three-shield hero art keeps its landscape ratio and cannot push greeting off-screen (0.227112ms)
+✔ approved sidebar scenic artwork is cropped without repeating child names (0.151338ms)
+✔ Book 1 cover uses natural proportions and selected child's greeting is dynamic (0.215906ms)
+✔ October 16 hero refinement is decoration behind dynamic text only (0.18568ms)
+✔ approved UI polish is included after the locked skin and never hardcodes a child (0.319612ms)
+✔ Book 1 coloring retains approved printable completion and removes outdated copy (0.327334ms)
+✔ Bookshelf adventure and companion content span full width without changing auth logic (0.96821ms)
+✔ single-card Bible screens and activity shield stay within the approved skin (0.280553ms)
+✔ Bible Devotionals and Kid Challenge modal retain approved blue contrast (0.303287ms)
+✔ Challenge approval copy follows the parent or guardian preference (0.130477ms)
+✔ founder-approved rail gradient and scenic fade remain decorative (0.236146ms)
+✔ challenge badge reflects real count and no fictional challenge filler (0.15971ms)
+✔ prayer spacing and hero crop stay faithful and accessible (0.21209ms)
+✔ rate limits use actionable guidance without claiming delivery (0.909963ms)
+✔ unconfirmed sign-in and incorrect credentials have distinct recovery guidance (0.154002ms)
+✔ unexpected server messages are not exposed and never report success (0.175915ms)
+✔ email retry time rounds up and expires without negative values (0.11929ms)
+✔ failed email links offer recovery without displaying untrusted URL descriptions (0.301986ms)
+✔ expired recovery session and reused password have actionable next steps (0.135855ms)
+✔ leaked passwords give the same safe guidance for signup and password reset (0.11308ms)
+✔ weak passwords without a recognized reason have useful policy-independent guidance (0.163677ms)
+✔ completed cannot be downgraded by starting reading (1.125397ms)
+✔ adventure_completed cannot be downgraded by starting reading (0.109065ms)
+✔ book completion guards prior status and preserves start time (1.088983ms)
+✔ new reading progress does not overwrite a competing completion (0.249506ms)
+✔ unconfirmed book completion cannot return success (0.43119ms)
+✔ failed book lookup cannot send a write (0.168634ms)
+✔ full adventure requires true RPC response and saved completion (1.205168ms)
+✔ adventure reads scope both RPCs and reject missing summary (0.248745ms)
+✔ identity step verifies the child, source, and learned state (0.357288ms)
+✔ prayer completion preserves existing completion and verifies the saved record (0.292801ms)
+✔ unrecognized steps never report a successful save (0.201243ms)
+✔ book1-courage-mission-atlas.webp is an optimized WebP reader image (1.262965ms)
+✔ book1-coloring-previews-atlas.webp is an optimized WebP reader image (0.841479ms)
+✔ digital-coloring-01.png comes from approved line-art PDF and has a PNG signature (0.700637ms)
+✔ digital-coloring-02.png comes from approved line-art PDF and has a PNG signature (0.173732ms)
+✔ digital-coloring-03.png comes from approved line-art PDF and has a PNG signature (0.175154ms)
+✔ digital-coloring-04.png comes from approved line-art PDF and has a PNG signature (0.370388ms)
+✔ book preview puzzle provides 6, 20 and 50 piece difficulties (1.283586ms)
+✔ every shuffled puzzle is a permutation and is not already solved (0.341665ms)
+✔ swaps are immutable and solving requires every piece in place (0.342287ms)
+✔ invalid swaps cannot mutate source order (0.38411ms)
+✔ image crop positions stay in a valid 0-100 percent range (0.64294ms)
+✔ all selectable Book 1 scenes are distinct public preview assets (0.189666ms)
+✔ all four public puzzle scenes are available in the app build (2.216283ms)
+✔ claim precedes adapter; durable receipt precedes authorized finalization (25.079188ms)
+✔ claim denial never reaches adapter (0.206402ms)
+✔ successful browser retry reuses the reference without redispatch (0.43762ms)
+✔ two concurrent Edge requests dispatch at most once (0.473073ms)
+✔ adapterFail persists reconciliation and never redispatches on retry (0.407304ms)
+✔ adapterStatus persists reconciliation and never redispatches on retry (2.045846ms)
+✔ badUrl persists reconciliation and never redispatches on retry (0.353884ms)
+✔ provider success plus receipt database failure leaves claim recoverable without duplicate dispatch (0.554447ms)
+✔ receipt survives finalization failure and retry finishes without another adapter call (0.5704ms)
+✔ expiry after claim prevents dispatch (0.534296ms)
+(node:1747) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ actual checkout Edge handler claims before adapter and finalizes before browser response (26.656226ms)
+✔ unconfigured actual Edge handler never claims or invokes adapter (2.309524ms)
+✔ actual Edge handler rejects foreign session before any handoff (1.2592ms)
+✔ actual Edge handler claim failure has no external call or secret disclosure (1.569448ms)
+✔ reading history scopes the selected child and limits recent places (1.461144ms)
+✔ hidden book metadata preserves the family's saved place (0.182084ms)
+✔ failed reads are distinct from an empty history (0.410079ms)
+✔ missing child, mismatched child, and corrupt reading positions fail closed (0.493385ms)
+✔ locked and unavailable responses never expose page data (1.434083ms)
+✔ reader rejects malformed manifests, external paths, traversal, duplicate pages, and invalid positions (0.552454ms)
+✔ availability checks always send the selected child and book (0.619415ms)
+✔ every page request rechecks child access before downloading private bytes (0.321445ms)
+✔ revoked access and changed editions cannot download stale pages (1.095162ms)
+✔ page bounds and non-image or empty responses fail closed (0.467135ms)
+✔ saved reading place requires exact server confirmation and carries the edition (1.752403ms)
+✔ preparation preserves page order and generates revision-specific paths (0.47032ms)
+✔ preparation validates all input before any upload (0.511552ms)
+✔ admin preparation uploads without overwriting and only stages a draft (0.395216ms)
+✔ interrupted uploads only resume if the existing bytes match (10.620709ms)
+✔ retries reuse confirmed uploads and leaving the screen stops preparation (0.49697ms)
+✔ digital coloring palette parses a valid color and rejects unsafe values (1.55154ms)
+✔ fill colors enclosed spaces without changing black outlines or exterior (0.335687ms)
+✔ clicking a black outline does nothing and cannot recolor it (0.237538ms)
+✔ fill can recolor an existing region and restore it to white (0.190677ms)
+✔ invalid coordinates, dimensions, and mismatched data are safe no-ops (0.179581ms)
+✔ calendar uses exact UTC instants and stable event identity without attendee data (2.007218ms)
+✔ calendar text cannot inject new event properties or extra events (1.451069ms)
+✔ long multibyte content folds at 75 bytes without breaking Unicode (0.519293ms)
+✔ calendar does not invent an end time and rejects invalid event instants (0.545533ms)
+✔ event date badges use the event timezone instead of the device date (18.489118ms)
+✔ explicit daylight-saving offsets become distinct correct UTC calendar times (0.481737ms)
+✔ online event links reject scripts, credentials, relative URLs, and control characters (1.800466ms)
+✔ quiet hours support off, same-day, and overnight windows (13.475736ms)
+✔ rejects one missing time (0.289426ms)
+✔ rejects invalid hour (0.097127ms)
+✔ rejects equal times (0.076716ms)
+✔ rejects invalid timezone (0.192911ms)
+✔ rejects empty timezone (0.121433ms)
+✔ preference save confirms the current user and keeps marketing opt-out (0.605534ms)
+✔ preference save cannot succeed with a missing or wrong-user response (0.705304ms)
+✔ Family Faith confirms whole-family scope (2.807795ms)
+✔ Family Faith confirms child-a scope (0.263548ms)
+✔ unconfirmed Family Faith completion rejects (0.223477ms)
+✔ read notification mutation is scoped to its user and confirms saved status (0.337769ms)
+✔ history scopes both household and child and requests no internal metadata (37.72996ms)
+✔ history uses lookahead and preserves microseconds and numeric IDs across tied timestamps (2.379149ms)
+✔ history rejects foreign households, children and malformed records rather than showing them (6.070687ms)
+✔ empty selection makes no request and unsafe cursors cannot reach filters (0.499233ms)
+✔ family assignments scope membership to selected children and combine siblings once per assignment (29.767971ms)
+✔ empty family, inactive groups and hidden groups do not request assignments (1.908199ms)
+✔ unavailable challenges preserve assignment context without enabling an activity (1.019838ms)
+✔ family assignments reject cross-family, wrong-group and unpublished results (3.388371ms)
+✔ membership and assignment errors remain failures rather than empty states (1.419972ms)
+✔ challenge refresh scopes published activity and unique participant progress (1.487944ms)
+✔ no child profiles skips progress query without inventing participants (0.225571ms)
+✔ missing, mismatched or failed reads reject the entire refresh (0.481566ms)
+✔ foreign and duplicate child progress cannot become displayed confirmed status (0.267974ms)
+✔ removed children are excluded and newly available children are never selected automatically (0.171809ms)
+✔ parent relationship drives parent presentation vocabulary (0.745264ms)
+✔ guardian relationship drives guardian presentation vocabulary (0.117187ms)
+✔ missing or legacy relationship safely falls back to guardian presentation (0.308195ms)
+✔ family completion sends one atomic request with unique participants (1.645192ms)
+✔ empty participant selection does not send a write (0.358111ms)
+✔ partial, duplicated, wrong-child and unknown-status results never report full success (0.29158ms)
+✔ participation keeps completed and pending children intact (0.382256ms)
+✔ faith credit confirms every child without supplying another completed_by identity (0.222605ms)
+✔ backend failure is never presented as saved participation (0.183727ms)
+✔ family overview uses active household children and excludes archived profiles (1.802709ms)
+✔ failed parent_child_progress_summary read cannot produce an empty family (1.059688ms)
+✔ failed child_profiles read cannot produce an empty family (0.15959ms)
+✔ failed books read cannot produce an empty family (0.170888ms)
+✔ wrong-household, missing, and duplicate summaries fail closed (0.297198ms)
+✔ book progress failures stay explicit while preserving family totals (0.309326ms)
+✔ one child's book failure does not hide another child's result (0.316748ms)
+✔ family with no active children is a confirmed empty state (0.188474ms)
+✔ no published book does not block family totals (0.168544ms)
+✔ every Trophy Room query is scoped to its child (0.453755ms)
+✔ Trophy Room rejects failed child_level_progress reads (0.195444ms)
+✔ Trophy Room rejects failed child_token_totals reads (0.111618ms)
+✔ Trophy Room rejects failed child_series_streak_status reads (0.090056ms)
+✔ Trophy Room rejects failed child_active_streak_badges reads (0.087812ms)
+✔ Trophy Room rejects failed badge_awards reads (0.113741ms)
+✔ Trophy Room rejects failed streak_badge_earnings reads (0.087712ms)
+✔ failed or missing achievement data cannot become an empty trophy collection (0.186942ms)
+✔ progress loaders reject missing scope before querying (0.118419ms)
+✔ child snapshot accepts confirmed zero counts and scopes each query (0.328485ms)
+✔ missing badge_awards count cannot display as zero (0.124638ms)
+✔ missing child_active_streak_badges count cannot display as zero (0.097757ms)
+✔ missing child_scripture_progress count cannot display as zero (0.109245ms)
+✔ missing child_devotional_progress count cannot display as zero (0.071477ms)
+✔ missing child_book_progress count cannot display as zero (0.084959ms)
+✔ negative or fractional child progress counts fail confirmation (0.282095ms)
+✔ child snapshot rejects missing scope before querying (0.091849ms)
+✔ QR invitation is display-only and never selects a household or child (1.395635ms)
+✔ one global version is used by all households and all children (0.317499ms)
+✔ parent shows household book access without requesting private book pages (0.269417ms)
+✔ QR flow retains real Auth, guardian PIN, and RLS-based family access (0.175975ms)
+✔ approval is bound to the exact previewed code and child (0.910904ms)
+✔ join confirms the approved group and reads only the approved child's membership (0.83533ms)
+✔ join cannot report success with different group (0.266923ms)
+✔ join cannot report success with missing group (0.105559ms)
+✔ join cannot report success with RPC failure (0.115274ms)
+✔ join cannot report success with missing membership (0.102475ms)
+✔ join cannot report success with inactive membership (0.157738ms)
+✔ join cannot report success with verification failure (0.086821ms)
+✔ withdrawal verifies the exact child and group before confirming (0.909712ms)
+✔ an active or unreadable membership cannot appear withdrawn (3.619299ms)
+✔ whole-family assignments include active child IDs while direct assignments retain their recipient (29.232062ms)
+✔ foreign family/child and unpublished joined content fail closed (4.609253ms)
+✔ hidden content retains unavailable assignment context and errors are not empty results (1.6439ms)
+✔ empty selection and malformed scope cannot issue broad requests (0.61616ms)
+✔ household save trims input and confirms the target household (14.046687ms)
+✔ invalid household input never reaches the database (0.516419ms)
+✔ missing, mismatched, or failed household writes cannot confirm success (0.51081ms)
+✔ invite revocation verifies household and saved revoked status (0.25218ms)
+✔ an accepted, pending, or unreadable invitation cannot appear revoked (0.23874ms)
+✔ household invitation uses the correct RPC and reuses confirmed acceptance (1.395034ms)
+✔ organization invitation uses the correct RPC and reuses confirmed acceptance (0.142145ms)
+✔ simultaneous clicks share one acceptance request (0.198409ms)
+✔ failed acceptance releases pending state for a later retry (0.406382ms)
+✔ missing acceptance confirmation or server error never grants success (0.433884ms)
+✔ leader snapshot scopes every read to the selected group (2.350175ms)
+✔ assignments failure never becomes an empty roster or zero progress (0.31793ms)
+✔ roster failure never becomes an empty roster or zero progress (0.181133ms)
+✔ progress failure never becomes an empty roster or zero progress (0.130617ms)
+✔ missing-progress failure never becomes an empty roster or zero progress (0.114213ms)
+✔ no selected group cannot query a roster (0.201724ms)
+✔ successful empty group remains a valid empty result (0.376568ms)
+✔ bulk read targets only loaded unread IDs and the current owner (1.874658ms)
+✔ empty or already read inbox performs no update (0.242837ms)
+✔ foreign input blocks the entire bulk request before writes (0.356768ms)
+✔ partial confirmations keep missing read statuses explicitly unconfirmed (0.21888ms)
+✔ invalid, foreign and duplicate response rows never imply bulk success (0.299321ms)
+✔ notification first page scopes the guardian and requests a bounded lookahead (43.064847ms)
+✔ tied timestamps page without gaps or repeats after a new alert arrives (2.627583ms)
+✔ exact final page and empty history do not offer another page (2.222672ms)
+✔ invalid cursor syntax and missing guardian fail before any request (0.754478ms)
+✔ failed, malformed, and cross-guardian responses are never treated as empty history (3.511096ms)
+✔ unread filtering applies server-side on every page while preserving guardian scoping (1.893747ms)
+✔ unread filtering rejects inconsistent results and invalid filter values (2.826944ms)
+✔ child input requires consent and a nonblank nickname (2.169703ms)
+✔ birth year rejects malformed, fractional, historical, and future values (0.387504ms)
+✔ household setup requires consent and a trimmed nonempty name (0.207083ms)
+✔ overlapping creates are blocked before a second request is sent (0.407955ms)
+✔ confirmed creates cannot be repeated after a failed UI refresh (0.177968ms)
+✔ a definite server rejection allows corrected input to be submitted (0.162646ms)
+✔ network, server, and timeout failures require checking the family before another create (8.858842ms)
+✔ thrown transport failures and missing IDs never count as successful creation (0.885385ms)
+✔ invalid or mismatched PIN never reaches the server (0.604662ms)
+✔ PIN setup confirms the same household before allowing completion (0.73531ms)
+✔ failed PIN save stops before checking status (0.223147ms)
+✔ missing, false, or failed PIN confirmation cannot complete onboarding (0.417289ms)
+✔ open family challenges scope household, active children and unfinished statuses without evidence text (39.468051ms)
+✔ open family challenges reject foreign or archived children and unexpected statuses (6.309968ms)
+✔ hidden challenge keeps progress context and bounded results disclose more records (1.887878ms)
+✔ empty children make no request and invalid scope or API errors do not produce an empty success (3.635473ms)
+✔ only matching published challenge relations can be reopened (22.127231ms)
+✔ approval queue checks active household, pending status and deduplicated children (2.34677ms)
+✔ approval queue has explicit lookahead instead of silently omitting a large queue (0.365021ms)
+✔ empty roster performs no approval request (0.241785ms)
+✔ foreign, inactive, missing and duplicate approval rows fail closed (0.644252ms)
+✔ decision confirmation requires exact child, progress and expected final state (2.315442ms)
+✔ paid events preserve identifiers and normalize currency (1.453031ms)
+✔ rejects object identifier (0.292351ms)
+✔ rejects blank identifier (0.090206ms)
+✔ rejects invalid order (0.138238ms)
+✔ rejects numeric string (0.088814ms)
+✔ rejects fractional amount (0.113051ms)
+✔ rejects negative amount (0.241454ms)
+✔ rejects unsafe integer (0.101663ms)
+✔ rejects missing checkout (15.446248ms)
+✔ rejects invalid currency (0.319041ms)
+✔ rejects address array (0.115224ms)
+✔ rejects object customer (0.743111ms)
+✔ non-object bodies cannot reach payment processing (0.129746ms)
+✔ non-paid events are ignored without allocating a payment receipt (0.072399ms)
+✔ committed replay depends on the receipt, even after the order advances (0.123316ms)
+✔ changed payment identity or amount never qualifies as a replay (0.310659ms)
+✔ unprocessed, ignored, malformed, or cross-order receipts require review (0.807127ms)
+(node:1962) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ unauthenticated callbacks never access payment data (47.495829ms)
+✔ pending callbacks cannot poison the paid receipt key (2.960485ms)
+✔ a confirmed paid event invokes payment mutation once and verifies its receipt (5.605356ms)
+✔ committed replay succeeds without rereading or mutating a fulfilled order (8.272878ms)
+✔ a late paid callback is recorded without mutating the expired order (2.469745ms)
+✔ a competing callback cannot make a conflicting receipt look successful (5.309849ms)
+✔ database read failures ask for retry without mutation (1.777571ms)
+✔ audit write failure returns retryable 503 (1.177987ms)
+✔ dashboard combines progress and scopes every child query (1.892785ms)
+✔ a failed child_xp_totals query cannot become a zero-progress dashboard (0.539153ms)
+✔ a failed badge_awards query cannot become a zero-progress dashboard (1.147571ms)
+✔ a failed child_active_streak_badges query cannot become a zero-progress dashboard (0.146501ms)
+✔ a failed child_token_totals query cannot become a zero-progress dashboard (0.255104ms)
+✔ a failed child_streaks query cannot become a zero-progress dashboard (2.544187ms)
+✔ a failed child_challenge_progress query cannot become a zero-progress dashboard (0.158679ms)
+✔ a failed challenges query cannot become a zero-progress dashboard (0.13897ms)
+✔ a successful empty dashboard represents a new child's zero progress (0.323858ms)
+✔ completion confirms database status completed and guards child and previous status (0.90165ms)
+✔ completion confirms database status pending_parent and guards child and previous status (0.202255ms)
+✔ unconfirmed completion rejects: null (0.115765ms)
+✔ unconfirmed completion rejects: null (0.081383ms)
+✔ unconfirmed completion rejects: {"id":"progress","status":"in_progress"} (0.087992ms)
+✔ unconfirmed completion rejects: {"id":"other-progress","status":"completed"} (0.055894ms)
+✔ keyboard reader navigation honors first and last page boundaries (0.808039ms)
+✔ busy, enlarged, modified and repeated-key states can block page shortcuts (0.1591ms)
+✔ a deliberate horizontal swipe turns exactly one page (0.136536ms)
+✔ vertical scrolls, taps, slow drags, invalid values and blocked gestures do not turn pages (0.126211ms)
+✔ staff reward update compares the previously displayed status before changing a row (2.137174ms)
+✔ unsupported and terminal reward transitions do not issue writes (0.641698ms)
+✔ missing, stale, wrong-row and failed staff updates never confirm success (0.308736ms)
+✔ all displayed staff transitions confirm their intended resulting status (0.304539ms)
+✔ family requests require exact unlock and requested status and keep requester explicit (0.601497ms)
+✔ reward labels are capitalized without exposing arbitrary internal values (0.240763ms)
+✔ Book 1 Power Verse phrase tiles reconstruct the displayed KJV verse (1.410688ms)
+✔ duplicate words retain separate tile identities but are validated by verse text (0.254514ms)
+✔ incomplete, repeated, invalid, and wrong order cannot be solved (0.485443ms)
+✔ scramble order includes every tile once and avoids unchanged ordering (5.066672ms)
+✔ hint suggests next tile or correction without modifying progress (0.248024ms)
+✔ easy medium hard preserve verse text while increasing individual tiles (0.300463ms)
+✔ same-adult token refresh, metadata update and repeated sign-in preserve mounted workspace (1.005657ms)
+✔ different adults always replace the workspace even for routine event names (0.144307ms)
+✔ initial sessions, sign-outs, recovery and unknown events retain full transition behavior (0.150137ms)
+✔ missing session identity never preserves previous family state (0.130136ms)
+✔ member estimates require a current eligible paid subscription (2.477807ms)
+✔ external links require HTTPS without embedded credentials (0.349377ms)
+✔ checkout saves recovery information before invoking the payment adapter (1.192178ms)
+✔ checkout retains recovery information after transport error (0.319021ms)
+✔ checkout retains recovery information after provider disabled (0.114182ms)
+✔ checkout retains recovery information after missing redirect (0.118249ms)
+✔ checkout retains recovery information after unsafe redirect (0.095364ms)
+✔ thrown network failures retain the session for recovery (0.379522ms)
+✔ support details request the selected household and ticket without internal fields (81.992072ms)
+✔ support details distinguish inaccessible requests from failed retrieval (6.613826ms)
+✔ support details reject another household, another ticket, and malformed dates (9.56691ms)
+✔ support details require both household and ticket before making a request (0.488476ms)
+✔ new support request confirms ticket number and scopes recovery reads (1.377819ms)
+✔ retry of a saved support request never inserts again (0.238901ms)
+✔ dropped insert response recovers the committed ticket (0.169646ms)
+✔ failed initial lookup does not risk another insert (0.39087ms)
+✔ unconfirmed inserts remain retryable using the original identifier (0.575918ms)
+✔ free draft preserves guardian review=false (1.602236ms)
+✔ free draft preserves guardian review=true (0.163256ms)
+✔ premium draft preserves guardian review=false (0.118809ms)
+✔ premium draft preserves guardian review=true (0.085959ms)
+✔ rejects unsupported XP value "" (0.354405ms)
+✔ rejects unsupported XP value "-1" (0.092309ms)
+✔ rejects unsupported XP value "1.5" (0.073862ms)
+✔ rejects unsupported XP value "Infinity" (0.113101ms)
+✔ rejects unsupported XP value "2147483648" (0.2916ms)
+✔ zero XP is allowed (1.535296ms)
+✔ invalid calendar dates cannot roll into the following month (0.189395ms)
+✔ unknown access level is rejected (0.126772ms)
+✔ next Monday follows local calendar dates in eastern and western timezones (0.535448ms)
+ℹ tests 348
+ℹ suites 0
+ℹ pass 348
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2207.96296
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+Edge Function syntax check exited 0

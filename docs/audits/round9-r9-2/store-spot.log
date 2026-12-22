@@ -1,0 +1,18 @@
+draft shipping {"bookStandardPerBookCents":799,"bookPriorityPerBookCents":1499,"giftBoxPerBoxCents":null,"other":null}
+draft PASS /store-preview/policy.html #returns-policy | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+draft PASS /shipping-returns.html #direct-order-returns-policy | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+draft PASS CLUB-CHILD | Child | $9.99 / month
+draft PASS CLUB-FAMILY | Family | $19.99 / month
+draft PASS CLUB-MINISTRY | Ministry or homeschool | $49.00 / month
+draft PASS review | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+draft PASS order (HTTP 201, zero charged) | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+draft PASS confirmation | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+successor shipping {"bookStandardPerBookCents":799,"bookPriorityPerBookCents":1499,"giftBoxPerBoxCents":null,"other":null}
+successor PASS /store-preview/policy.html #returns-policy | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+successor PASS /shipping-returns.html #direct-order-returns-policy | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+successor PASS CLUB-CHILD | Child | $9.99 / month
+successor PASS CLUB-FAMILY | Family | $19.99 / month
+successor PASS CLUB-MINISTRY | Ministry or homeschool | $49.00 / month
+successor PASS review | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+successor PASS order (HTTP 201, zero charged) | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.
+successor PASS confirmation | All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.

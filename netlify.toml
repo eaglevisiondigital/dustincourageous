@@ -1,8 +1,9 @@
 [build]
-  command = "node scripts/social-preview.cjs && node scripts/build-order-notify.cjs"
-  publish = "."
+  command = "npm test && npm --prefix club-app ci --ignore-scripts && npm --prefix club-app test && npm --prefix club-app run build && node scripts/social-preview.cjs && node scripts/build-order-notify.cjs && node scripts/build-club-site.cjs"
+  publish = "dist"
 
 [build.environment]
+  NODE_VERSION = "24"
   BOOK_ONE_STORE_URL = "https://dustin-courageous.square.site/"
 
 [[headers]]
@@ -33,7 +34,7 @@ if [ "$HEAD" = "codex/club-reader-preview" ] || [ "$BRANCH" = "codex/club-reader
    [ "$HEAD" = "codex/dustin-coloring-reader-preview" ] || [ "$BRANCH" = "codex/dustin-coloring-reader-preview" ]; then
   node scripts/build-reader-preview.mjs
 else
-  node scripts/social-preview.cjs && node scripts/build-store-preview.cjs && node scripts/build-order-notify.cjs --preview
+  npm test && npm --prefix club-app ci --ignore-scripts && npm --prefix club-app test && npm --prefix club-app run build && node scripts/social-preview.cjs && node scripts/build-store-preview.cjs && node scripts/build-order-notify.cjs --preview && node scripts/build-club-site.cjs --preview
 fi
 """
   publish = "store-preview-dist"

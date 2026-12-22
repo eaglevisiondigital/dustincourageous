@@ -168,3 +168,8 @@
   .adventure-signup-section { padding-top: 36px; }
   .adventure-signup-copy, .adventure-signup-form { padding-inline: 18px; }
 }
+
+.club-prices small {display:block;font-weight:500;line-height:1.4;margin-top:4px;}
+.club-prices dd {text-align:right;flex-shrink:0;}
+.club-details .button {margin-bottom:8px;}
+@media(max-width:400px){.club-prices div{align-items:flex-start;flex-direction:column;gap:4px;}}

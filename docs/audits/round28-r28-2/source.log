@@ -1,0 +1,51 @@
+$ git merge-base main merged-Club-build
+57b37be469569b909095172de0cd5bc392a755b8
+
+$ git ls-tree -d --name-only 57b37be -- club-app
+exit=0
+
+$ git grep -n -F faith-courage-victory.webp 5d6bf8c -- *.html *.ts *.tsx *.js *.css *.json
+5d6bf8c:club-app/src/App.tsx:913:                    <img className="dc-approved-motto" src="/assets/approved-ui/faith-courage-victory.webp" alt="Faith. Courage. Victory." />
+
+$ git diff --name-status 5d6bf8c..8c8fb40
+A	club-app/public/assets/approved-ui/faith-courage-victory-courage.png
+A	club-app/public/assets/approved-ui/faith-courage-victory-faith.png
+A	club-app/public/assets/approved-ui/faith-courage-victory-victory.png
+M	club-app/src/App.tsx
+M	club-app/src/approved-skin.css
+M	club-app/tests/approvedSkin.test.mjs
+
+$ git diff --exit-code 3982f83 8c8fb40
+exit=0
+
+$ git show -s --format=commit,tree,parent 8c8fb40
+commit=8c8fb40b234d243f2a1ff3cbde8d5dd9abf2e86b tree=9498044f44f888e9e8900aa4e329963fc15e9ea2 parent=5d6bf8c76125f2f46dae7cd15fd0b66e72a0a563
+
+$ git rev-parse 8c8fb40:club-app 3982f83:club-app
+de575931b00bf615d00d532364def636d0d45cae
+de575931b00bf615d00d532364def636d0d45cae
+
+$ git grep -n -F faith-courage-victory- 8c8fb40 -- *.html *.ts *.tsx *.js *.css *.json
+8c8fb40:club-app/src/App.tsx:914:                      <img src="/assets/approved-ui/faith-courage-victory-faith.png" width={108} height={122} alt="Faith." />
+8c8fb40:club-app/src/App.tsx:915:                      <img src="/assets/approved-ui/faith-courage-victory-courage.png" width={108} height={122} alt="Courage." />
+8c8fb40:club-app/src/App.tsx:916:                      <img src="/assets/approved-ui/faith-courage-victory-victory.png" width={108} height={122} alt="Victory." />
+
+$ git grep -n -F faith-courage-victory.webp 8c8fb40 -- club-app/src
+exit=1
+
+$ git rev-list --merges 5d6bf8c..8c8fb40
+exit=0
+
+$ sha256sum docs/audits/round28-r28-2/screenshots/*.png
+5f94fee3d43d19317b9fbb96c0637ba3d3fd43c6d73e8e6841c2a8f1cc3934c3  docs/audits/round28-r28-2/screenshots/after-1440.png
+63658cf4f49b2f7894a13a54533754dc1c4af3a4d2610bc01e505b709d30fccc  docs/audits/round28-r28-2/screenshots/after-390.png
+
+$ git diff --cached --check (first evidence check)
+docs/audits/round28-r28-2/build-and-tests.log:47: new blank line at EOF.
+exit=2
+
+DIAGNOSED-AND-FIXED: evidence log formatter added a final separator line.
+Normalized the log to one terminal newline. Candidate code was unaffected.
+
+$ git diff --cached --check (after newline correction)
+exit=0

@@ -1,0 +1,62 @@
+
+> dustin-courageous-adventure-club@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v8.3.0 building client environment for production...
+transforming...
+✓ 175 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                     0.63 kB │ gzip:   0.35 kB
+dist/assets/index-Dk60wDGs.css                    191.04 kB │ gzip:  35.49 kB
+dist/assets/invitationAcceptance-Bxw1lUN_.js        0.43 kB │ gzip:   0.29 kB
+dist/assets/rewardRequests-CqNRhuck.js              0.85 kB │ gzip:   0.42 kB
+dist/assets/returns-policy-BIEKh-WB.js              0.93 kB │ gzip:   0.54 kB
+dist/assets/ModalDialog-B79hKT4i.js                 1.08 kB │ gzip:   0.54 kB
+dist/assets/LeaderOnlyPortal-RbQH8bSS.js            1.56 kB │ gzip:   0.64 kB
+dist/assets/InviteAccept-D6-jyHj9.js                1.88 kB │ gzip:   0.89 kB
+dist/assets/digitalBooks-Bzm98jBV.js                1.94 kB │ gzip:   0.85 kB
+dist/assets/familyActions-DWpk1Pv4.js               1.98 kB │ gzip:   0.87 kB
+dist/assets/MembershipAccessCard-DLKqoUU5.js        2.66 kB │ gzip:   1.13 kB
+dist/assets/OrderHistoryCard-BS8Mmiz_.js            3.12 kB │ gzip:   1.33 kB
+dist/assets/OrganizationInviteAccept--oWyXuUl.js    3.13 kB │ gzip:   1.33 kB
+dist/assets/familyChallengeState-DuXn2mqv.js        3.79 kB │ gzip:   1.47 kB
+dist/assets/GuardianPin-oHrUQe8W.js                 4.21 kB │ gzip:   1.57 kB
+dist/assets/RewardsPanel-D23pnGaY.js                4.25 kB │ gzip:   1.54 kB
+dist/assets/KidHomeFocus-D2spoAzG.js                4.42 kB │ gzip:   1.74 kB
+dist/assets/ParentProgressOverview-CV8KJLd8.js      5.85 kB │ gzip:   1.95 kB
+dist/assets/NotificationsPanel-g8WOrIGz.js          5.94 kB │ gzip:   2.11 kB
+dist/assets/FamilyFaithAtHome-BLAsfk0m.js           5.99 kB │ gzip:   2.10 kB
+dist/assets/FamilyAssignments-CREiVJlT.js           6.08 kB │ gzip:   2.17 kB
+dist/assets/FamilyChallengeActivity-Bkz-vYXo.js     6.29 kB │ gzip:   2.28 kB
+dist/assets/ChallengeDialog-BntTFDv1.js             6.67 kB │ gzip:   2.30 kB
+dist/assets/FamilyGroupsCard-BcOR90mW.js            7.27 kB │ gzip:   2.53 kB
+dist/assets/ParentApprovals-Bw6XUELA.js             7.52 kB │ gzip:   2.73 kB
+dist/assets/DigitalBookReader-CQarSIZA.js           8.01 kB │ gzip:   3.11 kB
+dist/assets/FamilyActivityHistory-BMEEXc6Z.js       8.72 kB │ gzip:   2.85 kB
+dist/assets/ParentChildProgress-pE3lVT_m.js         9.04 kB │ gzip:   2.90 kB
+dist/assets/ReferralSupportCard-BaYdqjbl.js         9.43 kB │ gzip:   3.03 kB
+dist/assets/FamilyEventsCard-DanN8VEv.js            9.56 kB │ gzip:   3.57 kB
+dist/assets/TrophyRoom-C_Jsmw1J.js                 10.59 kB │ gzip:   2.99 kB
+dist/assets/BibleHub-CFhAnDz8.js                   11.29 kB │ gzip:   2.73 kB
+dist/assets/PrivacyDataControls-P2qAklFd.js        12.34 kB │ gzip:   3.42 kB
+dist/assets/FamilyStore-BD856Pal.js                12.80 kB │ gzip:   4.43 kB
+dist/assets/Bookshelf-D-aWx0Hb.js                  15.59 kB │ gzip:   4.45 kB
+dist/assets/LeaderGroupsHub-Cjpe-f5N.js            15.65 kB │ gzip:   4.47 kB
+dist/assets/FamilySettings-CJkphQn6.js             21.67 kB │ gzip:   6.52 kB
+dist/assets/ActivitiesHub-DKIEM7_1.js              37.58 kB │ gzip:  11.76 kB
+dist/assets/AdminPortal-C_2KzzaR.js               167.53 kB │ gzip:  33.17 kB
+dist/assets/index-CKFdJm_C.js                     531.63 kB │ gzip: 151.63 kB
+
+[plugin builtin:vite-reporter]
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 772ms
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+Edge Function syntax check exited 0

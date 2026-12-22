@@ -8,6 +8,7 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 
 const bookPrices = require('../shared/book-one-prices-cents.json');
+const { renderMemberships } = require('./club-prices.cjs');
 const ROOT = path.resolve(__dirname, '..');
 const ORIGIN = 'https://dustincourageous.com';
 const IMAGE_NAME = 'dustin-courageous-share-v1.jpg';
@@ -17,7 +18,7 @@ const IMAGE_ALT = 'Dustin Courageous in his red cape with a foot resting on the 
 const FALLBACK_DESCRIPTION = 'Faith-filled books, gear, the Adventure Club, and free printable resources to help kids grow in faith, courage, and victory in Christ.';
 const START = '<!-- DUSTIN COURAGEOUS SOCIAL PREVIEW: START -->';
 const END = '<!-- DUSTIN COURAGEOUS SOCIAL PREVIEW: END -->';
-const SKIP = new Set(['.git', '.netlify', 'node_modules', 'scripts', 'store-preview-dist', 'tests']);
+const SKIP = new Set(['.git', '.netlify', 'club-app', 'docs', 'supabase', 'node_modules', 'scripts', 'store-preview-dist', 'tests']);
 
 function decode(value) {
   return value.replace(/&(#x[0-9a-f]+|#\d+|amp|quot|apos|lt|gt|nbsp);/gi, (whole, token) => {
@@ -149,6 +150,8 @@ function main() {
   const updates = pages.map(file => {
     const rel = path.relative(ROOT, file).split(path.sep).join('/');
     let html = applyPricing(fs.readFileSync(file, 'utf8'));
+    html = html.replace(/<!-- club prices -->[\s\S]*?<!-- end club prices -->/g,
+      () => '<!-- club prices -->\n        ' + renderMemberships() + '\n        <!-- end club prices -->');
     if (hasApprovedImage) html = apply(html, rel, rewrites);
     return [file, html];
   });

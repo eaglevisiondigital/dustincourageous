@@ -1,0 +1,13 @@
+{"name":"Club auto","context":"production","configPath":"/workspace/work/r10-2/club-app/netlify.toml","publish":"/workspace/work/r10-2/club-app/dist","command":"exit 1","ignore":"exit 0","guard":[0,1]}
+{"name":"Club auto","context":"deploy-preview","configPath":"/workspace/work/r10-2/club-app/netlify.toml","publish":"/workspace/work/r10-2/club-app/dist","command":"npm run build","spa":true}
+{"name":"Club auto","context":"branch-deploy","configPath":"/workspace/work/r10-2/club-app/netlify.toml","publish":"/workspace/work/r10-2/club-app/dist","command":"npm run build","spa":true}
+{"name":"Club root","context":"production","configPath":"/workspace/work/r10-2/club-app/netlify.toml","publish":"/workspace/work/r10-2/club-app/dist","command":"exit 1","ignore":"exit 0","guard":[0,1]}
+{"name":"Club root","context":"deploy-preview","configPath":"/workspace/work/r10-2/club-app/netlify.toml","publish":"/workspace/work/r10-2/club-app/dist","command":"npm run build","spa":true}
+{"name":"Club root","context":"branch-deploy","configPath":"/workspace/work/r10-2/club-app/netlify.toml","publish":"/workspace/work/r10-2/club-app/dist","command":"npm run build","spa":true}
+{"name":"Club package","context":"production","configPath":"/workspace/work/r10-2/club-app/netlify.toml","publish":"/workspace/work/r10-2/club-app/dist","command":"exit 1","ignore":"exit 0","guard":[0,1]}
+{"name":"Club package","context":"deploy-preview","configPath":"/workspace/work/r10-2/club-app/netlify.toml","publish":"/workspace/work/r10-2/club-app/dist","command":"npm run build","spa":true}
+{"name":"Club package","context":"branch-deploy","configPath":"/workspace/work/r10-2/club-app/netlify.toml","publish":"/workspace/work/r10-2/club-app/dist","command":"npm run build","spa":true}
+{"name":"Marketing main","context":"production","configPath":"/workspace/work/r10-2-marketing/netlify.toml","publish":"/workspace/work/r10-2-marketing","command":"node scripts/social-preview.cjs"}
+{"name":"Marketing main","context":"deploy-preview","configPath":"/workspace/work/r10-2-marketing/netlify.toml","publish":"/workspace/work/r10-2-marketing","command":"node scripts/social-preview.cjs"}
+{"name":"Marketing main","context":"branch-deploy","configPath":"/workspace/work/r10-2-marketing/netlify.toml","publish":"/workspace/work/r10-2-marketing","command":"node scripts/social-preview.cjs"}
+{"deployId":"6aa23a457443fc00089deafe","state":"ready","context":"production","branch":"main","commit_ref":"57b37be469569b909095172de0cd5bc392a755b8","available_functions":[]}
