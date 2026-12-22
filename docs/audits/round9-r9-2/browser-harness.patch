@@ -1,0 +1,59 @@
+diff --git a/capture.mjs b/capture.mjs
+index 7423b2b..3e9fe7a 100644
+--- a/capture.mjs
++++ b/capture.mjs
+@@ -18,7 +18,10 @@ const book = { id: '30000000-0000-4000-8000-000000000001', book_number: 1, cover
+ const created_at = '2026-11-28T20:00:00Z';
+ const user = { id: userId, aud: 'authenticated', role: 'authenticated', email: 'fixture@example.invalid', user_metadata: { family_relationship: 'parent' }, app_metadata: {}, created_at };
+ const plan = { id: 'fixture-plan', plan_key: 'free', name: 'Adventure Club Free', description: 'Synthetic plan for local visual verification.', monthly_price_cents: 0 };
++const policy = 'All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.';
+ const tables = {
++  products: [{ id: 'fixture-product', product_key: 'fixture-book', name: 'Fixture Book', product_type: 'book', description: 'Local placement fixture', base_price_cents: 1999, member_price_cents: null, currency: 'USD', image_asset_key: null, track_inventory: false, inventory_quantity: null, allow_backorder: false, is_featured: false, product_variants: [] }],
++  get_checkout_readiness: [{ provider_configured: false, provider_status: 'unconfigured', health_status: 'unavailable' }],
+   membership_plans: [plan],
+   household_subscriptions: [{ id: 'fixture-subscription', plan_id: plan.id, status: 'active', membership_plans: plan }],
+   power_verses: [{ id: 'fixture-verse', title: 'God Gave Me Power, Love, and a Sound Mind', kid_explanation: 'Fear does not get to tell you who you are.', say_it: 'God has given me power, love, and a sound mind.', live_it: 'When fear tries to speak today, answer it with what God says.', give_it_away: 'Encourage someone else with this truth.', memorize_xp: 75, scripture_passages: { reference: '2 Timothy 1:7', translation:'KJV', verse_text:'For God hath not given us the spirit of fear; but of power, and of love, and of a sound mind.' } }],
+@@ -125,6 +128,16 @@ async function run(label, viewport) {
+       await target.screenshot(screenshotOptions);
+     }
+   }
++  async function checkPolicy(placement, selector, targetPage = page) {
++    const locator = targetPage.locator(selector);
++    const exact = locator.getByText(policy, { exact: true });
++    await exact.waitFor({ timeout: 5000 });
++    assert.equal(await exact.innerText(), policy);
++    console.log(label + ' PASS ' + placement + ' | ' + policy);
++    if (viewport.width === 1440 || viewport.width === 390) {
++      await locator.screenshot({ path: out + '/' + label + '-' + placement + '.jpg', quality: 78, animations: 'disabled', style: '.app-header { position: static !important; }' });
++    }
++  }
+   const button = name => page.getByRole('button', {name, exact:true}).first().click();
+   await page.goto(site);
+   await page.getByRole('heading', {name:'Walker Family'}).waitFor({timeout:5000});
+@@ -147,8 +160,9 @@ async function run(label, viewport) {
+   }
+   assert.match(await paid.innerText(), /Paid enrollment is not open yet\. Offered by Dustin Courageous LLC, DBA Dustin Courageous\./);
+   assert.equal(await paid.getByRole('button').count(), 0);
+-  await paid.screenshot({path:out+'/'+label+'-membership-tiers.jpg', quality:78, animations:'disabled', style:'.app-header { position: static !important; }'});
++  if (viewport.width === 1440 || viewport.width === 390) await paid.screenshot({path:out+'/'+label+'-membership-tiers.jpg', quality:78, animations:'disabled', style:'.app-header { position: static !important; }'});
+   await save('membership-order-history', '.order-history-card');
++  await checkPolicy('club-order-history', '.order-history-card');
+   await save('membership-plan', '.membership-plan-card');
+   await button('Notifications');
+   await save('settings-notifications', '.settings-card');
+@@ -167,6 +181,15 @@ async function run(label, viewport) {
+   await save('family-store', '.family-store-hero');
+   await save('family-store-catalog', '.store-catalog');
+   await save('family-store-cart', '.store-cart');
++  await button('Add to cart');
++  await checkPolicy('club-cart', '.store-cart');
++  assert.equal(await page.getByRole('button', { name: 'Checkout coming soon' }).isDisabled(), true);
++  console.log(label + ' PASS Club checkout disabled');
++  const returnPage = await context.newPage();
++  await returnPage.goto(new URL('?checkout=canceled', site).href);
++  await returnPage.getByText('We could not verify this checkout in this browser.', {exact: false}).waitFor({timeout:5000});
++  await checkPolicy('club-return-status', '.store-return-status', returnPage);
++  await returnPage.close();
+   await button('Lock Kid View');
+   await save('kid-home', '.kid-adventure-hero', {main:true, fullPage:true});
+   await page.locator('.child-switcher').filter({hasText:'QA Comet'}).click();

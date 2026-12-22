@@ -1,0 +1,38 @@
+{
+  ".parent-progress-overview": {
+    "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "border": "rgb(52, 119, 187)",
+    "color": "rgb(255, 255, 255)"
+  },
+  ".parent-progress-card": {
+    "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "border": "rgb(52, 119, 187)",
+    "color": "rgb(255, 255, 255)"
+  },
+  ".child-reading-history": {
+    "backgroundImage": "none",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "border": "rgb(48, 109, 166)",
+    "color": "rgb(255, 255, 255)"
+  },
+  ".family-detail-grid > .family-section-card:first-child": {
+    "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "border": "rgb(52, 119, 187)",
+    "color": "rgb(255, 255, 255)"
+  },
+  ".family-detail-grid > .family-section-card:last-child": {
+    "backgroundImage": "linear-gradient(130deg, rgb(14, 49, 95), rgb(8, 26, 57))",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "border": "rgb(52, 119, 187)",
+    "color": "rgb(255, 255, 255)"
+  },
+  ".notification-row.unread": {
+    "backgroundImage": "none",
+    "backgroundColor": "rgb(8, 26, 52)",
+    "border": "rgb(48, 109, 166)",
+    "color": "rgb(255, 255, 255)"
+  }
+}

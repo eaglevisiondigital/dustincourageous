@@ -2,5 +2,10 @@
 node_modules/
 store-preview-dist/
 store-preview-evidence/
-
-reader-evidence/
+dist/
+.env
+.env.*
+!.env.example
+!.env.sample
+.DS_Store
+supabase/.temp/
