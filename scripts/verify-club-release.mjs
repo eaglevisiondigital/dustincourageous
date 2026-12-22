@@ -39,30 +39,26 @@ try {
         const rows = group.first().locator(':scope > *');
         assert.equal(await rows.count(),4);
         for (const [i,tier] of tiers.entries()) {
-          const row = await rows.nth(i).innerText();
+          const row = await rows.nth(i).textContent();
           assert.ok(row.includes(tier.option) && row.includes('$'+(tier.cents/100).toFixed(2)));
           assert.match(row,/Family Hub/);
         }
         assert.doesNotMatch(await page.locator('body').innerText(), /\$9\.99\b|\$49(?!\.99)|\$29(?!\.99)/);
         console.log('Four monthly prices and Family Hub terms verified',width,path);
       }
-      if (path === '/books') assert.match(await page.locator('#e-reader').innerText(),/3 devices per account/);
+      if (path === '/books') assert.match(await page.locator('#e-reader').textContent(),/3 devices per account/);
       if (path === '/join') {
-        await page.getByRole('button',{name:'Create Family Account',exact:true}).waitFor();
+        await page.getByRole('button',{name:/^create family account$/i}).waitFor();
         const band = tiers.find(t => t.churchBand === 'repeat');
         const church = tiers.find(t => t.sku === 'CLUB-MINISTRY');
         await page.getByLabel(/How many kids will the church pay for/).fill(String(band.kids + 1));
-        assert.ok((await page.locator('output').first().innerText()).includes('
+        const quoted = '$' + ((church.cents + 2 * band.cents) / 100).toFixed(2);
+        assert.ok((await page.locator('output').first().innerText()).includes(quoted));
       }
-      if (path === '/club/') await page.getByRole('button',{name:'Sign In',exact:true}).waitFor();
-      console.log(response.status(),width,path);
-    }
-    await page.close();
-  }
-} finally { await browser.close(); }
-+((church.cents+2*band.cents)/100).toFixed(2)));
+      if (path === '/club/') await page.getByRole('button',{name:/^sign in$/i}).waitFor();
+      if (path === '/join' || path === '/adventure-club') {
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), 'Horizontal overflow on '+path);
       }
-      if (path === '/club/') await page.getByRole('button',{name:'Sign In',exact:true}).waitFor();
       console.log(response.status(),width,path);
     }
     await page.close();
