@@ -1,5 +1,9 @@
 # Established decisions
 
+## December 28 web launch boundary
+
+The completion request limits new work to draft PRs, TEST money and web features. No distribution or live payment changes are authorized. The public launch grade and [component verdicts](docs/launch-dec28/README.md) record the current evidence. Treat the browser-profile device model, lost-device recovery, digital purchase qualification, sponsored seat quantity, TEST provider binding and edition approval as review items. Live enrollment remains closed.
+
 Recorded September 26, 2026 from the user's supplied handoff, existing repository handoff/milestone documents and verified implementation. This records prior decisions; it does not invent approvals.
 
 | Decision | Authority / evidence |

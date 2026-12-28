@@ -1,5 +1,9 @@
 # Existing architecture
 
+## December 28 web candidate
+
+The merged site serves the Club at /club/ and /join on dustincourageous.com. The deploy preview alone enables the test plan selection and synthetic cart. A tab-scoped selection passes a catalog SKU and optional church count into the existing test store. The server prices each line and separates monthly charges from merchandise. The isolated [Club proposals](docs/launch-dec28/README.md) add account and session registration, individually authorized book pages, digital purchase verification, lifetime access, funded church allocations and TEST payment reconciliation. No hosted platform migration or integration is implied by the draft.
+
 Verified September 26, 2026 against application commit 80565df and Supabase vrixketvinzhsfwwcqiu. This records existing implementation, not a redesign.
 
 ## Applications and deployment
