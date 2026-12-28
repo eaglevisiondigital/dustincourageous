@@ -61,7 +61,7 @@ begin
     perform pg_temp.sign_in(f.buyer,f.sessions[i]);
     devices:=public.reader_devices(f.child,f.browsers[i],'register',token)->'devices';
     if jsonb_array_length(devices) is distinct from least(i,3) then raise exception 'Unexpected device count'; end if;
-    result:=public.get_digital_book(f.child,f.book_a);
+    result:=public.get_digital_book(f.child,f.book_a,f.browsers[i]);
     if i<=3 and (result->>'reader_registered' is distinct from 'true' or result->>'availability' is distinct from 'ready')
       then raise exception 'Registered browser failed'; end if;
     if i=4 and result is distinct from '{"availability":"device_required"}'::jsonb
@@ -77,24 +77,32 @@ begin
     then raise exception 'One purchase unlocked a different title'; end if;
   if exists(select 1 from storage.objects where bucket_id='dc-digital-books')
     then raise exception 'Direct family storage read allowed'; end if;
-  perform public.save_digital_book_position(f.child,f.book_a,'test',2);
-  perform public.reader_devices(f.child,f.browsers[1],'remove',token,third);
-  perform pg_temp.sign_in(f.buyer,f.sessions[3]);
   if public.get_digital_book(f.child,f.book_a)->>'availability' is distinct from 'device_required'
-    then raise exception 'Removed device still has access'; end if;
+    or public.get_digital_book(f.child,f.book_a,f.browsers[2])->>'availability' is distinct from 'device_required'
+    then raise exception 'Registration must match both browser and login'; end if;
   begin
     perform public.save_digital_book_position(f.child,f.book_a,'test',1);
+    raise exception 'Reading place changed without browser registration';
+  exception when insufficient_privilege then null; end;
+  perform public.save_digital_book_position(f.child,f.book_a,'test',2,f.browsers[1]);
+  perform public.reader_devices(f.child,f.browsers[1],'remove',token,third);
+  perform pg_temp.sign_in(f.buyer,f.sessions[3]);
+  if public.get_digital_book(f.child,f.book_a,f.browsers[3])->>'availability' is distinct from 'device_required'
+    then raise exception 'Removed device still has access'; end if;
+  begin
+    perform public.save_digital_book_position(f.child,f.book_a,'test',1,f.browsers[3]);
     raise exception 'Removed device saved a position';
   exception when insufficient_privilege then null; end;
   perform pg_temp.sign_in(f.buyer,f.sessions[4]);
   perform public.reader_devices(f.child,f.browsers[4],'register',token);
-  if public.get_digital_book(f.child,f.book_a)->>'page_number' is distinct from '2'
+  if public.get_digital_book(f.child,f.book_a,f.browsers[4])->>'page_number' is distinct from '2'
     then raise exception 'Replacement did not resume the purchase'; end if;
   perform pg_temp.sign_in(f.buyer,f.sessions[5]);
-  if public.reader_devices(f.child,f.browsers[1],'bind')->>'bound' is distinct from 'true'
-    then raise exception 'Returning browser not recognized'; end if;
+  if public.reader_devices(f.child,f.browsers[1],'bind')->>'bound' is distinct from 'false'
+    then raise exception 'Active login replaced silently'; end if;
+  perform public.reader_devices(f.child,f.browsers[1],'list',token);
   perform pg_temp.sign_in(f.buyer,f.sessions[1]);
-  if public.get_digital_book(f.child,f.book_a)->>'availability' is distinct from 'device_required'
+  if public.get_digital_book(f.child,f.book_a,f.browsers[1])->>'availability' is distinct from 'device_required'
     then raise exception 'Stale login retained access'; end if;
   perform pg_temp.sign_in(f.other,f.sessions[5]);
   begin
@@ -112,10 +120,10 @@ declare f record;
 begin
   select * into f from fixture;
   perform pg_temp.sign_in(f.buyer,f.sessions[4]);
-  if public.get_digital_book(f.child,f.book_a)->>'availability' is distinct from 'device_required'
+  if public.get_digital_book(f.child,f.book_a,f.browsers[4])->>'availability' is distinct from 'device_required'
     then raise exception 'Signed-out device retained access'; end if;
   perform pg_temp.sign_in(f.buyer,f.sessions[5]);
-  if public.get_digital_book(f.child,f.book_b)->>'availability' is distinct from 'ready'
+  if public.get_digital_book(f.child,f.book_b,f.browsers[1])->>'availability' is distinct from 'ready'
     then raise exception 'Second purchase unavailable'; end if;
 end $$;
 reset role;
@@ -146,4 +154,4 @@ begin
 end $$;
 reset role;
 rollback;
-select 'PASS: registration, PIN, cap, removal, replacement, rebind, signed-out, isolation, paused household, two purchases, revocation and direct storage denial' as result;
+select 'PASS: registration, PIN, cap, removal, replacement, browser and login binding, signed-out, isolation, paused household, two purchases, revocation and direct storage denial' as result;

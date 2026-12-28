@@ -1,7 +1,7 @@
 """Offline Club UI regression. Run python scripts/club-parent-walk.py OUTPUT_DIR
 with Python Playwright, Chromium and locked club-app dependencies installed.
 The default uses synthetic responses. In GitHub recovery CI append --recovery
-after client_http_regression.py for local Auth/PostgREST. Never uses hosted services.
+after the isolated CI fixtures for local Auth/PostgREST. Never uses hosted services.
 """
 import json
 import os
@@ -245,8 +245,7 @@ def walk(browser, origin, output, width, label, recovery=False):
             field.fill(pin)
         button("Set parent PIN").click()
         expect(page.locator('[data-template="dc-global-v1"] .dc-approved-name')).to_have_text(label + "!")
-        if not recovery:
-            expect(button("Open Challenge")).to_be_visible()
+        expect(button("Open Challenge")).to_be_visible()
         assert page.evaluate("""() => {
             const box = selector => document.querySelector(selector).getBoundingClientRect();
             const brand = box('.app-header .brand strong');
@@ -256,35 +255,35 @@ def walk(browser, origin, output, width, label, recovery=False):
                 nav.height < 100 && document.documentElement.scrollWidth <= window.innerWidth + 1;
         }"""), "Kid View header controls must not overlap the brand or stack the navigation"
         capture("home")
+        button("Open Challenge").click()
+        expect(page.locator(".step-row")).to_have_count(2)
+        capture("challenge", page.get_by_role("dialog"))
+        button("Close challenge").click()
+        button("Bible Basecamp").click()
+        expect(page.locator(".power-verse-card blockquote")).to_contain_text("I will trust in thee")
+        capture("verse", page.locator(".power-verse-card"))
+        button("Prayer").click()
+        expect(page.locator(".prayer-card p")).to_have_text(re.compile("^Dear God,"))
+        capture("prayer", page.locator(".prayer-card"))
+        button("Activities").click()
+        button("Start Scrambling").click()
+        for phrase in ["For God hath not given us", "the spirit of fear;", "but of power,", "and of love,", "and of a sound mind."]:
+            button(phrase).click()
+        button("Check My Verse").click()
+        expect(page.locator(".dc-scramble-feedback")).to_contain_text("You got it!")
+        capture("scramble", page.locator(".dc-scripture-scramble"))
+        button("Start Puzzle").click()
+        pieces = page.locator(".dc-puzzle-piece")
+        expect(pieces).to_have_count(6)
+        for position in range(6):
+            targets = [int(re.search(r"piece (\d+)", item.get_attribute("aria-label"))[1]) for item in pieces.all()]
+            other = targets.index(position + 1)
+            if position != other:
+                pieces.nth(position).click()
+                pieces.nth(other).click()
+        expect(page.locator(".dc-puzzle-foot")).to_contain_text("Puzzle complete!")
+        capture("puzzle", page.locator(".dc-picture-puzzle"))
         if not recovery:
-            button("Open Challenge").click()
-            expect(page.locator(".step-row")).to_have_count(2)
-            capture("challenge", page.get_by_role("dialog"))
-            button("Close challenge").click()
-            button("Bible Basecamp").click()
-            expect(page.locator(".power-verse-card blockquote")).to_contain_text("I will trust in thee")
-            capture("verse", page.locator(".power-verse-card"))
-            button("Prayer").click()
-            expect(page.locator(".prayer-card p")).to_have_text(re.compile("^Dear God,"))
-            capture("prayer", page.locator(".prayer-card"))
-            button("Activities").click()
-            button("Start Scrambling").click()
-            for phrase in ["For God hath not given us", "the spirit of fear;", "but of power,", "and of love,", "and of a sound mind."]:
-                button(phrase).click()
-            button("Check My Verse").click()
-            expect(page.locator(".dc-scramble-feedback")).to_contain_text("You got it!")
-            capture("scramble", page.locator(".dc-scripture-scramble"))
-            button("Start Puzzle").click()
-            pieces = page.locator(".dc-puzzle-piece")
-            expect(pieces).to_have_count(6)
-            for position in range(6):
-                targets = [int(re.search(r"piece (\d+)", item.get_attribute("aria-label"))[1]) for item in pieces.all()]
-                other = targets.index(position + 1)
-                if position != other:
-                    pieces.nth(position).click()
-                    pieces.nth(other).click()
-            expect(page.locator(".dc-puzzle-foot")).to_contain_text("Puzzle complete!")
-            capture("puzzle", page.locator(".dc-picture-puzzle"))
             button("My Books").click()
             for index, book in enumerate(CATALOG):
                 page.locator(".book-spine-card").nth(index).click()
@@ -307,10 +306,32 @@ def walk(browser, origin, output, width, label, recovery=False):
         else:
             assert fixture.unlock
         capture("family")
+        if recovery:
+            button("Reader devices").click()
+            button("Register this browser").click()
+            devices = page.locator(".reader-devices")
+            expect(devices).to_contain_text("1 of 3 devices registered")
+            capture("registered", devices)
+            button("Remove device 1").click()
+            button("Confirm removal of device 1").click()
+            expect(devices).to_contain_text("0 of 3 devices registered")
         button("Membership & Settings").click()
         paid = page.locator(".family-settings .settings-card").filter(has_text="Adventure Club paid membership")
         expect(paid.locator(".membership-plan-card")).to_have_count(4)
-        if not recovery:
+        if recovery:
+            tag = page.get_by_label("Church tag", exact=True)
+            tag.fill("ci-church")
+            button("Connect church").click()
+            connection = page.locator("section.settings-card").filter(has=page.get_by_role("heading", name="Church connection"))
+            expect(connection).to_contain_text("Your family manages its own plan.")
+            capture("connected", connection)
+            button("Disconnect church").click()
+            button("Confirm disconnect").click()
+            expect(connection).to_contain_text("No church connected.")
+            button("Check my eligibility").click()
+            expect(page.get_by_text("A print book or membership alone does not qualify.", exact=False)).to_be_visible()
+            print("Verified device add and removal, self-pay tag and unqualified buyer", width, flush=True)
+        else:
             expect(page.locator(".membership-access-card")).to_contain_text("Free membership")
         link = page.get_by_role("link", name="Review test cart")
         expect(link).to_have_attribute("href", "/store-preview/?plan=CLUB-FAMILY")
@@ -320,8 +341,10 @@ def walk(browser, origin, output, width, label, recovery=False):
         return dict(width=width, steps=steps, choseFamilyPlan=True, confirmedParentUnlock=True,
                     paidAccess=False, books="Not tested" if recovery else "Both titles locked",
                     **({"successfulPosts": sorted(set(fixture.calls))} if recovery else {"requests": len(fixture.calls)}))
-    except Exception:
+    except Exception as exc:
         if recovery:
+            # Do not print account data, page text, request bodies or session details.
+            print("Failed step", exc.__traceback__.tb_lineno, type(exc).__name__)
             print("Completed local operations", sorted(set(fixture.calls)), "Screenshots", steps)
             raise SystemExit("Isolated Club parent walk failed.") from None
         print("Fixture failures", fixture.failures, "routes", sorted(set(fixture.calls)))

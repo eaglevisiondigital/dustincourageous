@@ -24,10 +24,11 @@ language sql stable security definer set search_path='' as $$
     and s.id=(auth.jwt()->>'session_id')::uuid
     and (s.not_after is null or s.not_after > now())
 $$;
-create function private.reader_registered() returns boolean
+create function private.reader_registered(p_device_key uuid) returns boolean
 language sql stable security definer set search_path='' as $$
   select exists (select 1 from private.reader_devices
-    where user_id=auth.uid() and session_id=private.reader_session())
+    where user_id=auth.uid() and session_id=private.reader_session()
+      and key_hash=extensions.digest(auth.uid()::text||':'||p_device_key::text,'sha256'))
 $$;
 create function private.reader_child_home(p_child_profile_id uuid) returns uuid
 language sql stable security invoker set search_path='' as $$
@@ -35,7 +36,7 @@ language sql stable security invoker set search_path='' as $$
     join public.households h on h.id=cp.household_id and h.status='active'
     where cp.id=p_child_profile_id and cp.status='active' and private.can_manage_child(cp.id)
 $$;
-revoke all on function private.reader_session(), private.reader_registered(), private.reader_child_home(uuid)
+revoke all on function private.reader_session(), private.reader_registered(uuid), private.reader_child_home(uuid)
   from public, anon, authenticated, service_role;
 
 -- Only an unlocked guardian may add or remove a registration. Binding the
@@ -50,6 +51,7 @@ declare
   home uuid:=private.reader_child_home(p_child_profile_id);
   browser_hash bytea:=extensions.digest(account::text||':'||p_device_key::text,'sha256');
   current_device uuid;
+  previous_session uuid;
   free_slot smallint;
 begin
   if account is null or sid is null or home is null or p_device_key is null
@@ -59,9 +61,14 @@ begin
   -- Serialize slot allocation and removal across tabs and distinct sign-ins.
   -- The primary key and CHECK independently enforce the three-slot maximum.
   perform pg_advisory_xact_lock(hashtextextended('dc-reader:'||account::text,0));
-  select id into current_device from private.reader_devices
+  select id,session_id into current_device,previous_session from private.reader_devices
     where user_id=account and key_hash=browser_hash;
   if p_action='bind' then
+    -- A fresh login may resume after sign-out. An active login can only
+    -- be replaced by unlocking Family Hub and opening Reader devices.
+    if previous_session<>sid and exists(select from auth.sessions s where s.id=previous_session
+      and s.user_id=account and (s.not_after is null or s.not_after>now()))
+    then return jsonb_build_object('bound',false); end if;
     if current_device is not null then
       update private.reader_devices set session_id=sid where id=current_device and session_id<>sid;
     end if;
@@ -78,7 +85,7 @@ begin
         values(account,free_slot,browser_hash,sid) returning id into current_device;
     end if;
   elsif p_action='remove' then
-    if current_device is null or p_remove_id is null
+    if current_device is null or previous_session is distinct from sid or p_remove_id is null
     then raise exception 'Use a registered browser to remove a device' using errcode='42501'; end if;
     delete from private.reader_devices where user_id=account and id=p_remove_id;
     if not found then raise exception 'Refresh the device list' using errcode='22023'; end if;
@@ -100,13 +107,14 @@ $$;
 
 -- Retain the current, independently reviewed release, ownership, expiry,
 -- governance, child isolation and position checks. Remove client execution of
--- the old implementations. The existing public invokers keep their signatures.
+-- the old implementations. Legacy calls omit the browser key, so they can
+-- check availability but cannot receive page data or change a reading place.
 alter function private.get_digital_book_impl(uuid,uuid) rename to reader_entitled_manifest;
 alter function private.save_digital_book_position_impl(uuid,uuid,text,integer) rename to reader_save_position;
 revoke all on function private.reader_entitled_manifest(uuid,uuid),
   private.reader_save_position(uuid,uuid,text,integer) from public, anon, authenticated, service_role;
 
-create function private.get_digital_book_impl(p_child_profile_id uuid, p_book_id uuid) returns jsonb
+create function private.get_digital_book_impl(p_child_profile_id uuid, p_book_id uuid, p_device_key uuid default null) returns jsonb
 language plpgsql stable security definer set search_path='' as $$
 declare result jsonb;
 begin
@@ -115,27 +123,38 @@ begin
   end if;
   result:=private.reader_entitled_manifest(p_child_profile_id,p_book_id);
   if result->>'availability' <> 'ready' then return result; end if;
-  if not private.reader_registered() then return jsonb_build_object('availability','device_required'); end if;
+  if not private.reader_registered(p_device_key) then return jsonb_build_object('availability','device_required'); end if;
   return result || jsonb_build_object('reader_registered',true);
 end;
 $$;
 create function private.save_digital_book_position_impl(
-  p_child_profile_id uuid, p_book_id uuid, p_revision text, p_page_number integer
+  p_child_profile_id uuid, p_book_id uuid, p_revision text, p_page_number integer, p_device_key uuid default null
 ) returns integer language plpgsql security definer set search_path='' as $$
 begin
-  if private.reader_child_home(p_child_profile_id) is null or not private.reader_registered() then
+  if private.reader_child_home(p_child_profile_id) is null or not private.reader_registered(p_device_key) then
     raise exception 'Registered device required' using errcode='42501';
   end if;
   return private.reader_save_position(p_child_profile_id,p_book_id,p_revision,p_page_number);
 end;
 $$;
+create function public.get_digital_book(p_child_profile_id uuid,p_book_id uuid,p_device_key uuid)
+returns jsonb language sql stable security invoker set search_path='' as $$
+  select private.get_digital_book_impl(p_child_profile_id,p_book_id,p_device_key)
+$$;
+create function public.save_digital_book_position(
+  p_child_profile_id uuid,p_book_id uuid,p_revision text,p_page_number integer,p_device_key uuid
+) returns integer language sql security invoker set search_path='' as $$
+  select private.save_digital_book_position_impl(p_child_profile_id,p_book_id,p_revision,p_page_number,p_device_key)
+$$;
 revoke all on function private.reader_devices_impl(uuid,uuid,text,text,uuid),
-  public.reader_devices(uuid,uuid,text,text,uuid), private.get_digital_book_impl(uuid,uuid),
-  private.save_digital_book_position_impl(uuid,uuid,text,integer)
+  public.reader_devices(uuid,uuid,text,text,uuid), private.get_digital_book_impl(uuid,uuid,uuid),
+  public.get_digital_book(uuid,uuid,uuid), public.save_digital_book_position(uuid,uuid,text,integer,uuid),
+  private.save_digital_book_position_impl(uuid,uuid,text,integer,uuid)
   from public, anon, authenticated, service_role;
 grant execute on function private.reader_devices_impl(uuid,uuid,text,text,uuid),
-  public.reader_devices(uuid,uuid,text,text,uuid), private.get_digital_book_impl(uuid,uuid),
-  private.save_digital_book_position_impl(uuid,uuid,text,integer) to authenticated;
+  public.reader_devices(uuid,uuid,text,text,uuid), private.get_digital_book_impl(uuid,uuid,uuid),
+  public.get_digital_book(uuid,uuid,uuid), public.save_digital_book_position(uuid,uuid,text,integer,uuid),
+  private.save_digital_book_position_impl(uuid,uuid,text,integer,uuid) to authenticated;
 
 -- No direct family Storage SELECT or signed links. Leave editorial preparation
 -- and human review unchanged. The Edge function resolves one reviewed path under

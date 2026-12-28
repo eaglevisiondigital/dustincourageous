@@ -16,7 +16,7 @@ function cors(origin: string | null) {
 
   return {
     "Access-Control-Allow-Origin": allowed ? origin! : "https://dustincourageous.com",
-    "Access-Control-Allow-Headers": "authorization,content-type,apikey",
+    "Access-Control-Allow-Headers": "authorization,content-type,apikey,x-client-info",
     "Access-Control-Allow-Methods": "POST,OPTIONS",
     "Vary": "Origin",
     "Content-Type": "application/json",

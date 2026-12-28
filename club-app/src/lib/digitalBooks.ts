@@ -39,6 +39,11 @@ type ReaderDatabase = Database & { public: { Functions: { reader_devices: { Args
 const deviceKey = "dc_reader_device_v1";
 const deviceId = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
+function browserKey() {
+  const key = localStorage.getItem(deviceKey);
+  return key && deviceId.test(key) ? key : null;
+}
+
 async function devices(client: SupabaseClient<Database>, args: ReaderArgs) {
   const { data, error } = await (client as unknown as SupabaseClient<ReaderDatabase>).rpc("reader_devices", args);
   if (error || !data || typeof data !== "object" || Array.isArray(data)) throw new Error("Check reader devices again.");
@@ -49,8 +54,8 @@ export async function manageReaderDevices(client: SupabaseClient<Database>, chil
   action: Exclude<Action, "bind">, removeId?: string): Promise<ReaderDevice[]> {
   const token = sessionStorage.getItem("dc_guardian_session_token");
   if (!token || (action === "remove" && (!removeId || !deviceId.test(removeId)))) throw new Error("Unlock Family Hub again.");
-  let key = localStorage.getItem(deviceKey);
-  if (!key || !deviceId.test(key)) {
+  let key = browserKey();
+  if (!key) {
     key = crypto.randomUUID();
     localStorage.setItem(deviceKey, key);
   }
@@ -73,8 +78,9 @@ export async function manageReaderDevices(client: SupabaseClient<Database>, chil
 }
 
 export async function getDigitalBook(client: SupabaseClient<Database>, childId: string, bookId: string) {
+  const key = browserKey();
   async function check() {
-    const { data, error } = await client.rpc("get_digital_book", { p_child_profile_id: childId, p_book_id: bookId });
+    const { data, error } = await client.rpc("get_digital_book", { p_child_profile_id: childId, p_book_id: bookId, ...(key ? { p_device_key: key } : {}) });
     if (error) throw error;
     const book = parseDigitalBook(data, bookId);
     if (book.availability === "ready" && (data as Record<string, unknown>).reader_registered !== true) {
@@ -84,8 +90,7 @@ export async function getDigitalBook(client: SupabaseClient<Database>, childId: 
   }
   const book = await check();
   if (book.availability !== "device_required") return book;
-  const key = localStorage.getItem(deviceKey);
-  if (!key || !deviceId.test(key)) return book;
+  if (!key) return book;
   const result = await devices(client, { p_child_profile_id: childId, p_device_key: key, p_action: "bind" });
   return result.bound === true ? check() : book;
 }
@@ -96,7 +101,7 @@ export async function downloadDigitalPage(client: SupabaseClient<Database>, chil
   if (current.availability !== "ready" || current.revision !== book.revision
     || current.pages[pageNumber - 1]?.path !== book.pages[pageNumber - 1].path) throw new Error("Reopen the book to check its availability.");
   const { data, error, response } = await client.functions.invoke<Blob>("reader-page", {
-    body: { childId, bookId, revision: current.revision, page: pageNumber }
+    body: { childId, bookId, revision: current.revision, page: pageNumber, deviceKey: browserKey() }
   });
   if (error) throw error;
   const type = response?.headers.get("X-Reader-Type");
@@ -108,9 +113,11 @@ export async function downloadDigitalPage(client: SupabaseClient<Database>, chil
 }
 
 export async function saveDigitalBookPosition(client: SupabaseClient<Database>, childId: string, bookId: string, revision: string, pageNumber: number) {
-  const { data, error } = await client.rpc("save_digital_book_position", {
-    p_child_profile_id: childId, p_book_id: bookId, p_revision: revision, p_page_number: pageNumber
-  });
+  const args = {
+    p_child_profile_id: childId, p_book_id: bookId, p_revision: revision,
+    p_page_number: pageNumber, p_device_key: browserKey()
+  };
+  const { data, error } = await client.rpc("save_digital_book_position", args);
   if (error) throw error;
   if (data !== pageNumber) throw new Error("Your reading place could not be confirmed.");
 }

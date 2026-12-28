@@ -7,7 +7,8 @@ const childId = crypto.randomUUID();
 const bookId = crypto.randomUUID();
 const revision = "test-edition";
 const path = [bookId, revision, "001.webp"].join("/");
-const body = { childId, bookId, revision, page: 1 };
+const deviceKey = crypto.randomUUID();
+const body = { deviceKey, childId, bookId, revision, page: 1 };
 const book = { availability: "ready", reader_registered: true, revision, page_number: 1, pages: [{ path, alt: "Fixture" }] };
 const required = { availability: "device_required" };
 const device = { id: crypto.randomUUID(), slot: 1, registeredAt: new Date().toISOString(), current: true };
@@ -68,7 +69,7 @@ test("one inline page uses only the server-approved path under the caller's scop
     async image(path){ calls.push(path); return image; }
   });
   assert.equal(page,image);
-  assert.deepEqual(calls, [[childId,bookId], path]);
+  assert.deepEqual(calls, [[childId,bookId,deviceKey], path]);
   const headers = pageHeaders("https://dustincourageous.com");
   assert.equal(headers.get("Cache-Control"),"private, no-store");
   assert.equal(headers.get("Access-Control-Allow-Origin"),"https://dustincourageous.com");
@@ -80,7 +81,7 @@ test("no image request without a fresh registration, released edition, valid pag
     {...book,revision:"other"}, {...book,pages:[{path:"outside"}]}, {...book,pages:[{path:path.replace("001","../001")}]}]) {
     assert.equal(await readPage(body,{async manifest(){return manifest;},async image(){assert.fail();}}),null);
   }
-  for (const change of [{bookId:""}, {childId:1}, {page:0}, {page:301}, {page:2}, {page:1.5}, {revision:".."}]) {
+  for (const change of [{deviceKey:null},{bookId:""}, {childId:1}, {page:0}, {page:301}, {page:2}, {page:1.5}, {revision:".."}]) {
     assert.equal(await readPage({...body,...change},{async manifest(){return book;},async image(){assert.fail();}}),null);
   }
   for (const blob of [null, new Blob([], {type:"image/webp"}), new Blob(["bad"],{type:"text/html"})]) {

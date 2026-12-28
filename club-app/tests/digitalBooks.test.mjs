@@ -4,6 +4,8 @@ import { parseDigitalBook, getDigitalBook, downloadDigitalPage, saveDigitalBookP
 import { buildDigitalBookManifest, prepareDigitalBook } from "../src/lib/digitalBookPreparation.ts";
 
 const id = "11111111-1111-4111-8111-111111111111";
+const deviceKey = crypto.randomUUID();
+Object.defineProperty(globalThis, "localStorage", { value: {getItem: () => deviceKey}, configurable: true });
 const ready = () => ({ availability: "ready", revision: "edition-1", page_number: 1, pages: [{ path: `${id}/edition-1/001.png`, alt: "Approved page description" }] });
 function clientFixture({ manifest = ready(), blob = new Blob(["page"], { type: "image/png" }), save = 1, error = null, uploadError = null } = {}) {
   const calls = [];
@@ -28,14 +30,14 @@ test("reader rejects malformed manifests, external paths, traversal, duplicate p
 });
 test("availability checks always send the selected child and book", async () => {
   const client = clientFixture(); await getDigitalBook(client, "child-a", id);
-  assert.deepEqual(client.calls[0].args, { p_child_profile_id: "child-a", p_book_id: id });
+  assert.deepEqual(client.calls[0].args, { p_child_profile_id: "child-a", p_book_id: id, p_device_key: deviceKey });
   await assert.rejects(getDigitalBook(clientFixture({ error: new Error("Unavailable") }), "child-a", id));
 });
 test("every page request rechecks child access before downloading private bytes", async () => {
   const client = clientFixture(); const blob = await downloadDigitalPage(client, "child-a", id, ready(), 1);
   assert.equal(blob.type, "image/png");
   assert.deepEqual(client.calls.map(call => call.name ?? call.bucket), ["get_digital_book", "reader-page"]);
-  assert.deepEqual(client.calls[1].body, {childId: "child-a", bookId: id, revision: "edition-1", page: 1});
+  assert.deepEqual(client.calls[1].body, {childId: "child-a", bookId: id, revision: "edition-1", page: 1, deviceKey});
 });
 test("revoked access and changed editions cannot download stale pages", async () => {
   for (const manifest of [{ ...ready(), reader_registered: false }, { availability: "locked" }, { availability: "unavailable" }, { ...ready(), revision: "edition-2", pages: [{ path: `${id}/edition-2/001.png`, alt: "Page" }] }]) {
@@ -49,7 +51,7 @@ test("page bounds and non-image or empty responses fail closed", async () => {
 });
 test("saved reading place requires exact server confirmation and carries the edition", async () => {
   const client = clientFixture(); await saveDigitalBookPosition(client, "child", id, "edition-1", 1);
-  assert.deepEqual(client.calls[0], { name: "save_digital_book_position", args: { p_child_profile_id: "child", p_book_id: id, p_revision: "edition-1", p_page_number: 1 } });
+  assert.deepEqual(client.calls[0], { name: "save_digital_book_position", args: { p_child_profile_id: "child", p_book_id: id, p_revision: "edition-1", p_page_number: 1, p_device_key: deviceKey } });
   for (const save of [null, false, 2]) await assert.rejects(saveDigitalBookPosition(clientFixture({ save }), "child", id, "edition-1", 1));
 });
 const entries = () => [{ file: new File(["page"], "first.png", { type: "image/png" }), alt: "Page text" }];

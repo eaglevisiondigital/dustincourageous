@@ -1,6 +1,6 @@
 // No client-supplied path, bucket, redirect, signed link or full-book response.
 type Source = {
-  manifest: (childId: string, bookId: string) => Promise<unknown>;
+  manifest: (childId: string, bookId: string, deviceKey: string) => Promise<unknown>;
   image: (path: string) => Promise<Blob | null>;
 };
 const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/;
@@ -8,11 +8,11 @@ const mime = new Map([["jpg", "image/jpeg"], ["jpeg", "image/jpeg"], ["webp", "i
 
 export async function readPage(input: unknown, source: Source): Promise<Blob | null> {
   if (!input || typeof input !== "object") return null;
-  const { childId, bookId, revision, page } = input as Record<string, unknown>;
-  if (typeof childId !== "string" || !uuid.test(childId) || typeof bookId !== "string" || !uuid.test(bookId)
+  const { childId, bookId, revision, page, deviceKey } = input as Record<string, unknown>;
+  if (typeof deviceKey !== "string" || !uuid.test(deviceKey) || typeof childId !== "string" || !uuid.test(childId) || typeof bookId !== "string" || !uuid.test(bookId)
     || typeof revision !== "string" || !/^[a-z0-9][a-z0-9-]{0,63}$/.test(revision)
     || typeof page !== "number" || !Number.isInteger(page) || page < 1 || page > 300) return null;
-  const book = await source.manifest(childId, bookId) as Record<string, unknown> | null;
+  const book = await source.manifest(childId, bookId, deviceKey) as Record<string, unknown> | null;
   if (book?.reader_registered !== true || book.availability !== "ready" ||
     book.revision !== revision || !Array.isArray(book.pages)) return null;
   const path = book.pages[page - 1]?.path;

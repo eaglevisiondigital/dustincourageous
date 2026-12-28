@@ -22,9 +22,9 @@ Deno.serve(async (req: Request) => {
     const identity = await caller.auth.getUser(authorization.slice(7));
     if (identity.error || !identity.data.user) return deny(401);
     const image = await readPage(input, {
-      async manifest(childId, bookId) {
+      async manifest(childId, bookId, deviceKey) {
         const { data, error } = await caller.rpc("get_digital_book", {
-          p_child_profile_id: childId, p_book_id: bookId
+          p_child_profile_id: childId, p_book_id: bookId, p_device_key: deviceKey
         });
         return error ? null : data;
       },

@@ -50,12 +50,19 @@ jobs:
       - name: Restore and verify database security
         run: python3 supabase/recovery/run.py --supabase --port 55432
       - name: Verify Auth and PostgREST client compatibility
+        env:
+          CLUB_PARENT_FIXTURES: ${{ github.event_name == 'pull_request' && github.head_ref == 'codex/dec31-club-completion' }}
         run: python3 supabase/tests/client_http_regression.py
       - name: Verify schema unchanged after HTTP fixtures
         run: python3 supabase/recovery/run.py --supabase --port 55432 --verify-only
       - name: Walk signup and PIN-protected Family Hub against isolated Auth
         if: github.event_name == 'pull_request' && github.head_ref == 'codex/dec31-club-completion'
         run: |
+          # Only the pinned local container is addressable from this wrapper.
+          {
+            cat supabase/tests/club_candidate_setup.sql docs/launch-dec28/{church,billing,access,reader}.sql
+            echo "notify pgrst, 'reload schema'; commit;"
+          } | PGOPTIONS='-c dc.recovery_mode=isolated' supabase/recovery/local-admin-psql.sh -Xq -v ON_ERROR_STOP=1
           npm --prefix club-app ci --ignore-scripts
           python3 -m venv "$RUNNER_TEMP/parent-qa"
           "$RUNNER_TEMP/parent-qa/bin/pip" install playwright==1.56.0

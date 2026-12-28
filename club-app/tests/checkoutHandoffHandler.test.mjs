@@ -17,7 +17,10 @@ function fixture({configured=true,foreign=false,claimError=false,sku="BOOK1-PB"}
  // never contain the URL or adapter secret. Route receipt separately for checks.
  const server={async rpc(name,args){if(name==='record_checkout_handoff_result'){calls.push(name);assert.equal(JSON.stringify(args).includes('SECRET'),false);return {error:null};}return admin.rpc(name,args);}};
  vm.runInNewContext(code,{Response,URL,createClient:(_url,key)=>key==='public'?user:server,handoffCheckout:input=>handoffCheckout(input,adapter),Deno:{env:{get:key=>env[key]},serve:fn=>{handler=fn;}}});
- return {calls,send:async()=>{const r=await handler(new Request('https://local.invalid/checkout',{method:'POST',headers:{Authorization:'Bearer synthetic-user'},body:JSON.stringify({checkout_session_id:'s1'})}));return {status:r.status,body:await r.json()};}};
+ return {calls,preflight:origin=>handler(new Request('https://local.invalid/checkout',{
+   method:'OPTIONS',headers:{Origin:origin,'Access-Control-Request-Method':'POST',
+     'Access-Control-Request-Headers':'authorization,content-type,apikey,x-client-info'}
+ })),send:async()=>{const r=await handler(new Request('https://local.invalid/checkout',{method:'POST',headers:{Authorization:'Bearer synthetic-user'},body:JSON.stringify({checkout_session_id:'s1'})}));return {status:r.status,body:await r.json()};}};
 }
 test('actual checkout Edge handler claims before adapter and finalizes before browser response',async()=>{const f=fixture();assert.equal((await f.send()).status,200);assert.deepEqual(f.calls.slice(0,4),['claim_checkout_provider_handoff','adapter','record_checkout_handoff_result','begin_checkout_provider_handoff']);});
 test('unconfigured actual Edge handler never claims or invokes adapter',async()=>{const f=fixture({configured:false});assert.equal((await f.send()).status,409);assert.equal(f.calls.includes('adapter'),false);assert.equal(f.calls.includes('claim_checkout_provider_handoff'),false);});
@@ -32,4 +35,18 @@ test("one-time checkout never dispatches a recurring Club listing", async () => 
     assert.equal(result.body.code,"recurring_checkout_required");
     assert.deepEqual(handler.calls,[]);
   }
+});
+
+test("browser checkout preflight accepts the Club client headers on approved origins", async () => {
+  const handler = fixture();
+  for (const origin of ["https://dustincourageous.com", "https://deploy-preview-17--dustincourageous.netlify.app"]) {
+    const result = await handler.preflight(origin);
+    assert.equal(result.status,204);
+    assert.equal(result.headers.get("access-control-allow-origin"), origin);
+    const allowed = result.headers.get("access-control-allow-headers").split(",");
+    for (const name of ["authorization","content-type","apikey","x-client-info"]) assert.ok(allowed.includes(name));
+  }
+  const unknown = "https://example.invalid";
+  assert.notEqual((await handler.preflight(unknown)).headers.get("access-control-allow-origin"), unknown);
+  assert.deepEqual(handler.calls,[]);
 });
