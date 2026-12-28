@@ -1,14 +1,14 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import type { Database } from "../types/database";
+import type { Database, Json } from "../types/database";
 
 export type DigitalPage = { path: string; alt: string };
 export type ReadyDigitalBook = { availability: "ready"; revision: string; pages: DigitalPage[]; page_number: number };
-export type DigitalBook = ReadyDigitalBook | { availability: "locked" | "unavailable" };
+export type DigitalBook = ReadyDigitalBook | { availability: "locked" | "unavailable" | "device_required" };
 
 export function parseDigitalBook(value: unknown, bookId: string): DigitalBook {
   if (!value || typeof value !== "object") throw new Error("The digital book could not be checked.");
   const data = value as Record<string, unknown>;
-  if (data.availability === "locked" || data.availability === "unavailable") return { availability: data.availability };
+  if (data.availability === "locked" || data.availability === "unavailable" || data.availability === "device_required") return { availability: data.availability };
   if (data.availability !== "ready" || typeof data.revision !== "string" || !/^[a-z0-9][a-z0-9-]{0,63}$/.test(data.revision)
     || !Array.isArray(data.pages) || !data.pages.length || data.pages.length > 300
     || !Number.isInteger(data.page_number) || (data.page_number as number) < 1 || (data.page_number as number) > data.pages.length) {
@@ -30,10 +30,64 @@ export function parseDigitalBook(value: unknown, bookId: string): DigitalBook {
   return { availability: "ready", revision: data.revision, pages, page_number: data.page_number as number };
 }
 
+export type ReaderDevice = { id: string; slot: number; registeredAt: string; current: boolean };
+type Action = "list" | "register" | "remove" | "bind";
+type ReaderArgs = { p_child_profile_id: string; p_device_key: string; p_action: Action;
+  p_guardian_session_token?: string; p_remove_id?: string };
+// Keep proposed RPC types local until the reviewed schema is applied and types regenerated.
+type ReaderDatabase = Database & { public: { Functions: { reader_devices: { Args: ReaderArgs; Returns: Json } } } };
+const deviceKey = "dc_reader_device_v1";
+const deviceId = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+
+async function devices(client: SupabaseClient<Database>, args: ReaderArgs) {
+  const { data, error } = await (client as unknown as SupabaseClient<ReaderDatabase>).rpc("reader_devices", args);
+  if (error || !data || typeof data !== "object" || Array.isArray(data)) throw new Error("Check reader devices again.");
+  return data;
+}
+
+export async function manageReaderDevices(client: SupabaseClient<Database>, childId: string,
+  action: Exclude<Action, "bind">, removeId?: string): Promise<ReaderDevice[]> {
+  const token = sessionStorage.getItem("dc_guardian_session_token");
+  if (!token || (action === "remove" && (!removeId || !deviceId.test(removeId)))) throw new Error("Unlock Family Hub again.");
+  let key = localStorage.getItem(deviceKey);
+  if (!key || !deviceId.test(key)) {
+    key = crypto.randomUUID();
+    localStorage.setItem(deviceKey, key);
+  }
+  const result = await devices(client, { p_child_profile_id: childId, p_device_key: key,
+    p_action: action, p_guardian_session_token: token, p_remove_id: removeId });
+  const list = result.devices;
+  if (!Array.isArray(list) || list.length > 3) throw new Error("Invalid reader device list.");
+  const slots = new Set<number>();
+  const ids = new Set<string>();
+  return list.map(item => {
+    if (!item || typeof item !== "object" || Array.isArray(item) ||
+      typeof item.id !== "string" || !deviceId.test(item.id) || ids.has(item.id) ||
+      typeof item.slot !== "number" || ![1,2,3].includes(item.slot) || slots.has(item.slot) ||
+      typeof item.current !== "boolean" || typeof item.registeredAt !== "string" ||
+      !Number.isFinite(Date.parse(item.registeredAt))) throw new Error("Invalid reader device.");
+    ids.add(item.id);
+    slots.add(item.slot);
+    return { id: item.id, slot: item.slot, registeredAt: item.registeredAt, current: item.current };
+  });
+}
+
 export async function getDigitalBook(client: SupabaseClient<Database>, childId: string, bookId: string) {
-  const { data, error } = await client.rpc("get_digital_book", { p_child_profile_id: childId, p_book_id: bookId });
-  if (error) throw error;
-  return parseDigitalBook(data, bookId);
+  async function check() {
+    const { data, error } = await client.rpc("get_digital_book", { p_child_profile_id: childId, p_book_id: bookId });
+    if (error) throw error;
+    const book = parseDigitalBook(data, bookId);
+    if (book.availability === "ready" && (data as Record<string, unknown>).reader_registered !== true) {
+      throw new Error("Reader registration is unavailable.");
+    }
+    return book;
+  }
+  const book = await check();
+  if (book.availability !== "device_required") return book;
+  const key = localStorage.getItem(deviceKey);
+  if (!key || !deviceId.test(key)) return book;
+  const result = await devices(client, { p_child_profile_id: childId, p_device_key: key, p_action: "bind" });
+  return result.bound === true ? check() : book;
 }
 
 export async function downloadDigitalPage(client: SupabaseClient<Database>, childId: string, bookId: string, book: ReadyDigitalBook, pageNumber: number) {
@@ -41,12 +95,16 @@ export async function downloadDigitalPage(client: SupabaseClient<Database>, chil
   const current = await getDigitalBook(client, childId, bookId);
   if (current.availability !== "ready" || current.revision !== book.revision
     || current.pages[pageNumber - 1]?.path !== book.pages[pageNumber - 1].path) throw new Error("Reopen the book to check its availability.");
-  const { data, error } = await client.storage.from("dc-digital-books").download(current.pages[pageNumber - 1].path);
+  const { data, error, response } = await client.functions.invoke<Blob>("reader-page", {
+    body: { childId, bookId, revision: current.revision, page: pageNumber }
+  });
   if (error) throw error;
-  if (!data || data.size === 0 || data.size > 20971520 || !["image/png", "image/jpeg", "image/webp"].includes(data.type)) {
+  const type = response?.headers.get("X-Reader-Type");
+  if (!(data instanceof Blob) || data.type !== "application/octet-stream" || !data.size ||
+    data.size > 20971520 || !type || !["image/png", "image/jpeg", "image/webp"].includes(type)) {
     throw new Error("This book page could not be opened.");
   }
-  return data;
+  return data.slice(0, data.size, type);
 }
 
 export async function saveDigitalBookPosition(client: SupabaseClient<Database>, childId: string, bookId: string, revision: string, pageNumber: number) {

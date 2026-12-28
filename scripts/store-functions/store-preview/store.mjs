@@ -109,6 +109,9 @@ export function priceCart(cart, shippingConfig) {
   const monthlyCents = cart.items.filter(item => item.interval)
     .reduce((total, item) => total + item.unitCents, 0);
   const knownShippingCents = shipping.components.reduce((total, item) => total + (item.cents ?? 0), 0);
+  if (!Number.isSafeInteger(merchandiseCents + monthlyCents + knownShippingCents)) {
+    throw new Error('The cart total is too large. Check the church coverage and quantities.');
+  }
   return { shipping, merchandiseCents, monthlyCents, knownShippingCents };
 }
 

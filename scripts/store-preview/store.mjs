@@ -1,10 +1,7 @@
 import { churchTotal } from './church.mjs';
-let coveredKids = 0;
-function cartLine([sku,quantity]) {
-  return sku === 'CLUB-MINISTRY' ? {sku,quantity,coveredKids} : {sku,quantity};
-}
+import { planSelection } from './plan-selection.mjs';
 import { mountNmiHostedFields } from './nmi-hosted-fields.mjs';
-import { bookShippingMethods, countBookItems, giftBoxShippingMethods, quoteShipping } from './shipping.mjs';
+import { countBookItems, giftBoxShippingMethods, quoteShipping } from './shipping.mjs';
 
 const select = id => document.getElementById(id);
 const endpoint = '/api/store-preview';
@@ -17,6 +14,8 @@ let policy;
 let payment;
 let mountPaymentComponent;
 let sandboxWidget;
+let reviewSequence = 0;
+let coveredKids = 0;
 let checkoutNeedsReview = false;
 let cart = new Map();
 let currentRequestId;
@@ -27,6 +26,19 @@ let canReplacePriorityAttempt = false;
 let reviewing = false;
 let saving = false;
 let receipt = null;
+
+function cartLine([sku, quantity]) {
+  return sku === 'CLUB-MINISTRY' ? { sku, quantity, coveredKids } : { sku, quantity };
+}
+
+function checkoutPayload() {
+  return {
+    requestId: currentRequestId,
+    items: [...cart].map(cartLine),
+    shippingMethod,
+    ...(cart.has('GIFT-BOX') && { giftBoxShippingMethod }),
+  };
+}
 
 function element(tag, text, attributes = {}) {
   const node = document.createElement(tag);
@@ -96,10 +108,16 @@ function renderCatalog() {
   }
 }
 
-function addProduct(product) {
+function addProduct(product, kids) {
   if (saving || checkoutNeedsReview || priorPriorityAttempt) return;
+  if (receipt) {
+    cart.clear();
+    coveredKids = 0;
+    shippingMethod = giftBoxShippingMethod = 'standard';
+    select('payment-token').value = '';
+  }
   const quantity = cart.get(product.sku) ?? 0;
-  if (quantity >= (product.interval ? 1 : 20)) {
+  if (quantity >= (product.interval ? 1 : 20) && kids === undefined) {
     select('cart-status').textContent = `${optionName(product)} is already at its test-order limit.`;
     return;
   }
@@ -108,8 +126,8 @@ function addProduct(product) {
       if (products.get(sku).interval) cart.delete(sku);
     }
   }
-  if (product.interval) coveredKids = 0;
-  cart.set(product.sku, quantity + 1);
+  if (product.interval) coveredKids = kids ?? 0;
+  cart.set(product.sku, product.interval ? 1 : quantity + 1);
   updateCart(`${optionName(product)} added.`);
 }
 
@@ -156,6 +174,7 @@ function renderCart(message = '') {
   select('cart-status').textContent = message;
 
   if (cart.size === 0) {
+    clearSandboxFields();
     items.append(element('p', 'Your cart is empty.'));
     return;
   }
@@ -169,11 +188,12 @@ function renderCart(message = '') {
     const product = products.get(sku);
     const title = optionName(product);
     const line = element('li', null, { class: 'store-cart-line' });
+    if (product.interval) line.classList.add('store-plan-line');
     line.append(element('span', product.terms ? title + '. ' + product.terms : title));
     if (sku === 'CLUB-MINISTRY') {
       if (!reviewing && !receipt && !priorPriorityAttempt) {
         const label = element('label','Kids covered by the church ');
-        const input = element('input',null,{type:'number',min:'0',step:'1',value:coveredKids,required:''});
+        const input = element('input',null,{type:'number',min:'0',step:'1',value:coveredKids,required:'',inputmode:'numeric'});
         input.addEventListener('change', () => {
           try {
             churchTotal([...products.values()],input.valueAsNumber);
@@ -219,6 +239,10 @@ function renderCart(message = '') {
   items.append(lines);
   if (priorPriorityAttempt) return;
 
+  if (receipt) {
+    merchandise = receipt.totals.merchandiseCents;
+    monthly = receipt.totals.monthlyCents;
+  }
   const breakdown = element('ul', null, { class: 'store-totals' });
   if (merchandise) addTotal('Merchandise', money(merchandise));
   if (monthly) addTotal('Monthly membership', `${money(monthly)} / month`);
@@ -241,6 +265,15 @@ function renderCart(message = '') {
       addTotal('One-time subtotal', money(merchandise + shipping.handlingAndShippingCents));
     }
   }
+  const initial = merchandise + monthly + (shipping.handlingAndShippingCents ?? 0);
+  const validTotal = Number.isSafeInteger(initial);
+  if (shipping.status !== 'pending_approval' && validTotal) {
+    addTotal('First test payment', money(initial));
+  }
+  if (!validTotal) {
+    select('review').disabled = true;
+    select('cart-status').textContent = 'Check the number of kids and the quantities in your cart.';
+  }
   totals.append(breakdown);
 
   const policySummary = select('checkout-policy');
@@ -249,7 +282,7 @@ function renderCart(message = '') {
     policySummary.append(element('p', `${component.method} · ${component.cents === null ? 'Pending approval' : money(component.cents)}`));
   }
   policySummary.append(element('p', policy.returns, { class: 'store-policy-text' }));
-  updateSandboxFields(shipping);
+  void updateSandboxFields(shipping, merchandise, monthly);
   if (!select('synthetic-payment').hidden) {
     policySummary.append(element('a', 'Store policies', { href: './policy.html' }));
   }
@@ -266,18 +299,19 @@ function sandboxReviewMessage() {
   return `This sandbox test needs review. Keep this checkout ID${reference} for review before resubmitting.`;
 }
 
-function updateSandboxFields(shipping) {
+function clearSandboxFields() {
+  reviewSequence++;
+  sandboxWidget?.destroy();
+  sandboxWidget = undefined;
+}
+
+async function updateSandboxFields(shipping, merchandise, monthly) {
+  clearSandboxFields();
   const sandbox = checkoutNeedsReview || ['sandbox', 'sandbox_unavailable'].includes(payment?.mode);
   select('sandbox-payment').hidden = !sandbox;
   select('save-synthetic').hidden = sandbox;
   if (!sandbox) return;
 
-  const ready = reviewing && !checkoutNeedsReview && shipping.status !== 'pending_approval'
-    && payment.mode === 'sandbox' && mountPaymentComponent;
-  if (!ready) {
-    sandboxWidget?.destroy();
-    sandboxWidget = undefined;
-  }
   if (!reviewing) return;
 
   const status = select('sandbox-payment-status');
@@ -289,15 +323,31 @@ function updateSandboxFields(shipping) {
     status.textContent = 'Shipping and handling must be configured before this sandbox test can run.';
   } else if (!mountPaymentComponent) {
     status.textContent = 'Sandbox hosted fields could not load. Reload the page before continuing.';
-  } else if (!sandboxWidget) {
-    status.textContent = 'Sandbox only. Enter approved test card details. No actual payment or fulfillment occurs.';
+  } else {
+    const sequence = reviewSequence;
+    currentRequestId ??= crypto.randomUUID();
+    status.textContent = 'Checking test prices and shipping…';
     try {
+      const response = await fetch(endpoint, {
+        method: 'POST', redirect: 'error', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(checkoutPayload()),
+      });
+      const { order, sandboxReview } = await response.json();
+      if (sequence !== reviewSequence) return;
+      if (!response.ok || !sandboxReview || order?.id !== 'SANDBOX-' + currentRequestId ||
+          order.totals.merchandiseCents !== merchandise || order.totals.monthlyCents !== monthly ||
+          order.shipping.status !== shipping.status ||
+          order.shipping.handlingAndShippingCents !== shipping.handlingAndShippingCents) {
+        status.textContent = 'The test quote could not be verified. Reload and review your cart.';
+        return;
+      }
+      status.textContent = 'Sandbox only. Enter approved test card details. No actual payment or fulfillment occurs.';
       sandboxWidget = mountNmiHostedFields({
         container: select('sandbox-fields'), payment, mountPaymentComponent,
-        submitToken: token => submitCheckout(token, true),
+        submitToken: token => sequence === reviewSequence ? submitCheckout(token, true, sandboxReview) : { state: 'unknown' },
       });
     } catch {
-      status.textContent = 'Sandbox hosted fields could not load. Reload the page before continuing.';
+      if (sequence === reviewSequence) status.textContent = 'Sandbox checkout could not load. Reload the page before continuing.';
     }
   }
 }
@@ -335,6 +385,7 @@ select('edit-cart').addEventListener('click', () => {
 select('start-over').addEventListener('click', () => {
   cart.clear();
   coveredKids = 0;
+  select('payment-token').value = '';
   updateCart('Ready for another test checkout.');
   document.querySelector('.store-option button').focus();
 });
@@ -352,10 +403,7 @@ select('check-priority-attempt').addEventListener('click', async event => {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({
-        requestId: currentRequestId,
-        items: [...cart].map(cartLine),
-        shippingMethod,
-        ...(cart.has('GIFT-BOX') && { giftBoxShippingMethod }),
+        ...checkoutPayload(),
         priorPriorityMode: checkoutNeedsReview ? 'sandbox' : 'synthetic',
       }),
     });
@@ -395,7 +443,7 @@ select('checkout').addEventListener('submit', event => {
   if (payment?.mode === 'synthetic') void submitCheckout(select('payment-token').value, false);
 });
 
-async function submitCheckout(paymentToken, sandbox) {
+async function submitCheckout(paymentToken, sandbox, sandboxReview) {
   if (saving || checkoutNeedsReview || priorPriorityAttempt || !reviewing || cart.size === 0) return { state: 'unknown' };
   saving = true;
   currentRequestId ??= crypto.randomUUID();
@@ -413,13 +461,11 @@ async function submitCheckout(paymentToken, sandbox) {
   select('cart-status').textContent = sandbox ? 'Submitting sandbox test…' : 'Saving synthetic order…';
   try {
     const response = await fetch(endpoint, {
-      method: 'POST',
+      method: 'POST', redirect: 'error',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({
-        requestId: currentRequestId,
-        items: [...cart].map(cartLine),
-        shippingMethod,
-        ...(cart.has('GIFT-BOX') && { giftBoxShippingMethod }),
+        ...checkoutPayload(),
+        ...(sandbox && { sandboxReview }),
         ...(paymentToken ? { paymentToken } : {}),
       }),
     });
@@ -431,12 +477,13 @@ async function submitCheckout(paymentToken, sandbox) {
         saveCart();
       }
       if (sandbox && result.code === 'test_payment_declined') {
-        select('cart-status').textContent = result.error;
+        renderCart(result.error);
         return { state: 'declined' };
       }
       throw new Error(result.error);
     }
-    if (sandbox && result.order?.status !== 'sandbox_confirmed') {
+    if (sandbox && (result.order?.status !== 'sandbox_confirmed' ||
+        result.order.id !== 'SANDBOX-' + currentRequestId || result.order.payment?.mode !== 'sandbox')) {
       throw new Error('The sandbox test result could not be confirmed.');
     }
     receipt = result.order;
@@ -452,6 +499,7 @@ async function submitCheckout(paymentToken, sandbox) {
       select('receipt-payment').textContent = quoteComplete
         ? `Test amount ${total}.`
         : `Test subtotal ${total}. Shipping and handling pending.`;
+      if (sandbox) select('receipt-payment').textContent += ` Sandbox transaction ${receipt.payment.reference}.`;
     }
     select('receipt-subscription').hidden = !receipt.subscription;
     if (receipt.subscription) {
@@ -459,6 +507,7 @@ async function submitCheckout(paymentToken, sandbox) {
       const billingLabel = sandbox ? 'Next sandbox billing date' : 'Next simulated billing date';
       select('receipt-subscription').textContent =
         `Test subscription ${money(monthlyCents)} per month. ${billingLabel} ${nextBillingDate}. Club access disabled.`;
+      if (sandbox) select('receipt-subscription').textContent += ` Sandbox subscription ${receipt.subscription.id}.`;
     }
     select('receipt-policy').textContent = receipt.returnsPolicy ?? '';
     select('receipt-policy').hidden = !receipt.returnsPolicy;
@@ -495,8 +544,8 @@ try {
     } catch { /* The checkout displays a hosted-fields error. */ }
   }
   select('book-shipping').append(
-    element('option', `${bookShippingMethods.standard} · ${money(policy.shipping.bookStandardPerBookCents)} per book`, { value: 'standard' }),
-    element('option', `${bookShippingMethods.priority} · ${money(policy.shipping.bookPriorityPerBookCents)} for one book`, { value: 'priority' }),
+    element('option', `Standard · ${money(policy.shipping.bookStandardPerBookCents)} per book`, { value: 'standard' }),
+    element('option', `Priority · ${money(policy.shipping.bookPriorityPerBookCents)} for one book`, { value: 'priority' }),
   );
   for (const [value, label] of Object.entries(giftBoxShippingMethods)) {
     const rate = policy.shipping.giftBoxPerBoxCents[value];
@@ -547,10 +596,22 @@ try {
     }
   } catch { /* Ignore unavailable or invalid saved cart data. */ }
   renderCatalog();
-  renderCart();
+  const url = new URL(location.href);
+  const selection = planSelection(url.searchParams, products);
+  if (url.searchParams.has('plan')) {
+    url.searchParams.delete('plan');
+    url.searchParams.delete('coveredKids');
+    history.replaceState(null, '', url);
+  }
+  if (selection && !currentRequestId && !checkoutNeedsReview && !priorPriorityAttempt) {
+    addProduct(selection.product, selection.coveredKids);
+  } else {
+    renderCart(selection ? 'Finish reviewing your saved checkout before changing plans.' : '');
+  }
   select('load-status').hidden = true;
   select('store-layout').hidden = false;
-  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  if (selection) select('cart').scrollIntoView();
+  else if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 } catch {
   select('load-status').textContent = 'Store preview unavailable.';
 }

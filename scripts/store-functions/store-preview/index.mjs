@@ -1,4 +1,5 @@
 import { getDeployStore, getStore } from '@netlify/blobs';
+import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
 import { openSandboxLedger } from './local-sandbox-ledger.mjs';
 import { createPreviewNmiGateway, isNmiToken, previewPaymentGate } from './nmi.mjs';
@@ -9,6 +10,12 @@ import { readPriorPriorityAttempt, recordGatedCheckout, recordTestPayment } from
 const responseHeaders = { 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow' };
 const json = (body, status = 200) => Response.json(body, { status, headers: responseHeaders });
 const env = key => globalThis.Netlify?.env.get(key);
+
+// A change detector for the reviewed sandbox cart, never an authorization
+// credential. Rebuild every line and shipping rate from server data on submit.
+function sandboxReviewId({ id, items, totals, shipping, currency }) {
+  return createHash('sha256').update(JSON.stringify({ id, items, totals, shipping, currency })).digest('hex');
+}
 
 export async function handleStorePreview(request, { deployContext, openStore, policy, simulate, sendFixture }) {
   if (deployContext !== 'deploy-preview' && deployContext !== 'dev') {
@@ -32,8 +39,13 @@ export async function handleStorePreview(request, { deployContext, openStore, po
 
   let cart;
   let paymentToken;
+  let reviewId;
   try {
-    const { paymentToken: token, priorPriorityMode, ...cartPayload } = JSON.parse(payload);
+    const { paymentToken: token, priorPriorityMode, sandboxReview, ...cartPayload } = JSON.parse(payload);
+    if (sandboxReview !== undefined && (!gateway || token === undefined || typeof sandboxReview !== 'string')) {
+      return json({ error: 'Invalid sandbox review.' }, 400);
+    }
+    reviewId = sandboxReview;
     if (priorPriorityMode !== undefined) {
       if (!['sandbox', 'synthetic'].includes(priorPriorityMode) || token !== undefined || cartPayload.shippingMethod !== 'priority') {
         return json({ error: 'Invalid saved priority checkout lookup.' }, 400);
@@ -72,13 +84,22 @@ export async function handleStorePreview(request, { deployContext, openStore, po
     }
   }
 
+  let draft;
   try {
-    const draft = makeOrder(cart, policy);
+    draft = makeOrder(cart, policy);
+  } catch {
+    return json({ error: 'Check the cart quantities and shipping choices.' }, 400);
+  }
+  try {
     if (gateway) {
       draft.id = draft.id.replace(/^TEST-/, 'SANDBOX-');
-      if (paymentToken === undefined) return json({ order: draft });
+      const sandboxReview = sandboxReviewId(draft);
+      if (paymentToken === undefined) return json({ order: draft, sandboxReview });
       if (draft.shipping.status === 'pending_approval') {
         return json({ code: 'sandbox_shipping_unset', error: 'Configure test shipping and handling before submitting this sandbox checkout.' }, 422);
+      }
+      if (reviewId !== sandboxReview) {
+        return json({ code: 'sandbox_review_required', error: 'Review the latest prices and shipping before this sandbox test.' }, 409);
       }
     }
     const store = openStore(payment.mode);

@@ -9,6 +9,7 @@ import { registerCurrentInstallation } from "./lib/installations";
 import { childProfileInput, householdInput, createOnboardingAttempt } from "./lib/onboarding";
 import { readChildDashboard, type ChildSnapshot } from "./lib/childDashboard";
 import { PasswordField } from "./components/PasswordField";
+import { rememberPlan } from "./lib/planChoice";
 import { PaidMembershipTiers } from "./components/PaidMembershipTiers";
 import { familyControlLabel, familyRoleLabel, familyRoleLower, type FamilyRelationship } from "./lib/familyDisplay";
 import { parseAdventureEntry } from "./lib/adventureEntry";
@@ -1420,6 +1421,7 @@ export default function App() {
     const { data: listener } = supabase.auth.onAuthStateChange((event, nextSession) => {
       if (disposed) return;
       eventVersion += 1;
+      if (event === "SIGNED_OUT") rememberPlan(null);
       if (event === "PASSWORD_RECOVERY") setPasswordRecovery(true);
       acceptSession(nextSession, event);
     });
@@ -1643,6 +1645,7 @@ export default function App() {
       <GuardianPinSetup
         key={household.id+":"+session.user.id}
         householdId={household.id}
+        relationship={session.user.user_metadata?.family_relationship}
         onComplete={() => setGuardianPinConfigured(true)}
       />
       </Suspense>

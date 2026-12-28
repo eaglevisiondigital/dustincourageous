@@ -32,11 +32,10 @@ const policyPage = path.join(output, 'store-preview', 'policy.html');
 const policyText = returnsPolicy.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const policyTemplate = fs.readFileSync(policyPage, 'utf8');
 fs.writeFileSync(policyPage, policyTemplate.replace('<!-- Returns policy is inserted by the preview build. -->', () => policyText));
-fs.copyFileSync(path.join(__dirname, 'store-functions', 'store-preview', 'shipping.mjs'),
-  path.join(output, 'store-preview', 'shipping.mjs'));
-
-fs.copyFileSync(path.join(__dirname, 'store-functions/store-preview/church.mjs'),
-  path.join(output, 'store-preview', 'church.mjs'));
+for (const moduleName of ['shipping.mjs', 'church.mjs', 'plan-selection.mjs']) {
+  fs.copyFileSync(path.join(__dirname, 'store-functions', 'store-preview', moduleName),
+    path.join(output, 'store-preview', moduleName));
+}
 const commit = process.env.COMMIT_REF ?? execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim();
 fs.writeFileSync(path.join(output, 'store-preview', 'revision.json'), JSON.stringify({ commit }));
 

@@ -111,6 +111,12 @@ Deno.serve(async (req: Request) => {
     return json({ error: itemError.message }, 500, origin);
   }
 
+  // This one-time adapter cannot collect a recurring Club charge.
+  if (items?.some(item => item.sku_snapshot?.startsWith("CLUB-"))) {
+    return json({ error: "Choose a Club plan separately in Membership & Settings.",
+      code: "recurring_checkout_required" }, 409, origin);
+  }
+
   const provider = (Deno.env.get("DC_COMMERCE_PROVIDER") ?? "").toLowerCase();
   const adapterUrl = Deno.env.get("DC_COMMERCE_CHECKOUT_ADAPTER_URL");
   const adapterSecret = Deno.env.get("DC_COMMERCE_CHECKOUT_ADAPTER_SECRET");
@@ -160,8 +166,8 @@ Deno.serve(async (req: Request) => {
     },
     items: items ?? [],
     return_urls: {
-      success: (allowedOrigin(origin) ? origin : "https://dustincourageous.com") + "/?checkout=success",
-      cancel: (allowedOrigin(origin) ? origin : "https://dustincourageous.com") + "/?checkout=canceled",
+      success: (allowedOrigin(origin) ? origin : "https://dustincourageous.com") + "/club/?checkout=success",
+      cancel: (allowedOrigin(origin) ? origin : "https://dustincourageous.com") + "/club/?checkout=canceled",
     },
   };
 

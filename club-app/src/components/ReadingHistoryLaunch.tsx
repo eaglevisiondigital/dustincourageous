@@ -30,11 +30,12 @@ export function ReadingHistoryLaunch({ childId, bookId, title, onClose }: {
   return <div ref={statusRef} tabIndex={-1} className="reading-launch-status">
     <p role={failed ? "alert" : "status"}>
       {failed ? `We could not check access to ${title}. Please try again.`
+        : book?.availability === "device_required" ? "Register this browser under Reader devices in Digital Reading Places, then try opening again."
         : book?.availability === "locked" ? `Your family's current access does not include ${title}. You can review membership access in Family Hub. Your saved place is kept.`
         : book?.availability === "unavailable" ? `${title} is not available to read right now. Your saved place is kept.`
         : `Checking access and the latest reading place for ${title}...`}
     </p>
-    {failed && <button type="button" className="secondary-button" onClick={() => setAttempt(value => value + 1)}>Try opening again</button>}
+    {(failed || book?.availability === "device_required") && <button type="button" className="secondary-button" onClick={() => setAttempt(value => value + 1)}>Try opening again</button>}
     <button type="button" className="secondary-button" onClick={onClose}>{!failed && !book ? "Cancel opening" : "Dismiss"}</button>
   </div>;
 }

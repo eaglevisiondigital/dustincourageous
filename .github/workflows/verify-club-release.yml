@@ -16,7 +16,7 @@ permissions:
   contents: read
 jobs:
   public-web:
-    if: github.event_name == 'push' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'release/adventure-club-dec31')
+    if: github.event_name == 'push' || (github.event.pull_request.head.repo.full_name == github.repository && contains(fromJSON('["release/adventure-club-dec31","codex/dec31-club-completion"]'), github.head_ref))
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     env:
@@ -33,3 +33,35 @@ jobs:
       - run: npm install --no-save --ignore-scripts --no-package-lock playwright@1.56.1
       - run: npx playwright install --with-deps chromium
       - run: node scripts/verify-club-release.mjs
+  published-coloring:
+    if: >-
+      github.event_name == 'push' ||
+      (github.event.pull_request.head.repo.full_name == github.repository &&
+       github.head_ref == 'codex/dec31-club-completion')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      # A PR validates the published base independently of its Netlify preview.
+      CLUB_RELEASE_COMMIT: ${{ github.event.pull_request.base.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-save --ignore-scripts --no-package-lock playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/verify-club-release.mjs --published
+      - name: Verify every target on the four published coloring sheets
+        run: |
+          python3 -m venv "$RUNNER_TEMP/qa"
+          "$RUNNER_TEMP/qa/bin/pip" install playwright==1.56.0 pillow numpy scipy
+          READER_COMMIT="$CLUB_RELEASE_COMMIT" "$RUNNER_TEMP/qa/bin/python" -B scripts/reader-coloring/qa.py coloring-proof \
+            --module-url https://dustincourageous.com/activities/book1/reader/engine.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: published-coloring
+          path: coloring-proof/
+          if-no-files-found: error

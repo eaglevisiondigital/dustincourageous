@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { supabase } from "../lib/supabase";
 import { readChildReadingHistory } from "../lib/childReadingHistory";
+import { ReaderDevices } from "./ReaderDevices";
 import { ReadingHistoryLaunch } from "./ReadingHistoryLaunch";
 
 export function ChildReadingHistory({ childId }: { childId: string }) {
@@ -37,6 +38,7 @@ export function ChildReadingHistory({ childId }: { childId: string }) {
   return <section ref={sectionRef} tabIndex={-1} className="child-reading-history" aria-label="Digital reading places" aria-busy={loading}>
     <h3>Digital Reading Places</h3>
     <p>The most recent saved place in up to 20 books. A saved page does not count as finishing a book. A new edition may restart at page 1.</p>
+    <ReaderDevices childId={childId} />
     {loading ? <p role="status">Loading reading places...</p> : error ? <>
       <p role="alert">Reading places could not be loaded.</p>
       <button className="secondary-button" onClick={() => void load()}>Try Again</button>

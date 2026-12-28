@@ -3,7 +3,7 @@ import { chromium } from 'playwright';
 import tiers from '../shared/club-membership-tiers.json' with { type: 'json' };
 
 // Public pages only. No accounts, posted forms or payment requests.
-const production = process.env.GITHUB_EVENT_NAME === 'push';
+const production = process.env.GITHUB_EVENT_NAME === 'push' || process.argv.includes('--published');
 const pr = process.env.CLUB_PR;
 if (!production) assert.match(pr, /^\d+$/);
 const origin = production ? 'https://dustincourageous.com' : 'https://deploy-preview-' + pr + '--dustincourageous.netlify.app';
