@@ -9,7 +9,9 @@ export default defineConfig({
     fs: {
       allow: [
         searchForWorkspaceRoot(process.cwd()),
-        fileURLToPath(new URL("../shared/club-membership-tiers.json", import.meta.url))
+        fileURLToPath(new URL("../shared/club-membership-tiers.json", import.meta.url)),
+        fileURLToPath(new URL("../shared/returns-policy.json", import.meta.url)),
+        fileURLToPath(new URL("../scripts/store-functions/store-preview/church.mjs", import.meta.url))
       ]
     }
   }

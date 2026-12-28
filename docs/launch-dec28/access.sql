@@ -22,6 +22,7 @@ create table private.kings_kids_codes (
   code_hash bytea primary key check(octet_length(code_hash)=32),
   id uuid unique not null default gen_random_uuid(),
   household_id uuid unique references public.households(id) on delete set null,
+  redeemed_by uuid unique references auth.users(id) on delete set null,
   redeemed_at timestamptz,
   check(household_id is null or redeemed_at is not null)
 );
@@ -122,9 +123,18 @@ begin
   perform 1 from public.households where id=p_household_id and status='active' for no key update;
   if not found or private.guardian_unlock_session_valid(p_household_id,p_guardian_session_token) is not true
   then raise exception 'Unlock Family Hub' using errcode='42501'; end if;
-  -- Serialize household requests before checking prior redemption or claiming a code.
-  if exists(select 1 from private.kings_kids_codes where household_id=p_household_id)
-  then return 'lifetime'; end if;
+  -- One lifetime redemption per buyer and household, including simultaneous attempts.
+  perform pg_advisory_xact_lock(hashtextextended('dc-kings-kids:'||buyer_id::text,0));
+  select id into grant_ref from private.kings_kids_codes where household_id=p_household_id;
+  if found then
+    if (select count(distinct entitlement_key) from public.household_entitlement_grants
+      where household_id=p_household_id and source_type='promotion' and source_id='kings-kids:'||grant_ref
+        and starts_at<=now() and ends_at is null and entitlement_key in ('digital_books','full_challenge_library'))=2
+    then return 'lifetime'; end if;
+    return 'unavailable';
+  end if;
+  if exists(select 1 from private.kings_kids_codes where redeemed_by=buyer_id)
+  then return 'unavailable'; end if;
   select o.id into paid_order from private.active_reader_purchases r
     join public.orders o on o.id=r.order_id
     where r.buyer=buyer_id and r.household_id=p_household_id order by o.id limit 1 for share of o;
@@ -142,7 +152,7 @@ begin
     where p.plan_key='premium' and p.is_active;
   if coalesce(features @> array['digital_books','full_challenge_library'],false) is not true
   then return 'unavailable'; end if;
-  update private.kings_kids_codes set household_id=p_household_id,redeemed_at=clock_timestamp()
+  update private.kings_kids_codes set household_id=p_household_id,redeemed_by=buyer_id,redeemed_at=clock_timestamp()
     where code_hash=extensions.digest(upper(btrim(p_code)),'sha256') and redeemed_at is null
     returning id into grant_ref;
   if grant_ref is null then return 'invalid'; end if;

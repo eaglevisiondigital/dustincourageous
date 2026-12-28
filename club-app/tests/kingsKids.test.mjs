@@ -17,12 +17,12 @@ test("King's Kids checks current household eligibility before sending a code", a
   assert.deepEqual(client.calls[0],{name:"kings_kids",args:{p_household_id:"family",p_guardian_session_token:client.unlock}});
   assert.equal(client.calls[1].args.p_code,"SYNTHETIC");
 });
-test("King's Kids rejects a locked parent session and empty or oversized input", async t => {
+test("King's Kids rejects a locked parent session", async t => {
   const client=fixture(t,false);
   await assert.rejects(checkKingsKids(client,"family","synthetic"));
   assert.equal(client.calls.length,0);
 });
-test("King's Kids does not display unconfirmed grants or echo a provider error", async t => {
+test("King's Kids rejects invalid input, unconfirmed grants and provider errors", async t => {
   const client=fixture(t);
   for (const code of [" ", "a".repeat(257)]) assert.equal(await checkKingsKids(client,"family",code),"invalid");
   assert.equal(client.calls.length,0);

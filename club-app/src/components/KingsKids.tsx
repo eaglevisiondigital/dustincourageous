@@ -8,14 +8,16 @@ const messages: Record<KingsKidsStatus, string> = {
   invalid: "We couldn’t redeem that code. Check the code and whether it has already been used.",
   limited: "Please wait a minute before trying again.",
   lifetime: "Your family has lifetime Club access through King’s Kids. This does not cancel any separate subscription.",
-  unavailable: "Redemption is unavailable right now. Your code was not used."
+  unavailable: "We can’t verify lifetime benefits right now. Please check again before redeeming another code."
 };
 
-export function KingsKids({ householdId }: { householdId: string }) {
-  return <Redemption key={householdId} householdId={householdId} />;
+type Props = { householdId: string; onChange?: () => Promise<void> };
+
+export function KingsKids(props: Props) {
+  return <Redemption key={props.householdId} {...props} />;
 }
 
-function Redemption({ householdId }: { householdId: string }) {
+function Redemption({ householdId, onChange }: Props) {
   const [state,setState] = useState<KingsKidsStatus | "failed" | null>(null);
   const [busy,setBusy] = useState(false);
   const pending = useRef(false);
@@ -39,6 +41,7 @@ function Redemption({ householdId }: { householdId: string }) {
     {busy && <p role="status">Checking access...</p>}
     {!busy && state && <p role="status">{state === "failed" ?
       "We couldn’t confirm access. Unlock Family Hub again and check your status before retrying." : messages[state]}</p>}
+    {state === "lifetime" && onChange && <button type="button" className="secondary-button" onClick={() => void onChange()}>Refresh family benefits</button>}
     {(state === "eligible" || state === "invalid") ?
       <form onSubmit={event => { event.preventDefault(); void check(input.current?.value ?? ""); }}>
         <label>King’s Kids code

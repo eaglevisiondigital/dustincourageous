@@ -1,0 +1,11 @@
+# Reader purchase and King’s Kids TEST evidence
+
+The SQL proposal refuses to install outside an empty, isolated purchase environment. Run `access-fixture.sql`, `access.sql` and `access-test.sql` together in one native recovery session. All fixture data rolls back. Use a different empty database for the standalone reader tests.
+
+The existing server-side payment confirmation function updates an order, completes its checkout, and then marks its webhook receipt processed. The draft consumes only a matching processed `nmi_test` receipt. It checks the buyer, household, order, payment, amount, currency, checkout and single-title digital product mapping. It preserves the free tier or adds it when missing and active. It never creates a paid subscription. The reader checks purchase validity on each read. A physical product, expired or refunded order, unconfirmed receipt or membership alone cannot qualify an account for redemption.
+
+An unlocked Family Hub checks the purchasing adult's eligibility before accepting a code. A successful claim uses a private SHA-256 digest of the trimmed, uppercased code. It grants the current premium entitlements without expiry and consumes one code per buyer and household. This preserves the preview policy. Claim and grants commit together. Existing billing is unchanged. This proposal creates no customer codes, test merchant connection or live grant path.
+
+PostgreSQL 17.12 tests used the actual payment RPC and authenticated role with synthetic receipts. A separate Chromium harness joined the reader and access proposals using a local HTTP adapter and synthetic identities. Before redemption, one digital title was accessible and the second locked. A print buyer was refused. After redemption both synthetic titles opened, lifetime status survived reload, and a second buyer could not reuse the same code. The fixture validates access decisions. Real NMI TEST evidence, a designated code digest, both approved editions and a signed-in deployed walk are still required.
+
+Before wider use, review any existing purchase history and reconcile valid grants. Keep TEST codes, orders and registrations isolated. Do not copy the fixture database or its promotion grants to production.

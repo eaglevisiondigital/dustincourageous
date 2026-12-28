@@ -369,7 +369,7 @@ export function FamilySettings({
             <p className="settings-note">Access permissions are listed above. Individual content must also be published and available. Book companion activities are separate from full digital books.</p>
           </section>
 
-          <KingsKids householdId={householdId} />
+          <KingsKids householdId={householdId} onChange={load} />
           <ChurchConnection key={householdId} householdId={householdId} onChange={load} />
 
           <div className="membership-plan-grid">

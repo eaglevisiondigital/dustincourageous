@@ -53,6 +53,21 @@ jobs:
         run: python3 supabase/tests/client_http_regression.py
       - name: Verify schema unchanged after HTTP fixtures
         run: python3 supabase/recovery/run.py --supabase --port 55432 --verify-only
+      - name: Walk signup and PIN-protected Family Hub against isolated Auth
+        if: github.event_name == 'pull_request' && github.head_ref == 'codex/dec31-club-completion'
+        run: |
+          npm --prefix club-app ci --ignore-scripts
+          python3 -m venv "$RUNNER_TEMP/parent-qa"
+          "$RUNNER_TEMP/parent-qa/bin/pip" install playwright==1.56.0
+          "$RUNNER_TEMP/parent-qa/bin/python" -m playwright install --with-deps chromium
+          "$RUNNER_TEMP/parent-qa/bin/python" -B scripts/club-parent-walk.py "$RUNNER_TEMP/parent-proof" --recovery
+      - uses: actions/upload-artifact@v4
+        if: success() && github.event_name == 'pull_request' && github.head_ref == 'codex/dec31-club-completion'
+        with:
+          name: isolated-parent-walk
+          path: ${{ runner.temp }}/parent-proof/
+          if-no-files-found: error
+          retention-days: 7
       - name: Stop isolated Supabase platform
         if: always()
         run: supabase stop --workdir supabase/recovery/local --no-backup
