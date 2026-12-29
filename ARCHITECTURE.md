@@ -1,5 +1,9 @@
 # Existing architecture
 
+## December 28 preview catalog
+
+The preview build reads the Book Two paperback amount from `BOOK2-PB` and links its book card to the test cart. A server-side parser option admits preview products only in the test handler. Public order destinations and production build inputs are unchanged.
+
 ## December 28 web candidate
 
 The merged site serves the Club at /club/ and /join on dustincourageous.com. The deploy preview alone enables the test plan selection and synthetic cart. A tab-scoped selection passes a catalog SKU and optional church count into the existing test store. The server prices each line and separates monthly charges from merchandise. The isolated [Club proposals](docs/launch-dec28/README.md) add account and session registration, individually authorized book pages, digital purchase verification, lifetime access, funded church allocations and TEST payment reconciliation. No hosted platform migration or integration is implied by the draft.

@@ -2,6 +2,13 @@
 
 **Hold paid launch.** The public site is up. The four monthly plans are listings. Paid enrollment, buyer access and final content acceptance remain open. [Draft PR #17](https://github.com/eaglevisiondigital/dustincourageous/pull/17) contains the new work. Do not promote the frontend separately from the reviewed backend.
 
+## December 28 evening follow-up
+
+DT graded #17 PARTIAL and narrowed the follow-up to two items. Earlier results below describe the original review.
+
+1. **Enrollment unproven.** The local one-child cart showed $9.95 per month. With sandbox mode requested on loopback, the readiness check returned `sandbox_unavailable` with live payments off. The local checkout handler returned HTTP 503 `sandbox_configuration_missing` before any provider call. No transaction, subscription, confirmation or paid access was issued. The shared preview always uses synthetic orders. The [sandbox ledger](../../scripts/store-functions/store-preview/synthetic-payment.mjs) also keeps Club access disabled after a sandbox approval. Use a designated TEST parent, secure Eagle Vision Payments sandbox configuration and a verified event bound to the same household before checking access after a fresh sign-in. A local receipt or a manual grant cannot prove enrollment.
+2. **Catalog verified.** [Book Two](https://deploy-preview-17--dustincourageous.netlify.app/books#book2) links to its [preview paperback](https://deploy-preview-17--dustincourageous.netlify.app/store-preview/#book-two). The [hosted browser run](https://github.com/eaglevisiondigital/dustincourageous/actions/runs/52440029165/job/162220527089) at `2547323` checked $11.99, $16.99 and $24.99. Book Two alone came to $19.98 with $7.99 standard shipping. Both paperbacks came to $44.96 including $15.98 shipping. Both synthetic orders returned 201 and replayed with 200, with $0 charged. All 71 local root tests passed. Production checkout and distribution were unchanged.
+
 ## First review | PR #16
 
 **PASS for the stated public access and listing scope.** [PR #16](https://github.com/eaglevisiondigital/dustincourageous/pull/16) was already merged at 2026-12-22 22:29:56 UTC. GitHub returned zero formal PR reviews. This engineering grade does not represent a recorded DT decision. No additional merge was performed.
