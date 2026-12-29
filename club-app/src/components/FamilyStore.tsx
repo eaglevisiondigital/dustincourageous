@@ -188,6 +188,8 @@ export function FamilyStore({ householdId }: { householdId: string }) {
         .from("products")
         .select("id,product_key,name,product_type,description,base_price_cents,member_price_cents,currency,image_asset_key,track_inventory,inventory_quantity,allow_backorder,is_featured,product_variants(id,name,price_delta_cents,member_price_delta_cents,inventory_quantity,attributes,is_active)")
         .eq("status", "active")
+        // Subscriptions must never enter the one-time catalog, even after publication.
+        .or("sku.is.null,sku.not.like.CLUB-*")
         .order("is_featured", { ascending: false })
         .order("created_at", { ascending: true }),
       supabase
@@ -418,7 +420,7 @@ export function FamilyStore({ householdId }: { householdId: string }) {
 
       <section className="settings-card">
         <h2>Adventure Club memberships</h2>
-        <PaidMembershipTiers />
+        <PaidMembershipTiers familyHub />
       </section>
       {message && <div className="form-message" role="alert">{message}</div>}
 

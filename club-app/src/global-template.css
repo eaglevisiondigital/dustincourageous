@@ -142,3 +142,55 @@
     max-inline-size:calc(100% - var(--dc-hero-sign-clearance));
   }
 }
+
+/* Keep the same Family Hub palette and approved art throughout account setup. */
+:is(.loading-screen, .setup-page, .auth-panel) {
+  --muted: #d3dfef;
+  background: radial-gradient(circle at 70% 5%, #0751a1, transparent 38%), #06152f;
+  color: #fff;
+}
+.auth-layout .auth-story {
+  background: #07172f url('/assets/approved-ui/home-hero-art.webp') center top / 100% auto no-repeat;
+  align-items: flex-end;
+}
+.auth-story .story-overlay { background: linear-gradient(0deg, #06152f 25%, #06152fdd 55%, transparent 90%); }
+.auth-story .story-content { padding-top: clamp(130px, 21vw, 345px); }
+:is(.setup-page, .auth-panel) :is(.auth-card, .setup-card, .settings-card, .membership-plan-card) {
+  min-width: 0;
+  background: linear-gradient(130deg, #103c78, #081c3c 75%);
+  border: 1px solid #306da6;
+  color: #fff;
+}
+:is(.setup-page, .auth-panel) :is(input, select) { background: #081a34; color: #fff; border-color: #477db8; }
+:is(.setup-page, .auth-panel) :is(input, select):focus { outline: 2px solid #ffdc58; outline-offset: 2px; }
+:is(.auth-layout, .setup-page) :is(.privacy-note, .membership-plan-card p, .settings-note, .optional, .text-button) { color: #d3dfef; }
+:is(.auth-layout, .setup-page) :is(.brand span, .eyebrow.red) { color: #ffdc58; }
+:is(.auth-layout, .setup-page) .brand img { object-fit: contain; }
+.membership-plan-card .secondary-button { background: #0b2b53; border: 1px solid #477db8; }
+.membership-plan-card .secondary-button[aria-pressed="true"] {
+  border-color: #ffdc58;
+  background: linear-gradient(#0875c8, #0a3165);
+  box-shadow: 0 0 0 2px #ffdc58;
+}
+.membership-plan-grid ~ .settings-card[role="status"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-block: 16px;
+}
+.membership-plan-grid ~ .settings-card[role="status"] p { margin: 0; }
+@media (max-width: 760px) {
+  .dc-approved-skin .app-header .kid-subnav { flex-wrap: nowrap; }
+  .dc-approved-skin .app-header .kid-subnav-button { flex: 1 0 96px; width: auto; }
+}
+@media (max-width: 600px) {
+  .dc-approved-skin .app-header { grid-template-columns: minmax(0,1fr); }
+  .dc-approved-skin .app-header .brand { justify-self: center; }
+  .dc-approved-skin .app-header .header-actions { grid-area: 2 / 1; justify-content: center; flex-wrap: wrap; }
+  .dc-approved-skin .app-header .kid-subnav { grid-area: 3 / 1; }
+  .dc-approved-skin .app-header .mode { color: #fff; }
+  .auth-layout .auth-panel, .setup-page { padding: 16px; grid-template-columns: minmax(0,1fr); }
+  .auth-layout .auth-card, .setup-page .setup-card { padding: 20px; }
+  .auth-panel .settings-card, .auth-panel .membership-plan-card { padding: 14px; }
+}

@@ -3,7 +3,7 @@ import { chromium } from 'playwright';
 import tiers from '../shared/club-membership-tiers.json' with { type: 'json' };
 
 // Public pages only. No accounts, posted forms or payment requests.
-const production = process.env.GITHUB_EVENT_NAME === 'push';
+const production = process.env.GITHUB_EVENT_NAME === 'push' || process.argv.includes('--published');
 const pr = process.env.CLUB_PR;
 if (!production) assert.match(pr, /^\d+$/);
 const origin = production ? 'https://dustincourageous.com' : 'https://deploy-preview-' + pr + '--dustincourageous.netlify.app';
@@ -44,7 +44,15 @@ try {
           assert.match(row,/Family Hub/);
         }
         assert.doesNotMatch(await page.locator('body').innerText(), /\$9\.99\b|\$49(?!\.99)|\$29(?!\.99)/);
-        console.log('Four monthly prices and Family Hub terms verified',width,path);
+        console.log('Four monthly prices and Family Hub terms verified',width,path,
+          tiers.map(tier => '$' + (tier.cents / 100).toFixed(2)).join(' '));
+        const closed = /Paid enrollment hasn[’']t opened yet/.test(await page.locator('body').innerText());
+        console.log('Paid enrollment closed notice',width,path,closed);
+        if (path === '/join') {
+          const choices = await group.getByRole('button', { name: /^Choose / }).count();
+          console.log('Plan selectors',width,path,choices);
+          if (!production && process.env.GITHUB_HEAD_REF === 'codex/dec31-club-completion') assert.equal(choices,4);
+        }
       }
       if (path === '/books') assert.match(await page.locator('#e-reader').textContent(),/3 devices per account/);
       if (path === '/join') {

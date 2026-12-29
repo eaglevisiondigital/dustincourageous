@@ -46,7 +46,7 @@ const errors = [];
 page.on('pageerror', error => errors.push(error.message));
 const expectedReturnsPolicy = 'All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.';
 const expected = {
-  'BOOK1-PB': [1699, 0], 'BOOK1-HC': [2499, 0], 'GIFT-BOX': [6999, 0],
+  'BOOK1-PB': [1699, 0], 'BOOK1-HC': [2499, 0], 'BOOK2-PB': [1199, 0], 'GIFT-BOX': [6999, 0],
   'CLUB-CHILD': [0, 995], 'CLUB-FAMILY': [0, 1999], 'CLUB-FAMILY-7': [0, 2999], 'CLUB-MINISTRY': [0, 4999],
   'SHIRT-KIDS': [1999, 0], 'SHIRT-ADULT': [2500, 0],
 };
@@ -62,6 +62,11 @@ for (const [sku, [merchandiseCents, monthlyCents]] of Object.entries(expected)) 
   await option.getByRole('button', { name: /Add/ }).click();
   assert.equal(await page.locator('#cart-count').textContent(), '1');
   const group = option.locator('xpath=ancestor::article');
+  if (sku === 'BOOK2-PB') {
+    assert.equal(await group.getAttribute('id'), 'book-two');
+    assert.match(await group.innerText(), /Little Kids Can Do BIG Things Miracle/);
+    assert.equal(await group.locator('img').getAttribute('src'), '/assets/images/book2-front.jpeg');
+  }
   if (sku === 'GIFT-BOX') {
     const contents = await group.innerText();
     assert.match(contents, /Signed hardcover Book One, personally signed by Dave Fowler/);
@@ -95,7 +100,7 @@ for (const [sku, [merchandiseCents, monthlyCents]] of Object.entries(expected)) 
   assert.equal(order.synthetic, true);
   assert.equal(order.status, 'payment_gated');
   assert.equal(order.fulfillment, 'disabled');
-  const shippingCents = { 'BOOK1-HC': 1499, 'BOOK1-PB': 799, 'GIFT-BOX': 1500 }[sku] ?? null;
+  const shippingCents = { 'BOOK1-HC': 1499, 'BOOK1-PB': 799, 'BOOK2-PB': 799, 'GIFT-BOX': 1500 }[sku] ?? null;
   assert.equal(order.shipping.status, shippingCents ? 'configured' : merchandiseCents ? 'pending_approval' : 'not_applicable');
   assert.deepEqual(order.payment, { status: 'disabled', chargeCents: 0 });
   assert.deepEqual(order.totals, { merchandiseCents, monthlyCents });

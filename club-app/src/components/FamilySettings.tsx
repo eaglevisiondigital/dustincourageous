@@ -5,6 +5,8 @@ import { saveNotificationPreferences } from "../lib/familyActions";
 import { revokeHouseholdInvite, saveHouseholdSettings } from "../lib/householdSettings";
 import { FamilyRelationshipSettings } from "./FamilyRelationshipSettings";
 import { familyRoleLabel, familyRoleLower } from "../lib/familyDisplay";
+import { KingsKids } from "./KingsKids";
+import { ChurchConnection } from "./ChurchConnection";
 import { PaidMembershipTiers } from "./PaidMembershipTiers";
 
 type Plan = {
@@ -367,6 +369,9 @@ export function FamilySettings({
             <p className="settings-note">Access permissions are listed above. Individual content must also be published and available. Book companion activities are separate from full digital books.</p>
           </section>
 
+          <KingsKids householdId={householdId} onChange={load} />
+          <ChurchConnection key={householdId} householdId={householdId} onChange={load} />
+
           <div className="membership-plan-grid">
             {plans.filter(plan=>plan.plan_key==="free").map(plan=>(
               <article className={currentPlan?.id===plan.id?"membership-plan-card current":"membership-plan-card"} key={plan.id}>
@@ -389,7 +394,7 @@ export function FamilySettings({
           </div>
           <section className="settings-card">
             <h2>Adventure Club paid membership</h2>
-            <PaidMembershipTiers />
+            <PaidMembershipTiers familyHub />
             <p className="settings-note">Planned paid membership benefits</p>
             <ul className="membership-plan-features">
               {planFeatures.premium.map(feature=><li key={feature}>{feature}</li>)}

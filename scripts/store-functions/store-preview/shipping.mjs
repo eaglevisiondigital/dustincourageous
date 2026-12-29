@@ -29,7 +29,7 @@ export function readShippingConfig(env) {
 }
 
 export function countBookItems(items) {
-  return items.reduce((total, item) => total + (item.sku.startsWith('BOOK1-') ? item.quantity : 0), 0);
+  return items.reduce((total, item) => total + (item.sku.startsWith('BOOK1-') || item.sku === 'BOOK2-PB' ? item.quantity : 0), 0);
 }
 
 export function checkBookShippingQuantity(selection, bookQuantity) {

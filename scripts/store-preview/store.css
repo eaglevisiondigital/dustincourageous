@@ -96,6 +96,12 @@
   width: 3.2rem;
   padding: .35rem;
 }
+.store-plan-line { flex-wrap: wrap; }
+.store-plan-line > :first-child { flex-basis: 100%; }
+.store-plan-line input { width: 5rem; font: inherit; }
+.store-totals li { flex-wrap: wrap; }
+.store-totals strong { margin-left: auto; }
+.store-totals li:last-child strong { color: var(--store-gold); }
 #checkout select {
   display: block;
   max-width: 100%;
@@ -135,6 +141,7 @@
   .store-cart { position: static; }
 }
 @media (max-width: 460px) {
+  .store-header-inner, .store-header nav { gap: .5rem; flex-wrap: wrap; }
   .store-product { grid-template-columns: 1fr; }
   .store-product img { max-height: 210px; }
 }

@@ -34,7 +34,7 @@ if [ "$HEAD" = "codex/club-reader-preview" ] || [ "$BRANCH" = "codex/club-reader
    [ "$HEAD" = "codex/dustin-coloring-reader-preview" ] || [ "$BRANCH" = "codex/dustin-coloring-reader-preview" ]; then
   node scripts/build-reader-preview.mjs
 else
-  npm test && npm --prefix club-app ci --ignore-scripts && npm --prefix club-app test && npm --prefix club-app run build && node scripts/social-preview.cjs && node scripts/build-store-preview.cjs && node scripts/build-order-notify.cjs --preview && node scripts/build-club-site.cjs --preview
+  npm test && npm --prefix club-app ci --ignore-scripts && npm --prefix club-app test && VITE_CLUB_TEST_STORE=true npm --prefix club-app run build && node scripts/social-preview.cjs && node scripts/build-store-preview.cjs && node scripts/build-order-notify.cjs --preview && node scripts/build-club-site.cjs --preview
 fi
 """
   publish = "store-preview-dist"

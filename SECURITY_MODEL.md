@@ -1,5 +1,13 @@
 # Security model and verified repair
 
+## December 28 preview price and payment checks
+
+A cart cannot opt itself into preview products. The default parser rejects `BOOK2-PB` alone or mixed with other products before payment dispatch. A local sandbox approval can record transaction and subscription references, but does not bind them to a signed-in parent or grant Club access. Verify the payment against the TEST merchant and the resulting household entitlement independently.
+
+## December 28 draft safeguards
+
+[Candidate review](docs/launch-dec28/README.md) documents the test-only boundary. A browser cannot grant benefits with a URL, cart, self-pay church tag or return redirect. The reader checks a guardian's household, a maximum of three browser registrations per adult, an active Auth session, matching browser key and current edition rights on every page. Direct family storage downloads close under the proposal. Synthetic checkout is separated from NMI. Only a verified server-side event may settle a TEST term. The SQL changes are outside live migrations and require joint review with the Edge and client releases.
+
 Updated September 26, 2026. This is bounded implementation evidence, not launch certification.
 See [repair evidence](docs/audits/2026-09-26-security-repair.md) and the historical [baseline](docs/audits/2026-09-26-baseline.md).
 

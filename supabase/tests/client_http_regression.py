@@ -150,6 +150,9 @@ check(rpc('complete_child_book_adventure',{'p_child_profile_id':a['child'],'p_bo
 xp=good('/rest/v1/xp_ledger?child_profile_id=eq.'+a['child'],token=a['token'])
 rpc('complete_child_book_adventure',{'p_child_profile_id':a['child'],'p_book_id':book},a['token'])
 check(len(good('/rest/v1/xp_ledger?child_profile_id=eq.'+a['child'],token=a['token']))==len(xp) and len(xp)>0,'duplicate completion does not award duplicate XP')
+if os.getenv('CLUB_PARENT_FIXTURES')=='true':
+ from parent_content_fixture import seed
+ seed(sql,good,check,a,b,admin)
 # Password update/reset uses the same Auth update endpoint. Hosted HIBP availability
 # is separate; the local instance proves session and rejection/retry compatibility.
 code,error=req('/auth/v1/user','PUT',{'password':'x'},a['token']);check(code==422 and error.get('error_code',error.get('code'))=='weak_password','weak password change rejected cleanly')

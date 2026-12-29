@@ -1,3 +1,4 @@
+import "./reader.css";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { supabase } from "../lib/supabase";
 import { familyRoleLower } from "../lib/familyDisplay";
@@ -25,6 +26,7 @@ export function DigitalBookEntry({ childId, bookId, title, relationship }: { chi
   return <div className="digital-book-entry">
     {loading ? <p role="status">Checking digital book availability...</p>
       : error ? <p role="alert">Digital book availability could not be checked. <button className="text-button" onClick={() => void load()}>Try Again</button></p>
+      : book?.availability === "device_required" ? <p role="status">Ask your {roleLower} to open Family Hub, then choose Reader devices under Digital Reading Places. <button className="text-button" onClick={() => void load()}>Check again</button></p>
       : book?.availability === "ready" ? <button className="primary-button compact" onClick={() => setOpen(true)}>{book.page_number > 1 ? "Continue digital book" : "Open digital book"}</button>
       : <p className="muted">{book?.availability === "locked" ? `A ${roleLower} can check this family's digital book access in Family Hub.` : "The digital edition is not available yet. You can still enjoy the Book Companion below."}</p>}
     {open && book?.availability === "ready" && <DigitalBookReader childId={childId} bookId={bookId} title={title} book={book}
@@ -153,7 +155,7 @@ export function DigitalBookReader({ childId, bookId, title, book, onClose }: {
       </select> of {book.pages.length}</label>
       <button className="secondary-button" disabled={busy || page === book.pages.length} onClick={() => goToPage(page + 1)}>Next Page</button>
       <button className="text-button" aria-pressed={zoom} disabled={!image || phase === "failed"} onClick={() => setZoom(value => !value)}>{zoom ? "Fit page" : "Enlarge page"}</button>
-      <button className="text-button" aria-expanded={showText} aria-controls={pageTextId} onClick={() => setShowText(value => !value)}>{showText ? "Hide page text" : "Read page text"}</button>
+      <button className="text-button" disabled={phase !== "ready"} aria-expanded={showText && phase === "ready"} aria-controls={pageTextId} onClick={() => setShowText(value => !value)}>{showText ? "Hide page text" : "Read page text"}</button>
       <button className="text-button" type="button" aria-pressed={pageSound} onClick={togglePageSound}>
         Page Sound {pageSound ? "On" : "Off"}
       </button>
@@ -191,9 +193,9 @@ export function DigitalBookReader({ childId, bookId, title, book, onClose }: {
         onError={() => { if (image.request === version.current) setPhase("failed"); }}
       />}
     </div>
-    <section id={pageTextId} className="digital-reader-text" hidden={!showText} aria-label={`Text and description for page ${page}`}>
+    <section id={pageTextId} className="digital-reader-text" hidden={!showText || phase !== "ready"} aria-label={`Text and description for page ${page}`}>
       <h3>Page {page}: text and description</h3>
-      <p>{book.pages[page - 1].alt}</p>
+      <p>{phase === "ready" && book.pages[page - 1].alt}</p>
     </section>
     {page === book.pages.length && phase === "ready" && <p>You reached the last page. Close the book when you are ready to continue your Book Adventure.</p>}
   </ModalDialog>;

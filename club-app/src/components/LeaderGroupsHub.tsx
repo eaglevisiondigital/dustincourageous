@@ -1,5 +1,6 @@
 import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { supabase } from "../lib/supabase";
+import { ChurchCoverage } from "./ChurchCoverage";
 import { readLeaderGroup } from "../lib/leaderGroupData";
 
 type OrgMembership = {
@@ -110,7 +111,8 @@ export function LeaderGroupsHub(){
     ()=>orgMemberships.map((m)=>({membership:m,org:firstRelation(m.organizations)})).filter((x)=>x.org),
     [orgMemberships]
   );
-  const selectedMembership=orgs.find((item)=>item.org!.id===selectedOrgId)?.membership;
+  const selected=orgs.find((item)=>item.org!.id===selectedOrgId);
+  const selectedMembership=selected?.membership;
   const canManageOrg=selectedMembership?.role==="owner"||selectedMembership?.role==="admin";
 
   const loadBase=useCallback(async()=>{
@@ -386,6 +388,10 @@ export function LeaderGroupsHub(){
           </select>
         </label>
       </div>
+
+      {canManageOrg && selected?.org?.organization_type==="church" && selected.org.status==="active" && (
+        <ChurchCoverage key={selectedOrgId} churchId={selectedOrgId}/>
+      )}
 
       {canManageOrg&&(
         <section className="leader-adult-invites">

@@ -1,3 +1,4 @@
+import { validPrayer, prayerFeedback } from "../lib/prayer";
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import { supabase } from "../lib/supabase";
 
@@ -104,6 +105,7 @@ export function FamilyFaithAdmin() {
 
   async function createGuide(event:FormEvent){
     event.preventDefault();
+    if (!validPrayer(prayer)) return setMessage(prayerFeedback);
     setWorking(true);
     setMessage("");
 

@@ -2,8 +2,9 @@ import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import test from 'node:test';
 import { mountNmiHostedFields } from '../../store-preview/nmi-hosted-fields.mjs';
+import { planSelection } from './plan-selection.mjs';
 import storePreview, { handleStorePreview } from './index.mjs';
-import { readPolicy } from './store.mjs';
+import { catalog, readPolicy } from './store.mjs';
 import { createLiveNmiGateway, makeNmiPaymentRequest, readNmiActivation, simulateNmiPayment, testTokens } from './nmi.mjs';
 
 const expectedReturnsPolicy = 'All sales final except damaged, defective, or wrong item. Items that arrive damaged or defective, or the wrong item shipped, will be replaced or refunded.';
@@ -51,6 +52,63 @@ const cart = (sku, paymentToken) => ({
   ...(paymentToken === undefined ? {} : { paymentToken }),
 });
 
+test('Club links can suggest only one catalog membership and optional church coverage', () => {
+  const products = new Map(catalog.map(product => [product.sku, product]));
+  const select = query => planSelection(new URLSearchParams(query), products);
+  for (const sku of ['CLUB-CHILD', 'CLUB-FAMILY', 'CLUB-FAMILY-7', 'CLUB-MINISTRY']) {
+    assert.deepEqual(select('plan=' + sku + '&price=0&paid=true'), { product: products.get(sku), coveredKids: 0 });
+  }
+  assert.equal(select('plan=CLUB-MINISTRY&coveredKids=8').coveredKids, 8);
+  for (const query of [
+    '', 'plan=GIFT-BOX', 'plan=unknown', 'plan=CLUB-CHILD&plan=CLUB-FAMILY',
+    'plan=CLUB-FAMILY&coveredKids=3', 'plan=CLUB-MINISTRY&coveredKids=3&coveredKids=4',
+    ...['', '-1', '1.5', 'NaN', '1e6', Number.MAX_SAFE_INTEGER].map(value => 'plan=CLUB-MINISTRY&coveredKids=' + value),
+  ]) assert.equal(select(query), null);
+});
+
+test('December test carts charge shipping and merchandise once and renew only the selected plan', async t => {
+  const book = { sku: 'BOOK1-PB', quantity: 1 };
+  const second = { sku: 'BOOK2-PB', quantity: 1 };
+  const hardback = { sku: 'BOOK1-HC', quantity: 1 };
+  const boxes = { sku: 'GIFT-BOX', quantity: 2 };
+  const plan = sku => ({ sku, quantity: 1 });
+  const church = coveredKids => ({ ...plan('CLUB-MINISTRY'), coveredKids });
+  for (const [items, first, monthly = 0] of [
+    [[book], 2498],
+    [[book, second], 4496],
+    [[book, second, boxes, plan('CLUB-FAMILY')], 23493, 1999],
+    [[book, hardback], 5796],
+    [[book, hardback, boxes], 22794],
+    [[book, plan('CLUB-CHILD')], 3493, 995],
+    [[book, hardback, plan('CLUB-FAMILY')], 7795, 1999],
+    [[book, hardback, boxes, plan('CLUB-FAMILY-7')], 25793, 2999],
+    [[book, church(0)], 7497, 4999],
+    [[book, church(3)], 9496, 6998],
+    [[book, church(7)], 10496, 7998],
+    [[book, hardback, boxes, church(8)], 33791, 10997],
+  ]) {
+    const { call, requests } = setup();
+    const input = { requestId: randomUUID(), items, paymentToken: testTokens.approved };
+    const response = await call(input);
+    assert.equal(response.status, 201);
+    const { order } = await response.json();
+    assert.equal(order.payment.chargeCents, 0);
+    assert.equal(order.payment.simulatedAmountCents, first);
+    assert.equal(order.payment.quoteComplete, true);
+    assert.equal(order.totals.monthlyCents, monthly);
+    const membership = items.find(item => item.sku.startsWith('CLUB-'));
+    assert.equal(order.subscription?.sku, membership?.sku);
+    assert.equal(order.subscription?.coveredKids, membership?.coveredKids);
+    assert.equal(order.subscription?.clubAccess, monthly ? 'disabled' : undefined);
+    assert.equal((await call(input)).status, 200);
+    assert.equal(requests.length, 1);
+    assert.equal(requests[0].body.amount, first / 100);
+    assert.equal(requests[0].body.plan_amount ?? 0, monthly / 100);
+    assert.equal(requests[0].path, monthly ? '/subscriptions' : '/payments/sale');
+    t.diagnostic(`${items.map(i => i.sku).join(' + ')}: ${first} initial cents, ${monthly} monthly, 0 charged.`);
+  }
+});
+
 test('the deployment boundary exposes named test tokens only in preview and local development', async () => {
   for (const context of ['deploy-preview', 'dev']) {
     const { call } = setup({ context });
@@ -69,6 +127,8 @@ test('the deployment boundary exposes named test tokens only in preview and loca
 for (const [sku, initialCents, monthlyCents, shippingCents, shippingMethod = 'standard', quantity = 1] of [
   ['BOOK1-PB', 2498, 0, 799],
   ['BOOK1-HC', 3998, 0, 1499, 'priority'],
+  ['BOOK2-PB', 1998, 0, 799],
+  ['BOOK2-PB', 2698, 0, 1499, 'priority'],
   ['BOOK1-PB', 4996, 0, 1598, 'standard', 2],
   ['GIFT-BOX', 8499, 0, 1500],
   ['SHIRT-KIDS', 1999, 0, null],
@@ -122,6 +182,7 @@ test('multi-book priority is rejected before storage or synthetic dispatch', asy
   for (const items of [
     [{ sku: 'BOOK1-PB', quantity: 2 }],
     [{ sku: 'BOOK1-PB', quantity: 1 }, { sku: 'BOOK1-HC', quantity: 1 }],
+    [{ sku: 'BOOK1-PB', quantity: 1 }, { sku: 'BOOK2-PB', quantity: 1 }],
   ]) {
     const { call, records, requests } = setup();
     const response = await call({
@@ -338,6 +399,11 @@ test('the live adapter contract uses a stub transport, rejects synthetic inputs 
   const wrongPrice = cart('BOOK1-PB');
   wrongPrice.items[0].unitCents = 1;
   await assert.rejects(gateway.process({ orderId: 'order-1', token: 'fixture-token', cart: wrongPrice }), /valid item/);
+  const previewBook = cart('BOOK2-PB');
+  await assert.rejects(gateway.process({ orderId: 'order-1', token: 'fixture-token', cart: previewBook }), /valid item/);
+  previewBook.items.unshift({ sku: 'BOOK1-PB', quantity: 1 });
+  await assert.rejects(gateway.process({ orderId: 'order-1', token: 'fixture-token', cart: previewBook }), /valid item/);
+  await assert.rejects(gateway.process({ orderId: 'order-1', token: 'fixture-token', cart: { ...previewBook, preview: true } }), /request ID/);
   assert.equal(requests.length, 0);
 
   const confirmed = await gateway.process({ orderId: 'order-1', token: 'fixture-token', cart: cart('BOOK1-PB') });
@@ -475,7 +541,7 @@ test('the normal checkout route uses the authenticated adapter only with explici
   const unavailable = await call(undefined, 'GET');
   assert.equal(unavailable.status, 200);
   const gatedCatalog = await unavailable.json();
-  assert.equal(gatedCatalog.catalog.length, 9);
+  assert.equal(gatedCatalog.catalog.length, 10);
   assert.deepEqual(gatedCatalog.payment, { live: false, mode: 'sandbox_unavailable' });
   const unavailableSubmit = await call(cart('CLUB-FAMILY'));
   const blocked = await unavailableSubmit.json();
@@ -533,13 +599,53 @@ test('the normal checkout route uses the authenticated adapter only with explici
   assert.equal(dispatch.mock.callCount(), 0);
   t.diagnostic('Unset shirt quotes: HTTP 422. Invalid token and client price: HTTP 400. Test dispatches: 0.');
 
+  const mixed = {
+    requestId: randomUUID(),
+    items: [
+      { sku: 'BOOK1-PB', quantity: 2 }, { sku: 'GIFT-BOX', quantity: 1 },
+      { sku: 'CLUB-MINISTRY', quantity: 1, coveredKids: 8 },
+    ],
+    giftBoxShippingMethod: 'priority',
+  };
+  const { sandboxReview, order: estimate } = await (await call(mixed)).json();
+  assert.match(sandboxReview, /^[a-f0-9]{64}$/);
+  assert.equal(estimate.totals.monthlyCents, 10997);
+  assert.equal(estimate.shipping.handlingAndShippingCents, 3897);
+  const reviewed = { ...mixed, paymentToken: randomUUID(), sandboxReview };
+  for (const stale of [
+    { ...reviewed, sandboxReview: undefined },
+    { ...reviewed, requestId: randomUUID() },
+    { ...reviewed, giftBoxShippingMethod: 'standard' },
+    { ...reviewed, items: mixed.items.map(line => line.coveredKids ? { ...line, coveredKids: 9 } : line) },
+  ]) {
+    const rejected = await call(stale);
+    assert.equal(rejected.status, 409);
+    assert.equal((await rejected.json()).code, 'sandbox_review_required');
+  }
+  assert.equal(records.size, 0);
+  assert.equal(dispatch.mock.callCount(), 0);
+  const firstMixed = await call(reviewed);
+  assert.equal(firstMixed.status, 201);
+  const { order: receipt } = await firstMixed.json();
+  assert.equal(receipt.subscription.sku, 'CLUB-MINISTRY');
+  assert.equal(receipt.subscription.coveredKids, 8);
+  assert.equal(receipt.subscription.clubAccess, 'disabled');
+  assert.equal((await call(reviewed)).status, 200);
+  assert.equal(dispatch.mock.callCount(), 1);
+  const mixedBody = JSON.parse(dispatch.mock.calls.at(-1).arguments[1].body);
+  assert.equal(mixedBody.amount, 252.91);
+  assert.equal(mixedBody.plan_amount, 109.97);
+  assert.equal(JSON.stringify(records.get(receipt.id)).includes(reviewed.paymentToken), false);
+
   for (const [sku, amount, monthly] of [
-    ['BOOK1-PB', 24.98], ['BOOK1-HC', 32.98], ['GIFT-BOX', 84.99],
+    ['BOOK1-PB', 24.98], ['BOOK1-HC', 32.98], ['BOOK2-PB', 19.98], ['GIFT-BOX', 84.99],
     ['CLUB-CHILD', 9.95, 9.95], ['CLUB-FAMILY', 19.99, 19.99], ['CLUB-FAMILY-7', 29.99, 29.99], ['CLUB-MINISTRY', 49.99, 49.99],
   ]) {
     const checkout = cart(sku, randomUUID());
     const { paymentToken, ...quote } = checkout;
-    assert.equal((await call(quote)).status, 200);
+    const preview = await call(quote);
+    assert.equal(preview.status, 200);
+    checkout.sandboxReview = (await preview.json()).sandboxReview;
     const count = dispatch.mock.callCount();
     const first = await call(checkout);
     const replay = await call(checkout);
@@ -571,6 +677,8 @@ test('the normal checkout route uses the authenticated adapter only with explici
   ]) {
     providerResult = providerCode;
     const checkout = cart('CLUB-FAMILY', randomUUID());
+    const { paymentToken, ...quote } = checkout;
+    checkout.sandboxReview = (await (await call(quote)).json()).sandboxReview;
     const count = dispatch.mock.callCount();
     for (let iteration = 0; iteration < 2; iteration += 1) {
       const response = await call(checkout);

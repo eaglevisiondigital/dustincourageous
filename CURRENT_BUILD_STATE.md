@@ -1,5 +1,13 @@
 # Verified build state
 
+## December 28 evening follow-up
+
+DT graded draft #17 PARTIAL. The [Book Two preview](https://deploy-preview-17--dustincourageous.netlify.app/store-preview/#book-two) now lists the $11.99 paperback beside the $16.99 and $24.99 Book One formats. [Preview checks](https://github.com/eaglevisiondigital/dustincourageous/actions/runs/52440029165/job/162220527089) verified all three prices. The $9.95 Club checkout stopped locally before reaching Eagle Vision Payments. There is no merchant receipt or paid member access proof. See the [two follow-up results](docs/launch-dec28/README.md#december-28-evening-follow-up).
+
+## December 28 web launch verification
+
+[PR #16](https://github.com/eaglevisiondigital/dustincourageous/pull/16) passed its public access and pricing scope. Netlify and the published revision agree on `28a84f9c3ba823cc66fd98bd82e3453b53c9eabc`. The four public coloring sheets passed all 1,223 targets. Paid enrollment is closed. [Draft #17](https://github.com/eaglevisiondigital/dustincourageous/pull/17) adds isolated parent, checkout, reader and church workflows. The [ten-item record](docs/launch-dec28/README.md) lists evidence, limitations and the approvals still needed. No hosted schema or provider was changed.
+
 ## December 22 web launch work
 
 The combined build keeps the public site at /, serves the Club at /club/ and routes /join, invite and admin entry to the same React app. The reader and payment previews remain isolated. The approved coloring engine and all four original sheets come from the merged reader work.

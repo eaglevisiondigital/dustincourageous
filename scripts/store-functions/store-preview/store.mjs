@@ -29,6 +29,11 @@ export const catalog = [
   { ...book, sku: 'BOOK1-PB', option: 'Paperback', cents: bookPrices['BOOK1-PB'] },
   { ...book, sku: 'BOOK1-HC', option: 'Hardcover', cents: bookPrices['BOOK1-HC'] },
   {
+    sku: 'BOOK2-PB', group: 'Book Two', name: 'Little Kids Can Do BIG Things Miracle™',
+    option: 'Paperback', cents: 1199, shippable: true, previewOnly: true,
+    image: 'book2-front.jpeg', alt: 'Little Kids Can Do BIG Things Miracle Book Two cover',
+  },
+  {
     sku: 'GIFT-BOX', group: 'Gift Box', name: 'No-Fear Gift Box', cents: 6999,
     image: 'giftbox-approved-final.png', alt: 'Approved Dustin Courageous No-Fear Gift Box and contents',
     shippable: true,
@@ -60,7 +65,9 @@ export function readPolicy(env) {
   };
 }
 
-export function parseCart(payload) {
+// The live adapter shares this parser. Only the gated preview handler can
+// opt into test products, and the request body cannot set this option.
+export function parseCart(payload, { preview = false } = {}) {
   if (!payload || typeof payload !== 'object' || typeof payload.requestId !== 'string' || !requestIdFormat.test(payload.requestId) ||
     Object.keys(payload).some(key => !['requestId', 'items', 'shippingMethod', 'giftBoxShippingMethod'].includes(key)) ||
     !Array.isArray(payload.items) || payload.items.length < 1 || payload.items.length > catalog.length) {
@@ -70,7 +77,8 @@ export function parseCart(payload) {
   const seen = new Set();
   const items = payload.items.map(line => {
     const product = productsBySku.get(line?.sku);
-    if (!product || seen.has(line.sku) || Object.keys(line).some(key => !['sku', 'quantity'].includes(key) && !(line.sku === 'CLUB-MINISTRY' && key === 'coveredKids')) ||
+    if (!product || (product.previewOnly && !preview) || seen.has(line.sku) ||
+      Object.keys(line).some(key => !['sku', 'quantity'].includes(key) && !(line.sku === 'CLUB-MINISTRY' && key === 'coveredKids')) ||
       !Number.isInteger(line.quantity) || line.quantity < 1 || line.quantity > (product.interval ? 1 : 20)) {
       throw new Error('Choose a valid item and quantity for each cart line.');
     }
@@ -109,6 +117,9 @@ export function priceCart(cart, shippingConfig) {
   const monthlyCents = cart.items.filter(item => item.interval)
     .reduce((total, item) => total + item.unitCents, 0);
   const knownShippingCents = shipping.components.reduce((total, item) => total + (item.cents ?? 0), 0);
+  if (!Number.isSafeInteger(merchandiseCents + monthlyCents + knownShippingCents)) {
+    throw new Error('The cart total is too large. Check the church coverage and quantities.');
+  }
   return { shipping, merchandiseCents, monthlyCents, knownShippingCents };
 }
 

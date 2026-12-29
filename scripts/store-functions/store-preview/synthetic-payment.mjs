@@ -95,10 +95,17 @@ export async function recordTestPayment(store, draft, token, gateway, mode) {
     result = { status: 'unknown' };
   }
 
+  const plan = draft.items.find(item => item.interval === 'month');
+  // A recurring request needs an initial transaction and a distinct
+  // subscription reference. A sale must never create a subscription.
+  if (result.status === 'approved' && (!result.transactionId || Boolean(plan) !== Boolean(result.subscriptionId)
+      || result.transactionId === result.subscriptionId)) result = { status: 'unknown' };
   let outcome = { ...processing, status: result.status };
   if (result.status === 'approved') {
     const subscription = result.subscriptionId ? {
       id: result.subscriptionId, status: `${mode}_active`, monthlyCents, interval: 'month',
+      sku: plan.sku,
+      ...(plan.coveredKids !== undefined && { coveredKids: plan.coveredKids }),
       nextBillingDate: request.body.start_date.replace(/^(\d{4})(\d{2})(\d{2})$/, '$1-$2-$3'),
       clubAccess: 'disabled',
     } : null;

@@ -85,7 +85,7 @@ export function ReferralSupportCard({
   }
 
   async function copyReferral(){
-    const link=window.location.origin+"/?ref="+encodeURIComponent(code);
+    const link=window.location.origin+"/join?ref="+encodeURIComponent(code);
     setCopyFallback("");
     try {
       if(!navigator.clipboard)throw new Error("Clipboard unavailable");

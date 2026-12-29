@@ -1,3 +1,4 @@
+import { validPrayer, prayerFeedback } from "../lib/prayer";
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import { supabase } from "../lib/supabase";
 
@@ -59,7 +60,7 @@ export function FaithContentAdmin() {
   const [prayerTitle, setPrayerTitle] = useState("");
   const [prayerSlug, setPrayerSlug] = useState("");
   const [prayerCategory, setPrayerCategory] = useState("general");
-  const [prayerText, setPrayerText] = useState("");
+  const [prayerText, setPrayerText] = useState("Dear God, ");
   const [prayerScriptureId, setPrayerScriptureId] = useState("");
   const [prayerXp, setPrayerXp] = useState("20");
   const [prayerStatus, setPrayerStatus] = useState("draft");
@@ -149,7 +150,9 @@ export function FaithContentAdmin() {
   }
 
   async function addDay(event: FormEvent) {
-    event.preventDefault(); setWorking(true); setMessage("");
+    event.preventDefault();
+    if (dayPrayer && !validPrayer(dayPrayer)) return setMessage(prayerFeedback);
+    setWorking(true); setMessage("");
     const { error } = await supabase.rpc("admin_add_devotional_day", {
       p_series_id: selectedSeriesId,
       p_day_number: Number(dayNumber),
@@ -162,12 +165,14 @@ export function FaithContentAdmin() {
     });
     setWorking(false);
     if (error) return setMessage(error.message);
-    setDayTitle(""); setDayBody(""); setDayPrayer("Dear God, "); setDayAction(""); setDayNumber(String(Number(dayNumber)+1));
+    setDayTitle(""); setDayBody(""); setDayPrayer(""); setDayAction(""); setDayNumber(String(Number(dayNumber)+1));
     setMessage("Devotional day added.");
   }
 
   async function createPrayer(event: FormEvent) {
-    event.preventDefault(); setWorking(true); setMessage("");
+    event.preventDefault();
+    if (!validPrayer(prayerText)) return setMessage(prayerFeedback);
+    setWorking(true); setMessage("");
     const { error } = await supabase.rpc("admin_create_prayer_prompt", {
       p_title: prayerTitle,
       p_slug: prayerSlug || slugify(prayerTitle),

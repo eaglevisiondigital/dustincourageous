@@ -215,8 +215,10 @@ def main():
 
         def verify_revision():
             if commit:
-                response = page.request.get(urljoin(args.module_url, '/revision.json'), max_redirects=0)
-                assert response.ok and response.json()['commit'] == commit, 'Wrong preview revision'
+                revision = '/club/revision.json' if args.module_url.endswith('/activities/book1/reader/engine.mjs') else '/revision.json'
+                response = page.request.get(urljoin(args.module_url, revision) + '?ref=' + commit, max_redirects=0)
+                assert response.ok and response.json()['commit'] == commit, 'Unexpected deployed revision'
+                print('Verified revision', commit, response.url)
 
         verify_revision()
         page.goto(harness)

@@ -1,5 +1,13 @@
 # Established decisions
 
+## December 28 evening pricing decision
+
+DT assigned the recorded $11.99 price to the Book Two paperback in the draft catalog. Keep draft #17 open and leave live checkout and distribution unchanged. The remaining enrollment acceptance requires a real Eagle Vision Payments TEST charge, confirmation and a signed-in member with the resulting access.
+
+## December 28 web launch boundary
+
+The completion request limits new work to draft PRs, TEST money and web features. No distribution or live payment changes are authorized. The public launch grade and [component verdicts](docs/launch-dec28/README.md) record the current evidence. Treat the browser-profile device model, lost-device recovery, digital purchase qualification, sponsored seat quantity, TEST provider binding and edition approval as review items. Live enrollment remains closed.
+
 Recorded September 26, 2026 from the user's supplied handoff, existing repository handoff/milestone documents and verified implementation. This records prior decisions; it does not invent approvals.
 
 | Decision | Authority / evidence |
