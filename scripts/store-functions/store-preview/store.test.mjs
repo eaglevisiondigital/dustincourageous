@@ -35,6 +35,7 @@ function fixture(deployContext = 'deploy-preview', policy = pendingPolicy) {
 const examples = [
   ['BOOK1-PB', 1699, 0],
   ['BOOK1-HC', 2499, 0],
+  ['BOOK2-PB', 1199, 0],
   ['GIFT-BOX', 6999, 0],
   ['CLUB-CHILD', 0, 995],
   ['CLUB-FAMILY', 0, 1999],
@@ -57,12 +58,23 @@ test('every product or variant persists as a synthetic USD order at the payment 
     assert.equal(order.synthetic, true);
     assert.deepEqual(order.payment, { status: 'disabled', chargeCents: 0 });
     assert.deepEqual(order.totals, { merchandiseCents, monthlyCents });
-    const shippingCents = sku.startsWith('BOOK1-') ? 799 : sku === 'GIFT-BOX' ? 1500 : null;
+    const shippingCents = sku.startsWith('BOOK') ? 799 : sku === 'GIFT-BOX' ? 1500 : null;
     assert.equal(order.shipping.status, shippingCents ? 'configured' : merchandiseCents ? 'pending_approval' : 'not_applicable');
     assert.equal(order.shipping.handlingAndShippingCents, shippingCents);
     assert.equal(order.returnsPolicy, pendingPolicy.returns);
   }
-  assert.equal(records.size, 9);
+  assert.equal(records.size, examples.length);
+});
+
+test('Book Two preview offers only the paperback at the server price', async () => {
+  const { request } = fixture();
+  const { catalog } = await (await request()).json();
+  const books = catalog.filter(item => item.group === 'Book Two');
+  assert.deepEqual(books.map(item => [item.sku, item.option, item.cents, item.image]),
+    [['BOOK2-PB', 'Paperback', 1199, 'book2-front.jpeg']]);
+  for (const line of [{ sku: 'BOOK2-PB', unitCents: 1 }, { sku: 'BOOK2-HC' }]) {
+    assert.equal((await request({ requestId: randomUUID(), items: [{ ...line, quantity: 1 }] })).status, 400);
+  }
 });
 
 test('ordinary production and branch contexts cannot open preview order storage', async () => {

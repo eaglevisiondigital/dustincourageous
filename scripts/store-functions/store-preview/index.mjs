@@ -51,7 +51,7 @@ export async function handleStorePreview(request, { deployContext, openStore, po
         return json({ error: 'Invalid saved priority checkout lookup.' }, 400);
       }
       // Validate identity without applying the new shipping rule to a historic record.
-      const savedCart = parseCart({ ...cartPayload, shippingMethod: 'standard' });
+      const savedCart = parseCart({ ...cartPayload, shippingMethod: 'standard' }, { preview: true });
       if (countBookItems(savedCart.items) <= 1) return json({ error: 'Invalid saved priority checkout lookup.' }, 400);
       if (priorPriorityMode !== payment.mode) return json({ state: 'unavailable' }, 409);
       try {
@@ -61,7 +61,7 @@ export async function handleStorePreview(request, { deployContext, openStore, po
         return json({ state: 'unavailable' }, 503);
       }
     }
-    cart = parseCart(cartPayload);
+    cart = parseCart(cartPayload, { preview: true });
     paymentToken = token;
   } catch (error) {
     const invalidPayload = error instanceof SyntaxError || error instanceof TypeError;

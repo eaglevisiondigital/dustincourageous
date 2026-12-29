@@ -65,6 +65,7 @@ function renderCatalog() {
   }
   const fragments = {
     'Book One': 'book-one',
+    'Book Two': 'book-two',
     'Gift Box': 'gift-box',
     'Adventure Club': 'adventure-club',
     'T-shirts': 't-shirts',

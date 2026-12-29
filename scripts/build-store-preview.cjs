@@ -39,13 +39,24 @@ for (const moduleName of ['shipping.mjs', 'church.mjs', 'plan-selection.mjs']) {
 const commit = process.env.COMMIT_REF ?? execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim();
 fs.writeFileSync(path.join(output, 'store-preview', 'revision.json'), JSON.stringify({ commit }));
 
-// Keep the synthetic catalog available by direct URL for checkout tests.
-// With public ordering configured, preview the same pages and shipping copy as production.
+// Change only the preview copy. Keep the new price paired with a test cart
+// even when other book buttons on this page point to the public store.
+const booksPage = path.join(output, 'books.html');
+const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+const { catalog } = require('./store-functions/store-preview/store.mjs');
+const paperback = catalog.find(item => item.sku === 'BOOK2-PB' && item.previewOnly);
+const bookTwoPrice = dollars.format(paperback.cents / 100);
+const bookPreview = fs.readFileSync(booksPage, 'utf8').replace(/<article id="book2"[\s\S]*?<\/article>/, card => card
+  .replace('Book #2 · On sale today', 'Book #2 · Paperback preview')
+  .replace(/<small>Paperback<\/small><strong>[^<]*<\/strong>/, () => `<small>Paperback</small><strong>${bookTwoPrice}</strong>`)
+  .replace(/<a class="button secondary"[^>]*>Get Book Updates<\/a>/,
+    '<a class="button secondary" href="/store-preview/#book-two">Preview Book Two paperback</a>'));
+if (!bookPreview.includes(`<small>Paperback</small><strong>${bookTwoPrice}</strong>`) ||
+    !bookPreview.includes('href="/store-preview/#book-two"')) throw new Error('Check the Book Two preview card.');
+fs.writeFileSync(booksPage, bookPreview);
 if (process.env.BOOK_ONE_STORE_URL) return;
 
-const booksPage = path.join(output, 'books.html');
 const bookShipping = readShippingConfig(() => undefined);
-const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
 const standard = dollars.format(bookShipping.bookStandardPerBookCents / 100);
 const priority = dollars.format(bookShipping.bookPriorityPerBookCents / 100);
 const bookShippingNote = `<p class="book-shipping-note">Standard Book One shipping is ${standard} per book. Priority shipping for one book is ${priority}.</p>`;

@@ -27,6 +27,7 @@ const expectedReturnsPolicy = 'All sales final except damaged, defective, or wro
 const cases = [
   ['BOOK1-PB', 2498, 799, 0],
   ['BOOK1-HC', 3998, 1499, 0],
+  ['BOOK2-PB', 1998, 799, 0],
   ['GIFT-BOX', 6999 + giftBoxShipping, giftBoxShipping, 0],
   ['SHIRT-KIDS', 1999 + shirtShipping, shirtShipping, 0],
   ['SHIRT-ADULT', 2500 + shirtShipping, shirtShipping, 0],

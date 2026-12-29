@@ -14,6 +14,8 @@ from playwright.sync_api import sync_playwright
 
 
 CASES = [
+    ("book-two", ["BOOK2-PB"], "", 1998, 0),
+    ("both-paperbacks", ["BOOK1-PB", "BOOK2-PB"], "", 4496, 0),
     ("single", ["BOOK1-PB"], "", 2498, 0),
     ("multiple", ["BOOK1-PB", "BOOK1-HC"], "", 5796, 0),
     ("gift", ["BOOK1-PB", "BOOK1-HC", "GIFT-BOX"], "", 14295, 0),
@@ -46,6 +48,23 @@ def walk(browser, origin, sha, proof, width):
         raise SystemExit("Only the synthetic store may be tested.")
     assert [row["cents"] for row in config["catalog"] if row.get("interval") == "month"] == [995, 1999, 2999, 4999]
     print("Verified synthetic store", origin, sha, flush=True)
+    books = {"BOOK1-PB": 1699, "BOOK1-HC": 2499, "BOOK2-PB": 1199}
+    assert {row["sku"]: row["cents"] for row in config["catalog"] if row["sku"].startswith("BOOK")} == books
+    page.goto(origin + "/books.html#book2")
+    product = page.locator("#book2")
+    assert product.locator(".price-row strong").first.inner_text() == "$11.99"
+    preview = product.get_by_role("link", name="Preview Book Two paperback")
+    assert preview.get_attribute("href") == "/store-preview/#book-two"
+    preview.click()
+    page.locator("#store-layout").wait_for()
+    assert page.url == store + "#book-two"
+    for sku, cents in books.items():
+        assert page.locator(f'[data-sku="{sku}"] strong').inner_text() == f"${cents / 100:.2f}"
+    card = page.locator("#book-two")
+    assert "Paperback" in card.inner_text()
+    card.locator("img").evaluate("image => image.decode()")
+    card.screenshot(path=proof / f"book-two-{width}-card.png")
+    print("Verified Book Two paperback $11.99, Book One paperback $16.99 and hardcover $24.99", width, flush=True)
     for label, skus, plan, first, monthly in CASES:
         page.goto(store)
         for sku in skus:
@@ -74,6 +93,8 @@ def walk(browser, origin, sha, proof, width):
         resp = event.value
         assert resp.status == 201, (label, resp.status)
         order = resp.json()["order"]
+        if "BOOK2-PB" in skus:
+            assert {line["sku"]: line["unitCents"] for line in order["items"]} == {sku: books[sku] for sku in skus}
         assert order["payment"]["mode"] == "synthetic" and order["status"] == "synthetic_confirmed"
         assert order["payment"]["chargeCents"] == 0 and order["payment"]["simulatedAmountCents"] == first
         assert order["totals"]["monthlyCents"] == monthly and order["fulfillment"] == "disabled"

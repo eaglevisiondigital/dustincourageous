@@ -68,12 +68,15 @@ test('Club links can suggest only one catalog membership and optional church cov
 
 test('December test carts charge shipping and merchandise once and renew only the selected plan', async t => {
   const book = { sku: 'BOOK1-PB', quantity: 1 };
+  const second = { sku: 'BOOK2-PB', quantity: 1 };
   const hardback = { sku: 'BOOK1-HC', quantity: 1 };
   const boxes = { sku: 'GIFT-BOX', quantity: 2 };
   const plan = sku => ({ sku, quantity: 1 });
   const church = coveredKids => ({ ...plan('CLUB-MINISTRY'), coveredKids });
   for (const [items, first, monthly = 0] of [
     [[book], 2498],
+    [[book, second], 4496],
+    [[book, second, boxes, plan('CLUB-FAMILY')], 23493, 1999],
     [[book, hardback], 5796],
     [[book, hardback, boxes], 22794],
     [[book, plan('CLUB-CHILD')], 3493, 995],
@@ -124,6 +127,8 @@ test('the deployment boundary exposes named test tokens only in preview and loca
 for (const [sku, initialCents, monthlyCents, shippingCents, shippingMethod = 'standard', quantity = 1] of [
   ['BOOK1-PB', 2498, 0, 799],
   ['BOOK1-HC', 3998, 0, 1499, 'priority'],
+  ['BOOK2-PB', 1998, 0, 799],
+  ['BOOK2-PB', 2698, 0, 1499, 'priority'],
   ['BOOK1-PB', 4996, 0, 1598, 'standard', 2],
   ['GIFT-BOX', 8499, 0, 1500],
   ['SHIRT-KIDS', 1999, 0, null],
@@ -177,6 +182,7 @@ test('multi-book priority is rejected before storage or synthetic dispatch', asy
   for (const items of [
     [{ sku: 'BOOK1-PB', quantity: 2 }],
     [{ sku: 'BOOK1-PB', quantity: 1 }, { sku: 'BOOK1-HC', quantity: 1 }],
+    [{ sku: 'BOOK1-PB', quantity: 1 }, { sku: 'BOOK2-PB', quantity: 1 }],
   ]) {
     const { call, records, requests } = setup();
     const response = await call({
@@ -393,6 +399,11 @@ test('the live adapter contract uses a stub transport, rejects synthetic inputs 
   const wrongPrice = cart('BOOK1-PB');
   wrongPrice.items[0].unitCents = 1;
   await assert.rejects(gateway.process({ orderId: 'order-1', token: 'fixture-token', cart: wrongPrice }), /valid item/);
+  const previewBook = cart('BOOK2-PB');
+  await assert.rejects(gateway.process({ orderId: 'order-1', token: 'fixture-token', cart: previewBook }), /valid item/);
+  previewBook.items.unshift({ sku: 'BOOK1-PB', quantity: 1 });
+  await assert.rejects(gateway.process({ orderId: 'order-1', token: 'fixture-token', cart: previewBook }), /valid item/);
+  await assert.rejects(gateway.process({ orderId: 'order-1', token: 'fixture-token', cart: { ...previewBook, preview: true } }), /request ID/);
   assert.equal(requests.length, 0);
 
   const confirmed = await gateway.process({ orderId: 'order-1', token: 'fixture-token', cart: cart('BOOK1-PB') });
@@ -530,7 +541,7 @@ test('the normal checkout route uses the authenticated adapter only with explici
   const unavailable = await call(undefined, 'GET');
   assert.equal(unavailable.status, 200);
   const gatedCatalog = await unavailable.json();
-  assert.equal(gatedCatalog.catalog.length, 9);
+  assert.equal(gatedCatalog.catalog.length, 10);
   assert.deepEqual(gatedCatalog.payment, { live: false, mode: 'sandbox_unavailable' });
   const unavailableSubmit = await call(cart('CLUB-FAMILY'));
   const blocked = await unavailableSubmit.json();
@@ -627,7 +638,7 @@ test('the normal checkout route uses the authenticated adapter only with explici
   assert.equal(JSON.stringify(records.get(receipt.id)).includes(reviewed.paymentToken), false);
 
   for (const [sku, amount, monthly] of [
-    ['BOOK1-PB', 24.98], ['BOOK1-HC', 32.98], ['GIFT-BOX', 84.99],
+    ['BOOK1-PB', 24.98], ['BOOK1-HC', 32.98], ['BOOK2-PB', 19.98], ['GIFT-BOX', 84.99],
     ['CLUB-CHILD', 9.95, 9.95], ['CLUB-FAMILY', 19.99, 19.99], ['CLUB-FAMILY-7', 29.99, 29.99], ['CLUB-MINISTRY', 49.99, 49.99],
   ]) {
     const checkout = cart(sku, randomUUID());
